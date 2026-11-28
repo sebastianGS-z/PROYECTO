@@ -74,3 +74,15 @@ export function elegirVoz(voces, preferida = null) {
 export function vocesEspanol(voces) {
   return (voces || []).filter((v) => puntos(v) >= 0).sort((a, b) => puntos(b) - puntos(a));
 }
+
+// Motor a usar: la voz natural (Piper en la página) cuando está instalada, salvo que el productor elija la del navegador.
+export function motorVoz(pref, naturalLista, hayNavegador) {
+  if (naturalLista && (pref || {}).motor !== "navegador") return "natural";
+  if (hayNavegador) return "navegador";
+  return naturalLista ? "natural" : null;
+}
+
+export function velocidadReproduccion(v) {
+  const x = Number(v);
+  return Number.isFinite(x) ? Math.min(1.2, Math.max(0.7, x)) : 1;
+}

@@ -8,6 +8,7 @@
 <style>
 :root{--ink:#17231f;--muted:#5f6d67;--line:#dde5df;--paper:#f4f7f3;--surface:#fff;--forest:#143d31;--forest2:#1d5543;--lime:#d9ed8c;--gold:#c08a32;--red:#a85242;--ok:#2e7d4f;--me:#e6f2d0}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
 header.top{background:var(--forest);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
@@ -100,7 +101,18 @@ details.exp{margin-top:8px;font-size:14px;color:var(--muted)}details.exp summary
 </footer>
 <dialog id="dlgVoz" aria-labelledby="tVoz"><div style="padding:18px 20px;max-width:520px">
   <h2 id="tVoz" style="margin:0 0 8px;font-size:18px">Voz del asistente</h2>
-  <label for="selVoz" style="display:block;font-weight:600;margin-top:8px">Voz</label>
+  <div style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper)">
+    <b>Voz natural (recomendada)</b>
+    <p id="natEstado" style="margin:4px 0;font-size:14px"></p>
+    <progress id="natProg" max="1" value="0" style="width:100%" hidden></progress>
+    <div class="acc"><button type="button" id="natInstalar">Instalar voz natural</button><button type="button" id="natQuitar" hidden>Quitar voz natural</button></div>
+    <div id="natMotor" hidden style="margin-top:8px;font-size:14px">
+      <label><input type="radio" name="motor" value="natural"> Usar la voz natural</label><br>
+      <label><input type="radio" name="motor" value="navegador"> Usar la voz del dispositivo</label>
+    </div>
+    <p style="margin:6px 0 0;font-size:12px;color:var(--muted)" id="natCredito"></p>
+  </div>
+  <label for="selVoz" style="display:block;font-weight:600;margin-top:8px">Voz del dispositivo</label>
   <select id="selVoz" style="width:100%;padding:8px;font:inherit;border-radius:8px;border:1px solid var(--line)"></select>
   <label for="velVoz" style="display:block;font-weight:600;margin-top:12px">Velocidad: <span id="velTxt"></span></label>
   <input id="velVoz" type="range" min="0.7" max="1.2" step="0.05" style="width:100%">
@@ -111,6 +123,7 @@ details.exp{margin-top:8px;font-size:14px;color:var(--muted)}details.exp summary
 import * as M from "./asistente/motor.js";
 import * as Mem from "./asistente/memoria.js";
 import * as V from "./asistente/voz.js";
+import * as VN from "./asistente/voz-natural.js";
 
 const RUTA = "../data/publico/asistente/";
 const $ = (s) => document.querySelector(s);
@@ -151,7 +164,7 @@ function pintar(m, quien) {
   const d = document.createElement("div");
   d.className = `msg ${quien}`;
   let h = "";
-  if (quien === "bot" && hayVoz) h += `<button class="hablar" title="Escuchar" aria-label="Escuchar esta respuesta">🔊</button>`;
+  if (quien === "bot" && (hayVoz || naturalLista)) h += `<button class="hablar" title="Escuchar" aria-label="Escuchar esta respuesta">🔊</button>`;
   if (m.semaforo) h += `<div class="sem ${esc(m.semaforo.color)}"><span class="luz" aria-hidden="true"></span><span>${esc(m.semaforo.titulo)}${m.semaforo.detalle ? `<small>${esc(m.semaforo.detalle)}</small>` : ""}</span></div>`;
   h += md(m.texto || "");
   if (m.detalle) h += `<details class="exp"><summary>Ver explicación con números</summary>${md(m.detalle)}</details>`;
@@ -260,13 +273,22 @@ let conversacion = false; // después de contestar, vuelve a escuchar
 let prefVoz = { nombre: null, velocidad: 0.95 };
 const vozEspanol = () => (hayVoz ? V.elegirVoz(speechSynthesis.getVoices(), prefVoz.nombre) : null);
 let turno = 0; // cada lectura nueva invalida la anterior (evita que se encimen)
+let naturalLista = false; // voz natural (Piper) instalada en este navegador
+const audio = new Audio();
+let terminarAudio = null;
 
-// Lee frase por frase: más claro, con pausas naturales, y Chrome no corta las lecturas largas.
 function hablar(texto, forzar = false) {
-  if (!hayVoz || (!vozActiva && !forzar) || !texto) { if (conversacion) escuchar(); return; }
-  speechSynthesis.cancel();
-  const mio = ++turno;
+  const motor = V.motorVoz(prefVoz, naturalLista, hayVoz);
+  if (!motor || (!vozActiva && !forzar) || !texto) { if (conversacion) escuchar(); return; }
+  callar();
+  const mio = turno;
   const partes = V.frases(V.pronunciable(texto), 170);
+  if (motor === "natural") hablarNatural(partes, mio); else hablarNavegador(partes, mio);
+}
+
+// Voz del dispositivo (Web Speech API), frase por frase: más claro y Chrome no corta lecturas largas.
+function hablarNavegador(partes, mio) {
+  if (!hayVoz) { if (conversacion) escuchar(); return; }
   const v = vozEspanol();
   const siguiente = (i) => {
     if (mio !== turno) return;
@@ -281,16 +303,57 @@ function hablar(texto, forzar = false) {
   };
   siguiente(0);
 }
-const callar = () => { turno++; callar(); };
 
+// Voz natural: genera la frase siguiente mientras suena la actual, para que no haya silencios entre frases.
+function reproducir(wav) {
+  return new Promise((ok) => {
+    const url = URL.createObjectURL(wav);
+    terminarAudio = () => { URL.revokeObjectURL(url); terminarAudio = null; ok(); };
+    audio.src = url;
+    audio.playbackRate = V.velocidadReproduccion(prefVoz.velocidad);
+    audio.onended = audio.onerror = () => terminarAudio && terminarAudio();
+    audio.play().catch(() => terminarAudio && terminarAudio());
+  });
+}
+async function hablarNatural(partes, mio) {
+  let proxima = VN.sintetizar(partes[0]);
+  for (let i = 0; i < partes.length; i++) {
+    let wav;
+    try { wav = await proxima; } catch {
+      if (mio === turno) hablarNavegador(partes.slice(i), mio); // si la voz natural falla, sigue con la del dispositivo
+      return;
+    }
+    if (mio !== turno) return;
+    if (i + 1 < partes.length) proxima = VN.sintetizar(partes[i + 1]);
+    await reproducir(wav);
+    if (mio !== turno) return;
+  }
+  if (conversacion) escuchar();
+}
+const callar = () => { turno++; if (hayVoz) speechSynthesis.cancel(); audio.pause(); if (terminarAudio) terminarAudio(); };
+
+function pintarNatural() {
+  const ok = VN.disponible();
+  $("#natCredito").textContent = VN.CREDITO;
+  $("#natInstalar").hidden = !ok || naturalLista;
+  $("#natQuitar").hidden = !naturalLista;
+  $("#natMotor").hidden = !naturalLista;
+  for (const r of document.querySelectorAll('input[name="motor"]')) r.checked = r.value === (prefVoz.motor === "navegador" ? "navegador" : "natural");
+  $("#natEstado").textContent = !ok ? "Este navegador no permite la voz natural. Use Chrome o el navegador de Android actualizado."
+    : naturalLista ? "Instalada en este teléfono. Funciona sin internet para hablar."
+      : `Suena como una persona. Se descarga una sola vez (${VN.TAMANO_MB} MB): use Wi-Fi. Después queda guardada en este teléfono.`;
+  $("#natInstalar").textContent = `Instalar voz natural (${VN.TAMANO_MB} MB, una vez)`;
+}
 function pintarAjustesVoz() {
+  pintarNatural();
+  if (!hayVoz) { $("#selVoz").innerHTML = "<option>Sin voces en el dispositivo</option>"; $("#avisoVoz").textContent = "Este dispositivo no tiene voces propias: use la voz natural."; return; }
   const vs = V.vocesEspanol(speechSynthesis.getVoices());
   const elegida = vozEspanol();
   $("#selVoz").innerHTML = vs.length ? vs.map((v) => `<option value="${esc(v.name)}" ${elegida && v.name === elegida.name ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)}${V.calidad(v) === "natural" ? ", natural" : V.calidad(v) === "robotica" ? ", robótica" : ""})</option>`).join("")
     : "<option>Este dispositivo no tiene voces en español</option>";
   $("#velVoz").value = prefVoz.velocidad; $("#velTxt").textContent = `${Math.round(prefVoz.velocidad * 100)} %`;
   $("#avisoVoz").textContent = !vs.length ? "Instale una voz en español en su teléfono o computadora para escuchar las respuestas."
-    : V.calidad(elegida) === "robotica" ? "Este dispositivo solo tiene una voz sintética básica (suena robótica). En un teléfono Android o en Google Chrome se escucha una voz natural; en Linux se puede instalar una voz mejor."
+    : V.calidad(elegida) === "robotica" ? "La voz de este dispositivo suena robótica: instale la voz natural de arriba."
       : "Si la voz se oye rápida o cortada, baje la velocidad.";
 }
 if (hayVoz) speechSynthesis.onvoiceschanged = () => { if ($("#dlgVoz").open) pintarAjustesVoz(); };
@@ -298,8 +361,28 @@ $("#selVoz").onchange = (e) => { prefVoz.nombre = e.target.value; Mem.guardar("p
 $("#velVoz").oninput = (e) => { prefVoz.velocidad = Number(e.target.value); $("#velTxt").textContent = `${Math.round(prefVoz.velocidad * 100)} %`; Mem.guardar("prefVoz", prefVoz); };
 $("#probarVoz").onclick = () => hablar("Hola. El limón hoy en Guadalajara está en 21 pesos con 67 el kilo. Es un precio normal para esta época.", true);
 $("#cerrarVoz").onclick = () => { callar(); $("#dlgVoz").close(); };
+$("#natInstalar").onclick = async () => {
+  const b = $("#natInstalar"), pr = $("#natProg");
+  b.disabled = true; pr.hidden = false; pr.value = 0;
+  $("#natEstado").textContent = "Descargando la voz natural… no cierre esta página.";
+  try {
+    await VN.instalar((x) => { pr.value = x; $("#natEstado").textContent = `Descargando la voz natural… ${Math.round(x * 100)} %`; });
+    await VN.sintetizar("Listo."); // confirma que el modelo quedó guardado y funciona
+    naturalLista = true; prefVoz.motor = "natural";
+    Mem.guardar("vozNatural", true); Mem.guardar("prefVoz", prefVoz);
+    pintarNatural();
+    hablar("Listo. Esta es la voz natural del asistente.", true);
+  } catch (err) {
+    $("#natEstado").textContent = `No se pudo instalar la voz natural: ${err.message}. Revise su conexión e intente de nuevo.`;
+  } finally { b.disabled = false; pr.hidden = true; }
+};
+$("#natQuitar").onclick = async () => {
+  try { await VN.quitar(); } catch { /* ya no estaba */ }
+  naturalLista = false; Mem.guardar("vozNatural", false); pintarNatural();
+};
+for (const r of document.querySelectorAll('input[name="motor"]')) r.onchange = () => { prefVoz.motor = r.value; Mem.guardar("prefVoz", prefVoz); };
 $("#voz").onclick = () => { vozActiva = !vozActiva; $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = vozActiva ? "🔊 Voz" : "🔇 Sin voz"; if (!vozActiva) callar(); Mem.guardar("voz", vozActiva); };
-if (!hayVoz) $("#voz").style.display = "none";
+if (!hayVoz && !VN.disponible()) $("#voz").style.display = "none";
 
 async function enviar(texto) {
   texto = String(texto || "").trim();
@@ -343,7 +426,7 @@ $("#menu").onclick = (e) => {
   if (k === "ofertas") enviar("mis ofertas");
   if (k === "exportar") Mem.exportar(est, historial);
   if (k === "borrar") enviar("borrar mis datos");
-  if (k === "voz") { if (!hayVoz) { decir([{ texto: "Este navegador no puede leer en voz alta." }], false); return; } pintarAjustesVoz(); $("#dlgVoz").showModal(); }
+  if (k === "voz") { pintarAjustesVoz(); $("#dlgVoz").showModal(); }
 };
 $("#importar").onchange = async (e) => {
   try {
@@ -382,7 +465,7 @@ else {
   };
   $("#mic").onclick = () => {
     if (escuchandoAhora || conversacion) { conversacion = false; rec.stop(); callar(); return; }
-    conversacion = true; vozActiva = hayVoz; $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = "🔊 Voz"; $("#t").value = ""; escuchar();
+    conversacion = true; vozActiva = hayVoz || naturalLista; $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = "🔊 Voz"; $("#t").value = ""; escuchar();
   };
 }
 
@@ -390,8 +473,10 @@ else {
   try { D = await cargar(); } catch (e) { $("#cargando").textContent = "No pude cargar los datos del observatorio. Revise su conexión e intente de nuevo."; return; }
   est = await Mem.leer("estado", {});
   await asegurarCompradores();
-  vozActiva = hayVoz && (await Mem.leer("voz", true));
+  const quiereVoz = await Mem.leer("voz", true);
   prefVoz = { ...prefVoz, ...(await Mem.leer("prefVoz", {})) };
+  naturalLista = VN.disponible() && (await Mem.leer("vozNatural", false));
+  vozActiva = (hayVoz || naturalLista) && quiereVoz;
   $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = vozActiva ? "🔊 Voz" : "🔇 Sin voz";
   historial = await Mem.leer("chat", []);
   chat.innerHTML = "";

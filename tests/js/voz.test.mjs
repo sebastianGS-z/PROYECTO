@@ -55,3 +55,18 @@ test("calidad estimada de la voz para avisar al productor", () => {
 test("no corta la frase después de dos puntos (evita pausas raras antes de una cifra)", () => {
   assert.deepEqual(V.frases("Donde mejor pagan es La Paz: 46 pesos con 50 el kilo."), ["Donde mejor pagan es La Paz: 46 pesos con 50 el kilo."]);
 });
+
+test("elige el motor: voz natural si está instalada y el productor no la apagó; si no, la del navegador", () => {
+  assert.equal(V.motorVoz({}, true, true), "natural");
+  assert.equal(V.motorVoz({ motor: "navegador" }, true, true), "navegador");
+  assert.equal(V.motorVoz({}, false, true), "navegador");
+  assert.equal(V.motorVoz({}, true, false), "natural");
+  assert.equal(V.motorVoz({}, false, false), null);
+});
+
+test("en la voz natural, la velocidad se aplica al reproducir y se limita a un rango cómodo", () => {
+  assert.equal(V.velocidadReproduccion(0.95), 0.95);
+  assert.equal(V.velocidadReproduccion(3), 1.2);
+  assert.equal(V.velocidadReproduccion(0.1), 0.7);
+  assert.equal(V.velocidadReproduccion(undefined), 1);
+});
