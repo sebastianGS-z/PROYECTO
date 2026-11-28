@@ -85,6 +85,7 @@ details.exp{margin-top:8px;font-size:14px;color:var(--muted)}details.exp summary
   <button data-m="ofertas">Mis ofertas</button>
   <button data-m="exportar">Guardar respaldo (archivo)</button>
   <label>Recuperar respaldo<input type="file" id="importar" accept="application/json" hidden></label>
+  <button data-m="voz">Voz: elegir y probar</button>
   <button data-m="borrar">Borrar todo de este teléfono</button>
 </div>
 <main id="chat" aria-live="polite"><div id="cargando">Cargando precios y compradores…</div></main>
@@ -97,10 +98,19 @@ details.exp{margin-top:8px;font-size:14px;color:var(--muted)}details.exp summary
   </form>
   <p class="aviso" id="aviso">Sus datos se guardan solo en este teléfono. Precios: SNIIM · Compradores: DENUE (INEGI), sin verificar.</p>
 </footer>
+<dialog id="dlgVoz" aria-labelledby="tVoz"><div style="padding:18px 20px;max-width:520px">
+  <h2 id="tVoz" style="margin:0 0 8px;font-size:18px">Voz del asistente</h2>
+  <label for="selVoz" style="display:block;font-weight:600;margin-top:8px">Voz</label>
+  <select id="selVoz" style="width:100%;padding:8px;font:inherit;border-radius:8px;border:1px solid var(--line)"></select>
+  <label for="velVoz" style="display:block;font-weight:600;margin-top:12px">Velocidad: <span id="velTxt"></span></label>
+  <input id="velVoz" type="range" min="0.7" max="1.2" step="0.05" style="width:100%">
+  <p id="avisoVoz" style="font-size:14px;color:var(--muted)"></p>
+</div><div class="dlg-acc"><button id="cerrarVoz">Cerrar</button><button class="p" id="probarVoz">▶ Probar</button></div></dialog>
 <dialog id="dlg"><div id="doc"></div><div class="dlg-acc"><button id="cerrar">Cerrar</button><button class="p" id="imprimir">Imprimir o guardar PDF</button></div></dialog>
 <script type="module">
 import * as M from "./asistente/motor.js";
 import * as Mem from "./asistente/memoria.js";
+import * as V from "./asistente/voz.js";
 
 const RUTA = "../data/publico/asistente/";
 const $ = (s) => document.querySelector(s);
@@ -247,21 +257,48 @@ function decir(mensajes, conVoz = true) {
 const hayVoz = "speechSynthesis" in window;
 let vozActiva = hayVoz;
 let conversacion = false; // después de contestar, vuelve a escuchar
-function vozEspanol() {
-  const vs = speechSynthesis.getVoices();
-  return vs.find((v) => v.lang === "es-MX") || vs.find((v) => v.lang === "es-US") || vs.find((v) => /^es/.test(v.lang)) || null;
-}
+let prefVoz = { nombre: null, velocidad: 0.95 };
+const vozEspanol = () => (hayVoz ? V.elegirVoz(speechSynthesis.getVoices(), prefVoz.nombre) : null);
+let turno = 0; // cada lectura nueva invalida la anterior (evita que se encimen)
+
+// Lee frase por frase: más claro, con pausas naturales, y Chrome no corta las lecturas largas.
 function hablar(texto, forzar = false) {
   if (!hayVoz || (!vozActiva && !forzar) || !texto) { if (conversacion) escuchar(); return; }
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(texto);
-  u.lang = "es-MX"; u.rate = 0.95;
-  const v = vozEspanol(); if (v) u.voice = v;
-  u.onend = () => { if (conversacion) escuchar(); };
-  speechSynthesis.speak(u);
+  const mio = ++turno;
+  const partes = V.frases(V.pronunciable(texto), 170);
+  const v = vozEspanol();
+  const siguiente = (i) => {
+    if (mio !== turno) return;
+    if (i >= partes.length) { if (conversacion) escuchar(); return; }
+    const u = new SpeechSynthesisUtterance(partes[i]);
+    u.lang = v ? v.lang : "es-MX";
+    try { if (v) u.voice = v; } catch { /* voz no válida: se usa la del sistema para ese idioma */ }
+    u.rate = prefVoz.velocidad; u.pitch = 1; u.volume = 1;
+    u.onend = () => siguiente(i + 1);
+    u.onerror = () => siguiente(i + 1);
+    speechSynthesis.speak(u);
+  };
+  siguiente(0);
 }
-if (hayVoz) speechSynthesis.onvoiceschanged = () => vozEspanol();
-$("#voz").onclick = () => { vozActiva = !vozActiva; $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = vozActiva ? "🔊 Voz" : "🔇 Sin voz"; if (!vozActiva && hayVoz) speechSynthesis.cancel(); Mem.guardar("voz", vozActiva); };
+const callar = () => { turno++; callar(); };
+
+function pintarAjustesVoz() {
+  const vs = V.vocesEspanol(speechSynthesis.getVoices());
+  const elegida = vozEspanol();
+  $("#selVoz").innerHTML = vs.length ? vs.map((v) => `<option value="${esc(v.name)}" ${elegida && v.name === elegida.name ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)}${V.calidad(v) === "natural" ? ", natural" : V.calidad(v) === "robotica" ? ", robótica" : ""})</option>`).join("")
+    : "<option>Este dispositivo no tiene voces en español</option>";
+  $("#velVoz").value = prefVoz.velocidad; $("#velTxt").textContent = `${Math.round(prefVoz.velocidad * 100)} %`;
+  $("#avisoVoz").textContent = !vs.length ? "Instale una voz en español en su teléfono o computadora para escuchar las respuestas."
+    : V.calidad(elegida) === "robotica" ? "Este dispositivo solo tiene una voz sintética básica (suena robótica). En un teléfono Android o en Google Chrome se escucha una voz natural; en Linux se puede instalar una voz mejor."
+      : "Si la voz se oye rápida o cortada, baje la velocidad.";
+}
+if (hayVoz) speechSynthesis.onvoiceschanged = () => { if ($("#dlgVoz").open) pintarAjustesVoz(); };
+$("#selVoz").onchange = (e) => { prefVoz.nombre = e.target.value; Mem.guardar("prefVoz", prefVoz); pintarAjustesVoz(); };
+$("#velVoz").oninput = (e) => { prefVoz.velocidad = Number(e.target.value); $("#velTxt").textContent = `${Math.round(prefVoz.velocidad * 100)} %`; Mem.guardar("prefVoz", prefVoz); };
+$("#probarVoz").onclick = () => hablar("Hola. El limón hoy en Guadalajara está en 21 pesos con 67 el kilo. Es un precio normal para esta época.", true);
+$("#cerrarVoz").onclick = () => { callar(); $("#dlgVoz").close(); };
+$("#voz").onclick = () => { vozActiva = !vozActiva; $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = vozActiva ? "🔊 Voz" : "🔇 Sin voz"; if (!vozActiva) callar(); Mem.guardar("voz", vozActiva); };
 if (!hayVoz) $("#voz").style.display = "none";
 
 async function enviar(texto) {
@@ -306,6 +343,7 @@ $("#menu").onclick = (e) => {
   if (k === "ofertas") enviar("mis ofertas");
   if (k === "exportar") Mem.exportar(est, historial);
   if (k === "borrar") enviar("borrar mis datos");
+  if (k === "voz") { if (!hayVoz) { decir([{ texto: "Este navegador no puede leer en voz alta." }], false); return; } pintarAjustesVoz(); $("#dlgVoz").showModal(); }
 };
 $("#importar").onchange = async (e) => {
   try {
@@ -330,7 +368,7 @@ else {
   rec = new Rec();
   rec.lang = "es-MX"; rec.interimResults = true; rec.continuous = false;
   let finalTxt = "";
-  rec.onstart = () => { escuchandoAhora = true; finalTxt = ""; $("#mic").classList.add("on"); $("#escuchando").classList.add("on"); if (hayVoz) speechSynthesis.cancel(); };
+  rec.onstart = () => { escuchandoAhora = true; finalTxt = ""; $("#mic").classList.add("on"); $("#escuchando").classList.add("on"); callar(); };
   rec.onresult = (e) => {
     const t = [...e.results].map((r) => r[0].transcript).join(" ");
     $("#t").value = t;
@@ -343,7 +381,7 @@ else {
     if (t) { $("#t").value = ""; enviar(t); } else conversacion = false;
   };
   $("#mic").onclick = () => {
-    if (escuchandoAhora || conversacion) { conversacion = false; rec.stop(); if (hayVoz) speechSynthesis.cancel(); return; }
+    if (escuchandoAhora || conversacion) { conversacion = false; rec.stop(); callar(); return; }
     conversacion = true; vozActiva = hayVoz; $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = "🔊 Voz"; $("#t").value = ""; escuchar();
   };
 }
@@ -353,6 +391,7 @@ else {
   est = await Mem.leer("estado", {});
   await asegurarCompradores();
   vozActiva = hayVoz && (await Mem.leer("voz", true));
+  prefVoz = { ...prefVoz, ...(await Mem.leer("prefVoz", {})) };
   $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = vozActiva ? "🔊 Voz" : "🔇 Sin voz";
   historial = await Mem.leer("chat", []);
   chat.innerHTML = "";
