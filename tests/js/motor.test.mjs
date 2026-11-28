@@ -10,7 +10,10 @@ const M = await import(path.join(raiz, "tablero/asistente/motor.js"));
 const dir = path.join(raiz, "data/publico/asistente");
 const leer = (f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
 const base = leer("base.json");
-const D = { base, frutas: Object.fromEntries(base.frutas.map((f) => [f.clave, leer(`fruta_${f.clave}.json`)])), compradores: leer("compradores.json") };
+// El directorio puede venir en un solo archivo (versión anterior) o por estado con un índice (versión nacional).
+const indice = leer("compradores.json");
+const compradores = indice.archivos ? { ...indice, empresas: Object.values(indice.archivos).flatMap((x) => leer(x.archivo).empresas) } : indice;
+const D = { base, frutas: Object.fromEntries(base.frutas.map((f) => [f.clave, leer(`fruta_${f.clave}.json`)])), compradores };
 const HOY = new Date(2026, 10, 27); // viernes 27 de noviembre de 2026
 
 // ------------------------------------------------------------ 150 frases de productor: intención esperada
@@ -198,4 +201,131 @@ test("el precio sugerido usa referencias reales y el rango en huerta es menor qu
   const s = M.sugerirPrecio(D, { perfil: { municipio: "Tecomán" } }, { fruta: "limon", calibre: "5", entrega: "huerta" });
   assert.ok(s.precio_central > 0 && s.huerta[1] <= s.precio_central && s.huerta[0] < s.huerta[1]);
   assert.ok(D.frutas.limon.hoy.some((h) => h.precio === s.precio_central));
+});
+
+// ------------------------------------------------------------ semáforo, voz y contacto (versión para gente de campo)
+const COLORES = ["verde", "amarillo", "rojo"];
+
+test("las respuestas principales traen semáforo verde, amarillo o rojo coherente con los datos", () => {
+  for (const q of ["a cuanto esta el limon", "vendo o espero el limon", "pronostico de la papaya", "esta caro el platano", "puedo exportar aguacate", "a que central mando mi papaya", "hay demanda de guayaba"]) {
+    const est = { perfil: { municipio: "Tecomán" } };
+    const m = M.responder(D, est, q, HOY).find((x) => x.semaforo);
+    assert.ok(m, `"${q}" sin semáforo`);
+    assert.ok(COLORES.includes(m.semaforo.color) && m.semaforo.titulo, q);
+  }
+  // precio: el color sigue al percentil histórico de la señal
+  const s = D.frutas.limon.senales.find((x) => /Guadalajara/.test(x.central));
+  const esperado = s.percentil >= 60 ? "verde" : s.percentil <= 40 ? "rojo" : "amarillo";
+  assert.equal(M.precioHoy(D, { perfil: { municipio: "Tecomán" } }, "limon").semaforo.color, esperado);
+  // exportación: prima ≥ 20 % es verde
+  const e = D.frutas.aguacate.exportacion;
+  assert.equal(M.responder(D, {}, "puedo exportar aguacate", HOY).find((x) => x.semaforo).semaforo.color, e.prima_exportacion_pct >= 20 ? "verde" : e.prima_exportacion_pct < 0 ? "rojo" : "amarillo");
+});
+
+test("una contraoferta baja se pinta en rojo y una alta en verde", () => {
+  const est = { perfil: { municipio: "Tecomán" } };
+  const o = { fruta: "limon", calibre: "5", entrega: "huerta" };
+  const s = M.sugerirPrecio(D, est, o);
+  assert.equal(M.evaluarPropuesta(D, est, o, s.huerta[0] * 0.5).semaforo.color, "rojo");
+  assert.equal(M.evaluarPropuesta(D, est, o, s.huerta[1] * 1.2).semaforo.color, "verde");
+  assert.equal(M.evaluarPropuesta(D, est, o, (s.huerta[0] + s.huerta[1]) / 2).semaforo.color, "amarillo");
+});
+
+test("los precios de la lista llevan color frente a la central de referencia", () => {
+  const m = M.precioHoy(D, { perfil: { municipio: "Tecomán" } }, "limon");
+  assert.match(m.texto, /\{\{(v|r|a)\|/);
+});
+
+test("texto para voz: sin marcas, con pesos y por ciento dichos en palabras", () => {
+  const v = M.paraVoz({ texto: "**Limón**: {{v|21.67}} MXN/kg (+5 %)\n• Guadalajara ~260 km", voz: null });
+  assert.doesNotMatch(v, /\*\*|\{\{|•|MXN/);
+  assert.match(v, /21 pesos con 67/);
+  assert.match(v, /por ciento/);
+  assert.match(v, /kilómetros/);
+  assert.equal(M.paraVoz({ texto: "largo", voz: "corto" }), "corto");
+  const r = M.precioHoy(D, { perfil: { municipio: "Tecomán" } }, "limon");
+  assert.ok(r.voz && r.voz.length < 400, "el precio trae un resumen corto para leer en voz alta");
+});
+
+test("contacto: número y correo visibles y enlaces reales de WhatsApp, llamada y correo", () => {
+  const c = D.compradores.empresas.find((x) => x.tel && x.correo);
+  const e = M.enlacesContacto(D, { perfil: { municipio: "Tecomán" } }, { fruta: "limon", kg: 8000, fecha: "2026-11-30", entrega: "huerta" }, c);
+  assert.match(e.telefono_visible, /^\d{3} \d{3} \d{4}$/);
+  assert.equal(e.correo_visible, c.correo);
+  assert.equal(e.llamar, `tel:+52${c.tel}`);
+  assert.match(e.whatsapp, /^https:\/\/wa\.me\/52\d{10}\?text=/);
+  assert.match(e.correo, /^mailto:.+\?subject=.+&body=/);
+});
+
+test("si el productor cambia de tema mientras anota una respuesta, el chat no se atora", () => {
+  const est = { perfil: { municipio: "Tecomán" } };
+  M.responder(D, est, "tengo 8 toneladas de limon para el lunes", HOY);
+  M.responder(D, est, "en huerta", HOY);
+  M.responder(D, est, "que propongan", HOY);
+  const r = M.responder(D, est, "si", HOY);
+  const o = est.ofertas[0];
+  const c = r[0].tarjetas.lista.find((x) => x.tel);
+  M.accion(D, est, { tipo: "contactar", oferta: o.id, comprador: c.id, canal: "whatsapp", soloRegistrar: true }, HOY);
+  const a = M.accion(D, est, { tipo: "anotar", oferta: o.id, comprador: c.id }, HOY);
+  assert.equal(a.mensajes[0].escribir, undefined, "no deja texto a medias en la caja");
+  const p = M.responder(D, est, "a cuanto esta el limon", HOY);
+  assert.match(p[0].texto, /precios del/);
+  assert.equal(est.flujo, null);
+  // y sigue pudiendo anotar después
+  M.accion(D, est, { tipo: "anotar", oferta: o.id, comprador: c.id }, HOY);
+  assert.match(M.responder(D, est, "me ofrecio 10 pesos", HOY)[0].texto, /\$10\.00/);
+});
+
+// ------------------------------------------------------------ todo el país
+// Base sintética con municipios de varios estados (los de Colima conservan su nombre); no depende de la descarga del DENUE.
+const colimaMun = base.municipios.filter((m) => !m.estado || m.estado === "Colima").map((m, i) => ({ ...m, estado: "Colima", cve: m.cve || `060${String(i + 1).padStart(2, "0")}`, n: m.n || 100 }));
+const NAC = { ...D, base: { ...base,
+  municipios: [...colimaMun,
+    { cve: "16006", nombre: "Apatzingán", clave: "apatzingan", estado: "Michoacán", lat: 19.088, lon: -102.351, n: 9000 },
+    { cve: "16102", nombre: "Uruapan", clave: "uruapan", estado: "Michoacán", lat: 19.411, lon: -102.052, n: 20000 },
+    { cve: "08037", nombre: "Juárez", clave: "juarez", estado: "Chihuahua", lat: 31.69, lon: -106.42, n: 50000 },
+    { cve: "19031", nombre: "Juárez", clave: "juarez", estado: "Nuevo León", lat: 25.65, lon: -100.09, n: 8000 }],
+  estados: [{ clave: "06", nombre: "Colima", lat: 19.1, lon: -103.8 }, { clave: "16", nombre: "Michoacán", lat: 19.5, lon: -101.8 },
+    { clave: "08", nombre: "Chihuahua", lat: 28.6, lon: -106.1 }, { clave: "19", nombre: "Nuevo León", lat: 25.7, lon: -100.3 }] } };
+
+test("ubica productores de cualquier estado y calcula distancias a las centrales", () => {
+  const e1 = {};
+  M.responder(NAC, e1, "soy de Apatzingán, Michoacán", HOY);
+  assert.equal(e1.perfil.municipio, "Apatzingán");
+  assert.equal(e1.perfil.estado, "Michoacán");
+  const r = M.precioHoy(NAC, e1, "limon");
+  assert.match(r.texto, /Más cerca de Apatzingán/);
+  const morelia = NAC.base.centrales.find((c) => /Morelia/.test(c.nombre));
+  const gdl = NAC.base.centrales.find((c) => c.id === "140");
+  assert.ok(M.kmA(NAC, e1, morelia.id) < M.kmA(NAC, e1, gdl.id) + 200);
+  // mismo nombre en dos estados: gana el que se menciona
+  const e2 = {};
+  M.responder(NAC, e2, "soy de juarez nuevo leon", HOY);
+  assert.equal(e2.perfil.municipio_cve, "19031");
+  // solo el estado: se usa el centro del estado
+  const e3 = {};
+  M.responder(NAC, e3, "soy de michoacan", HOY);
+  assert.equal(e3.perfil.estado, "Michoacán");
+  assert.equal(e3.perfil.municipio, undefined);
+  assert.ok(M.kmA(NAC, e3, morelia.id) < 150);
+  // Colima sigue tolerando faltas
+  const e4 = {};
+  M.responder(NAC, e4, "soy de tecoman", HOY);
+  assert.equal(e4.perfil.municipio, "Tecomán");
+  assert.equal(e4.perfil.estado, "Colima");
+  // una variedad de fruta no se confunde con un estado
+  const e5 = {};
+  M.responder(NAC, e5, "soy de tecoman y siembro platano tabasco", HOY);
+  assert.equal(e5.perfil.municipio, "Tecomán");
+  // una palabra cualquiera no se confunde con un municipio de otro estado
+  assert.equal(M.extraer("tengo limon de primera", NAC.base, HOY).municipio, undefined);
+});
+
+test("el precio sugerido usa el precio al productor del estado del productor (SIAP)", () => {
+  const e = { perfil: { municipio: "Apatzingán", municipio_cve: "16006", estado: "Michoacán" } };
+  const F = { ...NAC.frutas.limon, rural_estados: { Michoacán: { anio: 2025, precio_kg: 7.5, vol_t: 1000 } } };
+  const N2 = { ...NAC, frutas: { ...NAC.frutas, limon: F } };
+  const s = M.sugerirPrecio(N2, e, { fruta: "limon", entrega: "huerta" });
+  assert.equal(s.rural.precio_kg, 7.5);
+  assert.match(M.textoPrecioSugerido(N2, e, { fruta: "limon", entrega: "huerta" }, s), /Michoacán.+7\.50/);
 });

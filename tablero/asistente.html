@@ -57,12 +57,28 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 #menu button,#menu label{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 10px;font:inherit;font-size:14px;cursor:pointer;border-radius:6px;color:var(--ink)}
 #menu button:hover,#menu label:hover{background:var(--paper)}
 #cargando{padding:30px;text-align:center;color:var(--muted)}
+.sem{display:flex;align-items:center;gap:12px;border-radius:12px;padding:12px 14px;margin:-2px 0 8px;font-weight:700;font-size:18px;line-height:1.25;white-space:normal}
+.sem .luz{flex:none;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.sem small{display:block;font-weight:500;font-size:14px;margin-top:2px}
+.sem.verde{background:#dff2e3;color:#14532d}.sem.verde .luz{background:#22a04b}
+.sem.amarillo{background:#fbf0d4;color:#6b4a07}.sem.amarillo .luz{background:#e5a50a}
+.sem.rojo{background:#f9dcd6;color:#7a1f12}.sem.rojo .luz{background:#d23c25}
+.n{font-weight:800;padding:0 4px;border-radius:5px}.n.v{color:#126b33;background:#dff2e3}.n.r{color:#a3271a;background:#f9dcd6}.n.a{color:#7a5608;background:#fbf0d4}
+details.exp{margin-top:8px;font-size:14px;color:var(--muted)}details.exp summary{cursor:pointer;color:var(--forest2);font-weight:600}
+.hablar{float:right;margin:-4px -4px 4px 8px;border:0;background:#eef2ef;border-radius:999px;width:34px;height:34px;cursor:pointer;font-size:16px}
+.contacto{display:block;margin-top:6px;font-size:17px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.contacto a{color:var(--forest);text-decoration:none}.contacto small{font-weight:400;font-size:12px;color:var(--muted)}
+#voz{background:transparent;border:1px solid #6c8f80;color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+#voz[aria-pressed="false"]{opacity:.6}
+#escuchando{display:none;text-align:center;font-size:14px;color:var(--red);font-weight:700;margin:0 0 6px}
+#escuchando.on{display:block}
 @media print{body>*:not(dialog){display:none!important}dialog{position:static;box-shadow:none;max-width:none;width:100%}.dlg-acc{display:none}}
 </style>
 </head>
 <body><nav class="oaic-nav" aria-label="Secciones" style="background:#143d31;padding:8px 16px;display:flex;gap:6px;overflow-x:auto"><a href="inicio.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Inicio</a><a href="asistente.html" style="color:#d9ed8c;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Asistente de venta</a><a href="preguntas.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Preguntas del productor</a><a href="mapa.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Mapa</a><a href="inteligencia.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Reporte de inteligencia</a><a href="cliente.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Vista de cliente</a><a href="index.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Panel técnico</a><a href="laboratorio.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Laboratorio</a><a href="admin.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Administración</a><a href="alertas.xml" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Alertas (RSS)</a></nav>
 <header class="top">
   <h1>Asistente de venta<small>Observatorio de Agro-Inteligencia Colimense · sin costo · privado</small></h1>
+  <button id="voz" aria-pressed="true" title="Leer las respuestas en voz alta">🔊 Voz</button>
   <button id="btnMenu" aria-haspopup="true" aria-expanded="false">Mis datos ▾</button>
 </header>
 <div id="menu" role="menu">
@@ -73,8 +89,9 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </div>
 <main id="chat" aria-live="polite"><div id="cargando">Cargando precios y compradores…</div></main>
 <footer class="entrada">
+  <p id="escuchando" aria-live="assertive">🎙️ Le escucho… hable ahora</p>
   <form id="f" autocomplete="off">
-    <button type="button" id="mic" title="Dictar con la voz" aria-label="Dictar con la voz">🎤</button>
+    <button type="button" id="mic" title="Hablar con el asistente" aria-label="Hablar con el asistente">🎤</button>
     <input id="t" placeholder="Escriba o dicte: ¿a cuánto está el limón?" aria-label="Mensaje">
     <button id="enviar">Enviar</button>
   </form>
@@ -91,13 +108,31 @@ const chat = $("#chat");
 let D, est, historial;
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\{\{([vra])\|([^}]*)\}\}/g, '<span class="n $1">$2</span>');
 
 async function cargar() {
   const base = await (await fetch(RUTA + "base.json")).json();
   const frutas = Object.fromEntries(await Promise.all(base.frutas.map(async (f) => [f.clave, await (await fetch(`${RUTA}fruta_${f.clave}.json`)).json()])));
-  const compradores = await (await fetch(RUTA + "compradores.json")).json();
-  return { base, frutas, compradores };
+  const indice = await (await fetch(RUTA + "compradores.json")).json();
+  return { base, frutas, compradores: { fuente: indice.fuente, empresas: indice.empresas || [], indice } };
+}
+
+// El directorio nacional va por estado: se cargan el estado del productor, los vecinos (≤ 700 km) y los de las
+// tres centrales más grandes (CDMX, Jalisco y Nuevo León). Así el celular no descarga todo el país.
+const cargados = new Set();
+async function asegurarCompradores() {
+  const idx = D.compradores.indice;
+  if (!idx || !idx.archivos) return;
+  const yo = M.ubicacionProductor(D, est || {});
+  const quiero = new Set(["09", "14", "19"]);
+  const propio = yo.cve ? yo.cve.slice(0, 2) : ((D.base.estados || []).find((e) => e.nombre === yo.estado) || {}).clave;
+  if (propio) quiero.add(propio);
+  for (const e of D.base.estados || []) if (yo.lat != null && M.distanciaKm(yo.lat, yo.lon, e.lat, e.lon) <= 700) quiero.add(e.clave);
+  const faltan = [...quiero].filter((k) => idx.archivos[k] && !cargados.has(k));
+  if (!faltan.length) return;
+  const nuevas = await Promise.all(faltan.map(async (k) => { try { return (await (await fetch(RUTA + idx.archivos[k].archivo)).json()).empresas; } catch { return []; } }));
+  faltan.forEach((k) => cargados.add(k));
+  D.compradores.empresas = D.compradores.empresas.concat(...nuevas);
 }
 
 function guardar() { Mem.guardar("estado", est); Mem.guardar("chat", historial.slice(-300)); }
@@ -105,12 +140,18 @@ function guardar() { Mem.guardar("estado", est); Mem.guardar("chat", historial.s
 function pintar(m, quien) {
   const d = document.createElement("div");
   d.className = `msg ${quien}`;
-  let h = md(m.texto || "");
+  let h = "";
+  if (quien === "bot" && hayVoz) h += `<button class="hablar" title="Escuchar" aria-label="Escuchar esta respuesta">🔊</button>`;
+  if (m.semaforo) h += `<div class="sem ${esc(m.semaforo.color)}"><span class="luz" aria-hidden="true"></span><span>${esc(m.semaforo.titulo)}${m.semaforo.detalle ? `<small>${esc(m.semaforo.detalle)}</small>` : ""}</span></div>`;
+  h += md(m.texto || "");
+  if (m.detalle) h += `<details class="exp"><summary>Ver explicación con números</summary>${md(m.detalle)}</details>`;
   if (quien === "bot" && (m.fuente || m.confianza)) {
     h += `<span class="meta">${m.confianza && m.confianza !== "no aplica" ? `<span class="pill ${esc(m.confianza)}">Confianza ${m.confianza_pct != null ? esc(m.confianza_pct) + " %" : esc(m.confianza)}</span> ` : ""}${m.fuente ? "Fuente: " + esc(m.fuente) : ""}</span>`;
   }
   if (m.accion) h += `<span class="meta"><b>Qué hacer:</b> ${md(m.accion)}</span>`;
   d.innerHTML = h;
+  const bh = d.querySelector(".hablar");
+  if (bh) bh.onclick = () => hablar(M.paraVoz(m), true);
   chat.appendChild(d);
   if (m.tarjetas) chat.appendChild(tarjetas(m.tarjetas));
   if (m.botones && m.botones.length && quien === "bot") {
@@ -135,12 +176,24 @@ function tarjetaComprador(c, ofertaId, fruta) {
   div.innerHTML = `<b>${esc(c.nombre)}</b><span class="d">${esc(M.categoria(c.cat))} · ${esc(c.personal || "")}<br>${esc(lugar)}${c.km != null ? ` · ~${M.f0(c.km)} km` : ""}</span>` +
     `${c.central ? '<span class="tag c">En central de abasto</span>' : ""}<span class="tag sv">Sin verificar · DENUE</span>` +
     (c.previo ? `<span class="tag">Contactado: ${esc({ sin_respuesta: "sin respuesta", no_interesa: "no le interesa", muestra: "pidió muestra", contraoferta: `ofreció $${M.f2(c.previo.precio)}`, interesado: "interesado" }[c.previo.respuesta] || c.previo.respuesta)}</span>` : "");
+  const o = (est.ofertas || []).find((x) => x.id === ofertaId) || { fruta: fruta || est.fruta || "limon", municipio: (est.perfil || {}).municipio };
+  const e = M.enlacesContacto(D, est, o, c);
+  const vis = document.createElement("span");
+  vis.className = "contacto";
+  vis.innerHTML = (e.telefono_visible ? `📞 <a href="${esc(e.llamar)}">${esc(e.telefono_visible)}</a> <button type="button" class="copiar" data-v="${esc(e.telefono_visible)}">Copiar</button><br>` : "") +
+    (e.correo_visible ? `✉️ <a href="${esc(e.correo)}">${esc(e.correo_visible)}</a><br>` : "") +
+    (e.telefono_visible ? "<small>Si es teléfono fijo, puede que no tenga WhatsApp: llame.</small>" : "");
+  for (const b of vis.querySelectorAll(".copiar")) b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.v); b.textContent = "Copiado ✓"; } catch { b.textContent = b.dataset.v; } };
+  div.appendChild(vis);
   const acc = document.createElement("div");
   acc.className = "acc";
-  const boton = (txt, canal, cls) => { const a = document.createElement("a"); a.href = "#"; a.textContent = txt; if (cls) a.className = cls;
-    a.onclick = (e) => { e.preventDefault(); hacer({ tipo: "contactar", oferta: ofertaId, comprador: c.id, canal, fruta }); }; acc.appendChild(a); };
-  if (c.tel) { boton("WhatsApp", "whatsapp", "wa"); boton("Llamar", "telefono"); }
-  if (c.correo) boton("Correo", "correo");
+  // Enlaces reales (wa.me, tel:, mailto:): el navegador o el teléfono los abre; aquí solo se anota el contacto.
+  const boton = (txt, canal, href, cls) => { const a = document.createElement("a"); a.href = href; a.textContent = txt; if (cls) a.className = cls;
+    if (canal === "whatsapp") { a.target = "_blank"; a.rel = "noopener"; }
+    a.onclick = () => { hacer({ tipo: "contactar", oferta: ofertaId, comprador: c.id, canal, fruta, soloRegistrar: true }); }; acc.appendChild(a); };
+  if (e.whatsapp) boton("WhatsApp", "whatsapp", e.whatsapp, "wa");
+  if (e.llamar) boton("Llamar", "telefono", e.llamar);
+  if (e.correo) boton("Correo", "correo", e.correo);
   if (c.www) { const a = document.createElement("a"); a.href = c.www.startsWith("http") ? c.www : `http://${c.www}`; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Sitio web"; acc.appendChild(a); }
   div.appendChild(acc);
   return div;
@@ -184,17 +237,42 @@ function tarjetas(t) {
   return g;
 }
 
-function decir(mensajes) {
+function decir(mensajes, conVoz = true) {
   for (const m of mensajes) { pintar(m, "bot"); historial.push({ q: "bot", m: { ...m, tarjetas: m.tarjetas && m.tarjetas.tipo === "ofertas" ? m.tarjetas : m.tarjetas && { ...m.tarjetas } } }); }
   guardar();
+  if (conVoz && vozActiva && mensajes.length) hablar(mensajes.map((m) => M.paraVoz(m)).filter(Boolean).join(" "));
 }
 
-function enviar(texto) {
+// ---------------------------------------------------------------- voz: escuchar y contestar hablando
+const hayVoz = "speechSynthesis" in window;
+let vozActiva = hayVoz;
+let conversacion = false; // después de contestar, vuelve a escuchar
+function vozEspanol() {
+  const vs = speechSynthesis.getVoices();
+  return vs.find((v) => v.lang === "es-MX") || vs.find((v) => v.lang === "es-US") || vs.find((v) => /^es/.test(v.lang)) || null;
+}
+function hablar(texto, forzar = false) {
+  if (!hayVoz || (!vozActiva && !forzar) || !texto) { if (conversacion) escuchar(); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(texto);
+  u.lang = "es-MX"; u.rate = 0.95;
+  const v = vozEspanol(); if (v) u.voice = v;
+  u.onend = () => { if (conversacion) escuchar(); };
+  speechSynthesis.speak(u);
+}
+if (hayVoz) speechSynthesis.onvoiceschanged = () => vozEspanol();
+$("#voz").onclick = () => { vozActiva = !vozActiva; $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = vozActiva ? "🔊 Voz" : "🔇 Sin voz"; if (!vozActiva && hayVoz) speechSynthesis.cancel(); Mem.guardar("voz", vozActiva); };
+if (!hayVoz) $("#voz").style.display = "none";
+
+async function enviar(texto) {
   texto = String(texto || "").trim();
   if (!texto) return;
   pintar({ texto }, "yo");
   historial.push({ q: "yo", m: { texto } });
-  decir(M.responder(D, est, texto, new Date()));
+  await asegurarCompradores();
+  const r = M.responder(D, est, texto, new Date());
+  decir(r);
+  asegurarCompradores(); // si cambió su ubicación, deja listos los compradores de su zona para la siguiente pregunta
 }
 
 async function hacer(a) {
@@ -205,7 +283,10 @@ async function hacer(a) {
   }
   const r = M.accion(D, est, a, new Date());
   if (r.borrar) { await Mem.borrarTodo(); est = {}; historial = []; chat.innerHTML = ""; decir(r.mensajes); return; }
-  if (r.abrir) window.open(r.abrir, a.canal === "telefono" ? "_self" : "_blank", "noopener");
+  if (r.abrir && !a.soloRegistrar) {
+    // tel: y mailto: se abren en la misma pestaña (si no, el navegador los bloquea); WhatsApp en una nueva.
+    if (/^(tel|mailto):/.test(r.abrir)) location.href = r.abrir; else window.open(r.abrir, "_blank", "noopener");
+  }
   if (r.documento) {
     $("#doc").innerHTML = r.documento === "acuerdo" ? M.documentoAcuerdo(D, est, r.oferta) : M.documentoFicha(D, est, r.oferta);
     $("#dlg").showModal();
@@ -236,30 +317,50 @@ $("#importar").onchange = async (e) => {
   $("#menu").classList.remove("on");
 };
 
-// Voz: dictado del navegador (opcional). El texto aparece en la caja para revisarlo antes de enviar.
+// Micrófono: el productor habla, el texto aparece en la caja y se envía solo al terminar de hablar;
+// la respuesta se muestra y se lee en voz alta. Tocar de nuevo el micrófono termina la conversación.
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-if (!Rec) $("#mic").style.display = "none";
+let rec = null, escuchandoAhora = false;
+function escuchar() {
+  if (!rec || escuchandoAhora) return;
+  try { rec.start(); } catch { /* ya estaba escuchando */ }
+}
+if (!Rec) { $("#mic").title = "Este navegador no permite hablar; use Chrome en Android o computadora"; $("#mic").onclick = () => decir([{ texto: "Su navegador no permite hablarme. Abra esta página en Chrome (Android o computadora) para usar la voz, o escriba su pregunta." }], false); }
 else {
-  const rec = new Rec();
-  rec.lang = "es-MX"; rec.interimResults = true;
-  rec.onresult = (e) => { $("#t").value = [...e.results].map((r) => r[0].transcript).join(" "); };
-  rec.onend = () => $("#mic").classList.remove("on");
+  rec = new Rec();
+  rec.lang = "es-MX"; rec.interimResults = true; rec.continuous = false;
+  let finalTxt = "";
+  rec.onstart = () => { escuchandoAhora = true; finalTxt = ""; $("#mic").classList.add("on"); $("#escuchando").classList.add("on"); if (hayVoz) speechSynthesis.cancel(); };
+  rec.onresult = (e) => {
+    const t = [...e.results].map((r) => r[0].transcript).join(" ");
+    $("#t").value = t;
+    if (e.results[e.results.length - 1].isFinal) finalTxt = t;
+  };
+  rec.onerror = (e) => { if (e.error === "not-allowed") { conversacion = false; decir([{ texto: "No tengo permiso para usar el micrófono. Permítalo en el candado de la barra de direcciones." }], false); } };
+  rec.onend = () => {
+    escuchandoAhora = false; $("#mic").classList.remove("on"); $("#escuchando").classList.remove("on");
+    const t = (finalTxt || $("#t").value).trim();
+    if (t) { $("#t").value = ""; enviar(t); } else conversacion = false;
+  };
   $("#mic").onclick = () => {
-    if ($("#mic").classList.contains("on")) { rec.stop(); return; }
-    $("#mic").classList.add("on"); $("#t").value = ""; rec.start();
+    if (escuchandoAhora || conversacion) { conversacion = false; rec.stop(); if (hayVoz) speechSynthesis.cancel(); return; }
+    conversacion = true; vozActiva = hayVoz; $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = "🔊 Voz"; $("#t").value = ""; escuchar();
   };
 }
 
 (async () => {
   try { D = await cargar(); } catch (e) { $("#cargando").textContent = "No pude cargar los datos del observatorio. Revise su conexión e intente de nuevo."; return; }
   est = await Mem.leer("estado", {});
+  await asegurarCompradores();
+  vozActiva = hayVoz && (await Mem.leer("voz", true));
+  $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = vozActiva ? "🔊 Voz" : "🔇 Sin voz";
   historial = await Mem.leer("chat", []);
   chat.innerHTML = "";
-  for (const h of historial.slice(-60)) pintar(h.m, h.q);
+  for (const h of historial.slice(-60)) pintar({ ...h.m, escribir: undefined }, h.q); // al repasar el historial no se toca la caja de texto
   if (!Mem.persistente()) $("#aviso").textContent = "Este navegador no permite guardar datos: la conversación se perderá al cerrar. Use \"Guardar respaldo\".";
   const q = new URLSearchParams(location.search).get("q");
   if (q) enviar(q);
-  else if (!historial.length) decir(M.responder(D, est, "hola", new Date()));
+  else if (!historial.length) decir(M.responder(D, est, "hola", new Date()), false); // sin voz hasta que el productor toque algo
   else {
     const n = (est.ofertas || []).filter((o) => !["cerrada", "cancelada"].includes(o.estado)).length;
     // El saludo de regreso no se guarda en el historial (si no, se acumula uno por cada visita).

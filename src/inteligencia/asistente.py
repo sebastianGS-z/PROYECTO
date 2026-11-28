@@ -8,8 +8,11 @@ Escribe JSON compactos en ``data/publico/asistente/``:
   municipio → central, alertas y fecha de corte;
 * ``fruta_<clave>.json``: precio de hoy por central, señal frente a su historia, pronóstico con rango y
   confianza, las 17 respuestas del productor, comparación de centrales, temporada y exportación;
-* ``compradores.json``: directorio de **empresas** compradoras de fruta del DENUE (INEGI), solo con datos que el
-  propio DENUE publica, sin personas físicas pequeñas sin razón social, y marcadas "sin verificar".
+* ``compradores.json`` (índice) y ``compradores_<estado>.json``: directorio de **empresas** compradoras de fruta del
+  DENUE (INEGI) en todo el país, solo con datos que el propio DENUE publica, sin personas físicas pequeñas sin razón
+  social, y marcadas "sin verificar";
+* ``data/publico/geo/municipios_mexico.json``: ubicación de cada municipio del país (centro de sus establecimientos);
+* ``data/publico/geo/produccion_nacional.json``: producción de cada fruta por municipio y estado (SIAP).
 
 El asistente funciona sin servidor ni modelo de IA: todo número que muestra sale de estos archivos.
 """
@@ -195,20 +198,44 @@ def fruta_json(base: Path, clave: str, cal: pd.DataFrame, sen: pd.DataFrame, pro
     }
 
 
-def compradores(base: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Directorio de empresas compradoras de fruta (DENUE) y conteo por estado y categoría (señal de demanda)."""
-    from scripts.capturar_denue import zips
+def _ubicacion_municipios(partes: list[pd.DataFrame]) -> list[dict[str, Any]]:
+    """Centro de cada municipio = mediana de la ubicación de sus establecimientos (DENUE). Con varias partes por estado,
+    las medianas parciales se combinan ponderando por número de establecimientos (aproximación declarada)."""
+    if not partes:
+        return []
+    t = pd.concat(partes, ignore_index=True)
+    t["_w"] = t["n"]
+    out = []
+    for cve, g in t.groupby("cve"):
+        w = g["_w"].sum()
+        out.append({"cve": cve, "nombre": g["nombre"].iloc[0], "estado": g["estado"].iloc[0], "lat": round(float((g["lat"] * g["_w"]).sum() / w), 4),
+                    "lon": round(float((g["lon"] * g["_w"]).sum() / w), 4), "n": int(w)})
+    return sorted(out, key=lambda m: m["cve"])
+
+
+def leer_denue(base: Path) -> dict[str, Any]:
+    """Del DENUE (todos los estados descargados): directorio de compradores de fruta, conteo por estado y categoría
+    (señal de demanda) y ubicación de cada municipio del país."""
+    from scripts.capturar_denue import meta_de, zips
 
     lista: list[dict[str, Any]] = []
     conteo: dict[str, dict[str, int]] = {}
-    corte = None
-    for _clave_estado, ruta in sorted(zips(base / "data/bronce").items()):
+    partes: list[pd.DataFrame] = []
+    fecha = None
+    columnas = ["CLEE", "NOM_ESTAB", "RAZ_SOCIAL", "CODIGO_ACT", "PER_OCU", "TIPOCENCOM", "NOM_CENCOM", "CVE_ENT", "ENTIDAD", "CVE_MUN", "MUNICIPIO",
+                "TELEFONO", "CORREOELEC", "WWW", "LATITUD", "LONGITUD"]
+    for ruta in (r for _clave, rutas in sorted(zips(base / "data/bronce").items()) for r in rutas):
         z = zipfile.ZipFile(ruta)
-        meta = Path(str(ruta) + ".meta.json")
-        fecha = json.loads(meta.read_text(encoding="utf-8")).get("fecha_captura", "")[:10] if meta.is_file() else ""
+        fecha = (meta_de(ruta).get("fecha_captura") or "")[:10] or fecha
         for n in (x for x in z.namelist() if x.startswith("conjunto_de_datos") and x.endswith(".csv")):
-            df = pd.read_csv(z.open(n), encoding="latin-1", dtype=str, low_memory=False)
-            df = df[df["CODIGO_ACT"].isin(CATEGORIAS)]
+            todo = pd.read_csv(z.open(n), encoding="latin-1", dtype=str, low_memory=False, usecols=lambda c: c.upper() in columnas)
+            todo.columns = [c.upper() for c in todo.columns]
+            ubic = todo.assign(lat=pd.to_numeric(todo["LATITUD"], errors="coerce"), lon=pd.to_numeric(todo["LONGITUD"], errors="coerce")).dropna(subset=["lat", "lon"])
+            ubic = ubic.assign(cve=ubic["CVE_ENT"].str.zfill(2) + ubic["CVE_MUN"].str.zfill(3))
+            partes.append(ubic.groupby("cve").agg(nombre=("MUNICIPIO", "first"), estado=("ENTIDAD", "first"), lat=("lat", "median"), lon=("lon", "median"),
+                                                  n=("lat", "size")).reset_index().assign(nombre=lambda d: d["nombre"].str.strip().str.title().str.replace(" De ", " de ")
+                                                  .str.replace(" Del ", " del ").str.replace(" La ", " la "), estado=lambda d: d["estado"].map(_estado)))
+            df = todo[todo["CODIGO_ACT"].isin(CATEGORIAS)]
             grande = df["PER_OCU"].fillna("").str.startswith(GRANDES)
             no_micro = ~df["PER_OCU"].fillna("0 a 5").str.startswith("0 a 5")
             df = df[~df["CODIGO_ACT"].isin(["431110", "462111"]) | grande]
@@ -223,43 +250,114 @@ def compradores(base: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
                 tel, correo, www = _telefono(r.get("TELEFONO")), (_txt(r.get("CORREOELEC")) or "").lower() or None, (_txt(r.get("WWW")) or "").lower() or None
                 if not (tel or correo or www):
                     continue
-                central = (_txt(r.get("TIPOCENCOM")) or "").upper() == "CENTRAL DE ABASTO"
                 lista.append({"id": r["CLEE"], "nombre": str(r["NOM_ESTAB"]).strip().title(), "razon": _txt(r["RAZ_SOCIAL"]),
-                              "cat": cat, "actividad": desc, "personal": r["PER_OCU"], "estado": estado,
-                              "municipio": str(r["MUNICIPIO"]).strip().title(), "central": central,
+                              "cat": cat, "actividad": desc, "personal": r["PER_OCU"], "estado": estado, "cve_ent": str(r["CVE_ENT"]).zfill(2),
+                              "municipio": str(r["MUNICIPIO"]).strip().title(), "central": (_txt(r.get("TIPOCENCOM")) or "").upper() == "CENTRAL DE ABASTO",
                               "lugar": (_txt(r.get("NOM_CENCOM")) or "").title() or None,
                               "tel": tel, "correo": correo, "www": www, "lat": _f(r["LATITUD"], 4), "lon": _f(r["LONGITUD"], 4)})
-            corte = corte or (str(df["FECHA_ALTA"].dropna().max()) if "FECHA_ALTA" in df and len(df) else None)
-        corte = fecha or corte
-    return lista, {"por_estado": conteo, "fecha_descarga": corte}
+    return {"empresas": lista, "por_estado": conteo, "municipios": _ubicacion_municipios(partes), "fecha_descarga": fecha}
+
+
+def estados_de(municipios: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Centro de cada estado (promedio de sus municipios ponderado por establecimientos)."""
+    df = pd.DataFrame(municipios)
+    if df.empty:
+        return []
+    df["clave"] = df["cve"].str[:2]
+    return [{"clave": k, "nombre": g["estado"].iloc[0], "lat": round(float((g["lat"] * g["n"]).sum() / g["n"].sum()), 3),
+             "lon": round(float((g["lon"] * g["n"]).sum() / g["n"].sum()), 3)} for k, g in df.groupby("clave")]
+
+
+def _siap_ultimo(base: Path) -> pd.DataFrame:
+    rutas = sorted((base / "data/bronce/siap").rglob("siap__cierre-agricola-municipal-*.csv")) if (base / "data/bronce/siap").is_dir() else []
+    if not rutas:
+        return pd.DataFrame()
+    anio = max(int(re.search(r"municipal-(\d{4})", p.name).group(1)) for p in rutas)
+    ultima = sorted(p for p in rutas if f"municipal-{anio}" in p.name)[-1]
+    return pd.read_csv(ultima, encoding="latin-1", low_memory=False)
+
+
+def produccion_nacional(siap: pd.DataFrame, municipios: list[dict[str, Any]]) -> dict[str, Any]:
+    """Producción de cada fruta por municipio y por estado en todo México (SIAP, último cierre anual)."""
+    if siap.empty:
+        return {"anio": None, "frutas": {}}
+    ubic = {m["cve"]: m for m in municipios}
+    nombres = {v["siap"]: k for k, v in FRUTAS.items()}
+    s = siap[siap["Nomcultivo"].isin(nombres) & siap["Nomunidad"].eq("Tonelada")].copy()
+    s["cve"] = s["Idestado"].astype(int).astype(str).str.zfill(2) + s["Idmunicipio"].astype(int).astype(str).str.zfill(3)
+    frutas = {}
+    for cultivo, g in s.groupby("Nomcultivo"):
+        m = g.groupby(["cve", "Nomestado", "Nommunicipio"], as_index=False)[["Volumenproduccion", "Valorproduccion", "Cosechada"]].sum()
+        m = m[m["Volumenproduccion"] > 0].sort_values("Volumenproduccion", ascending=False)
+        e = g.groupby("Nomestado", as_index=False)[["Volumenproduccion", "Valorproduccion", "Cosechada"]].sum().sort_values("Volumenproduccion", ascending=False)
+        frutas[nombres[cultivo]] = {
+            "cultivo_siap": cultivo, "total_t": round(float(m["Volumenproduccion"].sum()), 1),
+            "estados": [{"estado": _estado(r["Nomestado"]), "vol_t": round(float(r["Volumenproduccion"]), 1), "ha": round(float(r["Cosechada"]), 1),
+                         "precio_kg": round(float(r["Valorproduccion"] / r["Volumenproduccion"] / 1000), 2)} for _, r in e.iterrows() if r["Volumenproduccion"] > 0],
+            "municipios": [{"cve": r["cve"], "municipio": str(r["Nommunicipio"]).strip(), "estado": _estado(r["Nomestado"]),
+                            "lat": (ubic.get(r["cve"]) or {}).get("lat"), "lon": (ubic.get(r["cve"]) or {}).get("lon"),
+                            "vol_t": round(float(r["Volumenproduccion"]), 1), "precio_kg": round(float(r["Valorproduccion"] / r["Volumenproduccion"] / 1000), 2),
+                            "rend_t_ha": round(float(r["Volumenproduccion"] / r["Cosechada"]), 1) if r["Cosechada"] > 0 else None} for _, r in m.iterrows()],
+        }
+    return {"anio": int(s["Anio"].max()) if not s.empty else None, "fuente": "SIAP · cierre agrícola municipal (precio medio rural = valor / volumen)",
+            "frutas": frutas}
 
 
 def ejecutar(base: Path = BASE_DIR) -> dict[str, Any]:
     out = base / SALIDA
     out.mkdir(parents=True, exist_ok=True)
-    b = base_json(base)
-    lista, demanda = compradores(base)
+    geo = base / "data/publico/geo"
+    geo.mkdir(parents=True, exist_ok=True)
+    escribir = lambda ruta, obj: ruta.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")  # noqa: E731
+    d = leer_denue(base)
     previo = _json(base, f"{SALIDA}/compradores.json")
-    if not lista and previo.get("empresas"):
-        # Los ZIP del DENUE no se versionan (pesan decenas de MB): sin ellos (p. ej. en GitHub Actions) se conserva
-        # el directorio ya publicado en vez de borrarlo.
-        lista, demanda = previo["empresas"], {"por_estado": previo.get("por_estado", {}), "fecha_descarga": previo.get("fecha_descarga")}
+    fuente = "DENUE, INEGI (descarga masiva oficial). Datos públicos declarados por cada establecimiento; sin verificar por el observatorio."
+    if d["empresas"]:
+        por_edo: dict[str, list[dict[str, Any]]] = {}
+        for x in d["empresas"]:
+            por_edo.setdefault(x["cve_ent"], []).append(x)
+        archivos = {}
+        for clave, lista in sorted(por_edo.items()):
+            escribir(out / f"compradores_{clave}.json", {"fuente": fuente, "fecha_descarga": d["fecha_descarga"], "empresas": lista})
+            archivos[clave] = {"archivo": f"compradores_{clave}.json", "estado": lista[0]["estado"], "empresas": len(lista),
+                               "con_telefono": sum(1 for x in lista if x["tel"])}
+        indice = {"fuente": fuente, "fecha_descarga": d["fecha_descarga"], "por_estado": d["por_estado"], "categorias": {k: v[1] for k, v in CATEGORIAS.items()},
+                  "archivos": archivos}
+        escribir(geo / "municipios_mexico.json", {"fuente": "DENUE, INEGI: centro de los establecimientos de cada municipio", "fecha_descarga": d["fecha_descarga"],
+                                                   "municipios": d["municipios"], "estados": estados_de(d["municipios"])})
+    else:
+        # Los ZIP del DENUE no se versionan (pesan cientos de MB): sin ellos (p. ej. en GitHub Actions) se conserva
+        # lo ya publicado en vez de borrarlo.
+        indice = previo
+    nacional = _json(base, "data/publico/geo/municipios_mexico.json")
+    b = base_json(base)
+    if nacional.get("municipios"):
+        b["municipios"] = [{"cve": m["cve"], "nombre": m["nombre"], "clave": _sin_acentos(m["nombre"]), "estado": m["estado"], "lat": m["lat"], "lon": m["lon"], "n": m["n"]}
+                           for m in nacional["municipios"]]
+        b["estados"] = nacional.get("estados", [])
+    prod = produccion_nacional(_siap_ultimo(base), nacional.get("municipios", []))
+    if prod["frutas"]:
+        escribir(geo / "produccion_nacional.json", prod)
     preg = _json(base, "data/publico/preguntas_productor.json")
     export = _json(base, "data/publico/exportacion_resumen.json")
     aciertos = _json(base, "data/publico/aciertos_resumen.json")
     cal, sen = _leer(base, "data/publico/calendario_venta.csv"), _leer(base, "data/publico/senales_mercado.csv")
     pron, plazas = _leer(base, "data/publico/pronosticos_colima.csv"), _leer(base, "data/publico/plazas_colima.csv")
     margen = _leer(base, "data/publico/margen_productor.csv")
-    b["directorio"] = {"empresas": len(lista), "fecha_descarga": demanda["fecha_descarga"],
-                       "fuente": "DENUE, INEGI (descarga masiva oficial). Datos públicos declarados por cada establecimiento; sin verificar por el observatorio."}
-    escribir = lambda nombre, obj: (out / nombre).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")  # noqa: E731
-    escribir("base.json", b)
+    archivos = (indice or {}).get("archivos", {})
+    total = sum(a["empresas"] for a in archivos.values())
+    b["directorio"] = {"empresas": total, "fecha_descarga": (indice or {}).get("fecha_descarga"), "fuente": fuente}
+    escribir(out / "base.json", b)
     for k in FRUTAS:
-        escribir(f"fruta_{k}.json", fruta_json(base, k, cal, sen, pron, plazas, preg, export, aciertos, demanda["por_estado"], margen))
-    escribir("compradores.json", {"fuente": b["directorio"]["fuente"], "fecha_descarga": demanda["fecha_descarga"], "por_estado": demanda["por_estado"],
-                                  "categorias": {k: v[1] for k, v in CATEGORIAS.items()}, "empresas": lista})
-    return {"frutas": len(FRUTAS), "centrales": len(b["centrales"]), "municipios": len(b["municipios"]), "compradores": len(lista),
-            "con_telefono": sum(1 for x in lista if x["tel"]), "kb": {p.name: round(p.stat().st_size / 1024) for p in sorted(out.glob("*.json"))}}
+        fj = fruta_json(base, k, cal, sen, pron, plazas, preg, export, aciertos, (indice or {}).get("por_estado", {}), margen)
+        pf = prod["frutas"].get(k) or {}
+        fj["rural_estados"] = {e["estado"]: {"anio": prod["anio"], "precio_kg": e["precio_kg"], "vol_t": e["vol_t"]} for e in pf.get("estados", [])}
+        escribir(out / f"fruta_{k}.json", fj)
+    if indice:
+        escribir(out / "compradores.json", indice)
+    return {"frutas": len(FRUTAS), "centrales": len(b["centrales"]), "municipios": len(b["municipios"]), "estados_directorio": len(archivos),
+            "compradores": total, "con_telefono": sum(a.get("con_telefono", 0) for a in archivos.values()),
+            "produccion_anio": prod["anio"], "kb": {p.name: round(p.stat().st_size / 1024) for p in sorted(out.glob("*.json"))}}
 
 
 def main(argv: list[str] | None = None) -> int:
