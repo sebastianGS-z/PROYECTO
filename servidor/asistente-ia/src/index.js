@@ -208,6 +208,66 @@ export function contar(evento, extra = {}, ahora = new Date()) {
   return linea;
 }
 
+// ---------------------------------------------------------------- dictado (voz → texto)
+// Para los navegadores cuyo reconocimiento de voz no funciona (Firefox, Chromium o Brave en Linux): la página graba
+// la pregunta y aquí se transcribe con Whisper en Groq (gratis: ~2,000 al día) o, si falla, con Whisper en Workers AI.
+// El audio no se guarda. Tope propio por dirección para que nadie lo use como transcriptor general.
+const LIMITES_VOZ = { bytes: 1500000, porMinuto: 8, porDia: 150 };
+const PISTA_VOZ = "Productor de fruta de Colima pregunta por precios y venta: limón, papaya, mango, coco, aguacate, plátano, sandía, guayaba, tamarindo, guanábana, toneladas, kilos, Tecomán, Armería, Guadalajara.";
+// Frases que Whisper inventa cuando solo oye silencio o ruido.
+const ALUCINACIONES = /^(gracias por ver( el video)?|subt[ií]tulos (realizados )?por la comunidad de amara\.org|suscr[ií]bete( al canal)?|\[?m[uú]sica\]?|\.+)\.?$/i;
+export function limpiarTranscripcion(t) {
+  const x = String(t || "").replace(/\s+/g, " ").trim();
+  return ALUCINACIONES.test(x) ? "" : x.slice(0, 500);
+}
+const extension = (tipo) => (/ogg/.test(tipo) ? "ogg" : /mp4|m4a|aac/.test(tipo) ? "m4a" : /wav/.test(tipo) ? "wav" : /mpeg|mp3/.test(tipo) ? "mp3" : "webm");
+
+async function vozGroq(env, bytes, tipo, fetchFn) {
+  if (!env.GROQ_API_KEY) throw Object.assign(new Error("sin clave de Groq"), { respaldo: true });
+  const f = new FormData();
+  f.append("file", new Blob([bytes], { type: tipo }), `pregunta.${extension(tipo)}`);
+  f.append("model", env.GROQ_MODEL_VOZ || "whisper-large-v3-turbo");
+  f.append("language", "es");
+  f.append("response_format", "json");
+  f.append("temperature", "0");
+  f.append("prompt", PISTA_VOZ);
+  const r = await fetchFn("https://api.groq.com/openai/v1/audio/transcriptions", { method: "POST", headers: { Authorization: `Bearer ${env.GROQ_API_KEY}` }, body: f });
+  if (!r.ok) throw new Error(`Groq voz ${r.status}${r.status === 429 ? topeGroq(r) : ""}`);
+  return String((await r.json()).text || "");
+}
+
+async function vozWorkersAI(env, bytes) {
+  if (!env.AI) throw new Error("sin Workers AI");
+  let bin = "";
+  const u = new Uint8Array(bytes);
+  for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+  const r = await env.AI.run(env.CF_MODEL_VOZ || "@cf/openai/whisper-large-v3-turbo", { audio: btoa(bin), language: "es", initial_prompt: PISTA_VOZ });
+  return String((r && (r.text || r.transcription)) || "");
+}
+
+export async function dictar(request, env, c, ip, fetchFn = fetch) {
+  if (!permitido(`voz:${ip}`, LIMITES_VOZ.porMinuto)) { contar("voz_tope"); return json({ error: "demasiados audios por minuto" }, 429, c.headers); }
+  if (!permitido(`vozdia:${ip}`, LIMITES_VOZ.porDia, Date.now(), 86400000)) { contar("voz_tope"); return json({ error: "demasiados audios por hoy" }, 429, c.headers); }
+  const tipo = String(request.headers.get("Content-Type") || "").split(";")[0].trim().toLowerCase();
+  if (!/^audio\/(webm|ogg|mp4|mpeg|wav|x-wav|aac|x-m4a)$/.test(tipo)) return json({ error: "formato de audio no permitido" }, 415, c.headers);
+  const bytes = await request.arrayBuffer();
+  if (!bytes.byteLength || bytes.byteLength > LIMITES_VOZ.bytes) return json({ error: "audio vacío o demasiado largo" }, 413, c.headers);
+  try {
+    const texto = limpiarTranscripcion(await vozGroq(env, bytes, tipo, fetchFn));
+    contar("voz", { proveedor: "groq" });
+    return json({ texto, proveedor: "groq" }, 200, c.headers);
+  } catch (e) {
+    try {
+      const texto = limpiarTranscripcion(await vozWorkersAI(env, bytes));
+      contar("voz", { proveedor: "workers-ai" });
+      return json({ texto, proveedor: "workers-ai", motivo: String(e.message || e) }, 200, c.headers);
+    } catch (e2) {
+      contar("voz_error_503", { causa: (String(e.message).match(/Groq voz \d{3}/g) || []).join(",") });
+      return json({ error: `dictado no disponible: ${e.message}; ${e2.message}` }, 503, c.headers);
+    }
+  }
+}
+
 export async function atender(request, env, fetchFn = fetch) {
   const origen = request.headers.get("Origin");
   const c = cors(origen, env);
@@ -217,9 +277,10 @@ export async function atender(request, env, fetchFn = fetch) {
     const dia = new Date().toISOString().slice(0, 10);
     return json({ ok: true, groq: !!env.GROQ_API_KEY, respaldo: !!env.AI, modelos: modelosGroq(env), hoy: { dia, ...(CONTEO[dia] || {}), nota: "muestra de esta instancia; el total está en los registros del Worker" } }, 200, c.headers);
   }
-  if (request.method !== "POST" || url.pathname !== "/chat") return json({ error: "no encontrado" }, 404, c.headers);
+  if (request.method !== "POST" || !["/chat", "/voz"].includes(url.pathname)) return json({ error: "no encontrado" }, 404, c.headers);
   if (!c.ok) return json({ error: "origen no permitido" }, 403, {});
   const ip = request.headers.get("CF-Connecting-IP") || "local";
+  if (url.pathname === "/voz") return dictar(request, env, c, ip, fetchFn);
   if (!permitido(`todo:${ip}`, LIMITES.llamadasPorMinuto)) { contar("tope_minuto"); return json({ error: "demasiadas preguntas por minuto" }, 429, c.headers); }
   // Tope diario por dirección (mejor esfuerzo: vive en la memoria de cada instancia del Worker).
   if (!permitido(`dia:${ip}`, LIMITES.llamadasPorDia, Date.now(), 86400000)) { contar("tope_dia"); return json({ error: "demasiadas preguntas por hoy" }, 429, c.headers); }

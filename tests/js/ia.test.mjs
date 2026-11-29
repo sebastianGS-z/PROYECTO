@@ -1085,3 +1085,52 @@ test("6.7 servidor: conteo por proveedor y de 503 sin IP ni texto; /salud lo mue
   assert.ok(eventos.some((e) => e.evento === "respuesta" && e.proveedor === "groq") && eventos.some((e) => e.evento === "error_503" && /Groq 429/.test(e.causa)));
   assert.ok(lineas.every((l) => !/Juan|Tecom|limón|\d+\.\d+\.\d+\.\d+/.test(l)), "sin texto ni IP en los registros");
 });
+
+test("6.8 dictado propio: navegadores sin servicio de voz, mensajes del micrófono y /voz en el servidor", async () => {
+  const DI = await import(path.join(raiz, "tablero/asistente/dictado.js"));
+  const chrome = { userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36", userAgentData: { brands: [{ brand: "Google Chrome" }, { brand: "Chromium" }] } };
+  const chromium = { userAgent: chrome.userAgent, userAgentData: { brands: [{ brand: "Chromium" }, { brand: "Not_A Brand" }] } };
+  const firefox = { userAgent: "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0" };
+  const edgeLinux = { userAgent: chrome.userAgent + " Edg/131.0", userAgentData: { brands: [{ brand: "Microsoft Edge" }] } };
+  const safari = { userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1" };
+  assert.equal(DI.reconocimientoNativoConfiable(chrome), true);
+  for (const n of [chromium, firefox, edgeLinux, { ...chrome, brave: {} }, { userAgent: chrome.userAgent + " Electron/39.0" }]) assert.equal(DI.reconocimientoNativoConfiable(n), false, n.userAgent);
+  assert.equal(DI.reconocimientoNativoConfiable(safari), true);
+  assert.equal(DI.urlDictado("https://w.example/chat"), "https://w.example/voz");
+  assert.equal(DI.urlDictado(""), null);
+  // "network" con internet ya no culpa al internet
+  assert.doesNotMatch(DI.mensajeErrorMic("network", { enLinea: true }), /internet/);
+  assert.match(DI.mensajeErrorMic("network", { enLinea: true }), /Google Chrome/);
+  assert.match(DI.mensajeErrorMic("network", { enLinea: true, hayDictado: true }), /ya lo cambié/);
+  assert.match(DI.mensajeErrorMic("network", { enLinea: false }), /conexión a internet/);
+  assert.match(DI.mensajeErrorMic("not-allowed"), /permiso/);
+  assert.equal(DI.mensajeErrorMic("no-speech"), "");
+  // la página manda el audio y recibe el texto
+  let enviado = null;
+  const t = await DI.transcribir(new Blob([new Uint8Array(2000)], { type: "audio/webm" }), "https://w.example/voz", async (u, o) => { enviado = o; return { ok: true, json: async () => ({ texto: " ¿a cómo está el limón? " }) }; });
+  assert.equal(t, "¿a cómo está el limón?");
+  assert.equal(enviado.headers["Content-Type"], "audio/webm");
+  await assert.rejects(DI.transcribir(new Blob([new Uint8Array(DI.MAX_BYTES + 1)], { type: "audio/webm" }), "https://w.example/voz"), /demasiado largo/);
+  // servidor: Groq Whisper con pista de frutas; sin Groq, Workers AI; formatos y tamaños; sin origen permitido, nada
+  const audio = (tipo = "audio/webm", n = 3000, origen = "https://sebastiangs-z.github.io") => new Request("https://w.example/voz", { method: "POST", headers: { Origin: origen, "Content-Type": tipo, "CF-Connecting-IP": String(Math.random()) }, body: new Uint8Array(n) });
+  let pedido = null;
+  const log = console.log; console.log = () => {};
+  try {
+    const r = await (await W.atender(audio(), env, async (u, o) => { pedido = { u, o }; return { ok: true, json: async () => ({ text: "¿A cómo está el limón hoy?" }) }; })).json();
+    assert.deepEqual(r, { texto: "¿A cómo está el limón hoy?", proveedor: "groq" });
+    assert.match(pedido.u, /audio\/transcriptions$/);
+    assert.equal(pedido.o.body.get("model"), "whisper-large-v3-turbo");
+    assert.equal(pedido.o.body.get("language"), "es");
+    assert.match(pedido.o.body.get("prompt"), /limón/);
+    const cf = await (await W.atender(audio(), { ...env, AI: { run: async (m, x) => ({ text: m.includes("whisper") && x.audio ? "quiero vender papaya" : "" }) } }, async () => ({ ok: false, status: 429, headers: new Headers({}) }))).json();
+    assert.equal(cf.proveedor, "workers-ai");
+    assert.equal(cf.texto, "quiero vender papaya");
+    assert.equal((await W.atender(audio("text/plain"), env, async () => { throw new Error("no"); })).status, 415);
+    assert.equal((await W.atender(audio("audio/webm", 1600000), env, async () => { throw new Error("no"); })).status, 413);
+    assert.equal((await W.atender(audio("audio/webm", 3000, "https://malo.example"), env, async () => { throw new Error("no"); })).status, 403);
+    assert.equal((await W.atender(audio(), { ORIGENES: env.ORIGENES }, async () => { throw new Error("no"); })).status, 503);
+  } finally { console.log = log; }
+  assert.equal(W.limpiarTranscripcion("Subtítulos realizados por la comunidad de Amara.org"), "", "lo que Whisper inventa con silencio");
+  assert.equal(W.limpiarTranscripcion("Gracias por ver el video."), "");
+  assert.equal(W.limpiarTranscripcion("gracias"), "gracias");
+});

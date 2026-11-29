@@ -135,6 +135,7 @@ import * as Mem from "./asistente/memoria.js";
 import * as V from "./asistente/voz.js";
 import * as VN from "./asistente/voz-natural.js";
 import * as IA from "./asistente/ia.js";
+import * as DI from "./asistente/dictado.js";
 import { IA_URL } from "./asistente/config.js";
 
 const RUTA = "../data/publico/asistente/";
@@ -542,7 +543,35 @@ function escuchar() {
   try { rec.start(); } catch { /* ya estaba escuchando */ }
 }
 function avisoMic(txt) { const e = $("#escuchando"); if (e) e.textContent = txt; }
-if (!Rec) { $("#mic").title = "Este navegador no permite hablar; use Chrome en Android o computadora"; $("#mic").onclick = () => decir([{ texto: "Su navegador no permite hablarme. Abra esta página en Chrome (Android o computadora) para usar la voz, o escriba su pregunta." }], false); }
+// Dictado propio (graba y transcribe en el servidor del asistente) donde el reconocimiento del navegador no sirve:
+// Firefox, Chromium o Brave en Linux, la app de escritorio. Google Chrome, Edge y Safari usan el del navegador.
+const urlVoz = DI.urlDictado(IA_URL);
+const hayDictado = !!urlVoz && DI.puedeGrabar(window);
+let usarDictado = hayDictado && (!Rec || !DI.reconocimientoNativoConfiable(navigator));
+let grabacion = null;
+async function dictarPropio() {
+  if (grabacion) { grabacion.detener(); return; } // segundo toque: terminar de hablar
+  audioCtx(); callar();
+  $("#mic").classList.add("on"); $("#escuchando").classList.add("on"); avisoMic("Abriendo micrófono…");
+  try {
+    grabacion = DI.grabar({ onEstado: (e) => avisoMic(e === "hable" ? "🎤 Hable ahora… (toque 🎤 para terminar)" : "🎤 Escuchando…") });
+    const audio = await grabacion.listo;
+    grabacion = null;
+    if (!audio) return;
+    avisoMic("Entendiendo lo que dijo…");
+    const t = await DI.transcribir(audio, urlVoz);
+    if (t) { vozActiva = hayVoz || naturalLista; $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = "🔊 Voz"; enviar(t); }
+    else decir([{ texto: "No le entendí. Hable un poco más cerca del micrófono o escriba su pregunta." }], false);
+  } catch (err) {
+    grabacion = null;
+    const nombre = String((err && (err.name || err.message)) || "");
+    const m = /NotAllowed|Permission|Security/i.test(nombre) ? DI.mensajeErrorMic("not-allowed") : /NotFound|NotReadable/i.test(nombre) ? DI.mensajeErrorMic("audio-capture")
+      : !navigator.onLine ? DI.mensajeErrorMic("network", { enLinea: false }) : "No pude entender el audio en este momento. Escriba su pregunta, por favor.";
+    decir([{ texto: m }], false);
+  } finally { $("#mic").classList.remove("on"); $("#escuchando").classList.remove("on"); }
+}
+if (!Rec && !hayDictado) { $("#mic").title = "Este navegador no permite hablar; use Google Chrome"; $("#mic").onclick = () => decir([{ texto: "Su navegador no permite hablarme. Abra esta página en Google Chrome para usar la voz, o escriba su pregunta." }], false); }
+else if (!Rec) $("#mic").onclick = dictarPropio;
 else {
   // Antes: modo de una sola frase (continuous = false). Chrome cerraba el micrófono en la primera pausa corta y se
   // perdían las primeras palabras si la persona hablaba antes de que el micrófono abriera; por eso había que repetir.
@@ -564,11 +593,11 @@ else {
     programarFin(provisional ? 1800 : 1300); // espera un poco más si la frase aún no se cierra
   };
   rec.onerror = (e) => {
-    const msg = { "not-allowed": "No tengo permiso para usar el micrófono. Permítalo en el candado de la barra de direcciones.",
-      "service-not-allowed": "No tengo permiso para usar el micrófono. Permítalo en el candado de la barra de direcciones.",
-      "audio-capture": "No encuentro un micrófono. Revise que esté conectado y que ninguna otra aplicación lo esté usando.",
-      network: "Para entender lo que dice, Chrome necesita internet. Revise su conexión o escriba su pregunta." }[e.error];
+    // "network" con internet = el navegador no trae servicio de voz (Chromium, Brave, Firefox…): se pasa al dictado propio.
+    const cambiar = e.error === "network" && navigator.onLine && hayDictado;
+    const msg = DI.mensajeErrorMic(e.error, { enLinea: navigator.onLine, hayDictado });
     if (msg) { conversacion = false; decir([{ texto: msg }], false); }
+    if (cambiar) { usarDictado = true; setTimeout(dictarPropio, 600); }
   };
   rec.onend = () => {
     clearTimeout(silencio); clearTimeout(sinVoz);
@@ -579,6 +608,7 @@ else {
     vaciosSeguidos = 0; conversacion = false;
   };
   $("#mic").onclick = () => {
+    if (usarDictado) return dictarPropio();
     if (escuchandoAhora || conversacion) { conversacion = false; try { rec.stop(); } catch { /* ya paró */ } callar(); return; }
     audioCtx();
     vaciosSeguidos = 0; conversacion = true; vozActiva = hayVoz || naturalLista; $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = "🔊 Voz"; $("#t").value = ""; escuchar();
