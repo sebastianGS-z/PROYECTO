@@ -55,3 +55,18 @@ Revisión del repositorio, de la automatización en GitHub Actions y de las 10 p
 3. Decidir sobre A4: saldo de la IA y rotación de la clave.
 4. Hacer A5 y A6, la parte visible en el teléfono.
 5. Seguir con B1, B2 y B3, que dan valor diario al productor, y después B7 y B8 para sostener el proyecto.
+
+## D. Lo que ya se hizo en la rama `claude/project-thread-729l26` (29 nov 2026)
+
+| # | Estado | Qué cambió |
+|---|---|---|
+| A15 | ✅ | Los ingenuos («igual que el mes pasado» y «mismo mes del año pasado») entran al backtest. Solo se publica pronóstico donde el modelo tiene menor error en los 12 meses de holdout: **4 de 8 series** (limón 31 %, aguacate 11 %, plátano 8 %, tamarindo GDL 1 %). En papaya, guayaba, sandía y tamarindo Colima se dice «el mejor estimado es el precio actual». Está en `pronosticos_colima.csv` (`supera_ingenuo`, `mejora_vs_ingenuo_pct`), en `aciertos_resumen.json` (`contra_ingenuo`), en la portada, en la vista de compradores, en las respuestas del productor y en el asistente. Al ingenuo no se le cuenta «acierto de dirección». |
+| A2 (parte) | ✅ | Fecha del último dato visible en la portada, en la vista de compradores y en el asistente. Aviso en ámbar si tiene más de 2 días hábiles. |
+| A2 (issue) / A3 / A7 | 📋 | `scripts/verificar_generados.py` falla si un PR toca datos o páginas generadas. Los cambios de workflow para pegar están en `docs/ci/workflows.patch`: la puerta en los PR, `ia.test.mjs` en CI y un issue automático cuando falla la captura, con `issues: write` como único permiso nuevo. |
+| A5 | ✅ | Sin desplazamiento lateral a 375 px en las 9 páginas. |
+| A6 | ✅ | La plantilla se movió a `src/tdl_e4/plantilla.html` y ya no se publica. |
+| A8 | 🟡 | El correo del User-Agent está en un solo lugar, `config/settings.py` → `CONTACTO_EQUIPO`, marcado `PENDIENTE(correo-real)`. Falta el correo real. |
+| A10 / B3 | ✅ | Serie diaria de 30 días por fruta y central (`src/inteligencia/tendencia.py`, campo `diario` del asistente). El asistente contesta «¿cómo estaba ayer?» con el día publicado anterior y «¿va subiendo?» con el cambio a 7 y 21 días, el mínimo y el máximo. Si la fruta no tiene captura diaria, lo dice. Hoy hay serie diaria para limón, papaya y plátano. |
+| Pantallas | ✅ | **Menú público:** Inicio, Asistente, Para compradores, Mapa, Preguntas del productor y Reporte. **Documentación técnica** (enlazada al pie y en la barra), con la evidencia de E1–E4: panel técnico (`index.html`), laboratorio, operación y calidad (`admin.html`), API y RSS. |
+| Portada | ✅ | Nueva portada con el precio de hoy por fruta, dónde pagan mejor, la tendencia de la semana con una gráfica pequeña, el pronóstico (solo si le gana al ingenuo) y accesos directos. Capturas en `docs/capturas/`. |
+| Compradores | ✅ | Nueva sección «Precio de hoy en las centrales»: la misma variedad, el precio más alto y el más bajo, y el cambio de la semana. La tarjeta de estimación respeta la regla del ingenuo. |
