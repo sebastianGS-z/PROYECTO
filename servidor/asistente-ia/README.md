@@ -1,0 +1,61 @@
+# Servidor del asistente con IA (Cloudflare Worker + Groq)
+
+El asistente de venta (`tablero/asistente.html`) puede razonar con IA. Cómo funciona:
+
+```
+teléfono del productor ──► este servidor (Cloudflare) ──► Groq · gpt-oss-120b   (principal)
+  │  herramientas con los            │  guarda la clave       ├► Groq · gpt-oss-20b (si se agota el anterior)
+  │                                  │                        └► Workers AI · Llama 3.3 70B (si se agotan todos los de Groq)
+  │  datos del observatorio          │  pone las instrucciones
+  └► sin internet o si todo falla: motor de reglas de siempre (tablero/asistente/motor.js)
+```
+
+- La IA **no inventa cifras**: pide los datos a herramientas que corren en el teléfono con las funciones del motor
+  (`tablero/asistente/ia.js`): precio de hoy, análisis del observatorio, centrales, compradores, precio en huerta,
+  cuentas de una venta y ofertas guardadas.
+- El servidor **no guarda conversaciones**. Solo acepta peticiones de las páginas en `ORIGENES` (y `localhost`)
+  y pone un tope de 20 preguntas por minuto por dirección (las vueltas de herramientas de una misma pregunta tienen
+  un tope aparte de 100 por minuto).
+- La clave de Groq vive **solo** como secreto de Cloudflare. Nunca va en el repositorio ni en la página.
+
+## Costo
+
+Gratis con los planes gratuitos: Groq (límite diario de peticiones del plan gratuito; revíselo en
+<https://console.groq.com/settings/limits>) y Workers AI (10,000 "neuronas" al día). Cloudflare Workers gratuito
+permite 100,000 peticiones al día.
+
+## Desplegar (una vez)
+
+1. **Cuenta de Groq** → <https://console.groq.com> → *API Keys* → *Create API Key*. Copie la clave (empieza con `gsk_`).
+2. **Cuenta de Cloudflare** → <https://dash.cloudflare.com/sign-up> (gratis).
+3. En una terminal, dentro de esta carpeta:
+   ```bash
+   cd servidor/asistente-ia
+   npx wrangler login                   # abre el navegador para autorizar
+   npx wrangler secret put GROQ_API_KEY # pegue la clave de Groq cuando la pida
+   npx wrangler deploy                  # imprime la dirección, por ejemplo https://oaic-asistente-ia.SU-CUENTA.workers.dev
+   ```
+4. Pruebe: abra `https://oaic-asistente-ia.SU-CUENTA.workers.dev/salud`. Debe decir `"groq": true`.
+5. Ponga la dirección (con `/chat` al final) en `tablero/asistente/config.js`:
+   ```js
+   export const IA_URL = "https://oaic-asistente-ia.SU-CUENTA.workers.dev/chat";
+   ```
+   Esa dirección no es secreta.
+
+Para probar en su computadora: `python scripts/servir_tablero.py` y abra <http://127.0.0.1:8000/tablero/asistente.html>.
+
+## Cambiar de modelo
+
+En `wrangler.toml`:
+- `GROQ_MODEL`: el modelo principal de Groq (lista en <https://console.groq.com/docs/models>).
+- `GROQ_MODEL_RESPALDO`: modelos de Groq que se prueban en orden si el principal se agota, separados por coma. Cada
+  modelo tiene su propio tope gratuito; uno que ya no exista (404) o no acepte la petición (400) se salta. `""` lo
+  desactiva. Cuando Groq se agota, el motivo dice qué tope fue (por ejemplo `tokens/min 8000`); en un 400 trae el
+  principio del error de Groq. (Llama 4 Scout se quitó: respondía 404 en esta cuenta.)
+- `CF_MODEL`: el modelo de Workers AI (último respaldo).
+
+Luego `npx wrangler deploy`.
+
+## Pruebas
+
+`node --test tests/js/ia.test.mjs` (la IA se simula: herramientas, ciclo de consultas, respaldo y servidor).

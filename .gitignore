@@ -21,3 +21,8 @@ ENTREVISTA.m4a
 
 # DENUE: el ZIP oficial pesa decenas de MB; se versiona solo su .meta.json (SHA-256) y el directorio filtrado
 data/bronce/denue/**/*.zip
+
+# Servidor del asistente con IA: secretos locales y caché de wrangler (la clave de Groq nunca se versiona)
+servidor/asistente-ia/.dev.vars
+servidor/asistente-ia/.wrangler/
+servidor/asistente-ia/node_modules/

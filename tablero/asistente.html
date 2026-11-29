@@ -8,6 +8,7 @@
 <style>
 :root{--ink:#17231f;--muted:#5f6d67;--line:#dde5df;--paper:#f4f7f3;--surface:#fff;--forest:#143d31;--forest2:#1d5543;--lime:#d9ed8c;--gold:#c08a32;--red:#a85242;--ok:#2e7d4f;--me:#e6f2d0}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
 header.top{background:var(--forest);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
@@ -18,6 +19,12 @@ header.top button{background:transparent;border:1px solid #6c8f80;color:#fff;bor
 .msg{max-width:92%;margin:0 0 10px;padding:10px 12px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 1px 1px rgba(0,0,0,.04)}
 .msg.bot{background:var(--surface);border:1px solid var(--line);border-top-left-radius:4px}
 .msg.yo{background:var(--me);margin-left:auto;border-top-right-radius:4px}
+.modo{font-size:12px;color:var(--muted);margin:-4px 0 10px 4px}
+#respaldo{display:none;max-width:820px;margin:0 auto 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:14px}
+#respaldo.on{display:block}
+#respaldo .acc{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+#respaldo button{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+#respaldo button.p{background:#143d31;color:#fff;border-color:#143d31}
 .meta{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
 .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600}
 .pill.alta{background:#dcefdf;color:var(--ok)}.pill.media{background:#f6ebd5;color:#8a5f16}.pill.baja{background:#f5dcd6;color:var(--red)}
@@ -57,33 +64,79 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 #menu button,#menu label{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 10px;font:inherit;font-size:14px;cursor:pointer;border-radius:6px;color:var(--ink)}
 #menu button:hover,#menu label:hover{background:var(--paper)}
 #cargando{padding:30px;text-align:center;color:var(--muted)}
+.sem{display:flex;align-items:center;gap:12px;border-radius:12px;padding:12px 14px;margin:-2px 0 8px;font-weight:700;font-size:18px;line-height:1.25;white-space:normal}
+.sem .luz{flex:none;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.sem small{display:block;font-weight:500;font-size:14px;margin-top:2px}
+.sem.verde{background:#dff2e3;color:#14532d}.sem.verde .luz{background:#22a04b}
+.sem.amarillo{background:#fbf0d4;color:#6b4a07}.sem.amarillo .luz{background:#e5a50a}
+.sem.rojo{background:#f9dcd6;color:#7a1f12}.sem.rojo .luz{background:#d23c25}
+.n{font-weight:800;padding:0 4px;border-radius:5px}.n.v{color:#126b33;background:#dff2e3}.n.r{color:#a3271a;background:#f9dcd6}.n.a{color:#7a5608;background:#fbf0d4}
+details.exp{margin-top:8px;font-size:14px;color:var(--muted)}details.exp summary{cursor:pointer;color:var(--forest2);font-weight:600}
+.hablar{float:right;margin:-4px -4px 4px 8px;border:0;background:#eef2ef;border-radius:999px;width:34px;height:34px;cursor:pointer;font-size:16px}
+.contacto{display:block;margin-top:6px;font-size:17px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.contacto a{color:var(--forest);text-decoration:none}.contacto small{font-weight:400;font-size:12px;color:var(--muted)}
+#voz{background:transparent;border:1px solid #6c8f80;color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+#voz[aria-pressed="false"]{opacity:.6}
+.pensando{opacity:.7;font-style:italic;animation:lat 1.2s ease-in-out infinite}@keyframes lat{50%{opacity:.35}}
+.natv{border-top:1px solid var(--line);padding:8px 0;font-size:14px}.natv:first-child{border-top:0}.natv .acc{margin-top:6px}
+#escuchando{display:none;text-align:center;font-size:14px;color:var(--red);font-weight:700;margin:0 0 6px}
+#escuchando.on{display:block}
 @media print{body>*:not(dialog){display:none!important}dialog{position:static;box-shadow:none;max-width:none;width:100%}.dlg-acc{display:none}}
 </style>
 </head>
 <body><nav class="oaic-nav" aria-label="Secciones" style="background:#143d31;padding:8px 16px;display:flex;gap:6px;overflow-x:auto"><a href="inicio.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Inicio</a><a href="asistente.html" style="color:#d9ed8c;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Asistente de venta</a><a href="preguntas.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Preguntas del productor</a><a href="mapa.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Mapa</a><a href="inteligencia.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Reporte de inteligencia</a><a href="cliente.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Vista de cliente</a><a href="index.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Panel técnico</a><a href="laboratorio.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Laboratorio</a><a href="admin.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Administración</a><a href="alertas.xml" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Alertas (RSS)</a></nav>
 <header class="top">
   <h1>Asistente de venta<small>Observatorio de Agro-Inteligencia Colimense · sin costo · privado</small></h1>
+  <button id="voz" aria-pressed="true" title="Leer las respuestas en voz alta">🔊 Voz</button>
   <button id="btnMenu" aria-haspopup="true" aria-expanded="false">Mis datos ▾</button>
 </header>
 <div id="menu" role="menu">
   <button data-m="ofertas">Mis ofertas</button>
   <button data-m="exportar">Guardar respaldo (archivo)</button>
   <label>Recuperar respaldo<input type="file" id="importar" accept="application/json" hidden></label>
+  <button data-m="voz">Voz: elegir y probar</button>
   <button data-m="borrar">Borrar todo de este teléfono</button>
 </div>
+<div id="respaldo" role="status"><b>💾 Guarde un respaldo de sus ofertas.</b> Se guardan solo en este teléfono: si lo pierde o lo cambia, se pierden. El respaldo es un archivo que puede guardar o mandarse por WhatsApp.
+  <div class="acc"><button class="p" id="hacerRespaldo">Guardar respaldo</button><button id="noRespaldo">Ahora no</button></div></div>
 <main id="chat" aria-live="polite"><div id="cargando">Cargando precios y compradores…</div></main>
 <footer class="entrada">
+  <p id="escuchando" aria-live="assertive">🎙️ Le escucho… hable ahora</p>
   <form id="f" autocomplete="off">
-    <button type="button" id="mic" title="Dictar con la voz" aria-label="Dictar con la voz">🎤</button>
+    <button type="button" id="mic" title="Hablar con el asistente" aria-label="Hablar con el asistente">🎤</button>
     <input id="t" placeholder="Escriba o dicte: ¿a cuánto está el limón?" aria-label="Mensaje">
     <button id="enviar">Enviar</button>
   </form>
   <p class="aviso" id="aviso">Sus datos se guardan solo en este teléfono. Precios: SNIIM · Compradores: DENUE (INEGI), sin verificar.</p>
 </footer>
+<dialog id="dlgVoz" aria-labelledby="tVoz"><div style="padding:18px 20px;max-width:520px">
+  <h2 id="tVoz" style="margin:0 0 8px;font-size:18px">Voz del asistente</h2>
+  <div style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper)">
+    <b>Voz natural (recomendada)</b>
+    <p id="natEstado" style="margin:4px 0;font-size:14px"></p>
+    <progress id="natProg" max="1" value="0" style="width:100%" hidden></progress>
+    <div id="natVoces"></div>
+    <div id="natMotor" hidden style="margin-top:8px;font-size:14px">
+      <label><input type="radio" name="motor" value="natural"> Usar la voz natural elegida</label><br>
+      <label><input type="radio" name="motor" value="navegador"> Usar la voz del dispositivo</label>
+    </div>
+    <p style="margin:6px 0 0;font-size:12px;color:var(--muted)" id="natCredito"></p>
+  </div>
+  <label for="selVoz" style="display:block;font-weight:600;margin-top:8px">Voz del dispositivo</label>
+  <select id="selVoz" style="width:100%;padding:8px;font:inherit;border-radius:8px;border:1px solid var(--line)"></select>
+  <label for="velVoz" style="display:block;font-weight:600;margin-top:12px">Velocidad: <span id="velTxt"></span></label>
+  <input id="velVoz" type="range" min="0.7" max="1.2" step="0.05" style="width:100%">
+  <p id="avisoVoz" style="font-size:14px;color:var(--muted)"></p>
+</div><div class="dlg-acc"><button id="cerrarVoz">Cerrar</button><button class="p" id="probarVoz">▶ Probar</button></div></dialog>
 <dialog id="dlg"><div id="doc"></div><div class="dlg-acc"><button id="cerrar">Cerrar</button><button class="p" id="imprimir">Imprimir o guardar PDF</button></div></dialog>
 <script type="module">
 import * as M from "./asistente/motor.js";
 import * as Mem from "./asistente/memoria.js";
+import * as V from "./asistente/voz.js";
+import * as VN from "./asistente/voz-natural.js";
+import * as IA from "./asistente/ia.js";
+import * as DI from "./asistente/dictado.js";
+import { IA_URL } from "./asistente/config.js";
 
 const RUTA = "../data/publico/asistente/";
 const $ = (s) => document.querySelector(s);
@@ -91,26 +144,50 @@ const chat = $("#chat");
 let D, est, historial;
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\{\{([vra])\|([^}]*)\}\}/g, '<span class="n $1">$2</span>');
 
 async function cargar() {
   const base = await (await fetch(RUTA + "base.json")).json();
   const frutas = Object.fromEntries(await Promise.all(base.frutas.map(async (f) => [f.clave, await (await fetch(`${RUTA}fruta_${f.clave}.json`)).json()])));
-  const compradores = await (await fetch(RUTA + "compradores.json")).json();
-  return { base, frutas, compradores };
+  const indice = await (await fetch(RUTA + "compradores.json")).json();
+  return { base, frutas, compradores: { fuente: indice.fuente, empresas: indice.empresas || [], indice } };
+}
+
+// El directorio nacional va por estado: se cargan el estado del productor, los vecinos (≤ 700 km) y los de las
+// tres centrales más grandes (CDMX, Jalisco y Nuevo León). Así el celular no descarga todo el país.
+const cargados = new Set();
+async function asegurarCompradores() {
+  const idx = D.compradores.indice;
+  if (!idx || !idx.archivos) return;
+  const yo = M.ubicacionProductor(D, est || {});
+  const quiero = new Set(["09", "14", "19"]);
+  const propio = yo.cve ? yo.cve.slice(0, 2) : ((D.base.estados || []).find((e) => e.nombre === yo.estado) || {}).clave;
+  if (propio) quiero.add(propio);
+  for (const e of D.base.estados || []) if (yo.lat != null && M.distanciaKm(yo.lat, yo.lon, e.lat, e.lon) <= 700) quiero.add(e.clave);
+  const faltan = [...quiero].filter((k) => idx.archivos[k] && !cargados.has(k));
+  if (!faltan.length) return;
+  const nuevas = await Promise.all(faltan.map(async (k) => { try { return (await (await fetch(RUTA + idx.archivos[k].archivo)).json()).empresas; } catch { return []; } }));
+  faltan.forEach((k) => cargados.add(k));
+  D.compradores.empresas = D.compradores.empresas.concat(...nuevas);
 }
 
 function guardar() { Mem.guardar("estado", est); Mem.guardar("chat", historial.slice(-300)); }
 
-function pintar(m, quien) {
+function pintar(m, quien, plano = false) {
   const d = document.createElement("div");
   d.className = `msg ${quien}`;
-  let h = md(m.texto || "");
+  let h = "";
+  if (quien === "bot" && (hayVoz || naturalLista)) h += `<button class="hablar" title="Escuchar" aria-label="Escuchar esta respuesta">🔊</button>`;
+  if (m.semaforo) h += `<div class="sem ${esc(m.semaforo.color)}"><span class="luz" aria-hidden="true"></span><span>${esc(m.semaforo.titulo)}${m.semaforo.detalle ? `<small>${esc(m.semaforo.detalle)}</small>` : ""}</span></div>`;
+  h += quien === "yo" || plano ? esc(m.texto || "") : md(m.texto || ""); // lo del productor y lo restaurado de un respaldo nunca pintan precios ni negritas
+  if (m.detalle) h += `<details class="exp"><summary>Ver explicación con números</summary>${md(m.detalle)}</details>`;
   if (quien === "bot" && (m.fuente || m.confianza)) {
     h += `<span class="meta">${m.confianza && m.confianza !== "no aplica" ? `<span class="pill ${esc(m.confianza)}">Confianza ${m.confianza_pct != null ? esc(m.confianza_pct) + " %" : esc(m.confianza)}</span> ` : ""}${m.fuente ? "Fuente: " + esc(m.fuente) : ""}</span>`;
   }
   if (m.accion) h += `<span class="meta"><b>Qué hacer:</b> ${md(m.accion)}</span>`;
   d.innerHTML = h;
+  const bh = d.querySelector(".hablar");
+  if (bh) bh.onclick = () => hablar(M.paraVoz(m), true);
   chat.appendChild(d);
   if (m.tarjetas) chat.appendChild(tarjetas(m.tarjetas));
   if (m.botones && m.botones.length && quien === "bot") {
@@ -135,12 +212,24 @@ function tarjetaComprador(c, ofertaId, fruta) {
   div.innerHTML = `<b>${esc(c.nombre)}</b><span class="d">${esc(M.categoria(c.cat))} · ${esc(c.personal || "")}<br>${esc(lugar)}${c.km != null ? ` · ~${M.f0(c.km)} km` : ""}</span>` +
     `${c.central ? '<span class="tag c">En central de abasto</span>' : ""}<span class="tag sv">Sin verificar · DENUE</span>` +
     (c.previo ? `<span class="tag">Contactado: ${esc({ sin_respuesta: "sin respuesta", no_interesa: "no le interesa", muestra: "pidió muestra", contraoferta: `ofreció $${M.f2(c.previo.precio)}`, interesado: "interesado" }[c.previo.respuesta] || c.previo.respuesta)}</span>` : "");
+  const o = (est.ofertas || []).find((x) => x.id === ofertaId) || { fruta: fruta || est.fruta || "limon", municipio: (est.perfil || {}).municipio };
+  const e = M.enlacesContacto(D, est, o, c);
+  const vis = document.createElement("span");
+  vis.className = "contacto";
+  vis.innerHTML = (e.telefono_visible ? `📞 <a href="${esc(e.llamar)}">${esc(e.telefono_visible)}</a> <button type="button" class="copiar" data-v="${esc(e.telefono_visible)}">Copiar</button><br>` : "") +
+    (e.correo_visible ? `✉️ <a href="${esc(e.correo)}">${esc(e.correo_visible)}</a><br>` : "") +
+    (e.telefono_visible ? "<small>Si es teléfono fijo, puede que no tenga WhatsApp: llame.</small>" : "");
+  for (const b of vis.querySelectorAll(".copiar")) b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.v); b.textContent = "Copiado ✓"; } catch { b.textContent = b.dataset.v; } };
+  div.appendChild(vis);
   const acc = document.createElement("div");
   acc.className = "acc";
-  const boton = (txt, canal, cls) => { const a = document.createElement("a"); a.href = "#"; a.textContent = txt; if (cls) a.className = cls;
-    a.onclick = (e) => { e.preventDefault(); hacer({ tipo: "contactar", oferta: ofertaId, comprador: c.id, canal, fruta }); }; acc.appendChild(a); };
-  if (c.tel) { boton("WhatsApp", "whatsapp", "wa"); boton("Llamar", "telefono"); }
-  if (c.correo) boton("Correo", "correo");
+  // Enlaces reales (wa.me, tel:, mailto:): el navegador o el teléfono los abre; aquí solo se anota el contacto.
+  const boton = (txt, canal, href, cls) => { const a = document.createElement("a"); a.href = href; a.textContent = txt; if (cls) a.className = cls;
+    if (canal === "whatsapp") { a.target = "_blank"; a.rel = "noopener"; }
+    a.onclick = () => { hacer({ tipo: "contactar", oferta: ofertaId, comprador: c.id, canal, fruta, soloRegistrar: true }); }; acc.appendChild(a); };
+  if (e.whatsapp) boton("WhatsApp", "whatsapp", e.whatsapp, "wa");
+  if (e.llamar) boton("Llamar", "telefono", e.llamar);
+  if (e.correo) boton("Correo", "correo", e.correo);
   if (c.www) { const a = document.createElement("a"); a.href = c.www.startsWith("http") ? c.www : `http://${c.www}`; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Sitio web"; acc.appendChild(a); }
   div.appendChild(acc);
   return div;
@@ -184,17 +273,220 @@ function tarjetas(t) {
   return g;
 }
 
-function decir(mensajes) {
+function decir(mensajes, conVoz = true) {
   for (const m of mensajes) { pintar(m, "bot"); historial.push({ q: "bot", m: { ...m, tarjetas: m.tarjetas && m.tarjetas.tipo === "ofertas" ? m.tarjetas : m.tarjetas && { ...m.tarjetas } } }); }
   guardar();
+  if (conVoz && vozActiva && mensajes.length) hablar(M.vozMensajes(mensajes)); // solo lo esencial: el resto se queda en pantalla
 }
 
-function enviar(texto) {
+// ---------------------------------------------------------------- voz: escuchar y contestar hablando
+const hayVoz = "speechSynthesis" in window;
+let vozActiva = hayVoz;
+let conversacion = false; // después de contestar, vuelve a escuchar
+let prefVoz = { nombre: null, velocidad: 1 };
+const vozEspanol = () => (hayVoz ? V.elegirVoz(speechSynthesis.getVoices(), prefVoz.nombre) : null);
+let turno = 0; // cada lectura nueva invalida la anterior (evita que se encimen)
+let naturales = []; // voces naturales (Piper) instaladas en este navegador
+let naturalLista = false; // hay al menos una instalada
+const vozNatural = () => V.vozNaturalElegida(naturales, prefVoz.natural);
+function actualizarNaturales(lista) { naturales = lista || []; naturalLista = !!vozNatural(); Mem.guardar("vozNatural", naturalLista); }
+
+function hablar(texto, forzar = false) {
+  const motor = V.motorVoz(prefVoz, naturalLista, hayVoz);
+  if (!motor || (!vozActiva && !forzar) || !texto) { if (conversacion) escuchar(); return; }
+  callar();
+  const mio = turno;
+  const partes = V.frases(V.paraDecir(texto));
+  if (motor === "natural") hablarNatural(partes, mio); else hablarNavegador(partes, mio);
+}
+
+// Voz del dispositivo (Web Speech API): una oración por vez, con la entonación de cada una completa.
+function hablarNavegador(partes, mio) {
+  if (!hayVoz) { if (conversacion) escuchar(); return; }
+  partes = V.bloques(partes); // menos cortes: la voz del navegador hace una pausa entre lecturas
+  const v = vozEspanol();
+  const siguiente = (i) => {
+    if (mio !== turno) return;
+    if (i >= partes.length) { if (conversacion) escuchar(); return; }
+    const u = new SpeechSynthesisUtterance(partes[i]);
+    u.lang = v ? v.lang : "es-MX";
+    try { if (v) u.voice = v; } catch { /* voz no válida: se usa la del sistema para ese idioma */ }
+    u.rate = prefVoz.velocidad; u.pitch = 1; u.volume = 1;
+    u.onend = () => siguiente(i + 1);
+    u.onerror = () => siguiente(i + 1);
+    speechSynthesis.speak(u);
+  };
+  siguiente(0);
+}
+
+// Voz natural con Web Audio: cada frase se programa para empezar justo cuando acaba la anterior (más una pausa
+// natural), así se oye como una sola respuesta continua. La frase siguiente se genera mientras suena la actual.
+let ctxAudio = null;
+const sonando = new Set();
+function audioCtx() {
+  const C = window.AudioContext || window.webkitAudioContext;
+  if (!C) return null;
+  ctxAudio ??= new C();
+  if (ctxAudio.state === "suspended") ctxAudio.resume().catch(() => {});
+  return ctxAudio;
+}
+// Los navegadores solo dejan sonar audio después de que la persona toca la página: se prepara en el primer toque.
+addEventListener("pointerdown", () => { if (naturalLista) audioCtx(); }, { passive: true });
+
+async function hablarNatural(partes, mio) {
+  const c = audioCtx();
+  const voz = vozNatural();
+  if (!c || !voz) { hablarNavegador(partes, mio); return; }
+  const vel = V.velocidadReproduccion(prefVoz.velocidad);
+  const pedidos = [];
+  const pedir = (i) => (i < partes.length ? (pedidos[i] ??= VN.sintetizar(partes[i], voz, vel)) : null);
+  pedir(0); pedir(1);
+  let fin = 0, ultima = null;
+  for (let i = 0; i < partes.length; i++) {
+    let r;
+    try { r = await pedir(i); } catch {
+      if (mio !== turno) return;
+      // Si la voz natural falla, sigue con la del dispositivo en cuanto termine lo que ya está sonando.
+      setTimeout(() => { if (mio === turno) hablarNavegador(partes.slice(i), mio); }, Math.max(0, (fin - c.currentTime) * 1000));
+      return;
+    }
+    if (mio !== turno) return;
+    pedir(i + 2);
+    if (!r.pcm || !r.pcm.length) continue;
+    const buf = c.createBuffer(1, r.pcm.length, r.sr);
+    buf.copyToChannel(r.pcm, 0);
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    src.connect(c.destination);
+    const inicio = Math.max(c.currentTime + 0.04, fin);
+    src.start(inicio);
+    fin = inicio + buf.duration + V.pausaTras(partes[i], vel);
+    sonando.add(src);
+    src.onended = () => sonando.delete(src);
+    ultima = src;
+  }
+  if (ultima) await new Promise((ok) => ultima.addEventListener("ended", ok, { once: true }));
+  if (mio === turno && conversacion) escuchar();
+}
+const callar = () => {
+  turno++;
+  if (hayVoz) speechSynthesis.cancel();
+  for (const s of sonando) { try { s.stop(); } catch { /* ya terminó */ } }
+  sonando.clear();
+};
+
+function pintarNatural() {
+  const ok = VN.disponible();
+  $("#natCredito").textContent = VN.CREDITO;
+  $("#natMotor").hidden = !naturalLista;
+  for (const r of document.querySelectorAll('input[name="motor"]')) r.checked = r.value === (prefVoz.motor === "navegador" ? "navegador" : "natural");
+  $("#natEstado").textContent = !ok ? "Este navegador no permite la voz natural. Use Chrome o el navegador de Android actualizado."
+    : naturalLista ? "Funciona sin internet para hablar. Puede instalar las dos, probarlas y quedarse con la que se entienda mejor."
+      : "Suena como una persona. Se descarga una sola vez (use Wi-Fi) y queda guardada en este teléfono. Pruebe las dos y elija.";
+  const elegida = vozNatural();
+  $("#natVoces").innerHTML = !ok ? "" : VN.VOCES.map((v) => {
+    const tiene = naturales.includes(v.id);
+    return `<div class="natv" data-v="${v.id}"><b>${esc(v.nombre)}</b> · ${tiene ? (v.id === elegida ? "✅ en uso" : "instalada") : `aprox. ${v.mb} MB`}
+      <div class="acc">${tiene ? `<button type="button" data-a="probar">▶ Probar</button>${v.id === elegida ? "" : '<button type="button" data-a="usar">Usar esta</button>'}<button type="button" data-a="quitar">Quitar</button>`
+        : `<button type="button" data-a="instalar">Instalar (aprox. ${v.mb} MB)</button>`}</div></div>`;
+  }).join("");
+}
+$("#natVoces").onclick = async (e) => {
+  const b = e.target.closest("button[data-a]");
+  if (!b) return;
+  const id = b.closest("[data-v]").dataset.v, a = b.dataset.a;
+  audioCtx();
+  if (a === "probar") { const antes = prefVoz.natural, motor = prefVoz.motor; prefVoz.natural = id; prefVoz.motor = "natural"; hablar(FRASE_PRUEBA, true); prefVoz.natural = antes; prefVoz.motor = motor; return; }
+  if (a === "usar") { prefVoz.natural = id; prefVoz.motor = "natural"; Mem.guardar("prefVoz", prefVoz); pintarNatural(); hablar("Listo. Voy a hablar con esta voz.", true); return; }
+  if (a === "quitar") { callar(); try { await VN.quitar(id); } catch { /* ya no estaba */ } actualizarNaturales(await VN.instaladas()); pintarNatural(); return; }
+  // instalar
+  const pr = $("#natProg");
+  for (const x of $("#natVoces").querySelectorAll("button")) x.disabled = true;
+  pr.hidden = false; pr.value = 0;
+  $("#natEstado").textContent = "Descargando la voz… no cierre esta página.";
+  try {
+    await VN.instalar(id, (x, total) => { pr.value = x; $("#natEstado").textContent = `Descargando la voz… ${Math.round(x * 100)} %${total ? ` de ${Math.round(total / 1e6)} MB` : ""}`; });
+    await VN.sintetizar("Listo.", id); // confirma que el modelo quedó guardado y funciona
+    actualizarNaturales(await VN.instaladas());
+    prefVoz.natural = id; prefVoz.motor = "natural"; Mem.guardar("prefVoz", prefVoz);
+    pintarNatural();
+    hablar("Listo. Así suena esta voz. Toque Probar en la otra para compararlas.", true);
+  } catch (err) {
+    $("#natEstado").textContent = `No se pudo instalar la voz: ${err.message}. Revise su conexión e intente de nuevo.`;
+    pintarNatural();
+  } finally { pr.hidden = true; }
+};
+function pintarAjustesVoz() {
+  pintarNatural();
+  if (!hayVoz) { $("#selVoz").innerHTML = "<option>Sin voces en el dispositivo</option>"; $("#avisoVoz").textContent = "Este dispositivo no tiene voces propias: use la voz natural."; return; }
+  const vs = V.vocesEspanol(speechSynthesis.getVoices());
+  const elegida = vozEspanol();
+  $("#selVoz").innerHTML = vs.length ? vs.map((v) => `<option value="${esc(v.name)}" ${elegida && v.name === elegida.name ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)}${V.calidad(v) === "natural" ? ", natural" : V.calidad(v) === "robotica" ? ", robótica" : ""})</option>`).join("")
+    : "<option>Este dispositivo no tiene voces en español</option>";
+  $("#velVoz").value = prefVoz.velocidad; $("#velTxt").textContent = `${Math.round(prefVoz.velocidad * 100)} %`;
+  $("#avisoVoz").textContent = !vs.length ? "Instale una voz en español en su teléfono o computadora para escuchar las respuestas."
+    : V.calidad(elegida) === "robotica" ? "La voz de este dispositivo suena robótica: instale la voz natural de arriba."
+      : "Si la voz se oye rápida o cortada, baje la velocidad.";
+}
+if (hayVoz) speechSynthesis.onvoiceschanged = () => { if ($("#dlgVoz").open) pintarAjustesVoz(); };
+$("#selVoz").onchange = (e) => { prefVoz.nombre = e.target.value; Mem.guardar("prefVoz", prefVoz); pintarAjustesVoz(); };
+$("#velVoz").oninput = (e) => { prefVoz.velocidad = Number(e.target.value); $("#velTxt").textContent = `${Math.round(prefVoz.velocidad * 100)} %`; Mem.guardar("prefVoz", prefVoz); };
+const FRASE_PRUEBA = "Limón hoy: precio normal para esta época. En Guadalajara está en 21 pesos con 67 el kilo. ¿Quiere que le diga si le conviene esperar?";
+$("#probarVoz").onclick = () => { audioCtx(); hablar(FRASE_PRUEBA, true); };
+$("#cerrarVoz").onclick = () => { callar(); $("#dlgVoz").close(); };
+for (const r of document.querySelectorAll('input[name="motor"]')) r.onchange = () => { prefVoz.motor = r.value; Mem.guardar("prefVoz", prefVoz); };
+$("#voz").onclick = () => { vozActiva = !vozActiva; $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = vozActiva ? "🔊 Voz" : "🔇 Sin voz"; if (!vozActiva) callar(); Mem.guardar("voz", vozActiva); };
+if (!hayVoz && !VN.disponible()) $("#voz").style.display = "none";
+
+async function enviar(texto) {
   texto = String(texto || "").trim();
   if (!texto) return;
   pintar({ texto }, "yo");
   historial.push({ q: "yo", m: { texto } });
-  decir(M.responder(D, est, texto, new Date()));
+  await asegurarCompradores();
+  // La IA razona la respuesta con los datos del observatorio; sin internet o si falla, contesta el motor de reglas.
+  const pensando = IA_URL && !IA.usarMotor(est, texto, D) ? burbujaPensando() : null;
+  const r = await IA.conversar({ D, est, texto, url: IA_URL, ahora: new Date() });
+  if (pensando) pensando.remove();
+  decir(r.mensajes);
+  avisarModo(IA.avisoSinIA(r, IA_URL));
+  revisarRespaldo();
+  asegurarCompradores(); // si cambió su ubicación, deja listos los compradores de su zona para la siguiente pregunta
+}
+
+// "Modo sin IA": una línea gris debajo de la respuesta, como mucho una vez cada 10 minutos (no asusta ni estorba).
+let ultimoAvisoModo = 0;
+function avisarModo(txt) {
+  if (!txt || Date.now() - ultimoAvisoModo < 600000) return;
+  ultimoAvisoModo = Date.now();
+  const p = document.createElement("p");
+  p.className = "modo";
+  p.textContent = `ⓘ ${txt}`;
+  chat.appendChild(p);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+// Recordatorio semanal de respaldo (solo con ofertas guardadas; "Ahora no" lo calla una semana).
+async function revisarRespaldo() {
+  const ver = Mem.necesitaRespaldo(est, await Mem.leer("ultimoRespaldo", null), await Mem.leer("respaldoDescartado", null), new Date());
+  $("#respaldo").classList.toggle("on", ver);
+}
+function exportarRespaldo() {
+  Mem.exportar(est, historial);
+  Mem.guardar("ultimoRespaldo", new Date().toISOString());
+  $("#respaldo").classList.remove("on");
+}
+$("#hacerRespaldo").onclick = exportarRespaldo;
+$("#noRespaldo").onclick = () => { Mem.guardar("respaldoDescartado", new Date().toISOString()); $("#respaldo").classList.remove("on"); };
+
+function burbujaPensando() {
+  const d = document.createElement("div");
+  d.className = "msg bot pensando";
+  d.setAttribute("aria-live", "polite");
+  d.textContent = "Pensando…";
+  chat.appendChild(d);
+  d.scrollIntoView({ block: "end", behavior: "smooth" });
+  return d;
 }
 
 async function hacer(a) {
@@ -205,12 +497,16 @@ async function hacer(a) {
   }
   const r = M.accion(D, est, a, new Date());
   if (r.borrar) { await Mem.borrarTodo(); est = {}; historial = []; chat.innerHTML = ""; decir(r.mensajes); return; }
-  if (r.abrir) window.open(r.abrir, a.canal === "telefono" ? "_self" : "_blank", "noopener");
+  if (r.abrir && !a.soloRegistrar) {
+    // tel: y mailto: se abren en la misma pestaña (si no, el navegador los bloquea); WhatsApp en una nueva.
+    if (/^(tel|mailto):/.test(r.abrir)) location.href = r.abrir; else window.open(r.abrir, "_blank", "noopener");
+  }
   if (r.documento) {
     $("#doc").innerHTML = r.documento === "acuerdo" ? M.documentoAcuerdo(D, est, r.oferta) : M.documentoFicha(D, est, r.oferta);
     $("#dlg").showModal();
   }
   decir(r.mensajes || []);
+  revisarRespaldo();
 }
 
 $("#f").onsubmit = (e) => { e.preventDefault(); const t = $("#t").value; $("#t").value = ""; enviar(t); };
@@ -223,46 +519,123 @@ $("#menu").onclick = (e) => {
   if (!k) return;
   $("#menu").classList.remove("on");
   if (k === "ofertas") enviar("mis ofertas");
-  if (k === "exportar") Mem.exportar(est, historial);
+  if (k === "exportar") exportarRespaldo();
   if (k === "borrar") enviar("borrar mis datos");
+  if (k === "voz") { pintarAjustesVoz(); $("#dlgVoz").showModal(); }
 };
 $("#importar").onchange = async (e) => {
   try {
-    const r = await Mem.importar(e.target.files[0]);
+    const r = await Mem.importar(e.target.files[0]); // valida todo antes de tocar el estado
     est = r.estado; historial = r.chat; chat.innerHTML = "";
-    for (const h of historial) pintar(h.m, h.q);
+    for (const h of historial) pintar({ texto: h.m.texto }, "yo-restaurado" === h.q ? "yo" : h.q, true);
+    guardar();
     decir([{ texto: "Recuperé su respaldo." }]);
-  } catch (err) { decir([{ texto: `No pude leer el archivo: ${err.message}` }]); }
+  } catch (err) { decir([{ texto: /respaldo válido/.test(err.message) ? err.message : "El archivo no es un respaldo válido." }]); }
   $("#menu").classList.remove("on");
 };
 
-// Voz: dictado del navegador (opcional). El texto aparece en la caja para revisarlo antes de enviar.
+// Micrófono: el productor habla, el texto aparece en la caja y se envía solo al terminar de hablar;
+// la respuesta se muestra y se lee en voz alta. Tocar de nuevo el micrófono termina la conversación.
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-if (!Rec) $("#mic").style.display = "none";
+let rec = null, escuchandoAhora = false, vaciosSeguidos = 0;
+function escuchar() {
+  if (!rec || escuchandoAhora) return;
+  try { rec.start(); } catch { /* ya estaba escuchando */ }
+}
+function avisoMic(txt) { const e = $("#escuchando"); if (e) e.textContent = txt; }
+// Dictado propio (graba y transcribe en el servidor del asistente) donde el reconocimiento del navegador no sirve:
+// Firefox, Chromium o Brave en Linux, la app de escritorio. Google Chrome, Edge y Safari usan el del navegador.
+const urlVoz = DI.urlDictado(IA_URL);
+const hayDictado = !!urlVoz && DI.puedeGrabar(window);
+let usarDictado = hayDictado && (!Rec || !DI.reconocimientoNativoConfiable(navigator));
+let grabacion = null;
+async function dictarPropio() {
+  if (grabacion) { grabacion.detener(); return; } // segundo toque: terminar de hablar
+  audioCtx(); callar();
+  $("#mic").classList.add("on"); $("#escuchando").classList.add("on"); avisoMic("Abriendo micrófono…");
+  try {
+    grabacion = DI.grabar({ onEstado: (e) => avisoMic(e === "hable" ? "🎤 Hable ahora… (toque 🎤 para terminar)" : "🎤 Escuchando…") });
+    const audio = await grabacion.listo;
+    grabacion = null;
+    if (!audio) return;
+    avisoMic("Entendiendo lo que dijo…");
+    const t = await DI.transcribir(audio, urlVoz);
+    if (t) { vozActiva = hayVoz || naturalLista; $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = "🔊 Voz"; enviar(t); }
+    else decir([{ texto: "No le entendí. Hable un poco más cerca del micrófono o escriba su pregunta." }], false);
+  } catch (err) {
+    grabacion = null;
+    const nombre = String((err && (err.name || err.message)) || "");
+    const m = /NotAllowed|Permission|Security/i.test(nombre) ? DI.mensajeErrorMic("not-allowed") : /NotFound|NotReadable/i.test(nombre) ? DI.mensajeErrorMic("audio-capture")
+      : !navigator.onLine ? DI.mensajeErrorMic("network", { enLinea: false }) : "No pude entender el audio en este momento. Escriba su pregunta, por favor.";
+    decir([{ texto: m }], false);
+  } finally { $("#mic").classList.remove("on"); $("#escuchando").classList.remove("on"); }
+}
+if (!Rec && !hayDictado) { $("#mic").title = "Este navegador no permite hablar; use Google Chrome"; $("#mic").onclick = () => decir([{ texto: "Su navegador no permite hablarme. Abra esta página en Google Chrome para usar la voz, o escriba su pregunta." }], false); }
+else if (!Rec) $("#mic").onclick = dictarPropio;
 else {
-  const rec = new Rec();
-  rec.lang = "es-MX"; rec.interimResults = true;
-  rec.onresult = (e) => { $("#t").value = [...e.results].map((r) => r[0].transcript).join(" "); };
-  rec.onend = () => $("#mic").classList.remove("on");
+  // Antes: modo de una sola frase (continuous = false). Chrome cerraba el micrófono en la primera pausa corta y se
+  // perdían las primeras palabras si la persona hablaba antes de que el micrófono abriera; por eso había que repetir.
+  // Ahora: escucha continua, se avisa "Hable ahora" solo cuando el micrófono ya recibe audio, y se envía tras
+  // un silencio de ~1.3 s. Si no oyó nada, vuelve a intentar sola un par de veces en modo conversación.
+  rec = new Rec();
+  rec.lang = "es-MX"; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1;
+  let finales = "", provisional = "", silencio = null, sinVoz = null;
+  const programarFin = (ms) => { clearTimeout(silencio); silencio = setTimeout(() => { try { rec.stop(); } catch { /* ya paró */ } }, ms); };
+  rec.onstart = () => { escuchandoAhora = true; finales = ""; provisional = ""; callar(); $("#mic").classList.add("on"); $("#escuchando").classList.add("on"); avisoMic("Abriendo micrófono…"); };
+  rec.onaudiostart = () => { avisoMic("🎤 Hable ahora…"); clearTimeout(sinVoz); sinVoz = setTimeout(() => { if (!finales && !provisional) { try { rec.stop(); } catch { /* ya paró */ } } }, 7000); };
+  rec.onresult = (e) => {
+    finales = ""; provisional = "";
+    for (const r of e.results) { if (r.isFinal) finales += " " + r[0].transcript; else provisional += " " + r[0].transcript; }
+    finales = finales.trim(); provisional = provisional.trim();
+    $("#t").value = `${finales} ${provisional}`.trim();
+    avisoMic("🎤 Escuchando…");
+    clearTimeout(sinVoz);
+    programarFin(provisional ? 1800 : 1300); // espera un poco más si la frase aún no se cierra
+  };
+  rec.onerror = (e) => {
+    // "network" con internet = el navegador no trae servicio de voz (Chromium, Brave, Firefox…): se pasa al dictado propio.
+    const cambiar = e.error === "network" && navigator.onLine && hayDictado;
+    const msg = DI.mensajeErrorMic(e.error, { enLinea: navigator.onLine, hayDictado });
+    if (msg) { conversacion = false; decir([{ texto: msg }], false); }
+    if (cambiar) { usarDictado = true; setTimeout(dictarPropio, 600); }
+  };
+  rec.onend = () => {
+    clearTimeout(silencio); clearTimeout(sinVoz);
+    escuchandoAhora = false; $("#mic").classList.remove("on"); $("#escuchando").classList.remove("on");
+    const t = (`${finales} ${provisional}`.trim() || $("#t").value).trim();
+    if (t) { vaciosSeguidos = 0; $("#t").value = ""; enviar(t); return; }
+    if (conversacion && vaciosSeguidos++ < 2) { setTimeout(escuchar, 250); return; } // no oyó nada: lo intenta de nuevo
+    vaciosSeguidos = 0; conversacion = false;
+  };
   $("#mic").onclick = () => {
-    if ($("#mic").classList.contains("on")) { rec.stop(); return; }
-    $("#mic").classList.add("on"); $("#t").value = ""; rec.start();
+    if (usarDictado) return dictarPropio();
+    if (escuchandoAhora || conversacion) { conversacion = false; try { rec.stop(); } catch { /* ya paró */ } callar(); return; }
+    audioCtx();
+    vaciosSeguidos = 0; conversacion = true; vozActiva = hayVoz || naturalLista; $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = "🔊 Voz"; $("#t").value = ""; escuchar();
   };
 }
 
 (async () => {
   try { D = await cargar(); } catch (e) { $("#cargando").textContent = "No pude cargar los datos del observatorio. Revise su conexión e intente de nuevo."; return; }
   est = await Mem.leer("estado", {});
+  await asegurarCompradores();
+  const quiereVoz = await Mem.leer("voz", true);
+  prefVoz = { ...prefVoz, ...(await Mem.leer("prefVoz", {})) };
+  // Solo se consulta el almacenamiento de voces si alguna vez se instaló una (así no se arranca el worker en vano).
+  if (VN.disponible() && (await Mem.leer("vozNatural", false))) actualizarNaturales(await VN.instaladas());
+  vozActiva = (hayVoz || naturalLista) && quiereVoz;
+  $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = vozActiva ? "🔊 Voz" : "🔇 Sin voz";
   historial = await Mem.leer("chat", []);
   chat.innerHTML = "";
-  for (const h of historial.slice(-60)) pintar(h.m, h.q);
+  for (const h of historial.slice(-60)) pintar({ ...h.m, escribir: undefined }, h.q); // al repasar el historial no se toca la caja de texto
   if (!Mem.persistente()) $("#aviso").textContent = "Este navegador no permite guardar datos: la conversación se perderá al cerrar. Use \"Guardar respaldo\".";
   const q = new URLSearchParams(location.search).get("q");
   if (q) enviar(q);
-  else if (!historial.length) decir(M.responder(D, est, "hola", new Date()));
+  else if (!historial.length) decir(M.responder(D, est, "hola", new Date()), false); // sin voz hasta que el productor toque algo
   else {
     const n = (est.ofertas || []).filter((o) => !["cerrada", "cancelada"].includes(o.estado)).length;
     // El saludo de regreso no se guarda en el historial (si no, se acumula uno por cada visita).
+    revisarRespaldo();
     pintar({ texto: `Bienvenido de nuevo${est.perfil && est.perfil.nombre ? `, ${est.perfil.nombre}` : ""}.${n ? ` Tiene ${n} oferta${n > 1 ? "s" : ""} en curso.` : ""} ¿En qué le ayudo?`, botones: M.menu(D, est) }, "bot");
   }
 })();

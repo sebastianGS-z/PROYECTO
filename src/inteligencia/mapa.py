@@ -121,7 +121,7 @@ HTML = r"""<!doctype html>
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#e7eee9;--muted:#a3b2aa;--line:#2c3a33;--paper:#0f1713;--surface:#16211b;--forest:#0b2a20}}
 *{box-sizing:border-box}html,body{margin:0;height:100%}body{background:var(--paper);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
 header{background:var(--forest);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}header h1{font-size:19px;margin:0}header a{color:var(--lime);font-weight:600;text-decoration:none}
-.tabs{display:flex;gap:6px;margin-left:auto}.tabs button{font:inherit;font-weight:700;border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--lime);color:var(--forest);border-color:var(--lime)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}.tabs button{font:inherit;font-weight:700;border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--lime);color:var(--forest);border-color:var(--lime)}
 .layout{flex:1;display:grid;grid-template-columns:340px 1fr;min-height:0}aside{background:var(--surface);border-right:1px solid var(--line);padding:14px 16px;overflow:auto}
 #map{min-height:420px}label{display:block;font-weight:700;font-size:12px;color:var(--muted);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.05em}
 select,input[type=range]{width:100%;font:inherit;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
@@ -136,12 +136,12 @@ table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}td,th{
 @media(max-width:820px){.layout{grid-template-columns:1fr;grid-template-rows:auto 60vh}aside{border-right:0;border-bottom:1px solid var(--line);max-height:none}#map{grid-row:2}.tabs{margin-left:0}}
 </style></head><body>
 <header><a href="inicio.html">← Inicio</a><h1>Mapa del observatorio</h1>
-<div class="tabs" role="group" aria-label="Capa"><button id="t-prod" aria-pressed="true">Producción en Colima</button><button id="t-cen" aria-pressed="false">Centrales de abasto</button><button id="t-exp" aria-pressed="false">Exportación</button></div></header>
+<div class="tabs" role="group" aria-label="Capa"><button id="t-prod" aria-pressed="true">Producción en Colima</button><button id="t-nac" aria-pressed="false">Producción en México</button><button id="t-cen" aria-pressed="false">Centrales de abasto</button><button id="t-exp" aria-pressed="false">Exportación</button></div></header>
 <div class="layout"><aside id="panel"></aside><div id="map" role="region" aria-label="Mapa interactivo"></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script>
-const MUN=__MUN__, PROD=__PROD__, CEN=__CEN__, EXP=__EXP__, SIN_COMP=__SINCOMP__;
+const MUN=__MUN__, PROD=__PROD__, CEN=__CEN__, EXP=__EXP__, SIN_COMP=__SINCOMP__, NOMBRES=__NOMBRES__;
 const oscuro=matchMedia('(prefers-color-scheme: dark)').matches;
 const map=L.map('map',{zoomControl:true,scrollWheelZoom:true,zoomSnap:0.25});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,className:'base',
@@ -181,6 +181,30 @@ function vistaProd(){
    l.on('mouseover',()=>l.setStyle({weight:3}));l.on('mouseout',()=>capaProd.resetStyle(l));}}).addTo(map);
  const pasos=[0,.05,.15,.3,.5,.75,1].map(p=>p*max);
  setLeyenda(`<b>${esc(cultivo)} ${anio}</b> · toneladas<br>${escala.map((c,i)=>`<i style="background:${c}"></i>${i===0?'menos':i===escala.length-1?'más':''}`).join('<br>')}<br><span class="muted">máximo ${fmt(max)} t</span>`);
+}
+// ---------------- Producción en todo México (SIAP por municipio; se descarga al abrir la pestaña) ----------------
+let NAC=null,capaNac=null,frutaNac='limon';
+const colorPrecio=(p,ref)=>p==null||!ref?'#8a9690':p>ref*1.05?'#1d8a3e':p<ref*0.95?'#c2412d':'#d99a0b';
+async function vistaNac(){
+ if(!NAC){panel.innerHTML='<p class="muted">Cargando la producción de todo el país…</p>';try{NAC=await fetch('../data/publico/geo/produccion_nacional.json').then(r=>r.json());}catch(e){panel.innerHTML='<p>No se pudo cargar la producción nacional.</p>';return;}}
+ const F=NAC.frutas[frutaNac]||{municipios:[],estados:[],total_t:0};
+ const vol=F.municipios.reduce((a,m)=>a+m.vol_t,0),ref=vol?F.municipios.reduce((a,m)=>a+m.precio_kg*m.vol_t,0)/vol:null;
+ const max=Math.max(1,...F.municipios.map(m=>m.vol_t));
+ if(capaNac)capaNac.remove();capaNac=L.layerGroup().addTo(map);
+ for(const m of F.municipios.filter(x=>x.lat!=null).slice().reverse()){
+  const c=colorPrecio(m.precio_kg,ref);
+  L.circleMarker([m.lat,m.lon],{radius:3+Math.sqrt(m.vol_t/max)*22,color:'#fff',weight:1,fillColor:c,fillOpacity:.8})
+   .bindTooltip(`<b>${esc(m.municipio)}, ${esc(m.estado)}</b><br>${fmt(m.vol_t)} t`,{sticky:true})
+   .bindPopup(`<h4>${esc(m.municipio)}, ${esc(m.estado)}</h4>${esc(NOMBRES[frutaNac])} ${NAC.anio}<br>Producción: <b>${fmt(m.vol_t)} t</b> (${fmt(m.vol_t/vol*100,1)} % del país)<br>Precio al productor: <b style="color:${c}">${fmt(m.precio_kg,2)} MXN/kg</b> (promedio nacional ${fmt(ref,2)})${m.rend_t_ha?`<br>Rendimiento: ${fmt(m.rend_t_ha,1)} t/ha`:''}`).addTo(capaNac);}
+ const filaE=e=>{const c=colorPrecio(e.precio_kg,ref);return `<tr><td>${esc(e.estado)}</td><td>${fmt(e.vol_t)}</td><td>${fmt(e.vol_t/F.total_t*100,1)}</td><td><b style="color:${c}">${fmt(e.precio_kg,2)}</b></td></tr>`};
+ panel.innerHTML=`<label for="s-nac">Fruta</label><select id="s-nac">${Object.keys(NAC.frutas).map(k=>`<option value="${k}" ${k===frutaNac?'selected':''}>${esc(NOMBRES[k]||k)}</option>`).join('')}</select>
+ <div class="kpi"><div><span>Producción en México ${NAC.anio}</span><b>${fmt(F.total_t)} t</b></div><div><span>Precio promedio al productor</span><b>${fmt(ref,2)} MXN/kg</b></div></div>
+ <p style="margin:6px 0"><b style="color:#1d8a3e">● verde</b> = al productor le pagan <b>más</b> que el promedio del país · <b style="color:#c2412d">● rojo</b> = le pagan <b>menos</b> · <b style="color:#d99a0b">●</b> parecido. El tamaño del círculo es cuánto se produce.</p>
+ <div class="muted">Por estado (toneladas, % del país, MXN/kg al productor)</div>
+ <table><thead><tr><th>Estado</th><th>t</th><th>%</th><th>MXN/kg</th></tr></thead><tbody>${F.estados.map(filaE).join('')}</tbody></table>
+ <p class="muted">Fuente: ${esc(NAC.fuente)}. Cada círculo se ubica en el centro de los negocios del municipio (DENUE, INEGI), no en las parcelas.</p>`;
+ document.getElementById('s-nac').onchange=e=>{frutaNac=e.target.value;vistaNac()};
+ setLeyenda(`<b>${esc(NOMBRES[frutaNac]||frutaNac)} ${NAC.anio}</b><br><i style="background:#1d8a3e"></i>paga más que el promedio<br><i style="background:#d99a0b"></i>parecido<br><i style="background:#c2412d"></i>paga menos<br><span class="muted">tamaño = toneladas</span>`);
 }
 // ---------------- Centrales ----------------
 const productosCen=[...new Set(CEN.features.flatMap(f=>f.properties.comparaciones.map(c=>c.producto)))].sort();let prodCen=productosCen.includes('Papaya')?'Papaya':productosCen[0];
@@ -233,14 +257,15 @@ async function vistaExp(){
  document.getElementById('s-ef').onchange=ev=>{frutaExp=ev.target.value;vistaExp()};
  setLeyenda(`<b>${esc(e.nombre||'')} ${e.anio||''}</b> · compras a México<br>${escala.map((c,i)=>`<i style="background:${c}"></i>${i===0?'menos':i===escala.length-1?'más':''}`).join('<br>')}<br><i style="background:#93c5fd;border:2px dashed #2563eb"></i>oportunidad`);
 }
-function capa(c){for(const k of ['prod','cen','exp'])document.getElementById('t-'+k).setAttribute('aria-pressed',c===k);
- for(const l of [capaProd,capaCen,capaExp])if(l)l.remove();capaProd=capaCen=capaExp=null;map.invalidateSize();
+function capa(c){for(const k of ['prod','nac','cen','exp'])document.getElementById('t-'+k).setAttribute('aria-pressed',c===k);
+ for(const l of [capaProd,capaCen,capaExp,capaNac])if(l)l.remove();capaProd=capaCen=capaExp=capaNac=null;map.invalidateSize();
  if(c==='prod'){vistaProd();map.fitBounds(COLIMA,{padding:[10,10]});}
+ else if(c==='nac'){map.fitBounds(L.latLngBounds([14.5,-117.5],[32.8,-86.5]),{padding:[4,4]});vistaNac();}
  else if(c==='cen'){vistaCen();map.fitBounds(L.latLngBounds([16.5,-112],[30.5,-90]),{padding:[4,4]});}
  else{vistaExp();map.setView([25,-30],2);}
  try{history.replaceState(null,'','#'+c)}catch(e){}}
-document.getElementById('t-prod').onclick=()=>capa('prod');document.getElementById('t-cen').onclick=()=>capa('cen');document.getElementById('t-exp').onclick=()=>capa('exp');
-capa(['#cen','#exp'].includes(location.hash)?location.hash.slice(1):'prod');
+document.getElementById('t-prod').onclick=()=>capa('prod');document.getElementById('t-nac').onclick=()=>capa('nac');document.getElementById('t-cen').onclick=()=>capa('cen');document.getElementById('t-exp').onclick=()=>capa('exp');
+capa(['#cen','#exp','#nac'].includes(location.hash)?location.hash.slice(1):'prod');
 </script></body></html>
 """
 
@@ -257,7 +282,8 @@ def ejecutar(base: Path = BASE_DIR) -> dict[str, Any]:
               .replace("__PROD__", json.dumps(prod, ensure_ascii=False, separators=(",", ":")))
               .replace("__CEN__", json.dumps(cen, ensure_ascii=False, separators=(",", ":")))
               .replace("__EXP__", json.dumps(exp, ensure_ascii=False, separators=(",", ":")))
-              .replace("__SINCOMP__", json.dumps(sin_comp, ensure_ascii=False)))
+              .replace("__SINCOMP__", json.dumps(sin_comp, ensure_ascii=False))
+              .replace("__NOMBRES__", json.dumps({k: v["nombre"] for k, v in FRUTAS.items()}, ensure_ascii=False)))
     (base / "tablero/mapa.html").write_text(pagina, encoding="utf-8")
     return {"municipios": len(mun["features"]), "cultivos": len(prod["cultivos"]), "anios": prod["anios"],
             "centrales": len(cen["features"]), "kb_pagina": round(len(pagina.encode()) / 1024)}

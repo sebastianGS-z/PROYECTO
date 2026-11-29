@@ -1,0 +1,29 @@
+{
+  "esquema": "tdl-bronce-meta/1",
+  "contenido_original": {
+    "archivo": "denue__denue-15-parte1-mexico__2026-11-28_2026-11-28__20261128T060812Z-efb78a.zip",
+    "descripcion": "Bytes tal como los entregó la fuente; no se modifican."
+  },
+  "metadatos_captura": {
+    "fuente": "denue",
+    "fuente_url": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_15_1_csv.zip",
+    "fecha_captura": "2026-11-28T06:09:47Z",
+    "identificador_ejecucion": "20261128T060812Z-efb78a",
+    "formato_original": "zip",
+    "sha256": "68a11e972d19dfd8bb86daf71af32dbb3fdd5a02cfd40227dc91bcac634c112f",
+    "bytes": 54113828,
+    "http_status": 200,
+    "registros_detectados": 1,
+    "estado_captura": "ok",
+    "advertencias": [],
+    "colision_nombre": false,
+    "etiqueta": "denue-15-parte1-México",
+    "estado_clave": "15",
+    "parte": 1,
+    "estado": "México",
+    "archivos_csv": [
+      "conjunto_de_datos/denue_inegi_15_1.csv"
+    ],
+    "nota": "Descarga masiva oficial del DENUE (INEGI). Información pública declarada por cada unidad económica."
+  }
+}
