@@ -43,3 +43,21 @@ def test_manifiestos_del_repo_sin_rutas_absolutas_y_con_archivos_existentes():
             elif not (RAIZ / r).is_file():
                 problemas.append(f"{man.name}: no existe {a['ruta'][:80]}")
     assert problemas == [], "\n".join(problemas[:20])
+
+
+def test_validar_bronce_acepta_solo_huella_de_lo_no_versionado_y_exige_lo_demas(tmp_path):
+    import importlib
+    vb = importlib.import_module("scripts.validar_bronce")
+    meta = {"contenido_original": {"archivo": "x.zip"}, "metadatos_captura": {"sha256": "0" * 64}}
+    (tmp_path / "denue/2026/11").mkdir(parents=True)
+    (tmp_path / "denue/2026/11/x.zip.meta.json").write_text(json.dumps(meta), encoding="utf-8")  # el ZIP del DENUE no se versiona
+    n, errores = vb.validar(tmp_path)
+    assert n == 1 and errores == []
+    meta["contenido_original"]["archivo"] = "y.csv"
+    (tmp_path / "siap").mkdir()
+    (tmp_path / "siap/y.csv.meta.json").write_text(json.dumps(meta), encoding="utf-8")  # un CSV del SIAP sí debe estar
+    n, errores = vb.validar(tmp_path)
+    assert n == 2 and len(errores) == 1 and "falta el archivo y.csv" in errores[0]
+    man = tmp_path / "siap/manifests"; man.mkdir()
+    (man / "manifest_R.json").write_text(json.dumps({"estado": "exitosa", "archivos": [{"ruta": "/home/x/data/bronce/siap/y.csv", "sha256": "0" * 64}]}), encoding="utf-8")
+    assert any("ruta absoluta" in e for e in vb.validar(tmp_path)[1])
