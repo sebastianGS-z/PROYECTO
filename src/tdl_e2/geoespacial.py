@@ -63,6 +63,27 @@ class INEGIMarcoExtractor(BaseExtractor):
                                      "fecha_ref_inicio": datetime.now(timezone.utc).date().isoformat(),
                                      "fecha_ref_fin": datetime.now(timezone.utc).date().isoformat()})
 
+    def fetch_municipios(self, clave: str) -> RawCapture:
+        """Captura los municipios oficiales de un estado (para la vista municipal de cualquier estado)."""
+        if not clave.isdigit() or len(clave) != 2 or not 1 <= int(clave) <= 32:
+            raise ValueError(f"Clave de entidad INEGI inválida: {clave!r}")
+        response = self.get(f"https://gaia.inegi.org.mx/wscatgeo/v2/geo/mgem/{clave}",
+                            headers={"Accept": "application/geo+json, application/json"})
+        payload = self.parse_json(response)
+        if payload.get("type") != "FeatureCollection" or not payload.get("features"):
+            raise ValueError(f"El INEGI no devolvió los municipios del estado {clave}")
+        ajenos = {str(f.get("properties", {}).get("cve_ent")) for f in payload["features"]} - {clave}
+        if ajenos:
+            raise ValueError(f"El INEGI devolvió municipios de otro estado al pedir {clave}: {sorted(ajenos)}")
+        return RawCapture(fuente=self.fuente, url=response.url, contenido=response.content,
+                          formato="geojson", http_status=response.status_code,
+                          registros=len(payload["features"]), estado="ok",
+                          metadatos={"etiqueta": f"marco-municipal-{clave}", "tipo": "marco-municipal",
+                                     "cve_ent": clave, "producto": "Marco Geoestadístico municipal",
+                                     "edicion_geometria": payload.get("metadatos", {}).get("Fuente_informacion_vectorial"),
+                                     "fecha_ref_inicio": datetime.now(timezone.utc).date().isoformat(),
+                                     "fecha_ref_fin": datetime.now(timezone.utc).date().isoformat()})
+
 
 def capturar(settings=None) -> tuple[Path, str]:
     settings = settings or get_settings()
