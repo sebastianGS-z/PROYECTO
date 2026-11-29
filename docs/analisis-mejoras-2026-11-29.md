@@ -26,6 +26,7 @@ Revisión del repositorio, de la automatización en GitHub Actions y de las 10 p
 | A12 | Baja | **Las páginas pesan bastante.** | `index.html` 578 KB y `mapa.html` 418 KB con los datos incrustados. | Cargar los datos con `fetch`, como ya hace la pestaña nacional del mapa. |
 | A13 | Baja | **El README está desactualizado.** | Dice «dos fuentes» y no menciona el asistente, el Worker, SIAP, DENUE ni Comtrade. | Actualizarlo con la arquitectura actual y un diagrama. |
 | A14 | Proceso | **Varios hilos de trabajo comparten la misma carpeta y cambian de rama.** | Durante esta revisión la carpeta pasó a la rama de otro hilo y un commit mío cayó ahí. | Un `git worktree` por hilo, o una sola persona por carpeta. |
+| A15 | **Alta** | **Los pronósticos no se comparan contra un modelo ingenuo.** En 3 de 8 series, repetir el precio del mes anterior pronostica mejor que el modelo publicado, y en otra empata. `MODEL_NAMES` (`src/tdl_e4/observatorio.py`) no incluye ni el ingenuo («mismo precio que el mes pasado») ni el estacional ingenuo («mismo mes del año pasado»). | Recalculado con los 12 meses de holdout de `data/publico/validaciones_pronostico_colima.csv`, pronóstico a un mes, MAE en MXN/kg. **Pierden contra el ingenuo:** guayaba en Guadalajara (modelo 3.86, ingenuo 1.84; 110 % peor), papaya Maradol (2.09 contra 1.22; 71 % peor), sandía Sangría (0.83 contra 0.74; 12 % peor). **Empatan:** tamarindo en Colima (0.22 contra 0.22, solo 6 meses) y tamarindo en Guadalajara (3.76 contra 3.80; 1 %). **Le ganan:** limón (4.17 contra 6.04; 31 % mejor), aguacate Hass (5.34 contra 6.00; 11 %) y plátano macho (0.81 contra 0.88; 8 %). El estacional ingenuo nunca gana (por ejemplo, 24.45 en tamarindo). | Agregar los dos ingenuos al backtest. Publicar el pronóstico solo cuando el modelo le gane al ingenuo en el holdout; si no, decir «el precio del mes pasado es la mejor referencia». Mostrar la mejora contra el ingenuo en `aciertos_resumen.json` y en la página. |
 
 ## B. Mejoras que aumentan el valor del proyecto
 
@@ -50,7 +51,7 @@ Revisión del repositorio, de la automatización en GitHub Actions y de las 10 p
 ## C. Orden sugerido
 
 1. Unir la rama a `main`: corrige A1 y trae todo el asistente.
-2. Hacer A2, A3, A7 y A8. Cada una es de minutos u horas, y evitan que el problema de los precios congelados se repita sin que nadie lo note.
+2. Hacer A2, A3, A7, A8 y **A15**: un pronóstico que pierde contra «el precio del mes pasado» no debe publicarse como pronóstico. Cada una es de minutos u horas, y evitan que el problema de los precios congelados se repita sin que nadie lo note.
 3. Decidir sobre A4: saldo de la IA y rotación de la clave.
 4. Hacer A5 y A6, la parte visible en el teléfono.
 5. Seguir con B1, B2 y B3, que dan valor diario al productor, y después B7 y B8 para sostener el proyecto.
