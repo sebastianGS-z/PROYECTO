@@ -349,3 +349,30 @@ test("voz: cada respuesta se lee corta, solo lo esencial y sin marcas de pantall
   assert.equal(M.hablarPesos(470.5), "471 pesos");
   assert.equal(M.recortarVoz("Uno. Dos. " + "x".repeat(300), 20), "Uno. Dos.");
 });
+
+test("exportación: se ofrecen como opción los países que sí compran a México, y se dice cuando no hay registro", () => {
+  const op = M.responder(D, {}, "puedo exportar limon", HOY);
+  assert.match(op[0].texto, /opciones.+Estados Unidos/s);
+  assert.ok(op[0].botones.some((b) => /Exportar a /.test(b.texto)));
+  const si = M.responder(D, {}, "quiero mandar papaya a Canadá", HOY)[0];
+  assert.match(si.texto, /Sí: Canadá sí compra papaya de México/);
+  assert.match(si.texto, /opción\*\*, no una venta segura/);
+  assert.match(si.texto, /inspection\.canada\.ca/); // portal oficial del país
+  assert.match(si.texto, /SENASICA/);
+  const no = M.responder(D, {}, "exportar coco a rusia", HOY)[0];
+  assert.match(no.texto, /No encontré compras de coco de México en Rusia/);
+  assert.match(no.texto, /no quiere decir que esté prohibido/i);
+  const eu = M.responder(D, {}, "vender aguacate en europa", HOY)[0];
+  assert.match(eu.texto, /países de Europa/);
+  for (const m of [op[0], si, no, eu]) assert.doesNotMatch(M.paraVoz(m), /\[|\]\(|https?:/, "la voz no lee enlaces");
+});
+
+test("centrales activas sin precio SNIIM: se ubican, no se inventa precio y sirven para buscar compradores", () => {
+  const extra = base.centrales.filter((c) => c.sniim === false);
+  assert.ok(extra.length >= 10);
+  const r = M.responder(D, {}, "a como esta el limon en Mexicali", HOY)[0];
+  assert.match(r.texto, /SNIIM no publica precios de Central de Abastos de Mexicali/);
+  assert.match(r.texto, /no sé cuánto pagan/);
+  const c = M.responder(D, {}, "quien compra papaya en Los Mochis", HOY)[0];
+  assert.ok(c.tarjetas.lista.slice(0, 3).every((x) => x.municipio === "Ahome"), "primero los compradores de La Yarda");
+});

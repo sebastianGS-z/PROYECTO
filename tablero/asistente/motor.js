@@ -124,10 +124,12 @@ function numero(s) { return Number(String(s).replace(/,/g, "")); }
 // Ciudades con central que también son municipio (Morelia, Monterrey, Toluca…): cuentan como central solo si se
 // pregunta por precio o destino ("¿y en Morelia?", "a cómo pagan en Monterrey"), no si dice de dónde es.
 const ALIAS_CENTRAL = { monterrey: "190", "san nicolas": "190", jalapa: "301", xalapa: "301", juarez: "63", "ciudad juarez": "63", "la laguna": "50",
-  toluca: "150", pachuca: "130", oaxaca: "200", queretaro: "220", culiacan: "250", acapulco: "121", obregon: "261", ecatepec: "151", tuxtla: "70", iztapalapa: "100" };
+  toluca: "150", pachuca: "130", oaxaca: "200", queretaro: "220", culiacan: "250", acapulco: "121", obregon: "261", ecatepec: "151", tuxtla: "70", iztapalapa: "100",
+  // Centrales activas sin precio SNIIM (config/centrales_adicionales.json)
+  huixcolotla: "X08", cammsa: "X07", "la yarda": "X09", "los mochis": "X09", mochis: "X09", "abastos olimpico": "X10", "mercado olimpico": "X10" };
 export function centralNombrada(n, base, contextoPrecio = false) {
   if (/\b(soy de|vivo en|estoy en|mi huerta esta en|mi rancho esta en|somos de|mi ciudad es|nunca he vivido)\b/.test(n)) return undefined;
-  if (!contextoPrecio && !/\b(precio|precios|a como|cuanto|pagan|paga|cotiza|central|mercado|abasto|mando|mandar|llevo|llevar|puesto|vender|vendo|esta)\b|(^|\s)y (en|a|para|pa)\b|^(ahora |mejor |entonces )?(en|a|para|pa) /.test(n)) return undefined;
+  if (!contextoPrecio && !/\b(precio|precios|a como|cuanto|pagan|paga|cotiza|central|mercado|abasto|mando|mandar|llevo|llevar|puesto|vender|vendo|esta|compradores|comprador|quien compra|quien me compra)\b|(^|\s)y (en|a|para|pa)\b|^(ahora |mejor |entonces )?(en|a|para|pa) /.test(n)) return undefined;
   const nombres = Object.entries(ALIAS_CENTRAL).filter(([, id]) => base.centrales.some((c) => c.id === id));
   for (const c of base.centrales) {
     // "en Colima" casi siempre es el municipio del productor; cuenta como central solo si pregunta el precio ahí.
@@ -388,7 +390,8 @@ const INTENCIONES = [
   ["caro_barato", ["caro", "barato", "comparado con otros anos", "esta alto", "esta bajo"]],
   ["margen", ["cuanto le llega", "intermediario", "coyote", "cuanto me queda", "comision", "acaparador"]],
   ["historia", ["ha cambiado", "ultimos anos", "hace anos", "como estuvo el precio", "el ano pasado", "historico", "como ha estado"]],
-  ["exportar", ["exportar", "exportacion", "extranjero", "estados unidos", "otro pais", "otros paises", "europa", "canada", "japon"]],
+  ["exportar", ["exportar", "exportacion", "extranjero", "estados unidos", "otro pais", "otros paises", "europa", "canada", "japon", "corea", "alemania", "francia",
+    "espana", "holanda", "paises bajos", "reino unido", "inglaterra", "italia", "emiratos", "dubai", "arabia saudita", "australia", "nueva zelanda", "singapur", "hong kong", "suiza", "china"]],
   ["demanda", ["demanda", "cuanto compran", "quien necesita", "hay compradores", "se vende bien"]],
   ["compradores", ["comprador", "compradores", "quien compra", "quien me compra", "empacadora", "bodega", "bodeguero", "clientes", "a quien le vendo", "a quien se la vendo", "a quien se las vendo", "a quien se lo vendo", "a quien se los vendo", "contactos", "telefonos de", "numeros de telefono", "con quien vendo"]],
   ["mejor_central", ["que central", "cual central", "a donde mando", "donde vendo", "a que mercado", "plaza", "donde pagan mas", "donde me pagan", "mejor central"]],
@@ -726,9 +729,12 @@ export function precioEnCentral(D, est, fruta, idCentral) {
   // Sin precio hoy en esa ciudad: la central más cercana a ella que sí cotizó.
   const cerca = todas.map((h) => { const x = D.base.centrales.find((k) => k.id === String(h.central)); return { ...h, d: x && x.lat != null && c.lat != null ? distanciaKm(c.lat, c.lon, x.lat, x.lon) : null }; })
     .filter((h) => h.d != null).sort((a, b) => a.d - b.d)[0];
-  const t = `Hoy el SNIIM no publicó precio ${delFruta(D, fruta)} en ${lugar}.` +
+  const sinSniim = c.sniim === false;
+  const t = (sinSniim ? `El SNIIM no publica precios de ${corto(c.nombre)}: la tengo en el mapa porque está activa (el DENUE registra ${f0(c.negocios_denue)} negocios de fruta ahí), pero no sé cuánto pagan. Ahí puede buscar compradores.`
+    : `Hoy el SNIIM no publicó precio ${delFruta(D, fruta)} en ${lugar}.`) +
     (cerca ? ` La central más cercana a ${lugar} con precio hoy es ${corto(cerca.nombre)} (a unos ${f0(cerca.d)} km): **${f2(cerca.precio)} ${cerca.unidad}** (${cerca.variante.replace(" - Primera", "")}, ${fechaLarga(cerca.fecha)}).` : "");
-  return { texto: t, voz: `Hoy no hay precio ${delFruta(D, fruta)} en ${lugar}.${cerca ? ` La más cercana con precio es ${corto(cerca.nombre)}, con ${hablarPesos(cerca.precio)} ${u(cerca)}.` : ""}`,
+  if (sinSniim) botones.unshift({ texto: "Compradores ahí", enviar: `compradores de ${nombreFruta(D, fruta).toLowerCase()} en ${c.ciudad.split(",")[0]}` });
+  return { texto: t, voz: `${sinSniim ? `No tengo precios de ${corto(c.nombre)}` : `Hoy no hay precio ${delFruta(D, fruta)} en ${lugar}`}.${cerca ? ` La más cercana con precio es ${corto(cerca.nombre)}, con ${hablarPesos(cerca.precio)} ${u(cerca)}.` : ""}`,
     fuente: "SNIIM · precios del día", botones };
 }
 
@@ -755,6 +761,98 @@ export function mejorCentral(D, est, fruta) {
       : `${corto(filas[0].referencia)} sigue siendo de las centrales que mejor pagan.`,
     fuente: "SNIIM · prueba de diferencia entre centrales", confianza: obs ? obs.confianza : "media", confianza_pct: obs && obs.confianza_pct,
     botones: [{ texto: "Ver compradores", enviar: `compradores de ${nombreFruta(D, fruta)}` }, { texto: "Quiero vender", enviar: `quiero vender ${nombreFruta(D, fruta)}` }] };
+}
+
+// ---------------------------------------------------------------- exportación: países que de verdad compran la fruta a México
+// Sale de UN Comtrade (lo que cada país declaró haber importado de México en el último año): se ofrece como OPCIÓN,
+// nunca como venta segura, y siempre con dónde revisar los requisitos. Si no hay registro, se dice tal cual.
+const ALIAS_PAIS = { "estados unidos": 840, "usa": 840, "eua": 840, "gringo": 840, "gabacho": 840, "el otro lado": 840, holanda: 528, inglaterra: 826,
+  corea: 410, emiratos: 784, dubai: 784, arabia: 682, europa: "UE", "union europea": "UE" };
+const EUROPA_FUERA_UE = [826, 756, 578];
+function paisesConocidos(D) {
+  const m = new Map();
+  for (const F of Object.values(D.frutas || {})) {
+    const e = (F && F.exportacion) || {};
+    for (const p of e.paises || []) m.set(normalizar(p.pais), { iso: p.iso, pais: p.pais });
+    for (const o of e.oportunidades || []) if (o.pais_es) m.set(normalizar(o.pais_es), { iso: o.iso, pais: o.pais_es });
+  }
+  for (const [k, v] of Object.entries(D.base.paises || {})) if (!m.has(k)) m.set(k, { iso: v.iso, pais: v.nombre });
+  for (const [k, iso] of Object.entries(ALIAS_PAIS)) if (!m.has(k)) {
+    const x = [...m.values()].find((v) => v.iso === iso);
+    m.set(k, { iso, pais: iso === "UE" ? "Europa" : x ? x.pais : k });
+  }
+  return m;
+}
+// País que nombró el productor ("¿puedo mandar limón a Japón?") → { iso, pais } o null.
+export function paisNombrado(D, textoNorm) {
+  const lista = [...paisesConocidos(D).entries()].sort((a, b) => b[0].length - a[0].length);
+  for (const [k, v] of lista) if (k.length >= 3 && new RegExp(`(^|\\s)${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\s|$)`).test(textoNorm)) return v;
+  return null;
+}
+const millones = (usd) => (usd >= 1e6 ? `${f0(usd / 1e6)} millones de dólares` : `${f0(usd / 1e3)} mil dólares`);
+function enlacesRequisitos(e, p) {
+  const r = e.requisitos || {};
+  const l = [...(p && p.portal && r.portales && r.portales[p.portal] ? [r.portales[p.portal]] : []), ...(r.mexico ? [r.mexico] : [])];
+  return l.map((x) => `• [${x.nombre}](${x.url})`).join("\n");
+}
+export function exportarA(D, est, fruta, destino) {
+  const e = (datosFruta(D, fruta) || {}).exportacion || {};
+  const nom = nombreFruta(D, fruta).toLowerCase();
+  const paises = e.paises || [];
+  const botonesPais = (excluir) => paises.filter((p) => !excluir.includes(p.iso)).slice(0, 3).map((p) => ({ texto: `¿Y a ${p.pais}?`, enviar: `exportar ${nom} a ${p.pais}` }));
+  const fuente = `UN Comtrade · ${e.anio || "último año"}`;
+  if (!e.disponible) {
+    const t = `No tengo datos de exportación ${delFruta(D, fruta)}: ${e.nota || "UN Comtrade no la registra"}. No le puedo decir a qué países se vende.`;
+    return { texto: t, voz: t, botones: [{ texto: "Precio de hoy", enviar: `precio ${nom}` }] };
+  }
+  if (destino.iso === "UE") {
+    const eu = paises.filter((p) => p.portal === "UE" || EUROPA_FUERA_UE.includes(p.iso));
+    if (!eu.length) { const t = `No encontré compras de ${nom} de México en países de Europa en ${e.anio} (UN Comtrade).`; return { texto: t, voz: t, fuente, botones: botonesPais([]) }; }
+    const ton = eu.reduce((a, p) => a + (p.toneladas || 0), 0);
+    const t = `**Sí hay países de Europa que compran ${nom} de México.** En ${e.anio} fueron ${eu.length}: ${eu.slice(0, 6).map((p) => `${p.pais} (${f0(p.toneladas)} t)`).join(", ")}${eu.length > 6 ? ` y ${eu.length - 6} más` : ""}; en total unas ${f0(ton)} toneladas.\n` +
+      `Es una opción, no una venta segura: necesita un comprador allá y cumplir las reglas de la Unión Europea. Revise aquí:\n${enlacesRequisitos(e, { portal: "UE" })}`;
+    return { texto: t, voz: `Sí. En ${e.anio}, ${eu.length} países de Europa compraron ${nom} de México, unas ${f0(ton)} toneladas. Es una opción, pero necesita comprador y cumplir sus reglas.`,
+      fuente, confianza: "alta", botones: eu.slice(0, 3).map((p) => ({ texto: `¿Y a ${p.pais}?`, enviar: `exportar ${nom} a ${p.pais}` })) };
+  }
+  const p = paises.find((x) => x.iso === destino.iso);
+  const opp = (e.oportunidades || []).find((x) => x.iso === destino.iso);
+  const pais = p ? p.pais : destino.pais;
+  if (p) {
+    const crece = p.crecimiento_pct == null ? "" : p.crecimiento_pct >= 10 ? `, y le compra ${f0(p.crecimiento_pct)} % más que en ${e.anio_base_crecimiento}` : p.crecimiento_pct <= -10 ? `, aunque le compra ${f0(-p.crecimiento_pct)} % menos que en ${e.anio_base_crecimiento}` : "";
+    const parte = p.participacion_mexico_pct != null ? ` De cada 100 dólares de ${nom} que importa ${pais}, ${f0(p.participacion_mexico_pct)} se los vende México.` : "";
+    const t = `**Sí: ${pais} sí compra ${nom} de México.** En ${e.anio} le compró ${p.toneladas < 1 ? "menos de 1 tonelada" : `${f0(p.toneladas)} toneladas`} (${millones(p.valor_usd)})${p.mxn_kg != null ? `, a unos **${f2(p.mxn_kg)} pesos el kilo** en aduana` : ""}${crece}.${parte}` +
+      `${p.anios_con_compras ? ` Le ha comprado en ${p.anios_con_compras} de los últimos ${(e.serie_exportaciones && Object.keys(e.serie_exportaciones).length) || 6} años.` : ""}` +
+      `${opp ? " Además, ahí México todavía vende poco frente a lo que ese país importa: hay espacio para crecer." : ""}\n` +
+      `Es una **opción**, no una venta segura: necesita un comprador allá, certificado fitosanitario y cumplir las reglas de ${pais} para ${nom} (pueden pedir tratamiento, empaque o que la huerta esté registrada). Revise aquí:\n${enlacesRequisitos(e, p)}`;
+    return { texto: t, voz: `Sí, ${pais} compra ${nom} de México: ${f0(p.toneladas)} toneladas en ${e.anio}${p.mxn_kg != null ? `, a unos ${hablarPesos(p.mxn_kg)} el kilo en aduana` : ""}. Es una opción, pero necesita comprador allá y cumplir sus requisitos.`,
+      fuente, confianza: "alta", detalle: "Valor aduanal declarado por el país que importa: no es lo que le pagan al productor. Del valor en aduana hay que restar empaque, flete, certificación y la ganancia del exportador.",
+      botones: [...botonesPais([p.iso]), { texto: "Mejor vender en México", enviar: `que central me conviene ${nom}` }] };
+  }
+  const top = paises.slice(0, 5).map((x) => x.pais).join(", ");
+  if (opp) {
+    const t = `**México casi no le vende ${nom} a ${pais}**, aunque ${pais} importa ${millones(opp.importa_del_mundo_usd)} al año de todo el mundo (México: ${f0(opp.participacion_mexico_pct)} %). Podría ser una oportunidad, pero no hay un camino probado: primero confirme que ${pais} acepta ${nom} de México y con qué condiciones.\n` +
+      `Los que sí le compran a México son: ${top}.\nRequisitos:\n${enlacesRequisitos(e, opp)}`;
+    return { texto: t, voz: `México casi no le vende ${nom} a ${pais}, aunque importa mucho. Podría ser oportunidad, pero primero confirme que lo acepta. Los que sí compran son ${paises.slice(0, 3).map((x) => x.pais).join(", ")}.`,
+      fuente, confianza: "media", botones: botonesPais([]) };
+  }
+  const t = `**No encontré compras de ${nom} de México en ${pais} en ${e.anio}** (UN Comtrade). No quiere decir que esté prohibido, pero no es un destino probado: confirme antes si ${pais} acepta ${nom} de México.\n` +
+    `Los países que sí le compran ${nom} a México son: ${top}${paises.length > 5 ? ` y ${paises.length - 5} más` : ""}.\n${enlacesRequisitos(e, null)}`;
+  return { texto: t, voz: `No encontré compras de ${nom} de México en ${pais}. Los que sí compran son ${paises.slice(0, 3).map((x) => x.pais).join(", ")}.`, fuente, botones: botonesPais([]) };
+}
+// Sin país: qué tanto conviene (observatorio) y, como opciones, los países que sí la compran.
+export function exportarOpciones(D, est, fruta) {
+  const e = (datosFruta(D, fruta) || {}).exportacion || {};
+  const nom = nombreFruta(D, fruta).toLowerCase();
+  const r = respuestaObservatorio(D, fruta, "exportar") || { texto: "" };
+  const paises = e.paises || [];
+  if (!e.disponible || !paises.length) return { ...r, texto: r.texto || `No tengo datos de exportación ${delFruta(D, fruta)}.`, botones: [{ texto: "Precio de hoy", enviar: `precio ${nom}` }] };
+  const lista = paises.slice(0, 6).map((p) => `• ${p.pais}: ${p.toneladas < 1 ? "menos de 1" : f0(p.toneladas)} t${p.mxn_kg != null ? ` · ~${f2(p.mxn_kg)} pesos/kg en aduana` : ""}`).join("\n");
+  const opp = (e.oportunidades || []).filter((o) => !paises.slice(0, 6).some((p) => p.iso === o.iso)).slice(0, 3).map((o) => o.pais_es || o.pais);
+  const extra = `\n\n**Si le interesa exportar, estas son opciones:** países que sí le compraron ${nom} a México en ${e.anio} (${paises.length} en total):\n${lista}` +
+    (opp.length ? `\nMercados grandes donde México todavía vende poco: ${opp.join(", ")}.` : "") +
+    `\nDígame un país y le digo cuánto compra y dónde ver sus requisitos.`;
+  return { ...r, texto: `${r.texto}${extra}`, voz: `${r.voz || ""} Los países que más le compran ${nom} a México son ${paises.slice(0, 3).map((p) => p.pais).join(", ")}. Dígame un país y le cuento.`.trim(),
+    botones: [...paises.slice(0, 3).map((p) => ({ texto: `Exportar a ${p.pais}`, enviar: `exportar ${nom} a ${p.pais}` })), { texto: "Quiero vender", enviar: `quiero vender ${nombreFruta(D, fruta)}` }] };
 }
 
 export function demanda(D, est, fruta) {
@@ -832,7 +930,8 @@ export function compradoresSugeridos(D, est, oferta, n = 8) {
     if (x.central) p += 12;
     if (/51 a|101 a|251/.test(x.personal || "")) p += 8; else if (/31 a|11 a/.test(x.personal || "")) p += 5;
     const km = m && x.lat ? kmLinea(m.lat, m.lon, x.lat, x.lon) * 1.3 : null;
-    if (destino && x.lat) { const kd = kmLinea(destino.lat, destino.lon, x.lat, x.lon); if (kd < 25) p += 20; }
+    // Si pidió compradores "en" una central, primero los de esa central y su zona.
+    if (destino && x.lat) { const kd = kmLinea(destino.lat, destino.lon, x.lat, x.lon); p += kd < 25 ? 45 : kd < 100 ? 15 : kd > 300 ? -15 : 0; }
     else if (km != null) p += km < 60 ? 18 : km < 250 ? 10 : km < 600 ? 4 : 0;
     if (x.estado === "Colima" && ["limon", "coco", "papaya", "platano", "tamarindo"].includes(oferta.fruta) && x.cat === "empacadora") p += 10;
     const prev = previos[x.id];
@@ -2454,6 +2553,7 @@ function responderBase(D, est, texto, ahora = new Date()) {
       voz: lista.length ? `Le dejo en la pantalla ${lista.length} empresas que pueden comprarle ${articulo(D, fruta)}, con su teléfono. Son datos públicos, sin verificar.` : `No encontré compradores ${delFruta(D, fruta)} cerca de usted.`,
       botones: [{ texto: "Hacer una oferta", enviar: `quiero vender ${nombreFruta(D, fruta)}` }] }];
   }
+  if (it === "exportar") { const dest = paisNombrado(D, n); return [dest ? exportarA(D, est, fruta, dest) : exportarOpciones(D, est, fruta)]; }
   const r = respuestaObservatorio(D, fruta, it);
   if (r) return [{ ...r, botones: [{ texto: "Quiero vender", enviar: `quiero vender ${nombreFruta(D, fruta)}` }, { texto: "Precio de hoy", enviar: `precio ${nombreFruta(D, fruta)}` }] }];
   return [{ texto: "No le entendí bien.", botones: menu(D, est) }];

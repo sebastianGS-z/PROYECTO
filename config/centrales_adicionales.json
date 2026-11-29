@@ -1,0 +1,23 @@
+{
+  "esquema": "oaic-centrales-adicionales/1",
+  "descripcion": "Centrales de abasto activas que el SNIIM no cotiza (su catálogo tiene 49 destinos). Se agregan al mapa, a la lista de centrales del asistente y a la búsqueda de compradores, pero SIN precio: el observatorio no tiene una fuente oficial de precios para ellas.",
+  "criterio": "Se incluye una central si el DENUE (INEGI, descarga del 2026-11-28) registra al menos 2 negocios de compra-venta de fruta que declaran estar dentro de ella (TIPOCENCOM = CENTRAL DE ABASTO) y no es una de las 49 del SNIIM. La ubicación es la mediana de las coordenadas de esos negocios (el inmueble, no el centro de la ciudad).",
+  "revisado": "2026-11-29",
+  "centrales": [
+    {"id": "X01", "mercado": "Baja California: Central de Abastos de Mexicali", "ciudad": "Mexicali", "estado": "Baja California", "municipio_denue": "Mexicali", "lugar_patron": "central de abastos", "lat": 32.5741, "lon": -115.3421, "negocios_denue": 4, "fuentes": []},
+    {"id": "X02", "mercado": "Chihuahua: Central de Abastos de Delicias", "ciudad": "Delicias", "estado": "Chihuahua", "municipio_denue": "Delicias", "lugar_patron": "central de abastos", "lat": 28.1972, "lon": -105.4527, "negocios_denue": 2, "fuentes": []},
+    {"id": "X03", "mercado": "Hidalgo: Central de Abasto de Tulancingo", "ciudad": "Tulancingo", "estado": "Hidalgo", "municipio_denue": "Tulancingo De Bravo", "lugar_patron": ".", "lat": 20.0905, "lon": -98.372, "negocios_denue": 7,
+     "fuentes": ["https://criteriohidalgo.com/noticias/hidalgo/sofocan-incendio-en-puesto-de-frutas-y-verduras-en-la-central-de-abasto-de-tulancingo"]},
+    {"id": "X04", "mercado": "Morelos: Central de Abasto de Emiliano Zapata", "ciudad": "Emiliano Zapata", "estado": "Morelos", "municipio_denue": "Emiliano Zapata", "lugar_patron": "central", "lat": 18.8419, "lon": -99.1944, "negocios_denue": 2, "fuentes": []},
+    {"id": "X05", "mercado": "México: Central de Abastos de San Vicente Chicoloapan", "ciudad": "Chicoloapan", "estado": "México", "municipio_denue": "Chicoloapan", "lugar_patron": "central", "lat": 19.4213, "lon": -98.9173, "negocios_denue": 4,
+     "fuentes": ["https://www.adn40.mx/mexico/incendio-central-abastos-san-vicente-chicoloapan-edomex/"]},
+    {"id": "X06", "mercado": "México: Central de Abasto de Tultitlán", "ciudad": "Tultitlán", "estado": "México", "municipio_denue": "Tultitlán", "lugar_patron": "central", "lat": 19.64, "lon": -99.1393, "negocios_denue": 2, "fuentes": []},
+    {"id": "X07", "mercado": "Nuevo León: Central de Abastos de Monterrey (Guadalupe)", "ciudad": "Guadalupe, Nuevo León", "estado": "Nuevo León", "municipio_denue": "Guadalupe", "lugar_patron": "central", "lat": 25.6649, "lon": -100.2638, "negocios_denue": 4,
+     "fuentes": ["https://www.posta.com.mx/nuevoleon/reforzara-arturo-benavides-el-mercado-de-abastos-de-guadalupe/vl1576645"]},
+    {"id": "X08", "mercado": "Puebla: Central de Abastos \"Benito Juárez\" de Huixcolotla", "ciudad": "San Salvador Huixcolotla", "estado": "Puebla", "municipio_denue": "San Salvador Huixcolotla", "lugar_patron": ".", "lat": 18.9046, "lon": -97.7853, "negocios_denue": 27,
+     "fuentes": ["https://www.cronica.com.mx/estados/2026/07/31/gobierno-de-puebla-moderniza-la-central-de-abasto-de-huixcolotla/"]},
+    {"id": "X09", "mercado": "Sinaloa: La Yarda Grande de Los Mochis", "ciudad": "Los Mochis", "estado": "Sinaloa", "municipio_denue": "Ahome", "lugar_patron": "yarda", "lat": 25.7797, "lon": -108.9834, "negocios_denue": 18,
+     "fuentes": ["https://www.luznoticias.mx/2025-02-14/sinaloa/la-yarda-grande-de-los-mochis-historia-horarios-y-lo-que-puedes-encontrar/234870"]},
+    {"id": "X10", "mercado": "Sonora: Mercado de Abastos Olímpico de Hermosillo", "ciudad": "Hermosillo", "estado": "Sonora", "municipio_denue": "Hermosillo", "lugar_patron": "olimpico", "lat": 29.1152, "lon": -110.9813, "negocios_denue": 9, "fuentes": []}
+  ]
+}

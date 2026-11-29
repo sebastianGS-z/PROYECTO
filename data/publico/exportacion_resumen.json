@@ -1,6 +1,6 @@
 {
   "esquema": "oaic-exportacion/1",
-  "generado_utc": "2026-11-27T23:59:44+00:00",
+  "generado_utc": "2026-11-29T18:12:15+00:00",
   "fuente": "UN Comtrade (API pública) · tipo de cambio BCE vía Frankfurter",
   "anios": [
     2019,
@@ -30,6 +30,7 @@
       "destinos": [
         {
           "pais": "USA",
+          "pais_es": "Estados Unidos",
           "iso": 840,
           "valor_usd": 811301054,
           "toneladas": 705687,
@@ -41,6 +42,7 @@
         },
         {
           "pais": "Canada",
+          "pais_es": "Canadá",
           "iso": 124,
           "valor_usd": 45502443,
           "toneladas": 30567,
@@ -52,6 +54,7 @@
         },
         {
           "pais": "Japan",
+          "pais_es": "Japón",
           "iso": 392,
           "valor_usd": 10118460,
           "toneladas": 2033,
@@ -63,6 +66,7 @@
         },
         {
           "pais": "Netherlands",
+          "pais_es": "Países Bajos",
           "iso": 528,
           "valor_usd": 5940918,
           "toneladas": 3011,
@@ -74,6 +78,7 @@
         },
         {
           "pais": "Rep. of Korea",
+          "pais_es": "Corea del Sur",
           "iso": 410,
           "valor_usd": 3238488,
           "toneladas": 1027,
@@ -85,6 +90,7 @@
         },
         {
           "pais": "Germany",
+          "pais_es": "Alemania",
           "iso": 276,
           "valor_usd": 2308527,
           "toneladas": 753,
@@ -96,6 +102,7 @@
         },
         {
           "pais": "France",
+          "pais_es": "Francia",
           "iso": 250,
           "valor_usd": 2081462,
           "toneladas": 593,
@@ -107,6 +114,7 @@
         },
         {
           "pais": "Poland",
+          "pais_es": "Polonia",
           "iso": 616,
           "valor_usd": 1269795,
           "toneladas": 396,
@@ -120,6 +128,7 @@
       "oportunidades": [
         {
           "pais": "Germany",
+          "pais_es": "Alemania",
           "iso": 276,
           "importa_del_mundo_usd": 427823134,
           "usd_kg_mundo": 1.7,
@@ -128,6 +137,7 @@
         },
         {
           "pais": "Netherlands",
+          "pais_es": "Países Bajos",
           "iso": 528,
           "importa_del_mundo_usd": 270162167,
           "usd_kg_mundo": 1.33,
@@ -136,6 +146,7 @@
         },
         {
           "pais": "France",
+          "pais_es": "Francia",
           "iso": 250,
           "importa_del_mundo_usd": 244839238,
           "usd_kg_mundo": 1.51,
@@ -144,6 +155,7 @@
         },
         {
           "pais": "United Kingdom",
+          "pais_es": "Reino Unido",
           "iso": 826,
           "importa_del_mundo_usd": 186462413,
           "usd_kg_mundo": 1.21,
@@ -152,6 +164,7 @@
         },
         {
           "pais": "Poland",
+          "pais_es": "Polonia",
           "iso": 616,
           "importa_del_mundo_usd": 177469799,
           "usd_kg_mundo": 1.22,
@@ -160,6 +173,7 @@
         },
         {
           "pais": "Italy",
+          "pais_es": "Italia",
           "iso": 380,
           "importa_del_mundo_usd": 111603481,
           "usd_kg_mundo": 1.26,
@@ -168,6 +182,7 @@
         },
         {
           "pais": "Saudi Arabia",
+          "pais_es": "Arabia Saudita",
           "iso": 682,
           "importa_del_mundo_usd": 77769817,
           "usd_kg_mundo": 0.55,
@@ -176,6 +191,7 @@
         },
         {
           "pais": "Romania",
+          "pais_es": "Rumania",
           "iso": 642,
           "importa_del_mundo_usd": 76243192,
           "usd_kg_mundo": 1.12,
@@ -183,6 +199,582 @@
           "participacion_mexico_pct": 0.0
         }
       ],
+      "paises": [
+        {
+          "iso": 840,
+          "pais": "Estados Unidos",
+          "valor_usd": 811301054,
+          "toneladas": 705687.4,
+          "mxn_kg": 21.06,
+          "participacion_mexico_pct": 70.3,
+          "crecimiento_pct": 50.0,
+          "anios_con_compras": 6,
+          "portal": "840"
+        },
+        {
+          "iso": 124,
+          "pais": "Canadá",
+          "valor_usd": 45502443,
+          "toneladas": 30566.7,
+          "mxn_kg": 27.27,
+          "participacion_mexico_pct": 29.2,
+          "crecimiento_pct": 22.0,
+          "anios_con_compras": 6,
+          "portal": "124"
+        },
+        {
+          "iso": 392,
+          "pais": "Japón",
+          "valor_usd": 10118460,
+          "toneladas": 2033.3,
+          "mxn_kg": 91.17,
+          "participacion_mexico_pct": 11.5,
+          "crecimiento_pct": 0.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 528,
+          "pais": "Países Bajos",
+          "valor_usd": 5940918,
+          "toneladas": 3011.0,
+          "mxn_kg": 36.15,
+          "participacion_mexico_pct": 2.2,
+          "crecimiento_pct": -82.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 410,
+          "pais": "Corea del Sur",
+          "valor_usd": 3238488,
+          "toneladas": 1027.4,
+          "mxn_kg": 57.74,
+          "participacion_mexico_pct": 5.1,
+          "crecimiento_pct": 31.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 276,
+          "pais": "Alemania",
+          "valor_usd": 2308527,
+          "toneladas": 753.2,
+          "mxn_kg": 56.15,
+          "participacion_mexico_pct": 0.5,
+          "crecimiento_pct": -80.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 250,
+          "pais": "Francia",
+          "valor_usd": 2081462,
+          "toneladas": 593.2,
+          "mxn_kg": 64.29,
+          "participacion_mexico_pct": 0.9,
+          "crecimiento_pct": -76.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 616,
+          "pais": "Polonia",
+          "valor_usd": 1269795,
+          "toneladas": 395.9,
+          "mxn_kg": 58.75,
+          "participacion_mexico_pct": 0.7,
+          "crecimiento_pct": -59.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 826,
+          "pais": "Reino Unido",
+          "valor_usd": 752474,
+          "toneladas": 458.4,
+          "mxn_kg": 30.07,
+          "participacion_mexico_pct": 0.4,
+          "crecimiento_pct": -91.0,
+          "anios_con_compras": 6,
+          "portal": "826"
+        },
+        {
+          "iso": 203,
+          "pais": "Chequia",
+          "valor_usd": 650922,
+          "toneladas": 781.9,
+          "mxn_kg": 15.25,
+          "participacion_mexico_pct": 1.3,
+          "crecimiento_pct": 14.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 724,
+          "pais": "España",
+          "valor_usd": 504402,
+          "toneladas": 228.0,
+          "mxn_kg": 40.53,
+          "participacion_mexico_pct": 1.0,
+          "crecimiento_pct": -84.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 372,
+          "pais": "Irlanda",
+          "valor_usd": 215339,
+          "toneladas": 125.7,
+          "mxn_kg": 31.38,
+          "participacion_mexico_pct": 1.2,
+          "crecimiento_pct": -76.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 188,
+          "pais": "Costa Rica",
+          "valor_usd": 175173,
+          "toneladas": 149.8,
+          "mxn_kg": 21.42,
+          "participacion_mexico_pct": 9.6,
+          "crecimiento_pct": 331.0,
+          "anios_con_compras": 3,
+          "portal": null
+        },
+        {
+          "iso": 442,
+          "pais": "Luxemburgo",
+          "valor_usd": 150338,
+          "toneladas": 28.3,
+          "mxn_kg": 97.28,
+          "participacion_mexico_pct": 3.2,
+          "crecimiento_pct": -67.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 368,
+          "pais": "Irak",
+          "valor_usd": 148400,
+          "toneladas": 21.3,
+          "mxn_kg": 127.61,
+          "participacion_mexico_pct": 0.6,
+          "crecimiento_pct": null,
+          "anios_con_compras": 3,
+          "portal": null
+        },
+        {
+          "iso": 40,
+          "pais": "Austria",
+          "valor_usd": 145426,
+          "toneladas": 61.4,
+          "mxn_kg": 43.36,
+          "participacion_mexico_pct": 0.2,
+          "crecimiento_pct": -87.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 233,
+          "pais": "Estonia",
+          "valor_usd": 136911,
+          "toneladas": 50.2,
+          "mxn_kg": 49.95,
+          "participacion_mexico_pct": 3.5,
+          "crecimiento_pct": -27.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 756,
+          "pais": "Suiza",
+          "valor_usd": 122396,
+          "toneladas": 44.3,
+          "mxn_kg": 50.58,
+          "participacion_mexico_pct": 0.2,
+          "crecimiento_pct": -86.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 578,
+          "pais": "Noruega",
+          "valor_usd": 120469,
+          "toneladas": 53.0,
+          "mxn_kg": 41.64,
+          "participacion_mexico_pct": 0.6,
+          "crecimiento_pct": -91.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 804,
+          "pais": "Ucrania",
+          "valor_usd": 112879,
+          "toneladas": 38.3,
+          "mxn_kg": 54.02,
+          "participacion_mexico_pct": 0.2,
+          "crecimiento_pct": -87.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 703,
+          "pais": "Eslovaquia",
+          "valor_usd": 96503,
+          "toneladas": 39.6,
+          "mxn_kg": 44.65,
+          "participacion_mexico_pct": 0.3,
+          "crecimiento_pct": -33.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 688,
+          "pais": "Serbia",
+          "valor_usd": 96430,
+          "toneladas": 32.7,
+          "mxn_kg": 53.97,
+          "participacion_mexico_pct": 0.3,
+          "crecimiento_pct": -73.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 498,
+          "pais": "Moldavia",
+          "valor_usd": 75400,
+          "toneladas": 22.7,
+          "mxn_kg": 60.84,
+          "participacion_mexico_pct": 1.3,
+          "crecimiento_pct": -43.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 320,
+          "pais": "Guatemala",
+          "valor_usd": 71180,
+          "toneladas": 48.6,
+          "mxn_kg": 26.85,
+          "participacion_mexico_pct": 22.1,
+          "crecimiento_pct": 179.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 214,
+          "pais": "República Dominicana",
+          "valor_usd": 67710,
+          "toneladas": 70.8,
+          "mxn_kg": 17.52,
+          "participacion_mexico_pct": 1.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 2,
+          "portal": null
+        },
+        {
+          "iso": 100,
+          "pais": "Bulgaria",
+          "valor_usd": 66282,
+          "toneladas": 24.0,
+          "mxn_kg": 50.56,
+          "participacion_mexico_pct": 0.2,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": "UE"
+        },
+        {
+          "iso": 84,
+          "pais": "Belice",
+          "valor_usd": 41445,
+          "toneladas": 354.7,
+          "mxn_kg": 2.14,
+          "participacion_mexico_pct": 99.9,
+          "crecimiento_pct": null,
+          "anios_con_compras": 3,
+          "portal": null
+        },
+        {
+          "iso": 51,
+          "pais": "Armenia",
+          "valor_usd": 40558,
+          "toneladas": 13.1,
+          "mxn_kg": 56.6,
+          "participacion_mexico_pct": 1.0,
+          "crecimiento_pct": -35.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 340,
+          "pais": "Honduras",
+          "valor_usd": 39902,
+          "toneladas": 22.0,
+          "mxn_kg": 33.18,
+          "participacion_mexico_pct": 6.5,
+          "crecimiento_pct": 99.0,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 380,
+          "pais": "Italia",
+          "valor_usd": 34873,
+          "toneladas": 13.0,
+          "mxn_kg": 49.3,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -94.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 44,
+          "pais": "Bahamas",
+          "valor_usd": 29522,
+          "toneladas": 9.1,
+          "mxn_kg": 59.61,
+          "participacion_mexico_pct": 0.5,
+          "crecimiento_pct": -25.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 558,
+          "pais": "Nicaragua",
+          "valor_usd": 23413,
+          "toneladas": 64.8,
+          "mxn_kg": 6.62,
+          "participacion_mexico_pct": 9.7,
+          "crecimiento_pct": 300.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 705,
+          "pais": "Eslovenia",
+          "valor_usd": 20169,
+          "toneladas": 7.2,
+          "mxn_kg": 51.24,
+          "participacion_mexico_pct": 0.2,
+          "crecimiento_pct": -84.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 246,
+          "pais": "Finlandia",
+          "valor_usd": 19165,
+          "toneladas": 6.8,
+          "mxn_kg": 51.66,
+          "participacion_mexico_pct": 0.2,
+          "crecimiento_pct": -95.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 56,
+          "pais": "Bélgica",
+          "valor_usd": 18244,
+          "toneladas": 3.5,
+          "mxn_kg": 96.71,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -97.0,
+          "anios_con_compras": 5,
+          "portal": "UE"
+        },
+        {
+          "iso": 352,
+          "pais": "Islandia",
+          "valor_usd": 9598,
+          "toneladas": 2.6,
+          "mxn_kg": 66.81,
+          "participacion_mexico_pct": 0.6,
+          "crecimiento_pct": -95.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 682,
+          "pais": "Arabia Saudita",
+          "valor_usd": 7840,
+          "toneladas": 0.8,
+          "mxn_kg": 179.09,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 31,
+          "pais": "Azerbaiyán",
+          "valor_usd": 7357,
+          "toneladas": 3.7,
+          "mxn_kg": 36.62,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -80.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 152,
+          "pais": "Chile",
+          "valor_usd": 4094,
+          "toneladas": 0.4,
+          "mxn_kg": 187.5,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": 7089.0,
+          "anios_con_compras": 4,
+          "portal": null
+        },
+        {
+          "iso": 499,
+          "pais": "Montenegro",
+          "valor_usd": 2444,
+          "toneladas": 0.6,
+          "mxn_kg": 71.74,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": -96.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 70,
+          "pais": "Bosnia y Herzegovina",
+          "valor_usd": 2313,
+          "toneladas": 0.7,
+          "mxn_kg": 63.35,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -92.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 414,
+          "pais": "Kuwait",
+          "valor_usd": 1975,
+          "toneladas": 1.4,
+          "mxn_kg": 25.17,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -88.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 807,
+          "pais": "Macedonia del Norte",
+          "valor_usd": 1929,
+          "toneladas": 1.8,
+          "mxn_kg": 20.01,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -94.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 554,
+          "pais": "Nueva Zelanda",
+          "valor_usd": 956,
+          "toneladas": 0.1,
+          "mxn_kg": 233.58,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 4,
+          "portal": null
+        },
+        {
+          "iso": 28,
+          "pais": "Antigua y Barbuda",
+          "valor_usd": 872,
+          "toneladas": 0.0,
+          "mxn_kg": 341.53,
+          "participacion_mexico_pct": 0.2,
+          "crecimiento_pct": -97.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 48,
+          "pais": "Baréin",
+          "valor_usd": 699,
+          "toneladas": 0.1,
+          "mxn_kg": 110.13,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -85.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 462,
+          "pais": "Maldivas",
+          "valor_usd": 301,
+          "toneladas": 0.1,
+          "mxn_kg": 105.99,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 2,
+          "portal": null
+        },
+        {
+          "iso": 702,
+          "pais": "Singapur",
+          "valor_usd": 54,
+          "toneladas": 0.1,
+          "mxn_kg": 16.59,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        },
+        {
+          "iso": 422,
+          "pais": "Líbano",
+          "valor_usd": 46,
+          "toneladas": 0.0,
+          "mxn_kg": 25.2,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": -100.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 398,
+          "pais": "Kazajistán",
+          "valor_usd": 24,
+          "toneladas": 0.0,
+          "mxn_kg": 110.7,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -100.0,
+          "anios_con_compras": 5,
+          "portal": null
+        }
+      ],
+      "requisitos": {
+        "portales": {
+          "840": {
+            "nombre": "USDA APHIS · ACIR (requisitos de importación de Estados Unidos)",
+            "url": "https://acir.aphis.usda.gov/"
+          },
+          "124": {
+            "nombre": "CFIA · AIRS (requisitos de importación de Canadá)",
+            "url": "https://inspection.canada.ca/plants/imports/automated-import-reference-system/eng/1300127512994/1300127627409"
+          },
+          "UE": {
+            "nombre": "Comisión Europea · Access2Markets (requisitos de la Unión Europea)",
+            "url": "https://trade.ec.europa.eu/access-to-markets/es/home"
+          },
+          "826": {
+            "nombre": "Gobierno del Reino Unido · importar plantas y producto fresco",
+            "url": "https://www.gov.uk/guidance/import-and-export-plants-and-fresh-produce"
+          }
+        },
+        "mexico": {
+          "nombre": "SENASICA · Certificado Fitosanitario Internacional (trámite en México)",
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/911884/Gu_a_r_pida_de_usuario_CFI-2024.pdf"
+        }
+      },
       "serie_exportaciones": {
         "2019": 673201734,
         "2020": 628460052,
@@ -215,6 +807,7 @@
       "destinos": [
         {
           "pais": "USA",
+          "pais_es": "Estados Unidos",
           "iso": 840,
           "valor_usd": 135433315,
           "toneladas": 199571,
@@ -226,6 +819,7 @@
         },
         {
           "pais": "Canada",
+          "pais_es": "Canadá",
           "iso": 124,
           "valor_usd": 17351837,
           "toneladas": 11732,
@@ -237,6 +831,7 @@
         },
         {
           "pais": "Germany",
+          "pais_es": "Alemania",
           "iso": 276,
           "valor_usd": 1019586,
           "toneladas": 378,
@@ -248,6 +843,7 @@
         },
         {
           "pais": "Netherlands",
+          "pais_es": "Países Bajos",
           "iso": 528,
           "valor_usd": 46586,
           "toneladas": 16,
@@ -259,6 +855,7 @@
         },
         {
           "pais": "United Kingdom",
+          "pais_es": "Reino Unido",
           "iso": 826,
           "valor_usd": 11510,
           "toneladas": 10,
@@ -270,6 +867,7 @@
         },
         {
           "pais": "Finland",
+          "pais_es": "Finlandia",
           "iso": 246,
           "valor_usd": 10178,
           "toneladas": 2,
@@ -281,6 +879,7 @@
         },
         {
           "pais": "Antigua and Barbuda",
+          "pais_es": "Antigua y Barbuda",
           "iso": 28,
           "valor_usd": 8199,
           "toneladas": 7,
@@ -292,6 +891,7 @@
         },
         {
           "pais": "Luxembourg",
+          "pais_es": "Luxemburgo",
           "iso": 442,
           "valor_usd": 3233,
           "toneladas": 1,
@@ -305,6 +905,7 @@
       "oportunidades": [
         {
           "pais": "Portugal",
+          "pais_es": "Portugal",
           "iso": 620,
           "importa_del_mundo_usd": 33514264,
           "usd_kg_mundo": 2.25,
@@ -313,6 +914,7 @@
         },
         {
           "pais": "Germany",
+          "pais_es": "Alemania",
           "iso": 276,
           "importa_del_mundo_usd": 25709339,
           "usd_kg_mundo": 2.95,
@@ -321,6 +923,7 @@
         },
         {
           "pais": "Spain",
+          "pais_es": "España",
           "iso": 724,
           "importa_del_mundo_usd": 22276268,
           "usd_kg_mundo": 2.41,
@@ -329,6 +932,7 @@
         },
         {
           "pais": "United Kingdom",
+          "pais_es": "Reino Unido",
           "iso": 826,
           "importa_del_mundo_usd": 16578047,
           "usd_kg_mundo": 2.23,
@@ -337,6 +941,7 @@
         },
         {
           "pais": "Netherlands",
+          "pais_es": "Países Bajos",
           "iso": 528,
           "importa_del_mundo_usd": 13773877,
           "usd_kg_mundo": 2.6,
@@ -345,6 +950,7 @@
         },
         {
           "pais": "France",
+          "pais_es": "Francia",
           "iso": 250,
           "importa_del_mundo_usd": 10014155,
           "usd_kg_mundo": 2.93,
@@ -353,6 +959,7 @@
         },
         {
           "pais": "Italy",
+          "pais_es": "Italia",
           "iso": 380,
           "importa_del_mundo_usd": 9126629,
           "usd_kg_mundo": 2.68,
@@ -361,6 +968,7 @@
         },
         {
           "pais": "Singapore",
+          "pais_es": "Singapur",
           "iso": 702,
           "importa_del_mundo_usd": 8054494,
           "usd_kg_mundo": 0.47,
@@ -368,6 +976,164 @@
           "participacion_mexico_pct": 0.0
         }
       ],
+      "paises": [
+        {
+          "iso": 840,
+          "pais": "Estados Unidos",
+          "valor_usd": 135433315,
+          "toneladas": 199571.0,
+          "mxn_kg": 12.43,
+          "participacion_mexico_pct": 82.8,
+          "crecimiento_pct": 47.0,
+          "anios_con_compras": 6,
+          "portal": "840"
+        },
+        {
+          "iso": 124,
+          "pais": "Canadá",
+          "valor_usd": 17351837,
+          "toneladas": 11731.6,
+          "mxn_kg": 27.1,
+          "participacion_mexico_pct": 65.5,
+          "crecimiento_pct": 61.0,
+          "anios_con_compras": 6,
+          "portal": "124"
+        },
+        {
+          "iso": 276,
+          "pais": "Alemania",
+          "valor_usd": 1019586,
+          "toneladas": 378.4,
+          "mxn_kg": 49.36,
+          "participacion_mexico_pct": 4.0,
+          "crecimiento_pct": 93.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 528,
+          "pais": "Países Bajos",
+          "valor_usd": 46586,
+          "toneladas": 16.4,
+          "mxn_kg": 52.14,
+          "participacion_mexico_pct": 0.3,
+          "crecimiento_pct": -61.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 826,
+          "pais": "Reino Unido",
+          "valor_usd": 11510,
+          "toneladas": 10.3,
+          "mxn_kg": 20.49,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": -51.0,
+          "anios_con_compras": 6,
+          "portal": "826"
+        },
+        {
+          "iso": 246,
+          "pais": "Finlandia",
+          "valor_usd": 10178,
+          "toneladas": 2.3,
+          "mxn_kg": 79.85,
+          "participacion_mexico_pct": 1.5,
+          "crecimiento_pct": null,
+          "anios_con_compras": 5,
+          "portal": "UE"
+        },
+        {
+          "iso": 28,
+          "pais": "Antigua y Barbuda",
+          "valor_usd": 8199,
+          "toneladas": 6.9,
+          "mxn_kg": 21.62,
+          "participacion_mexico_pct": 32.8,
+          "crecimiento_pct": 175.0,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 442,
+          "pais": "Luxemburgo",
+          "valor_usd": 3233,
+          "toneladas": 0.9,
+          "mxn_kg": 64.52,
+          "participacion_mexico_pct": 0.5,
+          "crecimiento_pct": null,
+          "anios_con_compras": 4,
+          "portal": "UE"
+        },
+        {
+          "iso": 756,
+          "pais": "Suiza",
+          "valor_usd": 1026,
+          "toneladas": 0.8,
+          "mxn_kg": 22.45,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -67.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 44,
+          "pais": "Bahamas",
+          "valor_usd": 370,
+          "toneladas": 0.1,
+          "mxn_kg": 49.65,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": 115.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 578,
+          "pais": "Noruega",
+          "valor_usd": 127,
+          "toneladas": 0.0,
+          "mxn_kg": 259.48,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 4,
+          "portal": null
+        },
+        {
+          "iso": 705,
+          "pais": "Eslovenia",
+          "valor_usd": 32,
+          "toneladas": 0.0,
+          "mxn_kg": 107.21,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 3,
+          "portal": "UE"
+        }
+      ],
+      "requisitos": {
+        "portales": {
+          "840": {
+            "nombre": "USDA APHIS · ACIR (requisitos de importación de Estados Unidos)",
+            "url": "https://acir.aphis.usda.gov/"
+          },
+          "124": {
+            "nombre": "CFIA · AIRS (requisitos de importación de Canadá)",
+            "url": "https://inspection.canada.ca/plants/imports/automated-import-reference-system/eng/1300127512994/1300127627409"
+          },
+          "UE": {
+            "nombre": "Comisión Europea · Access2Markets (requisitos de la Unión Europea)",
+            "url": "https://trade.ec.europa.eu/access-to-markets/es/home"
+          },
+          "826": {
+            "nombre": "Gobierno del Reino Unido · importar plantas y producto fresco",
+            "url": "https://www.gov.uk/guidance/import-and-export-plants-and-fresh-produce"
+          }
+        },
+        "mexico": {
+          "nombre": "SENASICA · Certificado Fitosanitario Internacional (trámite en México)",
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/911884/Gu_a_r_pida_de_usuario_CFI-2024.pdf"
+        }
+      },
       "serie_exportaciones": {
         "2019": 103796707,
         "2020": 105114355,
@@ -400,6 +1166,7 @@
       "destinos": [
         {
           "pais": "USA",
+          "pais_es": "Estados Unidos",
           "iso": 840,
           "valor_usd": 197866236,
           "toneladas": 295480,
@@ -411,6 +1178,7 @@
         },
         {
           "pais": "Japan",
+          "pais_es": "Japón",
           "iso": 392,
           "valor_usd": 62276435,
           "toneladas": 63555,
@@ -422,6 +1190,7 @@
         },
         {
           "pais": "Canada",
+          "pais_es": "Canadá",
           "iso": 124,
           "valor_usd": 24379305,
           "toneladas": 25428,
@@ -433,6 +1202,7 @@
         },
         {
           "pais": "China",
+          "pais_es": "China",
           "iso": 156,
           "valor_usd": 13329741,
           "toneladas": 14488,
@@ -444,6 +1214,7 @@
         },
         {
           "pais": "Guatemala",
+          "pais_es": "Guatemala",
           "iso": 320,
           "valor_usd": 563207,
           "toneladas": 799,
@@ -455,6 +1226,7 @@
         },
         {
           "pais": "New Zealand",
+          "pais_es": "Nueva Zelanda",
           "iso": 554,
           "valor_usd": 478564,
           "toneladas": 493,
@@ -466,6 +1238,7 @@
         },
         {
           "pais": "Germany",
+          "pais_es": "Alemania",
           "iso": 276,
           "valor_usd": 42604,
           "toneladas": 21,
@@ -477,6 +1250,7 @@
         },
         {
           "pais": "France",
+          "pais_es": "Francia",
           "iso": 250,
           "valor_usd": 35545,
           "toneladas": 13,
@@ -490,6 +1264,7 @@
       "oportunidades": [
         {
           "pais": "USA",
+          "pais_es": "Estados Unidos",
           "iso": 840,
           "importa_del_mundo_usd": 2828668153,
           "usd_kg_mundo": 0.6,
@@ -498,6 +1273,7 @@
         },
         {
           "pais": "Germany",
+          "pais_es": "Alemania",
           "iso": 276,
           "importa_del_mundo_usd": 1090429379,
           "usd_kg_mundo": 0.81,
@@ -506,6 +1282,7 @@
         },
         {
           "pais": "Japan",
+          "pais_es": "Japón",
           "iso": 392,
           "importa_del_mundo_usd": 973086409,
           "usd_kg_mundo": 0.93,
@@ -514,6 +1291,7 @@
         },
         {
           "pais": "China",
+          "pais_es": "China",
           "iso": 156,
           "importa_del_mundo_usd": 907476489,
           "usd_kg_mundo": 0.54,
@@ -522,6 +1300,7 @@
         },
         {
           "pais": "Netherlands",
+          "pais_es": "Países Bajos",
           "iso": 528,
           "importa_del_mundo_usd": 895712634,
           "usd_kg_mundo": 0.8,
@@ -530,6 +1309,7 @@
         },
         {
           "pais": "France",
+          "pais_es": "Francia",
           "iso": 250,
           "importa_del_mundo_usd": 831082157,
           "usd_kg_mundo": 1.0,
@@ -538,6 +1318,7 @@
         },
         {
           "pais": "United Kingdom",
+          "pais_es": "Reino Unido",
           "iso": 826,
           "importa_del_mundo_usd": 652968065,
           "usd_kg_mundo": 0.81,
@@ -546,6 +1327,7 @@
         },
         {
           "pais": "Italy",
+          "pais_es": "Italia",
           "iso": 380,
           "importa_del_mundo_usd": 562471865,
           "usd_kg_mundo": 0.71,
@@ -553,6 +1335,263 @@
           "participacion_mexico_pct": 0.0
         }
       ],
+      "paises": [
+        {
+          "iso": 840,
+          "pais": "Estados Unidos",
+          "valor_usd": 197866236,
+          "toneladas": 295480.0,
+          "mxn_kg": 12.27,
+          "participacion_mexico_pct": 7.0,
+          "crecimiento_pct": -19.0,
+          "anios_con_compras": 6,
+          "portal": "840"
+        },
+        {
+          "iso": 392,
+          "pais": "Japón",
+          "valor_usd": 62276435,
+          "toneladas": 63554.6,
+          "mxn_kg": 17.95,
+          "participacion_mexico_pct": 6.4,
+          "crecimiento_pct": 30.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 124,
+          "pais": "Canadá",
+          "valor_usd": 24379305,
+          "toneladas": 25427.7,
+          "mxn_kg": 17.56,
+          "participacion_mexico_pct": 5.0,
+          "crecimiento_pct": 24.0,
+          "anios_con_compras": 6,
+          "portal": "124"
+        },
+        {
+          "iso": 156,
+          "pais": "China",
+          "valor_usd": 13329741,
+          "toneladas": 14487.6,
+          "mxn_kg": 16.86,
+          "participacion_mexico_pct": 1.5,
+          "crecimiento_pct": null,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 320,
+          "pais": "Guatemala",
+          "valor_usd": 563207,
+          "toneladas": 799.5,
+          "mxn_kg": 12.91,
+          "participacion_mexico_pct": 68.0,
+          "crecimiento_pct": 35478.0,
+          "anios_con_compras": 2,
+          "portal": null
+        },
+        {
+          "iso": 554,
+          "pais": "Nueva Zelanda",
+          "valor_usd": 478564,
+          "toneladas": 493.1,
+          "mxn_kg": 17.78,
+          "participacion_mexico_pct": 0.6,
+          "crecimiento_pct": -94.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 276,
+          "pais": "Alemania",
+          "valor_usd": 42604,
+          "toneladas": 20.7,
+          "mxn_kg": 37.73,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -85.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 250,
+          "pais": "Francia",
+          "valor_usd": 35545,
+          "toneladas": 13.1,
+          "mxn_kg": 49.85,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -87.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 826,
+          "pais": "Reino Unido",
+          "valor_usd": 18808,
+          "toneladas": 17.8,
+          "mxn_kg": 19.34,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -100.0,
+          "anios_con_compras": 6,
+          "portal": "826"
+        },
+        {
+          "iso": 40,
+          "pais": "Austria",
+          "valor_usd": 18284,
+          "toneladas": 17.9,
+          "mxn_kg": 18.68,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": 2294.0,
+          "anios_con_compras": 4,
+          "portal": "UE"
+        },
+        {
+          "iso": 246,
+          "pais": "Finlandia",
+          "valor_usd": 3405,
+          "toneladas": 0.5,
+          "mxn_kg": 128.87,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -39.0,
+          "anios_con_compras": 5,
+          "portal": "UE"
+        },
+        {
+          "iso": 756,
+          "pais": "Suiza",
+          "valor_usd": 2951,
+          "toneladas": 0.6,
+          "mxn_kg": 92.74,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -100.0,
+          "anios_con_compras": 4,
+          "portal": null
+        },
+        {
+          "iso": 616,
+          "pais": "Polonia",
+          "valor_usd": 1590,
+          "toneladas": 2.6,
+          "mxn_kg": 11.15,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -100.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 562,
+          "pais": "Níger",
+          "valor_usd": 1008,
+          "toneladas": 0.4,
+          "mxn_kg": 49.91,
+          "participacion_mexico_pct": 0.2,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        },
+        {
+          "iso": 578,
+          "pais": "Noruega",
+          "valor_usd": 974,
+          "toneladas": 1.0,
+          "mxn_kg": 18.36,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -99.0,
+          "anios_con_compras": 4,
+          "portal": null
+        },
+        {
+          "iso": 724,
+          "pais": "España",
+          "valor_usd": 776,
+          "toneladas": 0.2,
+          "mxn_kg": 63.16,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -100.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 442,
+          "pais": "Luxemburgo",
+          "valor_usd": 471,
+          "toneladas": 0.1,
+          "mxn_kg": 81.86,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 3,
+          "portal": "UE"
+        },
+        {
+          "iso": 56,
+          "pais": "Bélgica",
+          "valor_usd": 225,
+          "toneladas": 0.5,
+          "mxn_kg": 8.92,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 5,
+          "portal": "UE"
+        },
+        {
+          "iso": 462,
+          "pais": "Maldivas",
+          "valor_usd": 224,
+          "toneladas": 0.1,
+          "mxn_kg": 69.48,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 2,
+          "portal": null
+        },
+        {
+          "iso": 203,
+          "pais": "Chequia",
+          "valor_usd": 128,
+          "toneladas": 0.0,
+          "mxn_kg": 78.17,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -99.0,
+          "anios_con_compras": 5,
+          "portal": "UE"
+        },
+        {
+          "iso": 528,
+          "pais": "Países Bajos",
+          "valor_usd": 4,
+          "toneladas": 0.0,
+          "mxn_kg": 19.83,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -100.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        }
+      ],
+      "requisitos": {
+        "portales": {
+          "840": {
+            "nombre": "USDA APHIS · ACIR (requisitos de importación de Estados Unidos)",
+            "url": "https://acir.aphis.usda.gov/"
+          },
+          "124": {
+            "nombre": "CFIA · AIRS (requisitos de importación de Canadá)",
+            "url": "https://inspection.canada.ca/plants/imports/automated-import-reference-system/eng/1300127512994/1300127627409"
+          },
+          "UE": {
+            "nombre": "Comisión Europea · Access2Markets (requisitos de la Unión Europea)",
+            "url": "https://trade.ec.europa.eu/access-to-markets/es/home"
+          },
+          "826": {
+            "nombre": "Gobierno del Reino Unido · importar plantas y producto fresco",
+            "url": "https://www.gov.uk/guidance/import-and-export-plants-and-fresh-produce"
+          }
+        },
+        "mexico": {
+          "nombre": "SENASICA · Certificado Fitosanitario Internacional (trámite en México)",
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/911884/Gu_a_r_pida_de_usuario_CFI-2024.pdf"
+        }
+      },
       "serie_exportaciones": {
         "2019": 352860322,
         "2020": 343432592,
@@ -585,6 +1624,7 @@
       "destinos": [
         {
           "pais": "USA",
+          "pais_es": "Estados Unidos",
           "iso": 840,
           "valor_usd": 571287443,
           "toneladas": 382365,
@@ -596,6 +1636,7 @@
         },
         {
           "pais": "Canada",
+          "pais_es": "Canadá",
           "iso": 124,
           "valor_usd": 101070517,
           "toneladas": 47784,
@@ -607,6 +1648,7 @@
         },
         {
           "pais": "Spain",
+          "pais_es": "España",
           "iso": 724,
           "valor_usd": 13795186,
           "toneladas": 2500,
@@ -618,6 +1660,7 @@
         },
         {
           "pais": "Germany",
+          "pais_es": "Alemania",
           "iso": 276,
           "valor_usd": 10574291,
           "toneladas": 2670,
@@ -629,6 +1672,7 @@
         },
         {
           "pais": "France",
+          "pais_es": "Francia",
           "iso": 250,
           "valor_usd": 8421158,
           "toneladas": 1522,
@@ -640,6 +1684,7 @@
         },
         {
           "pais": "Japan",
+          "pais_es": "Japón",
           "iso": 392,
           "valor_usd": 7979120,
           "toneladas": 1643,
@@ -651,6 +1696,7 @@
         },
         {
           "pais": "United Kingdom",
+          "pais_es": "Reino Unido",
           "iso": 826,
           "valor_usd": 4699148,
           "toneladas": 1121,
@@ -662,6 +1708,7 @@
         },
         {
           "pais": "Netherlands",
+          "pais_es": "Países Bajos",
           "iso": 528,
           "valor_usd": 1837001,
           "toneladas": 425,
@@ -675,6 +1722,7 @@
       "oportunidades": [
         {
           "pais": "China",
+          "pais_es": "China",
           "iso": 156,
           "importa_del_mundo_usd": 675637576,
           "usd_kg_mundo": 2.31,
@@ -683,6 +1731,7 @@
         },
         {
           "pais": "Netherlands",
+          "pais_es": "Países Bajos",
           "iso": 528,
           "importa_del_mundo_usd": 308593371,
           "usd_kg_mundo": 1.69,
@@ -691,6 +1740,7 @@
         },
         {
           "pais": "United Kingdom",
+          "pais_es": "Reino Unido",
           "iso": 826,
           "importa_del_mundo_usd": 284731611,
           "usd_kg_mundo": 3.28,
@@ -699,6 +1749,7 @@
         },
         {
           "pais": "Germany",
+          "pais_es": "Alemania",
           "iso": 276,
           "importa_del_mundo_usd": 245720700,
           "usd_kg_mundo": 2.82,
@@ -707,6 +1758,7 @@
         },
         {
           "pais": "Rep. of Korea",
+          "pais_es": "Corea del Sur",
           "iso": 410,
           "importa_del_mundo_usd": 171161075,
           "usd_kg_mundo": 4.6,
@@ -715,6 +1767,7 @@
         },
         {
           "pais": "Spain",
+          "pais_es": "España",
           "iso": 724,
           "importa_del_mundo_usd": 170347693,
           "usd_kg_mundo": 2.23,
@@ -723,6 +1776,7 @@
         },
         {
           "pais": "France",
+          "pais_es": "Francia",
           "iso": 250,
           "importa_del_mundo_usd": 146172179,
           "usd_kg_mundo": 2.55,
@@ -731,6 +1785,7 @@
         },
         {
           "pais": "Portugal",
+          "pais_es": "Portugal",
           "iso": 620,
           "importa_del_mundo_usd": 91951373,
           "usd_kg_mundo": 2.06,
@@ -738,6 +1793,626 @@
           "participacion_mexico_pct": 0.0
         }
       ],
+      "paises": [
+        {
+          "iso": 840,
+          "pais": "Estados Unidos",
+          "valor_usd": 571287443,
+          "toneladas": 382365.3,
+          "mxn_kg": 27.37,
+          "participacion_mexico_pct": 56.9,
+          "crecimiento_pct": 53.0,
+          "anios_con_compras": 6,
+          "portal": "840"
+        },
+        {
+          "iso": 124,
+          "pais": "Canadá",
+          "valor_usd": 101070517,
+          "toneladas": 47783.7,
+          "mxn_kg": 38.75,
+          "participacion_mexico_pct": 55.9,
+          "crecimiento_pct": 47.0,
+          "anios_con_compras": 6,
+          "portal": "124"
+        },
+        {
+          "iso": 724,
+          "pais": "España",
+          "valor_usd": 13795186,
+          "toneladas": 2500.1,
+          "mxn_kg": 101.09,
+          "participacion_mexico_pct": 8.1,
+          "crecimiento_pct": 85.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 276,
+          "pais": "Alemania",
+          "valor_usd": 10574291,
+          "toneladas": 2670.2,
+          "mxn_kg": 72.55,
+          "participacion_mexico_pct": 4.3,
+          "crecimiento_pct": 572.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 250,
+          "pais": "Francia",
+          "valor_usd": 8421158,
+          "toneladas": 1522.5,
+          "mxn_kg": 101.33,
+          "participacion_mexico_pct": 5.8,
+          "crecimiento_pct": 3.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 392,
+          "pais": "Japón",
+          "valor_usd": 7979120,
+          "toneladas": 1643.3,
+          "mxn_kg": 88.96,
+          "participacion_mexico_pct": 27.5,
+          "crecimiento_pct": -33.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 826,
+          "pais": "Reino Unido",
+          "valor_usd": 4699148,
+          "toneladas": 1121.1,
+          "mxn_kg": 76.79,
+          "participacion_mexico_pct": 1.7,
+          "crecimiento_pct": 489.0,
+          "anios_con_compras": 6,
+          "portal": "826"
+        },
+        {
+          "iso": 528,
+          "pais": "Países Bajos",
+          "valor_usd": 1837001,
+          "toneladas": 424.6,
+          "mxn_kg": 79.26,
+          "participacion_mexico_pct": 0.6,
+          "crecimiento_pct": -29.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 756,
+          "pais": "Suiza",
+          "valor_usd": 1201219,
+          "toneladas": 184.1,
+          "mxn_kg": 119.56,
+          "participacion_mexico_pct": 2.2,
+          "crecimiento_pct": 6.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 554,
+          "pais": "Nueva Zelanda",
+          "valor_usd": 798094,
+          "toneladas": 330.3,
+          "mxn_kg": 44.27,
+          "participacion_mexico_pct": 5.7,
+          "crecimiento_pct": -44.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 36,
+          "pais": "Australia",
+          "valor_usd": 735940,
+          "toneladas": 146.6,
+          "mxn_kg": 91.96,
+          "participacion_mexico_pct": 11.6,
+          "crecimiento_pct": 36.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 616,
+          "pais": "Polonia",
+          "valor_usd": 425043,
+          "toneladas": 61.7,
+          "mxn_kg": 126.16,
+          "participacion_mexico_pct": 1.2,
+          "crecimiento_pct": 439.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 188,
+          "pais": "Costa Rica",
+          "valor_usd": 409954,
+          "toneladas": 197.5,
+          "mxn_kg": 38.03,
+          "participacion_mexico_pct": 34.2,
+          "crecimiento_pct": 63718.0,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 380,
+          "pais": "Italia",
+          "valor_usd": 317994,
+          "toneladas": 69.3,
+          "mxn_kg": 84.03,
+          "participacion_mexico_pct": 0.6,
+          "crecimiento_pct": -25.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 320,
+          "pais": "Guatemala",
+          "valor_usd": 276070,
+          "toneladas": 298.7,
+          "mxn_kg": 16.93,
+          "participacion_mexico_pct": 22.9,
+          "crecimiento_pct": 412.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 340,
+          "pais": "Honduras",
+          "valor_usd": 234264,
+          "toneladas": 136.3,
+          "mxn_kg": 31.48,
+          "participacion_mexico_pct": 41.5,
+          "crecimiento_pct": null,
+          "anios_con_compras": 3,
+          "portal": null
+        },
+        {
+          "iso": 578,
+          "pais": "Noruega",
+          "valor_usd": 177891,
+          "toneladas": 30.4,
+          "mxn_kg": 107.03,
+          "participacion_mexico_pct": 0.7,
+          "crecimiento_pct": 198.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 442,
+          "pais": "Luxemburgo",
+          "valor_usd": 171318,
+          "toneladas": 25.7,
+          "mxn_kg": 122.13,
+          "participacion_mexico_pct": 5.0,
+          "crecimiento_pct": -30.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 705,
+          "pais": "Eslovenia",
+          "valor_usd": 119903,
+          "toneladas": 15.0,
+          "mxn_kg": 146.37,
+          "participacion_mexico_pct": 2.9,
+          "crecimiento_pct": 337.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 56,
+          "pais": "Bélgica",
+          "valor_usd": 101833,
+          "toneladas": 18.0,
+          "mxn_kg": 103.61,
+          "participacion_mexico_pct": 0.3,
+          "crecimiento_pct": 0.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 804,
+          "pais": "Ucrania",
+          "valor_usd": 79868,
+          "toneladas": 18.1,
+          "mxn_kg": 80.74,
+          "participacion_mexico_pct": 1.2,
+          "crecimiento_pct": 22.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 40,
+          "pais": "Austria",
+          "valor_usd": 70080,
+          "toneladas": 9.2,
+          "mxn_kg": 138.92,
+          "participacion_mexico_pct": 0.4,
+          "crecimiento_pct": -85.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 634,
+          "pais": "Catar",
+          "valor_usd": 37761,
+          "toneladas": 4.3,
+          "mxn_kg": 162.26,
+          "participacion_mexico_pct": 0.2,
+          "crecimiento_pct": null,
+          "anios_con_compras": 3,
+          "portal": null
+        },
+        {
+          "iso": 372,
+          "pais": "Irlanda",
+          "valor_usd": 36529,
+          "toneladas": 4.6,
+          "mxn_kg": 145.36,
+          "participacion_mexico_pct": 0.4,
+          "crecimiento_pct": 163057.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 682,
+          "pais": "Arabia Saudita",
+          "valor_usd": 31213,
+          "toneladas": 6.9,
+          "mxn_kg": 83.0,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": 1711.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 300,
+          "pais": "Grecia",
+          "valor_usd": 30758,
+          "toneladas": 4.7,
+          "mxn_kg": 121.15,
+          "participacion_mexico_pct": 0.6,
+          "crecimiento_pct": 402.0,
+          "anios_con_compras": 5,
+          "portal": "UE"
+        },
+        {
+          "iso": 504,
+          "pais": "Marruecos",
+          "valor_usd": 25273,
+          "toneladas": 35.8,
+          "mxn_kg": 12.95,
+          "participacion_mexico_pct": 0.2,
+          "crecimiento_pct": 10843.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 462,
+          "pais": "Maldivas",
+          "valor_usd": 25225,
+          "toneladas": 1.8,
+          "mxn_kg": 259.78,
+          "participacion_mexico_pct": 0.3,
+          "crecimiento_pct": null,
+          "anios_con_compras": 2,
+          "portal": null
+        },
+        {
+          "iso": 170,
+          "pais": "Colombia",
+          "valor_usd": 23314,
+          "toneladas": 1.2,
+          "mxn_kg": 352.83,
+          "participacion_mexico_pct": 2.4,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        },
+        {
+          "iso": 222,
+          "pais": "El Salvador",
+          "valor_usd": 22609,
+          "toneladas": 12.7,
+          "mxn_kg": 32.71,
+          "participacion_mexico_pct": 5.6,
+          "crecimiento_pct": null,
+          "anios_con_compras": 4,
+          "portal": null
+        },
+        {
+          "iso": 203,
+          "pais": "Chequia",
+          "valor_usd": 18803,
+          "toneladas": 2.2,
+          "mxn_kg": 155.59,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": -7.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 591,
+          "pais": "Panamá",
+          "valor_usd": 18429,
+          "toneladas": 1.0,
+          "mxn_kg": 325.26,
+          "participacion_mexico_pct": 1.3,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        },
+        {
+          "iso": 752,
+          "pais": "Suecia",
+          "valor_usd": 9747,
+          "toneladas": 2.0,
+          "mxn_kg": 87.68,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": -63.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 780,
+          "pais": "Trinidad y Tobago",
+          "valor_usd": 9592,
+          "toneladas": 1.6,
+          "mxn_kg": 109.29,
+          "participacion_mexico_pct": 80.6,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        },
+        {
+          "iso": 414,
+          "pais": "Kuwait",
+          "valor_usd": 9588,
+          "toneladas": 2.8,
+          "mxn_kg": 62.61,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -54.0,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 51,
+          "pais": "Armenia",
+          "valor_usd": 8480,
+          "toneladas": 0.8,
+          "mxn_kg": 188.94,
+          "participacion_mexico_pct": 1.2,
+          "crecimiento_pct": 7802.0,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 498,
+          "pais": "Moldavia",
+          "valor_usd": 5633,
+          "toneladas": 0.8,
+          "mxn_kg": 130.46,
+          "participacion_mexico_pct": 0.5,
+          "crecimiento_pct": 469.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 499,
+          "pais": "Montenegro",
+          "valor_usd": 2917,
+          "toneladas": 0.3,
+          "mxn_kg": 164.95,
+          "participacion_mexico_pct": 2.0,
+          "crecimiento_pct": 429.0,
+          "anios_con_compras": 3,
+          "portal": null
+        },
+        {
+          "iso": 400,
+          "pais": "Jordania",
+          "valor_usd": 2793,
+          "toneladas": 0.5,
+          "mxn_kg": 108.87,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 2,
+          "portal": null
+        },
+        {
+          "iso": 352,
+          "pais": "Islandia",
+          "valor_usd": 2441,
+          "toneladas": 0.7,
+          "mxn_kg": 66.46,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": 136.0,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 388,
+          "pais": "Jamaica",
+          "valor_usd": 2315,
+          "toneladas": 0.1,
+          "mxn_kg": 343.81,
+          "participacion_mexico_pct": 37.3,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        },
+        {
+          "iso": 344,
+          "pais": "Hong Kong (China)",
+          "valor_usd": 2266,
+          "toneladas": 0.6,
+          "mxn_kg": 66.95,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -94.0,
+          "anios_con_compras": 4,
+          "portal": null
+        },
+        {
+          "iso": 860,
+          "pais": "Uzbekistán",
+          "valor_usd": 1862,
+          "toneladas": 0.1,
+          "mxn_kg": 227.41,
+          "participacion_mexico_pct": 0.2,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        },
+        {
+          "iso": 31,
+          "pais": "Azerbaiyán",
+          "valor_usd": 1463,
+          "toneladas": 0.2,
+          "mxn_kg": 148.88,
+          "participacion_mexico_pct": 0.4,
+          "crecimiento_pct": 1255.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 48,
+          "pais": "Baréin",
+          "valor_usd": 1328,
+          "toneladas": 0.2,
+          "mxn_kg": 157.56,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -40.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 703,
+          "pais": "Eslovaquia",
+          "valor_usd": 1273,
+          "toneladas": 0.1,
+          "mxn_kg": 174.02,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 4,
+          "portal": "UE"
+        },
+        {
+          "iso": 233,
+          "pais": "Estonia",
+          "valor_usd": 1187,
+          "toneladas": 0.1,
+          "mxn_kg": 163.56,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": -57.0,
+          "anios_con_compras": 3,
+          "portal": "UE"
+        },
+        {
+          "iso": 398,
+          "pais": "Kazajistán",
+          "valor_usd": 1046,
+          "toneladas": 0.1,
+          "mxn_kg": 375.6,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 4,
+          "portal": null
+        },
+        {
+          "iso": 807,
+          "pais": "Macedonia del Norte",
+          "valor_usd": 926,
+          "toneladas": 0.3,
+          "mxn_kg": 64.78,
+          "participacion_mexico_pct": 1.0,
+          "crecimiento_pct": 676.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 246,
+          "pais": "Finlandia",
+          "valor_usd": 419,
+          "toneladas": 0.1,
+          "mxn_kg": 139.62,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -71.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 446,
+          "pais": "Macao (China)",
+          "valor_usd": 395,
+          "toneladas": 0.1,
+          "mxn_kg": 76.17,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -93.0,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 76,
+          "pais": "Brasil",
+          "valor_usd": 322,
+          "toneladas": 0.0,
+          "mxn_kg": 294.95,
+          "participacion_mexico_pct": 2.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        },
+        {
+          "iso": 44,
+          "pais": "Bahamas",
+          "valor_usd": 120,
+          "toneladas": 0.0,
+          "mxn_kg": 4842.29,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 4,
+          "portal": null
+        },
+        {
+          "iso": 70,
+          "pais": "Bosnia y Herzegovina",
+          "valor_usd": 41,
+          "toneladas": 0.0,
+          "mxn_kg": 208.32,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        }
+      ],
+      "requisitos": {
+        "portales": {
+          "840": {
+            "nombre": "USDA APHIS · ACIR (requisitos de importación de Estados Unidos)",
+            "url": "https://acir.aphis.usda.gov/"
+          },
+          "124": {
+            "nombre": "CFIA · AIRS (requisitos de importación de Canadá)",
+            "url": "https://inspection.canada.ca/plants/imports/automated-import-reference-system/eng/1300127512994/1300127627409"
+          },
+          "UE": {
+            "nombre": "Comisión Europea · Access2Markets (requisitos de la Unión Europea)",
+            "url": "https://trade.ec.europa.eu/access-to-markets/es/home"
+          },
+          "826": {
+            "nombre": "Gobierno del Reino Unido · importar plantas y producto fresco",
+            "url": "https://www.gov.uk/guidance/import-and-export-plants-and-fresh-produce"
+          }
+        },
+        "mexico": {
+          "nombre": "SENASICA · Certificado Fitosanitario Internacional (trámite en México)",
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/911884/Gu_a_r_pida_de_usuario_CFI-2024.pdf"
+        }
+      },
       "serie_exportaciones": {
         "2019": 479812842,
         "2020": 516695651,
@@ -770,6 +2445,7 @@
       "destinos": [
         {
           "pais": "USA",
+          "pais_es": "Estados Unidos",
           "iso": 840,
           "valor_usd": 30855477,
           "toneladas": 35504,
@@ -781,6 +2457,7 @@
         },
         {
           "pais": "Canada",
+          "pais_es": "Canadá",
           "iso": 124,
           "valor_usd": 280546,
           "toneladas": 169,
@@ -792,6 +2469,7 @@
         },
         {
           "pais": "Honduras",
+          "pais_es": "Honduras",
           "iso": 340,
           "valor_usd": 32,
           "toneladas": 0,
@@ -803,6 +2481,7 @@
         },
         {
           "pais": "Hungary",
+          "pais_es": "Hungría",
           "iso": 348,
           "valor_usd": 10,
           "toneladas": 0,
@@ -816,6 +2495,7 @@
       "oportunidades": [
         {
           "pais": "Thailand",
+          "pais_es": "Tailandia",
           "iso": 764,
           "importa_del_mundo_usd": 138061638,
           "usd_kg_mundo": 0.35,
@@ -824,6 +2504,7 @@
         },
         {
           "pais": "Malaysia",
+          "pais_es": "Malasia",
           "iso": 458,
           "importa_del_mundo_usd": 78058351,
           "usd_kg_mundo": 0.26,
@@ -832,6 +2513,7 @@
         },
         {
           "pais": "Singapore",
+          "pais_es": "Singapur",
           "iso": 702,
           "importa_del_mundo_usd": 22507097,
           "usd_kg_mundo": 1.53,
@@ -840,6 +2522,7 @@
         },
         {
           "pais": "Canada",
+          "pais_es": "Canadá",
           "iso": 124,
           "importa_del_mundo_usd": 11727298,
           "usd_kg_mundo": 1.27,
@@ -848,6 +2531,7 @@
         },
         {
           "pais": "United Kingdom",
+          "pais_es": "Reino Unido",
           "iso": 826,
           "importa_del_mundo_usd": 10648679,
           "usd_kg_mundo": null,
@@ -856,6 +2540,7 @@
         },
         {
           "pais": "Netherlands",
+          "pais_es": "Países Bajos",
           "iso": 528,
           "importa_del_mundo_usd": 9412319,
           "usd_kg_mundo": 1.27,
@@ -864,6 +2549,7 @@
         },
         {
           "pais": "Germany",
+          "pais_es": "Alemania",
           "iso": 276,
           "importa_del_mundo_usd": 7997531,
           "usd_kg_mundo": 2.1,
@@ -872,6 +2558,7 @@
         },
         {
           "pais": "Spain",
+          "pais_es": "España",
           "iso": 724,
           "importa_del_mundo_usd": 4897066,
           "usd_kg_mundo": 1.99,
@@ -879,6 +2566,76 @@
           "participacion_mexico_pct": 0.0
         }
       ],
+      "paises": [
+        {
+          "iso": 840,
+          "pais": "Estados Unidos",
+          "valor_usd": 30855477,
+          "toneladas": 35504.2,
+          "mxn_kg": 15.92,
+          "participacion_mexico_pct": 42.6,
+          "crecimiento_pct": 89.0,
+          "anios_con_compras": 6,
+          "portal": "840"
+        },
+        {
+          "iso": 124,
+          "pais": "Canadá",
+          "valor_usd": 280546,
+          "toneladas": 168.6,
+          "mxn_kg": 30.48,
+          "participacion_mexico_pct": 2.4,
+          "crecimiento_pct": 10.0,
+          "anios_con_compras": 6,
+          "portal": "124"
+        },
+        {
+          "iso": 340,
+          "pais": "Honduras",
+          "valor_usd": 32,
+          "toneladas": 0.0,
+          "mxn_kg": 47.13,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -75.0,
+          "anios_con_compras": 4,
+          "portal": null
+        },
+        {
+          "iso": 348,
+          "pais": "Hungría",
+          "valor_usd": 10,
+          "toneladas": 0.0,
+          "mxn_kg": 179.22,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": "UE"
+        }
+      ],
+      "requisitos": {
+        "portales": {
+          "840": {
+            "nombre": "USDA APHIS · ACIR (requisitos de importación de Estados Unidos)",
+            "url": "https://acir.aphis.usda.gov/"
+          },
+          "124": {
+            "nombre": "CFIA · AIRS (requisitos de importación de Canadá)",
+            "url": "https://inspection.canada.ca/plants/imports/automated-import-reference-system/eng/1300127512994/1300127627409"
+          },
+          "UE": {
+            "nombre": "Comisión Europea · Access2Markets (requisitos de la Unión Europea)",
+            "url": "https://trade.ec.europa.eu/access-to-markets/es/home"
+          },
+          "826": {
+            "nombre": "Gobierno del Reino Unido · importar plantas y producto fresco",
+            "url": "https://www.gov.uk/guidance/import-and-export-plants-and-fresh-produce"
+          }
+        },
+        "mexico": {
+          "nombre": "SENASICA · Certificado Fitosanitario Internacional (trámite en México)",
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/911884/Gu_a_r_pida_de_usuario_CFI-2024.pdf"
+        }
+      },
       "serie_exportaciones": {
         "2019": 16630526,
         "2020": 12720726,
@@ -911,6 +2668,7 @@
       "destinos": [
         {
           "pais": "USA",
+          "pais_es": "Estados Unidos",
           "iso": 840,
           "valor_usd": 4415280,
           "toneladas": 1375,
@@ -922,6 +2680,7 @@
         },
         {
           "pais": "Canada",
+          "pais_es": "Canadá",
           "iso": 124,
           "valor_usd": 463969,
           "toneladas": 31,
@@ -933,6 +2692,7 @@
         },
         {
           "pais": "Saudi Arabia",
+          "pais_es": "Arabia Saudita",
           "iso": 682,
           "valor_usd": 119606,
           "toneladas": 18,
@@ -944,6 +2704,7 @@
         },
         {
           "pais": "United Kingdom",
+          "pais_es": "Reino Unido",
           "iso": 826,
           "valor_usd": 50907,
           "toneladas": 9,
@@ -955,6 +2716,7 @@
         },
         {
           "pais": "Colombia",
+          "pais_es": "Colombia",
           "iso": 170,
           "valor_usd": 39567,
           "toneladas": 2,
@@ -966,6 +2728,7 @@
         },
         {
           "pais": "Austria",
+          "pais_es": "Austria",
           "iso": 40,
           "valor_usd": 11523,
           "toneladas": 0,
@@ -977,6 +2740,7 @@
         },
         {
           "pais": "Guatemala",
+          "pais_es": "Guatemala",
           "iso": 320,
           "valor_usd": 10594,
           "toneladas": 2,
@@ -988,6 +2752,7 @@
         },
         {
           "pais": "Honduras",
+          "pais_es": "Honduras",
           "iso": 340,
           "valor_usd": 8468,
           "toneladas": 1,
@@ -1001,6 +2766,7 @@
       "oportunidades": [
         {
           "pais": "USA",
+          "pais_es": "Estados Unidos",
           "iso": 840,
           "importa_del_mundo_usd": 207867548,
           "usd_kg_mundo": 11.51,
@@ -1009,6 +2775,7 @@
         },
         {
           "pais": "China",
+          "pais_es": "China",
           "iso": 156,
           "importa_del_mundo_usd": 196000069,
           "usd_kg_mundo": 1.72,
@@ -1017,6 +2784,7 @@
         },
         {
           "pais": "Germany",
+          "pais_es": "Alemania",
           "iso": 276,
           "importa_del_mundo_usd": 126871491,
           "usd_kg_mundo": 11.26,
@@ -1025,6 +2793,7 @@
         },
         {
           "pais": "United Kingdom",
+          "pais_es": "Reino Unido",
           "iso": 826,
           "importa_del_mundo_usd": 46420499,
           "usd_kg_mundo": 7.59,
@@ -1033,6 +2802,7 @@
         },
         {
           "pais": "Canada",
+          "pais_es": "Canadá",
           "iso": 124,
           "importa_del_mundo_usd": 45697692,
           "usd_kg_mundo": 11.9,
@@ -1041,6 +2811,7 @@
         },
         {
           "pais": "Italy",
+          "pais_es": "Italia",
           "iso": 380,
           "importa_del_mundo_usd": 41096194,
           "usd_kg_mundo": 1.79,
@@ -1049,6 +2820,7 @@
         },
         {
           "pais": "Netherlands",
+          "pais_es": "Países Bajos",
           "iso": 528,
           "importa_del_mundo_usd": 29609551,
           "usd_kg_mundo": 6.73,
@@ -1057,6 +2829,7 @@
         },
         {
           "pais": "Austria",
+          "pais_es": "Austria",
           "iso": 40,
           "importa_del_mundo_usd": 28891382,
           "usd_kg_mundo": 8.2,
@@ -1064,6 +2837,274 @@
           "participacion_mexico_pct": 0.0
         }
       ],
+      "paises": [
+        {
+          "iso": 840,
+          "pais": "Estados Unidos",
+          "valor_usd": 4415280,
+          "toneladas": 1375.1,
+          "mxn_kg": 58.83,
+          "participacion_mexico_pct": 2.1,
+          "crecimiento_pct": -30.0,
+          "anios_con_compras": 6,
+          "portal": "840"
+        },
+        {
+          "iso": 124,
+          "pais": "Canadá",
+          "valor_usd": 463969,
+          "toneladas": 31.0,
+          "mxn_kg": 273.91,
+          "participacion_mexico_pct": 1.0,
+          "crecimiento_pct": -43.0,
+          "anios_con_compras": 6,
+          "portal": "124"
+        },
+        {
+          "iso": 682,
+          "pais": "Arabia Saudita",
+          "valor_usd": 119606,
+          "toneladas": 17.8,
+          "mxn_kg": 123.2,
+          "participacion_mexico_pct": 1.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 826,
+          "pais": "Reino Unido",
+          "valor_usd": 50907,
+          "toneladas": 8.7,
+          "mxn_kg": 107.53,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": null,
+          "anios_con_compras": 5,
+          "portal": "826"
+        },
+        {
+          "iso": 170,
+          "pais": "Colombia",
+          "valor_usd": 39567,
+          "toneladas": 1.7,
+          "mxn_kg": 426.4,
+          "participacion_mexico_pct": 9.5,
+          "crecimiento_pct": 12.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 40,
+          "pais": "Austria",
+          "valor_usd": 11523,
+          "toneladas": 0.3,
+          "mxn_kg": 703.67,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": 12.0,
+          "anios_con_compras": 5,
+          "portal": "UE"
+        },
+        {
+          "iso": 320,
+          "pais": "Guatemala",
+          "valor_usd": 10594,
+          "toneladas": 1.6,
+          "mxn_kg": 124.89,
+          "participacion_mexico_pct": 1.2,
+          "crecimiento_pct": null,
+          "anios_con_compras": 2,
+          "portal": null
+        },
+        {
+          "iso": 340,
+          "pais": "Honduras",
+          "valor_usd": 8468,
+          "toneladas": 1.0,
+          "mxn_kg": 149.17,
+          "participacion_mexico_pct": 3.6,
+          "crecimiento_pct": null,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 528,
+          "pais": "Países Bajos",
+          "valor_usd": 7401,
+          "toneladas": 1.2,
+          "mxn_kg": 114.42,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 4,
+          "portal": "UE"
+        },
+        {
+          "iso": 414,
+          "pais": "Kuwait",
+          "valor_usd": 3321,
+          "toneladas": 0.4,
+          "mxn_kg": 145.83,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": null,
+          "anios_con_compras": 4,
+          "portal": null
+        },
+        {
+          "iso": 48,
+          "pais": "Baréin",
+          "valor_usd": 705,
+          "toneladas": 0.1,
+          "mxn_kg": 107.56,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": 704.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 705,
+          "pais": "Eslovenia",
+          "valor_usd": 512,
+          "toneladas": 0.1,
+          "mxn_kg": 156.43,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -56.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 222,
+          "pais": "El Salvador",
+          "valor_usd": 490,
+          "toneladas": 0.0,
+          "mxn_kg": 192.92,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": null,
+          "anios_con_compras": 4,
+          "portal": null
+        },
+        {
+          "iso": 578,
+          "pais": "Noruega",
+          "valor_usd": 138,
+          "toneladas": 0.0,
+          "mxn_kg": 504.79,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -84.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 84,
+          "pais": "Belice",
+          "valor_usd": 100,
+          "toneladas": 0.0,
+          "mxn_kg": 44.81,
+          "participacion_mexico_pct": 1.3,
+          "crecimiento_pct": 844.0,
+          "anios_con_compras": 4,
+          "portal": null
+        },
+        {
+          "iso": 276,
+          "pais": "Alemania",
+          "valor_usd": 78,
+          "toneladas": 0.0,
+          "mxn_kg": 358.09,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 3,
+          "portal": "UE"
+        },
+        {
+          "iso": 462,
+          "pais": "Maldivas",
+          "valor_usd": 62,
+          "toneladas": 0.0,
+          "mxn_kg": 1516.75,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 2,
+          "portal": null
+        },
+        {
+          "iso": 703,
+          "pais": "Eslovaquia",
+          "valor_usd": 52,
+          "toneladas": 0.0,
+          "mxn_kg": 36.61,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -96.0,
+          "anios_con_compras": 3,
+          "portal": "UE"
+        },
+        {
+          "iso": 250,
+          "pais": "Francia",
+          "valor_usd": 35,
+          "toneladas": 0.0,
+          "mxn_kg": 94.05,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -21.0,
+          "anios_con_compras": 4,
+          "portal": "UE"
+        },
+        {
+          "iso": 196,
+          "pais": "Chipre",
+          "valor_usd": 30,
+          "toneladas": 0.0,
+          "mxn_kg": 185.07,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": "UE"
+        },
+        {
+          "iso": 558,
+          "pais": "Nicaragua",
+          "valor_usd": 11,
+          "toneladas": 0.0,
+          "mxn_kg": 98.01,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 2,
+          "portal": null
+        },
+        {
+          "iso": 208,
+          "pais": "Dinamarca",
+          "valor_usd": 1,
+          "toneladas": 0.0,
+          "mxn_kg": 18.59,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 2,
+          "portal": "UE"
+        }
+      ],
+      "requisitos": {
+        "portales": {
+          "840": {
+            "nombre": "USDA APHIS · ACIR (requisitos de importación de Estados Unidos)",
+            "url": "https://acir.aphis.usda.gov/"
+          },
+          "124": {
+            "nombre": "CFIA · AIRS (requisitos de importación de Canadá)",
+            "url": "https://inspection.canada.ca/plants/imports/automated-import-reference-system/eng/1300127512994/1300127627409"
+          },
+          "UE": {
+            "nombre": "Comisión Europea · Access2Markets (requisitos de la Unión Europea)",
+            "url": "https://trade.ec.europa.eu/access-to-markets/es/home"
+          },
+          "826": {
+            "nombre": "Gobierno del Reino Unido · importar plantas y producto fresco",
+            "url": "https://www.gov.uk/guidance/import-and-export-plants-and-fresh-produce"
+          }
+        },
+        "mexico": {
+          "nombre": "SENASICA · Certificado Fitosanitario Internacional (trámite en México)",
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/911884/Gu_a_r_pida_de_usuario_CFI-2024.pdf"
+        }
+      },
       "serie_exportaciones": {
         "2019": 7152026,
         "2020": 5953123,
@@ -1096,6 +3137,7 @@
       "destinos": [
         {
           "pais": "USA",
+          "pais_es": "Estados Unidos",
           "iso": 840,
           "valor_usd": 571287443,
           "toneladas": 382365,
@@ -1107,6 +3149,7 @@
         },
         {
           "pais": "Canada",
+          "pais_es": "Canadá",
           "iso": 124,
           "valor_usd": 101070517,
           "toneladas": 47784,
@@ -1118,6 +3161,7 @@
         },
         {
           "pais": "Spain",
+          "pais_es": "España",
           "iso": 724,
           "valor_usd": 13795186,
           "toneladas": 2500,
@@ -1129,6 +3173,7 @@
         },
         {
           "pais": "Germany",
+          "pais_es": "Alemania",
           "iso": 276,
           "valor_usd": 10574291,
           "toneladas": 2670,
@@ -1140,6 +3185,7 @@
         },
         {
           "pais": "France",
+          "pais_es": "Francia",
           "iso": 250,
           "valor_usd": 8421158,
           "toneladas": 1522,
@@ -1151,6 +3197,7 @@
         },
         {
           "pais": "Japan",
+          "pais_es": "Japón",
           "iso": 392,
           "valor_usd": 7979120,
           "toneladas": 1643,
@@ -1162,6 +3209,7 @@
         },
         {
           "pais": "United Kingdom",
+          "pais_es": "Reino Unido",
           "iso": 826,
           "valor_usd": 4699148,
           "toneladas": 1121,
@@ -1173,6 +3221,7 @@
         },
         {
           "pais": "Netherlands",
+          "pais_es": "Países Bajos",
           "iso": 528,
           "valor_usd": 1837001,
           "toneladas": 425,
@@ -1186,6 +3235,7 @@
       "oportunidades": [
         {
           "pais": "China",
+          "pais_es": "China",
           "iso": 156,
           "importa_del_mundo_usd": 675637576,
           "usd_kg_mundo": 2.31,
@@ -1194,6 +3244,7 @@
         },
         {
           "pais": "Netherlands",
+          "pais_es": "Países Bajos",
           "iso": 528,
           "importa_del_mundo_usd": 308593371,
           "usd_kg_mundo": 1.69,
@@ -1202,6 +3253,7 @@
         },
         {
           "pais": "United Kingdom",
+          "pais_es": "Reino Unido",
           "iso": 826,
           "importa_del_mundo_usd": 284731611,
           "usd_kg_mundo": 3.28,
@@ -1210,6 +3262,7 @@
         },
         {
           "pais": "Germany",
+          "pais_es": "Alemania",
           "iso": 276,
           "importa_del_mundo_usd": 245720700,
           "usd_kg_mundo": 2.82,
@@ -1218,6 +3271,7 @@
         },
         {
           "pais": "Rep. of Korea",
+          "pais_es": "Corea del Sur",
           "iso": 410,
           "importa_del_mundo_usd": 171161075,
           "usd_kg_mundo": 4.6,
@@ -1226,6 +3280,7 @@
         },
         {
           "pais": "Spain",
+          "pais_es": "España",
           "iso": 724,
           "importa_del_mundo_usd": 170347693,
           "usd_kg_mundo": 2.23,
@@ -1234,6 +3289,7 @@
         },
         {
           "pais": "France",
+          "pais_es": "Francia",
           "iso": 250,
           "importa_del_mundo_usd": 146172179,
           "usd_kg_mundo": 2.55,
@@ -1242,6 +3298,7 @@
         },
         {
           "pais": "Portugal",
+          "pais_es": "Portugal",
           "iso": 620,
           "importa_del_mundo_usd": 91951373,
           "usd_kg_mundo": 2.06,
@@ -1249,6 +3306,626 @@
           "participacion_mexico_pct": 0.0
         }
       ],
+      "paises": [
+        {
+          "iso": 840,
+          "pais": "Estados Unidos",
+          "valor_usd": 571287443,
+          "toneladas": 382365.3,
+          "mxn_kg": 27.37,
+          "participacion_mexico_pct": 56.9,
+          "crecimiento_pct": 53.0,
+          "anios_con_compras": 6,
+          "portal": "840"
+        },
+        {
+          "iso": 124,
+          "pais": "Canadá",
+          "valor_usd": 101070517,
+          "toneladas": 47783.7,
+          "mxn_kg": 38.75,
+          "participacion_mexico_pct": 55.9,
+          "crecimiento_pct": 47.0,
+          "anios_con_compras": 6,
+          "portal": "124"
+        },
+        {
+          "iso": 724,
+          "pais": "España",
+          "valor_usd": 13795186,
+          "toneladas": 2500.1,
+          "mxn_kg": 101.09,
+          "participacion_mexico_pct": 8.1,
+          "crecimiento_pct": 85.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 276,
+          "pais": "Alemania",
+          "valor_usd": 10574291,
+          "toneladas": 2670.2,
+          "mxn_kg": 72.55,
+          "participacion_mexico_pct": 4.3,
+          "crecimiento_pct": 572.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 250,
+          "pais": "Francia",
+          "valor_usd": 8421158,
+          "toneladas": 1522.5,
+          "mxn_kg": 101.33,
+          "participacion_mexico_pct": 5.8,
+          "crecimiento_pct": 3.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 392,
+          "pais": "Japón",
+          "valor_usd": 7979120,
+          "toneladas": 1643.3,
+          "mxn_kg": 88.96,
+          "participacion_mexico_pct": 27.5,
+          "crecimiento_pct": -33.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 826,
+          "pais": "Reino Unido",
+          "valor_usd": 4699148,
+          "toneladas": 1121.1,
+          "mxn_kg": 76.79,
+          "participacion_mexico_pct": 1.7,
+          "crecimiento_pct": 489.0,
+          "anios_con_compras": 6,
+          "portal": "826"
+        },
+        {
+          "iso": 528,
+          "pais": "Países Bajos",
+          "valor_usd": 1837001,
+          "toneladas": 424.6,
+          "mxn_kg": 79.26,
+          "participacion_mexico_pct": 0.6,
+          "crecimiento_pct": -29.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 756,
+          "pais": "Suiza",
+          "valor_usd": 1201219,
+          "toneladas": 184.1,
+          "mxn_kg": 119.56,
+          "participacion_mexico_pct": 2.2,
+          "crecimiento_pct": 6.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 554,
+          "pais": "Nueva Zelanda",
+          "valor_usd": 798094,
+          "toneladas": 330.3,
+          "mxn_kg": 44.27,
+          "participacion_mexico_pct": 5.7,
+          "crecimiento_pct": -44.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 36,
+          "pais": "Australia",
+          "valor_usd": 735940,
+          "toneladas": 146.6,
+          "mxn_kg": 91.96,
+          "participacion_mexico_pct": 11.6,
+          "crecimiento_pct": 36.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 616,
+          "pais": "Polonia",
+          "valor_usd": 425043,
+          "toneladas": 61.7,
+          "mxn_kg": 126.16,
+          "participacion_mexico_pct": 1.2,
+          "crecimiento_pct": 439.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 188,
+          "pais": "Costa Rica",
+          "valor_usd": 409954,
+          "toneladas": 197.5,
+          "mxn_kg": 38.03,
+          "participacion_mexico_pct": 34.2,
+          "crecimiento_pct": 63718.0,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 380,
+          "pais": "Italia",
+          "valor_usd": 317994,
+          "toneladas": 69.3,
+          "mxn_kg": 84.03,
+          "participacion_mexico_pct": 0.6,
+          "crecimiento_pct": -25.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 320,
+          "pais": "Guatemala",
+          "valor_usd": 276070,
+          "toneladas": 298.7,
+          "mxn_kg": 16.93,
+          "participacion_mexico_pct": 22.9,
+          "crecimiento_pct": 412.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 340,
+          "pais": "Honduras",
+          "valor_usd": 234264,
+          "toneladas": 136.3,
+          "mxn_kg": 31.48,
+          "participacion_mexico_pct": 41.5,
+          "crecimiento_pct": null,
+          "anios_con_compras": 3,
+          "portal": null
+        },
+        {
+          "iso": 578,
+          "pais": "Noruega",
+          "valor_usd": 177891,
+          "toneladas": 30.4,
+          "mxn_kg": 107.03,
+          "participacion_mexico_pct": 0.7,
+          "crecimiento_pct": 198.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 442,
+          "pais": "Luxemburgo",
+          "valor_usd": 171318,
+          "toneladas": 25.7,
+          "mxn_kg": 122.13,
+          "participacion_mexico_pct": 5.0,
+          "crecimiento_pct": -30.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 705,
+          "pais": "Eslovenia",
+          "valor_usd": 119903,
+          "toneladas": 15.0,
+          "mxn_kg": 146.37,
+          "participacion_mexico_pct": 2.9,
+          "crecimiento_pct": 337.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 56,
+          "pais": "Bélgica",
+          "valor_usd": 101833,
+          "toneladas": 18.0,
+          "mxn_kg": 103.61,
+          "participacion_mexico_pct": 0.3,
+          "crecimiento_pct": 0.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 804,
+          "pais": "Ucrania",
+          "valor_usd": 79868,
+          "toneladas": 18.1,
+          "mxn_kg": 80.74,
+          "participacion_mexico_pct": 1.2,
+          "crecimiento_pct": 22.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 40,
+          "pais": "Austria",
+          "valor_usd": 70080,
+          "toneladas": 9.2,
+          "mxn_kg": 138.92,
+          "participacion_mexico_pct": 0.4,
+          "crecimiento_pct": -85.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 634,
+          "pais": "Catar",
+          "valor_usd": 37761,
+          "toneladas": 4.3,
+          "mxn_kg": 162.26,
+          "participacion_mexico_pct": 0.2,
+          "crecimiento_pct": null,
+          "anios_con_compras": 3,
+          "portal": null
+        },
+        {
+          "iso": 372,
+          "pais": "Irlanda",
+          "valor_usd": 36529,
+          "toneladas": 4.6,
+          "mxn_kg": 145.36,
+          "participacion_mexico_pct": 0.4,
+          "crecimiento_pct": 163057.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 682,
+          "pais": "Arabia Saudita",
+          "valor_usd": 31213,
+          "toneladas": 6.9,
+          "mxn_kg": 83.0,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": 1711.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 300,
+          "pais": "Grecia",
+          "valor_usd": 30758,
+          "toneladas": 4.7,
+          "mxn_kg": 121.15,
+          "participacion_mexico_pct": 0.6,
+          "crecimiento_pct": 402.0,
+          "anios_con_compras": 5,
+          "portal": "UE"
+        },
+        {
+          "iso": 504,
+          "pais": "Marruecos",
+          "valor_usd": 25273,
+          "toneladas": 35.8,
+          "mxn_kg": 12.95,
+          "participacion_mexico_pct": 0.2,
+          "crecimiento_pct": 10843.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 462,
+          "pais": "Maldivas",
+          "valor_usd": 25225,
+          "toneladas": 1.8,
+          "mxn_kg": 259.78,
+          "participacion_mexico_pct": 0.3,
+          "crecimiento_pct": null,
+          "anios_con_compras": 2,
+          "portal": null
+        },
+        {
+          "iso": 170,
+          "pais": "Colombia",
+          "valor_usd": 23314,
+          "toneladas": 1.2,
+          "mxn_kg": 352.83,
+          "participacion_mexico_pct": 2.4,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        },
+        {
+          "iso": 222,
+          "pais": "El Salvador",
+          "valor_usd": 22609,
+          "toneladas": 12.7,
+          "mxn_kg": 32.71,
+          "participacion_mexico_pct": 5.6,
+          "crecimiento_pct": null,
+          "anios_con_compras": 4,
+          "portal": null
+        },
+        {
+          "iso": 203,
+          "pais": "Chequia",
+          "valor_usd": 18803,
+          "toneladas": 2.2,
+          "mxn_kg": 155.59,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": -7.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 591,
+          "pais": "Panamá",
+          "valor_usd": 18429,
+          "toneladas": 1.0,
+          "mxn_kg": 325.26,
+          "participacion_mexico_pct": 1.3,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        },
+        {
+          "iso": 752,
+          "pais": "Suecia",
+          "valor_usd": 9747,
+          "toneladas": 2.0,
+          "mxn_kg": 87.68,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": -63.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 780,
+          "pais": "Trinidad y Tobago",
+          "valor_usd": 9592,
+          "toneladas": 1.6,
+          "mxn_kg": 109.29,
+          "participacion_mexico_pct": 80.6,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        },
+        {
+          "iso": 414,
+          "pais": "Kuwait",
+          "valor_usd": 9588,
+          "toneladas": 2.8,
+          "mxn_kg": 62.61,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -54.0,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 51,
+          "pais": "Armenia",
+          "valor_usd": 8480,
+          "toneladas": 0.8,
+          "mxn_kg": 188.94,
+          "participacion_mexico_pct": 1.2,
+          "crecimiento_pct": 7802.0,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 498,
+          "pais": "Moldavia",
+          "valor_usd": 5633,
+          "toneladas": 0.8,
+          "mxn_kg": 130.46,
+          "participacion_mexico_pct": 0.5,
+          "crecimiento_pct": 469.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 499,
+          "pais": "Montenegro",
+          "valor_usd": 2917,
+          "toneladas": 0.3,
+          "mxn_kg": 164.95,
+          "participacion_mexico_pct": 2.0,
+          "crecimiento_pct": 429.0,
+          "anios_con_compras": 3,
+          "portal": null
+        },
+        {
+          "iso": 400,
+          "pais": "Jordania",
+          "valor_usd": 2793,
+          "toneladas": 0.5,
+          "mxn_kg": 108.87,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 2,
+          "portal": null
+        },
+        {
+          "iso": 352,
+          "pais": "Islandia",
+          "valor_usd": 2441,
+          "toneladas": 0.7,
+          "mxn_kg": 66.46,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": 136.0,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 388,
+          "pais": "Jamaica",
+          "valor_usd": 2315,
+          "toneladas": 0.1,
+          "mxn_kg": 343.81,
+          "participacion_mexico_pct": 37.3,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        },
+        {
+          "iso": 344,
+          "pais": "Hong Kong (China)",
+          "valor_usd": 2266,
+          "toneladas": 0.6,
+          "mxn_kg": 66.95,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -94.0,
+          "anios_con_compras": 4,
+          "portal": null
+        },
+        {
+          "iso": 860,
+          "pais": "Uzbekistán",
+          "valor_usd": 1862,
+          "toneladas": 0.1,
+          "mxn_kg": 227.41,
+          "participacion_mexico_pct": 0.2,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        },
+        {
+          "iso": 31,
+          "pais": "Azerbaiyán",
+          "valor_usd": 1463,
+          "toneladas": 0.2,
+          "mxn_kg": 148.88,
+          "participacion_mexico_pct": 0.4,
+          "crecimiento_pct": 1255.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 48,
+          "pais": "Baréin",
+          "valor_usd": 1328,
+          "toneladas": 0.2,
+          "mxn_kg": 157.56,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -40.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 703,
+          "pais": "Eslovaquia",
+          "valor_usd": 1273,
+          "toneladas": 0.1,
+          "mxn_kg": 174.02,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 4,
+          "portal": "UE"
+        },
+        {
+          "iso": 233,
+          "pais": "Estonia",
+          "valor_usd": 1187,
+          "toneladas": 0.1,
+          "mxn_kg": 163.56,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": -57.0,
+          "anios_con_compras": 3,
+          "portal": "UE"
+        },
+        {
+          "iso": 398,
+          "pais": "Kazajistán",
+          "valor_usd": 1046,
+          "toneladas": 0.1,
+          "mxn_kg": 375.6,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 4,
+          "portal": null
+        },
+        {
+          "iso": 807,
+          "pais": "Macedonia del Norte",
+          "valor_usd": 926,
+          "toneladas": 0.3,
+          "mxn_kg": 64.78,
+          "participacion_mexico_pct": 1.0,
+          "crecimiento_pct": 676.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 246,
+          "pais": "Finlandia",
+          "valor_usd": 419,
+          "toneladas": 0.1,
+          "mxn_kg": 139.62,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -71.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 446,
+          "pais": "Macao (China)",
+          "valor_usd": 395,
+          "toneladas": 0.1,
+          "mxn_kg": 76.17,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -93.0,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 76,
+          "pais": "Brasil",
+          "valor_usd": 322,
+          "toneladas": 0.0,
+          "mxn_kg": 294.95,
+          "participacion_mexico_pct": 2.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        },
+        {
+          "iso": 44,
+          "pais": "Bahamas",
+          "valor_usd": 120,
+          "toneladas": 0.0,
+          "mxn_kg": 4842.29,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 4,
+          "portal": null
+        },
+        {
+          "iso": 70,
+          "pais": "Bosnia y Herzegovina",
+          "valor_usd": 41,
+          "toneladas": 0.0,
+          "mxn_kg": 208.32,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        }
+      ],
+      "requisitos": {
+        "portales": {
+          "840": {
+            "nombre": "USDA APHIS · ACIR (requisitos de importación de Estados Unidos)",
+            "url": "https://acir.aphis.usda.gov/"
+          },
+          "124": {
+            "nombre": "CFIA · AIRS (requisitos de importación de Canadá)",
+            "url": "https://inspection.canada.ca/plants/imports/automated-import-reference-system/eng/1300127512994/1300127627409"
+          },
+          "UE": {
+            "nombre": "Comisión Europea · Access2Markets (requisitos de la Unión Europea)",
+            "url": "https://trade.ec.europa.eu/access-to-markets/es/home"
+          },
+          "826": {
+            "nombre": "Gobierno del Reino Unido · importar plantas y producto fresco",
+            "url": "https://www.gov.uk/guidance/import-and-export-plants-and-fresh-produce"
+          }
+        },
+        "mexico": {
+          "nombre": "SENASICA · Certificado Fitosanitario Internacional (trámite en México)",
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/911884/Gu_a_r_pida_de_usuario_CFI-2024.pdf"
+        }
+      },
       "serie_exportaciones": {
         "2019": 479812842,
         "2020": 516695651,
@@ -1281,6 +3958,7 @@
       "destinos": [
         {
           "pais": "USA",
+          "pais_es": "Estados Unidos",
           "iso": 840,
           "valor_usd": 3494303194,
           "toneladas": 1066359,
@@ -1292,6 +3970,7 @@
         },
         {
           "pais": "Canada",
+          "pais_es": "Canadá",
           "iso": 124,
           "valor_usd": 284712077,
           "toneladas": 103898,
@@ -1303,6 +3982,7 @@
         },
         {
           "pais": "Japan",
+          "pais_es": "Japón",
           "iso": 392,
           "valor_usd": 107805596,
           "toneladas": 35548,
@@ -1314,6 +3994,7 @@
         },
         {
           "pais": "Honduras",
+          "pais_es": "Honduras",
           "iso": 340,
           "valor_usd": 27810057,
           "toneladas": 13858,
@@ -1325,6 +4006,7 @@
         },
         {
           "pais": "Costa Rica",
+          "pais_es": "Costa Rica",
           "iso": 188,
           "valor_usd": 25587770,
           "toneladas": 8198,
@@ -1336,6 +4018,7 @@
         },
         {
           "pais": "El Salvador",
+          "pais_es": "El Salvador",
           "iso": 222,
           "valor_usd": 23094951,
           "toneladas": 17183,
@@ -1347,6 +4030,7 @@
         },
         {
           "pais": "Kuwait",
+          "pais_es": "Kuwait",
           "iso": 414,
           "valor_usd": 9889543,
           "toneladas": 3116,
@@ -1358,6 +4042,7 @@
         },
         {
           "pais": "Spain",
+          "pais_es": "España",
           "iso": 724,
           "valor_usd": 7977455,
           "toneladas": 3225,
@@ -1371,6 +4056,7 @@
       "oportunidades": [
         {
           "pais": "Netherlands",
+          "pais_es": "Países Bajos",
           "iso": 528,
           "importa_del_mundo_usd": 1298500059,
           "usd_kg_mundo": 3.4,
@@ -1379,6 +4065,7 @@
         },
         {
           "pais": "France",
+          "pais_es": "Francia",
           "iso": 250,
           "importa_del_mundo_usd": 696377799,
           "usd_kg_mundo": 3.44,
@@ -1387,6 +4074,7 @@
         },
         {
           "pais": "Spain",
+          "pais_es": "España",
           "iso": 724,
           "importa_del_mundo_usd": 665253475,
           "usd_kg_mundo": 2.54,
@@ -1395,6 +4083,7 @@
         },
         {
           "pais": "Germany",
+          "pais_es": "Alemania",
           "iso": 276,
           "importa_del_mundo_usd": 604317074,
           "usd_kg_mundo": 3.7,
@@ -1403,6 +4092,7 @@
         },
         {
           "pais": "United Kingdom",
+          "pais_es": "Reino Unido",
           "iso": 826,
           "importa_del_mundo_usd": 378600219,
           "usd_kg_mundo": 2.82,
@@ -1411,6 +4101,7 @@
         },
         {
           "pais": "Italy",
+          "pais_es": "Italia",
           "iso": 380,
           "importa_del_mundo_usd": 166964983,
           "usd_kg_mundo": 3.06,
@@ -1419,6 +4110,7 @@
         },
         {
           "pais": "Poland",
+          "pais_es": "Polonia",
           "iso": 616,
           "importa_del_mundo_usd": 145196753,
           "usd_kg_mundo": 3.14,
@@ -1427,6 +4119,7 @@
         },
         {
           "pais": "China",
+          "pais_es": "China",
           "iso": 156,
           "importa_del_mundo_usd": 122431587,
           "usd_kg_mundo": 2.5,
@@ -1434,6 +4127,648 @@
           "participacion_mexico_pct": 1.6
         }
       ],
+      "paises": [
+        {
+          "iso": 840,
+          "pais": "Estados Unidos",
+          "valor_usd": 3494303194,
+          "toneladas": 1066358.6,
+          "mxn_kg": 60.03,
+          "participacion_mexico_pct": 90.1,
+          "crecimiento_pct": 38.0,
+          "anios_con_compras": 6,
+          "portal": "840"
+        },
+        {
+          "iso": 124,
+          "pais": "Canadá",
+          "valor_usd": 284712077,
+          "toneladas": 103897.8,
+          "mxn_kg": 50.2,
+          "participacion_mexico_pct": 92.7,
+          "crecimiento_pct": 27.0,
+          "anios_con_compras": 6,
+          "portal": "124"
+        },
+        {
+          "iso": 392,
+          "pais": "Japón",
+          "valor_usd": 107805596,
+          "toneladas": 35547.7,
+          "mxn_kg": 55.56,
+          "participacion_mexico_pct": 74.7,
+          "crecimiento_pct": -50.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 340,
+          "pais": "Honduras",
+          "valor_usd": 27810057,
+          "toneladas": 13857.6,
+          "mxn_kg": 36.77,
+          "participacion_mexico_pct": 98.7,
+          "crecimiento_pct": 94.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 188,
+          "pais": "Costa Rica",
+          "valor_usd": 25587770,
+          "toneladas": 8197.6,
+          "mxn_kg": 57.18,
+          "participacion_mexico_pct": 67.1,
+          "crecimiento_pct": null,
+          "anios_con_compras": 3,
+          "portal": null
+        },
+        {
+          "iso": 222,
+          "pais": "El Salvador",
+          "valor_usd": 23094951,
+          "toneladas": 17183.3,
+          "mxn_kg": 24.62,
+          "participacion_mexico_pct": 94.3,
+          "crecimiento_pct": 60.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 414,
+          "pais": "Kuwait",
+          "valor_usd": 9889543,
+          "toneladas": 3116.0,
+          "mxn_kg": 58.14,
+          "participacion_mexico_pct": 52.0,
+          "crecimiento_pct": 62.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 724,
+          "pais": "España",
+          "valor_usd": 7977455,
+          "toneladas": 3224.8,
+          "mxn_kg": 45.32,
+          "participacion_mexico_pct": 1.2,
+          "crecimiento_pct": -89.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 410,
+          "pais": "Corea del Sur",
+          "valor_usd": 5978469,
+          "toneladas": 2053.9,
+          "mxn_kg": 53.33,
+          "participacion_mexico_pct": 16.2,
+          "crecimiento_pct": -58.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 528,
+          "pais": "Países Bajos",
+          "valor_usd": 5231705,
+          "toneladas": 1481.3,
+          "mxn_kg": 64.7,
+          "participacion_mexico_pct": 0.4,
+          "crecimiento_pct": -95.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 250,
+          "pais": "Francia",
+          "valor_usd": 4942866,
+          "toneladas": 2483.0,
+          "mxn_kg": 36.47,
+          "participacion_mexico_pct": 0.7,
+          "crecimiento_pct": -91.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 682,
+          "pais": "Arabia Saudita",
+          "valor_usd": 3380330,
+          "toneladas": 654.1,
+          "mxn_kg": 94.67,
+          "participacion_mexico_pct": 11.4,
+          "crecimiento_pct": 20.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 276,
+          "pais": "Alemania",
+          "valor_usd": 2307308,
+          "toneladas": 528.0,
+          "mxn_kg": 80.06,
+          "participacion_mexico_pct": 0.4,
+          "crecimiento_pct": -93.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 703,
+          "pais": "Eslovaquia",
+          "valor_usd": 2032791,
+          "toneladas": 1266.9,
+          "mxn_kg": 29.4,
+          "participacion_mexico_pct": 13.3,
+          "crecimiento_pct": 3998.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 156,
+          "pais": "China",
+          "valor_usd": 1993758,
+          "toneladas": 753.5,
+          "mxn_kg": 48.48,
+          "participacion_mexico_pct": 1.6,
+          "crecimiento_pct": -92.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 826,
+          "pais": "Reino Unido",
+          "valor_usd": 1660347,
+          "toneladas": 562.0,
+          "mxn_kg": 54.12,
+          "participacion_mexico_pct": 0.4,
+          "crecimiento_pct": -91.0,
+          "anios_con_compras": 6,
+          "portal": "826"
+        },
+        {
+          "iso": 48,
+          "pais": "Baréin",
+          "valor_usd": 1568550,
+          "toneladas": 660.8,
+          "mxn_kg": 43.49,
+          "participacion_mexico_pct": 34.3,
+          "crecimiento_pct": -55.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 203,
+          "pais": "Chequia",
+          "valor_usd": 1558601,
+          "toneladas": 1608.0,
+          "mxn_kg": 17.76,
+          "participacion_mexico_pct": 4.7,
+          "crecimiento_pct": 54.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 344,
+          "pais": "Hong Kong (China)",
+          "valor_usd": 1486908,
+          "toneladas": 555.6,
+          "mxn_kg": 49.03,
+          "participacion_mexico_pct": 2.2,
+          "crecimiento_pct": -89.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 858,
+          "pais": "Uruguay",
+          "valor_usd": 1421454,
+          "toneladas": 522.5,
+          "mxn_kg": 49.84,
+          "participacion_mexico_pct": 14.5,
+          "crecimiento_pct": null,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 32,
+          "pais": "Argentina",
+          "valor_usd": 1418171,
+          "toneladas": 826.5,
+          "mxn_kg": 31.43,
+          "participacion_mexico_pct": 2.2,
+          "crecimiento_pct": 31.0,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 320,
+          "pais": "Guatemala",
+          "valor_usd": 1335686,
+          "toneladas": 1290.2,
+          "mxn_kg": 18.97,
+          "participacion_mexico_pct": 47.8,
+          "crecimiento_pct": -64.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 152,
+          "pais": "Chile",
+          "valor_usd": 1244317,
+          "toneladas": 546.5,
+          "mxn_kg": 41.71,
+          "participacion_mexico_pct": 1.1,
+          "crecimiento_pct": -55.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 40,
+          "pais": "Austria",
+          "valor_usd": 979993,
+          "toneladas": 205.0,
+          "mxn_kg": 87.59,
+          "participacion_mexico_pct": 1.7,
+          "crecimiento_pct": -70.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 702,
+          "pais": "Singapur",
+          "valor_usd": 911033,
+          "toneladas": 195.0,
+          "mxn_kg": 85.59,
+          "participacion_mexico_pct": 4.1,
+          "crecimiento_pct": -85.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 591,
+          "pais": "Panamá",
+          "valor_usd": 796459,
+          "toneladas": 134.4,
+          "mxn_kg": 108.57,
+          "participacion_mexico_pct": 19.5,
+          "crecimiento_pct": 98.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 462,
+          "pais": "Maldivas",
+          "valor_usd": 651909,
+          "toneladas": 77.8,
+          "mxn_kg": 153.58,
+          "participacion_mexico_pct": 33.1,
+          "crecimiento_pct": null,
+          "anios_con_compras": 2,
+          "portal": null
+        },
+        {
+          "iso": 56,
+          "pais": "Bélgica",
+          "valor_usd": 346504,
+          "toneladas": 125.3,
+          "mxn_kg": 50.67,
+          "participacion_mexico_pct": 0.4,
+          "crecimiento_pct": 2762.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 756,
+          "pais": "Suiza",
+          "valor_usd": 333104,
+          "toneladas": 60.4,
+          "mxn_kg": 100.99,
+          "participacion_mexico_pct": 0.4,
+          "crecimiento_pct": -91.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 616,
+          "pais": "Polonia",
+          "valor_usd": 326826,
+          "toneladas": 82.9,
+          "mxn_kg": 72.23,
+          "participacion_mexico_pct": 0.2,
+          "crecimiento_pct": -91.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 634,
+          "pais": "Catar",
+          "valor_usd": 186233,
+          "toneladas": 35.6,
+          "mxn_kg": 95.93,
+          "participacion_mexico_pct": 1.6,
+          "crecimiento_pct": -61.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 578,
+          "pais": "Noruega",
+          "valor_usd": 164339,
+          "toneladas": 40.1,
+          "mxn_kg": 75.09,
+          "participacion_mexico_pct": 0.2,
+          "crecimiento_pct": -98.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 458,
+          "pais": "Malasia",
+          "valor_usd": 163252,
+          "toneladas": 42.0,
+          "mxn_kg": 71.28,
+          "participacion_mexico_pct": 1.0,
+          "crecimiento_pct": -64.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 372,
+          "pais": "Irlanda",
+          "valor_usd": 110315,
+          "toneladas": 27.1,
+          "mxn_kg": 74.71,
+          "participacion_mexico_pct": 0.4,
+          "crecimiento_pct": -78.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 442,
+          "pais": "Luxemburgo",
+          "valor_usd": 99171,
+          "toneladas": 50.7,
+          "mxn_kg": 35.81,
+          "participacion_mexico_pct": 1.3,
+          "crecimiento_pct": -79.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 380,
+          "pais": "Italia",
+          "valor_usd": 97897,
+          "toneladas": 20.6,
+          "mxn_kg": 87.22,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": -89.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 31,
+          "pais": "Azerbaiyán",
+          "valor_usd": 49165,
+          "toneladas": 3.2,
+          "mxn_kg": 285.33,
+          "participacion_mexico_pct": 2.3,
+          "crecimiento_pct": 3373.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 804,
+          "pais": "Ucrania",
+          "valor_usd": 46725,
+          "toneladas": 13.1,
+          "mxn_kg": 65.15,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": -95.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 688,
+          "pais": "Serbia",
+          "valor_usd": 44890,
+          "toneladas": 8.3,
+          "mxn_kg": 99.43,
+          "participacion_mexico_pct": 0.4,
+          "crecimiento_pct": -31.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 705,
+          "pais": "Eslovenia",
+          "valor_usd": 33103,
+          "toneladas": 7.0,
+          "mxn_kg": 86.3,
+          "participacion_mexico_pct": 0.2,
+          "crecimiento_pct": -71.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 388,
+          "pais": "Jamaica",
+          "valor_usd": 29968,
+          "toneladas": 6.1,
+          "mxn_kg": 89.74,
+          "participacion_mexico_pct": 98.6,
+          "crecimiento_pct": null,
+          "anios_con_compras": 2,
+          "portal": null
+        },
+        {
+          "iso": 446,
+          "pais": "Macao (China)",
+          "valor_usd": 24746,
+          "toneladas": 4.6,
+          "mxn_kg": 97.81,
+          "participacion_mexico_pct": 1.2,
+          "crecimiento_pct": -96.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 352,
+          "pais": "Islandia",
+          "valor_usd": 24081,
+          "toneladas": 4.3,
+          "mxn_kg": 103.68,
+          "participacion_mexico_pct": 0.5,
+          "crecimiento_pct": -97.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 512,
+          "pais": "Omán",
+          "valor_usd": 13152,
+          "toneladas": 3.9,
+          "mxn_kg": 62.45,
+          "participacion_mexico_pct": 0.2,
+          "crecimiento_pct": -68.0,
+          "anios_con_compras": 4,
+          "portal": null
+        },
+        {
+          "iso": 233,
+          "pais": "Estonia",
+          "valor_usd": 9040,
+          "toneladas": 1.6,
+          "mxn_kg": 106.38,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": -89.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 498,
+          "pais": "Moldavia",
+          "valor_usd": 8666,
+          "toneladas": 2.0,
+          "mxn_kg": 79.14,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": -91.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 96,
+          "pais": "Brunéi",
+          "valor_usd": 5604,
+          "toneladas": 0.8,
+          "mxn_kg": 124.45,
+          "participacion_mexico_pct": 0.5,
+          "crecimiento_pct": -87.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 740,
+          "pais": "Surinam",
+          "valor_usd": 4179,
+          "toneladas": 0.1,
+          "mxn_kg": 579.95,
+          "participacion_mexico_pct": 48.6,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        },
+        {
+          "iso": 84,
+          "pais": "Belice",
+          "valor_usd": 3749,
+          "toneladas": 3.4,
+          "mxn_kg": 20.11,
+          "participacion_mexico_pct": 100.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 2,
+          "portal": null
+        },
+        {
+          "iso": 100,
+          "pais": "Bulgaria",
+          "valor_usd": 2347,
+          "toneladas": 1.1,
+          "mxn_kg": 38.39,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": "UE"
+        },
+        {
+          "iso": 246,
+          "pais": "Finlandia",
+          "valor_usd": 2276,
+          "toneladas": 0.5,
+          "mxn_kg": 86.87,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -99.0,
+          "anios_con_compras": 6,
+          "portal": "UE"
+        },
+        {
+          "iso": 51,
+          "pais": "Armenia",
+          "valor_usd": 1620,
+          "toneladas": 0.2,
+          "mxn_kg": 142.71,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": 170.0,
+          "anios_con_compras": 5,
+          "portal": null
+        },
+        {
+          "iso": 44,
+          "pais": "Bahamas",
+          "valor_usd": 335,
+          "toneladas": 0.0,
+          "mxn_kg": 133.96,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -36.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 28,
+          "pais": "Antigua y Barbuda",
+          "valor_usd": 301,
+          "toneladas": 0.1,
+          "mxn_kg": 39.41,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": -27.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 70,
+          "pais": "Bosnia y Herzegovina",
+          "valor_usd": 173,
+          "toneladas": 0.0,
+          "mxn_kg": 110.23,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": -71.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 480,
+          "pais": "Mauricio",
+          "valor_usd": 34,
+          "toneladas": 0.0,
+          "mxn_kg": 103.47,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        }
+      ],
+      "requisitos": {
+        "portales": {
+          "840": {
+            "nombre": "USDA APHIS · ACIR (requisitos de importación de Estados Unidos)",
+            "url": "https://acir.aphis.usda.gov/"
+          },
+          "124": {
+            "nombre": "CFIA · AIRS (requisitos de importación de Canadá)",
+            "url": "https://inspection.canada.ca/plants/imports/automated-import-reference-system/eng/1300127512994/1300127627409"
+          },
+          "UE": {
+            "nombre": "Comisión Europea · Access2Markets (requisitos de la Unión Europea)",
+            "url": "https://trade.ec.europa.eu/access-to-markets/es/home"
+          },
+          "826": {
+            "nombre": "Gobierno del Reino Unido · importar plantas y producto fresco",
+            "url": "https://www.gov.uk/guidance/import-and-export-plants-and-fresh-produce"
+          }
+        },
+        "mexico": {
+          "nombre": "SENASICA · Certificado Fitosanitario Internacional (trámite en México)",
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/911884/Gu_a_r_pida_de_usuario_CFI-2024.pdf"
+        }
+      },
       "serie_exportaciones": {
         "2019": 3401086469,
         "2020": 3076192523,
@@ -1466,6 +4801,7 @@
       "destinos": [
         {
           "pais": "USA",
+          "pais_es": "Estados Unidos",
           "iso": 840,
           "valor_usd": 371036950,
           "toneladas": 656745,
@@ -1477,6 +4813,7 @@
         },
         {
           "pais": "Canada",
+          "pais_es": "Canadá",
           "iso": 124,
           "valor_usd": 41635646,
           "toneladas": 58392,
@@ -1488,6 +4825,7 @@
         },
         {
           "pais": "Japan",
+          "pais_es": "Japón",
           "iso": 392,
           "valor_usd": 354128,
           "toneladas": 244,
@@ -1499,6 +4837,7 @@
         },
         {
           "pais": "Antigua and Barbuda",
+          "pais_es": "Antigua y Barbuda",
           "iso": 28,
           "valor_usd": 27961,
           "toneladas": 5,
@@ -1510,6 +4849,7 @@
         },
         {
           "pais": "Kuwait",
+          "pais_es": "Kuwait",
           "iso": 414,
           "valor_usd": 18949,
           "toneladas": 23,
@@ -1521,6 +4861,7 @@
         },
         {
           "pais": "Saudi Arabia",
+          "pais_es": "Arabia Saudita",
           "iso": 682,
           "valor_usd": 11957,
           "toneladas": 7,
@@ -1532,6 +4873,7 @@
         },
         {
           "pais": "Bahrain",
+          "pais_es": "Baréin",
           "iso": 48,
           "valor_usd": 8529,
           "toneladas": 2,
@@ -1543,6 +4885,7 @@
         },
         {
           "pais": "Bahamas",
+          "pais_es": "Bahamas",
           "iso": 44,
           "valor_usd": 639,
           "toneladas": 0,
@@ -1556,6 +4899,7 @@
       "oportunidades": [
         {
           "pais": "Germany",
+          "pais_es": "Alemania",
           "iso": 276,
           "importa_del_mundo_usd": 388783046,
           "usd_kg_mundo": 0.81,
@@ -1564,6 +4908,7 @@
         },
         {
           "pais": "France",
+          "pais_es": "Francia",
           "iso": 250,
           "importa_del_mundo_usd": 169767214,
           "usd_kg_mundo": 0.84,
@@ -1572,6 +4917,7 @@
         },
         {
           "pais": "United Kingdom",
+          "pais_es": "Reino Unido",
           "iso": 826,
           "importa_del_mundo_usd": 167951844,
           "usd_kg_mundo": 0.87,
@@ -1580,6 +4926,7 @@
         },
         {
           "pais": "Netherlands",
+          "pais_es": "Países Bajos",
           "iso": 528,
           "importa_del_mundo_usd": 142556104,
           "usd_kg_mundo": 0.76,
@@ -1588,6 +4935,7 @@
         },
         {
           "pais": "Poland",
+          "pais_es": "Polonia",
           "iso": 616,
           "importa_del_mundo_usd": 131823078,
           "usd_kg_mundo": 0.64,
@@ -1596,6 +4944,7 @@
         },
         {
           "pais": "Iraq",
+          "pais_es": "Irak",
           "iso": 368,
           "importa_del_mundo_usd": 89271449,
           "usd_kg_mundo": 0.31,
@@ -1604,6 +4953,7 @@
         },
         {
           "pais": "Spain",
+          "pais_es": "España",
           "iso": 724,
           "importa_del_mundo_usd": 60173963,
           "usd_kg_mundo": 0.76,
@@ -1612,6 +4962,7 @@
         },
         {
           "pais": "Czechia",
+          "pais_es": "Chequia",
           "iso": 203,
           "importa_del_mundo_usd": 55818199,
           "usd_kg_mundo": 0.57,
@@ -1619,6 +4970,142 @@
           "participacion_mexico_pct": 0.0
         }
       ],
+      "paises": [
+        {
+          "iso": 840,
+          "pais": "Estados Unidos",
+          "valor_usd": 371036950,
+          "toneladas": 656745.1,
+          "mxn_kg": 10.35,
+          "participacion_mexico_pct": 75.5,
+          "crecimiento_pct": 9.0,
+          "anios_con_compras": 6,
+          "portal": "840"
+        },
+        {
+          "iso": 124,
+          "pais": "Canadá",
+          "valor_usd": 41635646,
+          "toneladas": 58392.0,
+          "mxn_kg": 13.06,
+          "participacion_mexico_pct": 26.4,
+          "crecimiento_pct": 18.0,
+          "anios_con_compras": 6,
+          "portal": "124"
+        },
+        {
+          "iso": 392,
+          "pais": "Japón",
+          "valor_usd": 354128,
+          "toneladas": 243.9,
+          "mxn_kg": 26.6,
+          "participacion_mexico_pct": 26.2,
+          "crecimiento_pct": 594.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 28,
+          "pais": "Antigua y Barbuda",
+          "valor_usd": 27961,
+          "toneladas": 5.5,
+          "mxn_kg": 93.39,
+          "participacion_mexico_pct": 5.2,
+          "crecimiento_pct": 1461.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 414,
+          "pais": "Kuwait",
+          "valor_usd": 18949,
+          "toneladas": 22.8,
+          "mxn_kg": 15.22,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": null,
+          "anios_con_compras": 3,
+          "portal": null
+        },
+        {
+          "iso": 682,
+          "pais": "Arabia Saudita",
+          "valor_usd": 11957,
+          "toneladas": 6.7,
+          "mxn_kg": 32.9,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": null,
+          "anios_con_compras": 3,
+          "portal": null
+        },
+        {
+          "iso": 48,
+          "pais": "Baréin",
+          "valor_usd": 8529,
+          "toneladas": 1.8,
+          "mxn_kg": 85.48,
+          "participacion_mexico_pct": 0.1,
+          "crecimiento_pct": 93.0,
+          "anios_con_compras": 6,
+          "portal": null
+        },
+        {
+          "iso": 44,
+          "pais": "Bahamas",
+          "valor_usd": 639,
+          "toneladas": 0.0,
+          "mxn_kg": null,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 2,
+          "portal": null
+        },
+        {
+          "iso": 462,
+          "pais": "Maldivas",
+          "valor_usd": 302,
+          "toneladas": 0.3,
+          "mxn_kg": 21.3,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 1,
+          "portal": null
+        },
+        {
+          "iso": 442,
+          "pais": "Luxemburgo",
+          "valor_usd": 70,
+          "toneladas": 0.0,
+          "mxn_kg": 94.25,
+          "participacion_mexico_pct": 0.0,
+          "crecimiento_pct": null,
+          "anios_con_compras": 2,
+          "portal": "UE"
+        }
+      ],
+      "requisitos": {
+        "portales": {
+          "840": {
+            "nombre": "USDA APHIS · ACIR (requisitos de importación de Estados Unidos)",
+            "url": "https://acir.aphis.usda.gov/"
+          },
+          "124": {
+            "nombre": "CFIA · AIRS (requisitos de importación de Canadá)",
+            "url": "https://inspection.canada.ca/plants/imports/automated-import-reference-system/eng/1300127512994/1300127627409"
+          },
+          "UE": {
+            "nombre": "Comisión Europea · Access2Markets (requisitos de la Unión Europea)",
+            "url": "https://trade.ec.europa.eu/access-to-markets/es/home"
+          },
+          "826": {
+            "nombre": "Gobierno del Reino Unido · importar plantas y producto fresco",
+            "url": "https://www.gov.uk/guidance/import-and-export-plants-and-fresh-produce"
+          }
+        },
+        "mexico": {
+          "nombre": "SENASICA · Certificado Fitosanitario Internacional (trámite en México)",
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/911884/Gu_a_r_pida_de_usuario_CFI-2024.pdf"
+        }
+      },
       "serie_exportaciones": {
         "2019": 374510698,
         "2020": 338489810,

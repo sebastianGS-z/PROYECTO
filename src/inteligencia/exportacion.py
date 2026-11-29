@@ -27,6 +27,7 @@ import pandas as pd
 
 from config.settings import BASE_DIR
 from src.inteligencia.catalogo import FRUTAS
+from src.inteligencia.paises_es import PORTALES, SENASICA, nombre, portal
 
 # UN Comtrade usa algunos códigos propios distintos del ISO 3166 numérico (que usa el mapa mundial).
 M49_A_ISO = {842: 840, 251: 250, 699: 356, 757: 756, 579: 578, 490: 158, 711: 710, 381: 380}
@@ -127,7 +128,7 @@ def resumen(base: Path, df: pd.DataFrame) -> dict[str, Any]:
         total_mx = float(a["valor_usd"].sum())
         top = a[a["valor_usd"] > 0].sort_values("valor_usd", ascending=False).head(8)
         previo = d[d["anio"].eq(pri)].set_index("reporter")["valor_usd"]
-        destinos_ = [{"pais": r["pais"], "iso": int(r["iso_numerico"]), "valor_usd": round(r["valor_usd"]), "toneladas": round(r["kg"] / 1000),
+        destinos_ = [{"pais": r["pais"], "pais_es": nombre(r["iso_numerico"], r["pais"]), "iso": int(r["iso_numerico"]), "valor_usd": round(r["valor_usd"]), "toneladas": round(r["kg"] / 1000),
                       "usd_kg": _r(r["usd_kg_desde_mexico"]), "mxn_kg": _r(r["mxn_kg_desde_mexico"]), "participacion_mexico_pct": _r(r["participacion_mexico_pct"], 1),
                       "share_de_exportaciones_mx_pct": round(r["valor_usd"] / total_mx * 100, 1) if total_mx else None,
                       "crecimiento_pct": _r((r["valor_usd"] / previo.get(r["reporter"]) - 1) * 100, 0) if previo.get(r["reporter"]) else None}
@@ -135,9 +136,19 @@ def resumen(base: Path, df: pd.DataFrame) -> dict[str, Any]:
         con_mundo = a[a["mundo_usd"].notna() & (a["mundo_usd"] > 0)]
         umbral = con_mundo["mundo_usd"].quantile(0.75) if len(con_mundo) >= 8 else 0
         opp = con_mundo[(con_mundo["mundo_usd"] >= umbral) & (con_mundo["participacion_mexico_pct"].fillna(0) < 10)].sort_values("mundo_usd", ascending=False).head(8)
-        oportunidades = [{"pais": r["pais"], "iso": int(r["iso_numerico"]), "importa_del_mundo_usd": round(r["mundo_usd"]),
+        oportunidades = [{"pais": r["pais"], "pais_es": nombre(r["iso_numerico"], r["pais"]), "iso": int(r["iso_numerico"]), "importa_del_mundo_usd": round(r["mundo_usd"]),
                           "usd_kg_mundo": _r(r["usd_kg_mundo"]), "mxn_kg_mundo": _r(r["usd_kg_mundo"] * r["tipo_cambio_usd_mxn"]) if pd.notna(r["tipo_cambio_usd_mxn"]) else None,
                           "participacion_mexico_pct": _r(r["participacion_mexico_pct"], 1) or 0.0} for _, r in opp.iterrows()]
+        # Todos los países que compraron esta fruta a México en el último año (no solo los 8 principales): son los que de
+        # hecho la reciben. Se guarda lo mínimo para que el asistente lo ofrezca como opción y el mapa lo liste.
+        paises_ = []
+        for _, r in a[a["valor_usd"] > 0].sort_values("valor_usd", ascending=False).iterrows():
+            anios_compra = sorted(int(x) for x in d.loc[d["reporter"].eq(r["reporter"]) & (d["valor_usd"] > 0), "anio"].unique())
+            paises_.append({"iso": int(r["iso_numerico"]), "pais": nombre(r["iso_numerico"], r["pais"]), "valor_usd": round(r["valor_usd"]),
+                            "toneladas": round(r["kg"] / 1000, 1), "mxn_kg": _r(r["mxn_kg_desde_mexico"]),
+                            "participacion_mexico_pct": _r(r["participacion_mexico_pct"], 1),
+                            "crecimiento_pct": _r((r["valor_usd"] / previo.get(r["reporter"]) - 1) * 100, 0) if previo.get(r["reporter"]) else None,
+                            "anios_con_compras": len(anios_compra), "portal": portal(r["iso_numerico"])})
         nacional, base_nac = _precio_nacional(base, cfg["claves"])
         valor_exp = (a["valor_usd"].sum() / a["kg"].sum()) if a["kg"].sum() > 0 else None
         fx = a["tipo_cambio_usd_mxn"].dropna()
@@ -148,7 +159,8 @@ def resumen(base: Path, df: pd.DataFrame) -> dict[str, Any]:
                       "tipo_cambio_usd_mxn": float(fx.iloc[0]) if len(fx) else None,
                       "precio_mayorista_nacional_mxn_kg": _r(nacional), "base_precio_nacional": base_nac,
                       "prima_exportacion_pct": _r((exp_mxn / nacional - 1) * 100, 0) if exp_mxn and nacional else None,
-                      "destinos": destinos_, "oportunidades": oportunidades,
+                      "destinos": destinos_, "oportunidades": oportunidades, "paises": paises_,
+                      "requisitos": {"portales": PORTALES, "mexico": SENASICA},
                       "serie_exportaciones": {int(k): round(v) for k, v in d.groupby("anio")["valor_usd"].sum().items()},
                       "limites": ["Valores aduanales declarados por los países importadores; no son precio al productor ni precio de venta final.",
                                   cfg["hs_nota"] or "El código HS corresponde a la fruta.", "Exportar requiere certificación fitosanitaria, empaque, logística en frío y un comprador confirmado."]}
