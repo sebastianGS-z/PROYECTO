@@ -21,6 +21,7 @@
     python main.py comercio-intl [--solo-procesar] (comercio mundial UN Comtrade)
     python main.py precios-catalogo [--fecha AAAA-MM-DD] [--solo-procesar] (frutas publicadas en SNIIM por mercado)
     python main.py mapa-mercados [--solo-procesar] (geografía de plazas nacionales)
+    python main.py municipios-captura [--estados 14 16 ...] (municipios de cada estado, INEGI, a Bronce)
     python main.py denue-captura [--estados 06 14 ...] (directorio de empresas DENUE a Bronce)
     python main.py asistente (datos del asistente de venta y directorio de compradores)
 """
@@ -107,6 +108,8 @@ def main(argv: list[str] | None = None) -> int:
         from scripts.capturar_comercio_internacional import main as f
     elif cmd == "precios-catalogo":
         from scripts.capturar_sniim_catalogo import main as f
+    elif cmd == "municipios-captura":
+        from scripts.capturar_municipios_mexico import main as f
     elif cmd == "mapa-mercados":
         from scripts.preparar_mapa_mercados import main as f
     else:
