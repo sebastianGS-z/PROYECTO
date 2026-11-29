@@ -87,7 +87,7 @@ def _geocode(cities: dict[tuple[str, str], tuple[float, float]], wanted: list[tu
         params = urllib.parse.urlencode({"q": query, "format": "jsonv2", "limit": 1,
                                           "countrycodes": "mx", "accept-language": "es"})
         url = f"https://nominatim.openstreetmap.org/search?{params}"
-        req = urllib.request.Request(url, headers={"User-Agent": "OAIC-Observatorio/1.0 (educational market mapping)",
+        req = urllib.request.Request(url, headers={"User-Agent": settings.user_agent,  # Nominatim exige un contacto identificable
                                                    "Accept": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=25) as response:
