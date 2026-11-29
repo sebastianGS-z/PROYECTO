@@ -31,8 +31,9 @@ from typing import Any
 import pandas as pd
 
 from config.settings import BASE_DIR
-from src.inteligencia.paises_es import NOMBRES as PAISES_ES, SINONIMOS as SINONIMOS_PAIS
 from src.inteligencia.catalogo import FRUTAS, fruta_de
+from src.inteligencia.paises_es import NOMBRES as PAISES_ES
+from src.inteligencia.paises_es import SINONIMOS as SINONIMOS_PAIS
 from src.inteligencia.tendencia import tendencias
 
 SALIDA = "data/publico/asistente"

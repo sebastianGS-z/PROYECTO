@@ -25,7 +25,8 @@ import pandas as pd
 from config.settings import BASE_DIR
 from src.inteligencia.catalogo import FRUTAS, fruta_de
 from src.inteligencia.comercial import TECOMAN, _haversine
-from src.inteligencia.paises_es import nombre as nombre_pais, portal
+from src.inteligencia.paises_es import nombre as nombre_pais
+from src.inteligencia.paises_es import portal
 
 CULTIVOS_MAPA = 14  # cultivos con más volumen que se ofrecen en el selector
 PRIORITARIOS = ["Limón", "Papaya", "Plátano", "Mango", "Coco fruta", "Sandía", "Tamarindo", "Guayaba", "Aguacate", "Guanábana"]
