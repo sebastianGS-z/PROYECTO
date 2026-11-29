@@ -900,7 +900,13 @@ function pedirBase(D, est, paso) {
     }
     case "entrega": return { texto: "¿Cómo la entrega?", voz: "¿La recogen en la huerta, o usted la lleva a la central?", botones: [{ texto: "La recogen en huerta", enviar: "en huerta" }, { texto: "Yo la llevo a la central", enviar: "puesto en la central" }] };
     case "precio": {
-      const s = sugerirPrecio(D, est, b);
+      const s0 = sugerirPrecio(D, est, b);
+      // Candado: la referencia tiene que ser de la fruta de la oferta (su variedad en el SNIIM la nombra).
+      const s = s0 && esDeLaFruta(D, b.fruta, s0.variante) ? s0 : null;
+      if (!s) {
+        const t = `Todavía no tengo precio de referencia ${delFruta(D, b.fruta)} de hoy. ¿Qué precio quiere pedir por ${b.piezas ? "pieza" : "kilo"}? Escriba la cifra o deje que el comprador proponga.`;
+        return { texto: t, voz: t, botones: [{ texto: "Que propongan ellos", enviar: "que propongan ellos" }] };
+      }
       est.flujo.sugerido = s;
       const u = b.piezas ? "la pieza" : "el kilo";
       const ref = !s ? "" : b.entrega !== "destino" && s.huerta ? `En huerta, hoy le llegaría ${rangoPesos(s.huerta[0], s.huerta[1])} ${u}. `
@@ -1037,6 +1043,20 @@ function flujoOfertaBase(D, est, texto, ex, ahora) {
     for (const k of ["fecha", "kg", "piezas", "cajas", "municipio", "municipio_cve", "precio", "entrega"]) if (exN[k] !== undefined) ex[k] = exN[k];
     if (/^\s*(?:el )?\d{1,2}$/.test(noEsSino[2]) && !exN.fecha && b.fecha) { const nf = fecha(`el ${noEsSino[2].replace(/\D/g, "")}`, ahora); if (nf) ex.fecha = nf; }
   }
+  // Ya preguntó "¿Qué fruta quiere vender: aguacate o limón?": la respuesta (texto o botón) se atiende aquí.
+  if (est.flujo.aclararFruta) {
+    const op = est.flujo.aclararFruta;
+    const dichas = frutasDichas(D.base, texto).afirmadas;
+    const elegida = dichas.find((f) => op.includes(f)) || dichas[0];
+    if (elegida) {
+      delete est.flujo.aclararFruta;
+      if (elegida !== b.fruta) return cambiarFruta(D, est, elegida, ex, texto, true);
+      const t = `Va, sigo con ${articulo(D, b.fruta)}.`;
+      return [{ texto: t, voz: t }, pedir(D, est, est.flujo.paso)];
+    }
+    if (!preguntaClara(texto)) { const t = `¿Cuál fruta quiere vender: ${op.map((f) => nombreFruta(D, f).toLowerCase()).join(" o ")}?`; return [{ texto: t, voz: t, botones: op.map((f) => ({ texto: nombreFruta(D, f), enviar: nombreFruta(D, f) })) }]; }
+    delete est.flujo.aclararFruta;
+  }
   // Ya preguntó "¿cambio la oferta o anoto aparte?": se atiende la respuesta.
   if (est.flujo.otraFruta) {
     const o = est.flujo.otraFruta;
@@ -1071,6 +1091,9 @@ function flujoOfertaBase(D, est, texto, ex, ahora) {
     const vende = /\b(tengo|vendo|vender|vendiendo|ofrezco|traigo|cosecha|ofrecer)\b/.test(n) || ex.kg !== undefined || ex.cajas !== undefined || ex.piezas !== undefined;
     const sinCantidad = !b.kg && !b.cajas && !b.piezas;
     if (otra && (niega || equivoco || negadas.length)) return cambiarFruta(D, est, otra, ex, texto, true); // "mango no, papaya": corrige
+    // Solo el nombre de otra fruta ("Aguacate", "es aguacate", "son papayas", "mejor mango"): es una corrección.
+    const resto = n.replace(/\b(es|son|era|eran|la|el|los|las|de|del|un|una|unos|unas|puro|pura|puros|puras|mejor|no|si|sí|ok|pues|bueno|oye|ah|ya|entonces|mis|mi)\b/g, " ").trim().split(/\s+/).filter(Boolean);
+    if (otra && resto.length <= 2 && !ex.kg && !ex.cajas && !ex.piezas && ex.precio === undefined) return cambiarFruta(D, est, otra, ex, texto, true);
     if (otra && vende && (cambioIdea || sinCantidad)) return cambiarFruta(D, est, otra, ex, texto, false);
     if (otra && vende) {
       est.flujo.otraFruta = { fruta: otra, texto };
@@ -1247,6 +1270,14 @@ export function frutaQueVende(D, texto) {
     if (fs.length) return fs[0];
   }
   return null;
+}
+
+// ¿Esta variedad del SNIIM ("Aguacate Hass", "Limón c/semilla # 5") es de la fruta? (candado contra mezclar frutas)
+export function esDeLaFruta(D, fruta, variante) {
+  const f = D.base.frutas.find((x) => x.clave === fruta);
+  if (!f || !variante) return false;
+  const v = normalizar(variante);
+  return [f.clave, normalizar(f.nombre), ...f.sinonimos.map(normalizar)].some((k) => k.length >= 4 && v.includes(k.split(" ")[0]));
 }
 
 // Cambia la fruta del borrador. Si fue un error de dedo o de palabra ("es aguacate, no limón"), lo demás se queda;

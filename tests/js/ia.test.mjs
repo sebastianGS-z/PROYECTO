@@ -1416,3 +1416,90 @@ test("9.3 si la IA habla de otra fruta que la del registro, no se pega la pregun
   assert.match(r2.t, /ahora es el aguacate, no el limón/);
   assert.match(r2.t, /¿Cuánto aguacate tiene\?/);
 });
+
+test("9.4 cambio de fruta a media oferta para CADA par de frutas y 6 formas de decirlo: nunca sigue con la fruta vieja ni salta al precio", () => {
+  const frutas = D.base.frutas.map((f) => f.clave);
+  const plural = (f) => { const nom = M.nombreFruta(D, f).toLowerCase(); return /[aeiou]$/.test(M.normalizar(nom)) ? `${nom}s` : `${nom.replace(/ó/, "o")}es`; };
+  const formas = [
+    (a, b) => M.nombreFruta(D, b),
+    (a, b) => `es ${M.nombreFruta(D, b).toLowerCase()}, no ${M.nombreFruta(D, a).toLowerCase()}`,
+    (a, b) => `¿por qué me das ${plural(a)} si yo vendo ${plural(b)}?`,
+    (a, b) => `pero son ${plural(b)}`,
+    (a, b) => `no es ${M.nombreFruta(D, a).toLowerCase()}, es ${M.nombreFruta(D, b).toLowerCase()}`,
+    (a, b) => `me equivoqué, es ${M.nombreFruta(D, b).toLowerCase()}`,
+  ];
+  const fallas = [];
+  let casos = 0;
+  for (const a of frutas) for (const b of frutas) {
+    if (a === b) continue;
+    for (const forma of formas) {
+      casos++;
+      const est = { perfil: { municipio: "Tecomán" } };
+      M.responder(D, est, `tengo 5 toneladas de ${M.nombreFruta(D, a).toLowerCase()} en huerta para el viernes`, HOY);
+      M.responder(D, est, "en Tecomán", HOY);
+      const q = forma(a, b);
+      const r = M.responder(D, est, q, HOY);
+      const t = r.map((m) => m.texto || "").join(" ¦ ");
+      const bo = est.flujo && est.flujo.borrador;
+      const viejo = M.normalizar(M.nombreFruta(D, a));
+      if (!bo || bo.fruta !== b) fallas.push(`${a}→${b} «${q}»: quedó ${bo && bo.fruta} · ${t.slice(0, 120)}`);
+      else if (/Precio de referencia|¿Qué precio quiere/.test(t)) fallas.push(`${a}→${b} «${q}»: saltó al precio · ${t.slice(0, 120)}`);
+      else if (M.normalizar(r.at(-1).texto || "").includes(viejo)) fallas.push(`${a}→${b} «${q}»: la pregunta habla de la fruta vieja · ${r.at(-1).texto.slice(0, 100)}`);
+      else if (est.flujo.paso !== "cantidad") fallas.push(`${a}→${b} «${q}»: no volvió a preguntar la cantidad (paso ${est.flujo.paso})`);
+    }
+  }
+  assert.ok(casos >= 500, String(casos));
+  assert.deepEqual(fallas.slice(0, 15), [], `${fallas.length} de ${casos} fallaron`);
+});
+
+test("9.5 nombres de fruta como llegan por voz o escritos de prisa, para cada fruta", () => {
+  const variantes = { limon: ["limones", "limon", "limónes", "LIMOOON"], papaya: ["papayas", "papalla", "papaya"], platano: ["platanos", "plátanos", "platano"], mango: ["mangos", "mangó", "MANGO"],
+    coco: ["cocos", "coco"], tamarindo: ["tamarindos", "tamarindoo"], guayaba: ["guayabas", "guallaba"], aguacate: ["aguacates", "vacates", "guacates", "ahuacate", "awacate"], sandia: ["sandias", "sandía", "zandia"], guanabana: ["guanabanas", "guanábana"] };
+  const fallas = [];
+  for (const [f, vs] of Object.entries(variantes)) for (const v of vs) { const x = M.extraer(`tengo 3 toneladas de ${v}`, D.base).fruta; if (x !== f) fallas.push(`${v} → ${x}`); }
+  assert.deepEqual(fallas, []);
+  // sin falsos positivos con palabras comunes
+  for (const t of ["mañana te llamo", "mucho gusto", "la cama", "mi mamá", "como le va", "las vacas vuelan", "falta poco"]) assert.equal(M.extraer(t, D.base).fruta, undefined, t);
+});
+
+test("9.6 con IA (simulada y caída), para CADA par de frutas: la aclaración es un paso real y su botón o respuesta escrita cambia la oferta", async () => {
+  const frutas = D.base.frutas.map((f) => f.clave);
+  const fallas = []; let casos = 0;
+  const caida = async () => ({ ok: false, status: 503, json: async () => ({ error: "IA no disponible" }) });
+  for (const a of frutas) for (const b of frutas) {
+    if (a === b) continue;
+    for (const modo of ["boton", "escrito", "plural"]) {
+      casos++;
+      const est = { perfil: { municipio: "Tecomán" } };
+      M.responder(D, est, `tengo 5 toneladas de ${M.nombreFruta(D, a).toLowerCase()} en huerta para el viernes`, HOY);
+      const r1 = await IA.conversar({ D, est, texto: "¿por qué me das eso si lo mío es otra cosa?", url: "https://x/chat", ahora: HOY,
+        fetchFn: async () => respuesta({ content: `Lo siento por la confusión. Para ayudarle con ${M.nombreFruta(D, b).toLowerCase()}, necesito saber la cantidad.\nVOZ: Lo siento.` }) });
+      const ult = r1.mensajes.at(-1);
+      if (!/¿Qué fruta quiere vender/.test(ult.texto || "") || /Precio de referencia|Sigamos con su oferta/.test(r1.mensajes.map((m) => m.texto).join(" "))) { fallas.push(`${a}→${b}: no aclaró · ${ult.texto.slice(0, 80)}`); continue; }
+      const nb = M.nombreFruta(D, b);
+      const envio = modo === "boton" ? ult.botones.find((x) => x.texto === nb).enviar : modo === "escrito" ? `el ${nb.toLowerCase()}` : `son ${M.normalizar(nb)}s`;
+      const r2 = await IA.conversar({ D, est, texto: envio, url: "https://x/chat", ahora: HOY, fetchFn: caida });
+      const t2 = r2.mensajes.map((m) => m.texto || "").join(" ¦ ");
+      const bo = est.flujo && est.flujo.borrador;
+      if (!bo || bo.fruta !== b) fallas.push(`${a}→${b} (${modo} «${envio}»): quedó ${bo && bo.fruta} · ${t2.slice(0, 100)}`);
+      else if (/No le entendí|Precio de referencia|¿Qué precio quiere/.test(t2)) fallas.push(`${a}→${b} (${modo}): ${t2.slice(0, 120)}`);
+      else if (M.normalizar(r2.mensajes.at(-1).texto || "").includes(M.normalizar(M.nombreFruta(D, a)))) fallas.push(`${a}→${b} (${modo}): la pregunta nombra la fruta vieja`);
+      else if (est.flujo.paso !== "cantidad") fallas.push(`${a}→${b} (${modo}): paso ${est.flujo.paso}`);
+    }
+  }
+  assert.ok(casos >= 270, String(casos));
+  assert.deepEqual(fallas.slice(0, 12), [], `${fallas.length} de ${casos} fallaron`);
+});
+
+test("9.7 candado: el precio de referencia del paso del precio es siempre de la fruta de la oferta (todas las frutas)", () => {
+  for (const f of D.base.frutas.map((x) => x.clave)) {
+    const est = { perfil: { municipio: "Tecomán" } };
+    const r = conv([`tengo 5 toneladas de ${M.nombreFruta(D, f).toLowerCase()} en huerta para el viernes`], est);
+    const t = r.r.map((m) => m.texto || "").join(" ");
+    assert.equal(est.flujo.paso, "precio", f);
+    const otras = D.base.frutas.filter((x) => x.clave !== f && !["lima"].includes(x.clave)).map((x) => x.nombre);
+    for (const o of otras) assert.ok(!new RegExp(`\\(${o}`).test(t), `${f}: la referencia nombra ${o}`);
+    assert.ok(M.esDeLaFruta(D, f, (est.flujo.sugerido || {}).variante) || /Todavía no tengo precio de referencia/.test(t), f);
+  }
+  assert.equal(M.esDeLaFruta(D, "aguacate", "Limón c/semilla # 5"), false);
+});

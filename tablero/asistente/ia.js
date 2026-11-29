@@ -407,7 +407,9 @@ export async function conversar({ D, est, texto, url, fetchFn = fetch, ahora = n
     // debe contradecir lo que el productor acaba de corregir. A la IA solo van las que el motor no entendió.
     if (delMotor || !noEntendio) { for (const k of Object.keys(est)) delete est[k]; Object.assign(est, prueba); return { mensajes: r, origen: "motor" }; }
     const ia = await conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs, sinVenta: true });
-    if (ia.origen === "motor") return { mensajes: r, origen: "motor", error: ia.error }; // sin IA: como siempre
+    // Sin IA: contesta el motor, y su estado (el de la prueba) es el que vale, para que lo que se muestra y lo que queda
+    // guardado sean lo mismo.
+    if (ia.origen === "motor") { for (const k of Object.keys(est)) delete est[k]; Object.assign(est, prueba); return { mensajes: r, origen: "motor", error: ia.error }; }
     // Si la IA habla de otra fruta que la del registro (por ejemplo entendió "aguacate" y el registro sigue con limón),
     // no se pega la pregunta pendiente de la fruta vieja: se pregunta cuál es.
     const b = est.flujo && est.flujo.borrador;
@@ -415,7 +417,8 @@ export async function conversar({ D, est, texto, url, fetchFn = fetch, ahora = n
     if (b && b.fruta && frutasIA.length && !frutasIA.includes(b.fruta)) {
       const otra = frutasIA[0];
       const t = `¿Qué fruta quiere vender: ${M.nombreFruta(D, otra).toLowerCase()} o ${M.nombreFruta(D, b.fruta).toLowerCase()}?`;
-      return { mensajes: [...ia.mensajes, { texto: t, voz: t, botones: [{ texto: M.nombreFruta(D, otra), enviar: `es ${M.nombreFruta(D, otra).toLowerCase()}, no ${M.nombreFruta(D, b.fruta).toLowerCase()}` }, { texto: M.nombreFruta(D, b.fruta), enviar: "sigamos" }] }], origen: ia.origen, motivo: ia.motivo };
+      est.flujo.aclararFruta = [otra, b.fruta]; // es un paso real del registro: la respuesta se atiende ahí
+      return { mensajes: [...ia.mensajes, { texto: t, voz: t, botones: [{ texto: M.nombreFruta(D, otra), enviar: M.nombreFruta(D, otra) }, { texto: M.nombreFruta(D, b.fruta), enviar: M.nombreFruta(D, b.fruta) }] }], origen: ia.origen, motivo: ia.motivo };
     }
     // La pregunta pendiente es SIEMPRE la del paso del registro (nunca otra respuesta del motor).
     const p = M.preguntaPendiente(D, est);
