@@ -159,7 +159,7 @@ def test_barra_del_portal_es_idempotente(tmp_path):
     ruta.write_text('<html><body class="x"><h1>Panel</h1></body></html>', encoding="utf-8")
     assert portal.inyectar_barra(ruta) and portal.inyectar_barra(ruta)
     t = ruta.read_text(encoding="utf-8")
-    assert t.count('class="oaic-nav"') == 1 and t.index("oaic-nav") < t.index("<h1>") and "alertas.xml" in t
+    assert t.count('class="oaic-nav"') == 1 and t.index("oaic-nav") < t.index("<h1>") and "admin.html#documentacion" in t
     assert not portal.inyectar_barra(tmp_path / "no_existe.html")
 
 

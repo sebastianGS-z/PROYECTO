@@ -28,9 +28,16 @@ REPO = "https://github.com/sebastianGS-z/PROYECTO"
 from src.inteligencia.catalogo import FRUTAS  # noqa: E402
 
 PRODUCTOS = {k: v["nombre"] for k, v in FRUTAS.items()}
-NAV = [("inicio.html", "Inicio"), ("asistente.html", "Asistente de venta"), ("preguntas.html", "Preguntas del productor"), ("mapa.html", "Mapa"), ("inteligencia.html", "Reporte de inteligencia"),
-       ("cliente.html", "Vista de cliente"), ("index.html", "Panel técnico"), ("laboratorio.html", "Laboratorio"), ("admin.html", "Administración"),
-       ("alertas.xml", "Alertas (RSS)")]
+# Menú público: solo lo que usan productores y compradores. Lo técnico (evidencia de las entregas E1–E4 y operación)
+# queda en "Documentación técnica", al pie de cada página y en la sección de la portada.
+NAV = [("inicio.html", "Inicio"), ("asistente.html", "Asistente de venta"), ("cliente.html", "Para compradores"), ("mapa.html", "Mapa"),
+       ("preguntas.html", "Preguntas del productor"), ("inteligencia.html", "Reporte")]
+TECNICA = [("index.html", "Panel técnico de pronósticos", "Serie completa, modelos, errores fuera de muestra (E4)"),
+           ("laboratorio.html", "Laboratorio estadístico", "Series, experimento y análisis multivariado (E1–E3)"),
+           ("admin.html", "Operación y calidad", "Frescura de cada fuente, capturas, puerta de calidad, ISO/IEC 25012"),
+           ("../data/publico/api/v1/index.json", "API de datos (JSON)", "Datos abiertos con licencia"),
+           ("alertas.xml", "Alertas (RSS)", "Para lectores de RSS o RSS a correo")]
+NAV_TECNICA = "admin.html#documentacion"
 
 CSS = """
 :root{--ink:#17231f;--muted:#5f6d67;--line:#dde5df;--paper:#f4f7f3;--surface:#fff;--forest:#143d31;--lime:#d9ed8c;--gold:#c08a32;--red:#a85242;--ok:#2e7d4f}
@@ -52,6 +59,28 @@ th{color:var(--muted);font-weight:650}.wrap{overflow-x:auto;border:1px solid var
 .dias{display:flex;gap:3px;flex-wrap:wrap}.dia{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font-size:10px;color:#fff}
 .dia.ok{background:var(--ok)}.dia.bad{background:var(--red)}
 .decision{margin-top:10px;padding:8px 10px;background:var(--paper);border-radius:10px}.decision p{margin:4px 0 0;font-size:13.5px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.hero{background:linear-gradient(160deg,#143d31 0%,#1f5a45 70%,#2e7d4f 100%);color:#fff;padding:34px 16px 30px}.hero .in{max-width:1180px;margin:0 auto}
+.hero h1{font-size:clamp(28px,5.6vw,46px);line-height:1.08;margin:6px 0 10px;letter-spacing:-.02em}.kicker{margin:0;color:var(--lime);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.lead{max-width:640px;font-size:clamp(15px,2.2vw,18px);color:#dcebe2;margin:0 0 16px}
+.fresco{display:inline-flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 12px;max-width:100%}
+.fresco b:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#7bd88f;margin-right:7px;vertical-align:middle}.fresco small{color:#cfe0d6}
+.fresco.viejo{background:#fff3d6;color:#5b3d00;border-color:#e6c27a}.fresco.viejo b:before{background:#d08a00}.fresco.viejo small{color:#6b4c10}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.cta.grande{font-size:16px;padding:12px 18px;border-radius:12px;background:var(--lime);color:#143d31}
+.cta.grande.claro{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}.cta.suave{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+h2.sec{font-size:20px;margin:28px 0 4px}.frutas{margin-top:12px}
+.fruta{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}.fruta h3{margin:0;font-size:17px}
+.precio{display:flex;align-items:baseline;gap:4px}.precio .big{font-size:34px}.precio .u{color:var(--muted);font-weight:600}
+.tend{display:flex;align-items:center;gap:10px;font-weight:650;font-size:14px}.tend small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.t-sube{color:var(--ok)}.t-baja{color:var(--red)}.t-igual{color:#8a6414}.mejor{font-size:13.5px;border-top:1px dashed var(--line);padding-top:6px}.mejor small{display:block;color:var(--muted)}.mejor span{color:var(--muted)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .t-igual{color:#e2b85a}:root:not([data-theme="light"]) .t-baja{color:#f08f7a}:root:not([data-theme="light"]) .t-sube{color:#7bd88f}}
+.spark{flex:none}.pron{font-size:13.5px;background:var(--paper);border-radius:10px;padding:7px 9px}.fruta .cta{margin-top:auto;align-self:flex-start}
+.confia{margin-top:24px;border-left:5px solid var(--ok)}.confia h2{margin:0 0 6px}
+a.card.ir{text-decoration:none;display:block;transition:transform .12s}a.card.ir:hover{transform:translateY(-2px);border-color:var(--ok)}
+.alertas{margin:0 0 6px;padding-left:18px}.alertas li{margin:4px 0}
+.tecnica{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.tecnica summary{cursor:pointer;font-weight:700}
+.pie{border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;padding:16px}.pie .in{max-width:1180px;margin:0 auto}
+@media (max-width:540px){.hero{padding:24px 16px}.precio .big{font-size:30px}.cta.grande{flex:1 1 100%;text-align:center}}
 """
 
 
@@ -73,12 +102,16 @@ def _js(base: Path, rel: str) -> dict[str, Any]:
     return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
 
 
-def _pagina(titulo: str, subtitulo: str, actual: str, cuerpo: str) -> str:
-    nav = "".join(f'<a href="{h}" class="{"on" if h == actual else ""}">{html.escape(t)}</a>' for h, t in NAV)
+def _pagina(titulo: str, subtitulo: str, actual: str, cuerpo: str, sin_header: bool = False) -> str:
+    """Página del portal. ``sin_header``: el cuerpo trae su propia portada y su ``<main>``."""
+    pie = (f'<footer class="pie"><div class="in"><a href="{NAV_TECNICA}">Documentación técnica</a> · <a href="{REPO}">Código</a> · '
+           'Datos oficiales: SNIIM, SIAP, INEGI, NOAA, UN Comtrade · No es asesoría financiera</div></footer>')
+    cabeza = "" if sin_header else f'<header><div class="in"><h1>{html.escape(titulo)}</h1><p>{html.escape(subtitulo)}</p></div></header>'
+    contenido = cuerpo if sin_header else f"<main>{cuerpo}</main>"
     return (f'<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<meta name="description" content="Precio de mayoreo de hoy de las frutas de Colima en las centrales de abasto, tendencia, pronóstico y compradores.">'
             f'<title>{html.escape(titulo)}</title><style>{CSS}</style></head><body>'
-            f'<header><div class="in"><h1>{html.escape(titulo)}</h1><p>{html.escape(subtitulo)}</p></div></header>'
-            f'<nav aria-label="Secciones"><div class="in">{nav}</div></nav><main>{cuerpo}</main></body></html>')
+            f'{barra(actual)}{cabeza}{contenido}{pie}</body></html>')
 
 
 def _resumen(texto: str, maximo: int = 230) -> str:
@@ -98,81 +131,164 @@ def _pill(nivel: str, pct: int | None = None) -> str:
 # Inicio (cliente)
 # --------------------------------------------------------------------------------------------------
 
+DIAS_SEMANA = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+MESES_NOMBRE = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def fecha_larga(iso: str | None) -> str:
+    if not iso:
+        return "—"
+    t = pd.Timestamp(iso)
+    return f"{DIAS_SEMANA[t.weekday()]} {t.day} de {MESES_NOMBRE[t.month - 1]}"
+
+
+def _mes_largo(periodo: str) -> str:
+    try:
+        p = pd.Period(periodo, freq="M")
+    except (ValueError, TypeError):
+        return str(periodo)
+    return f"{MESES_NOMBRE[p.month - 1]} {p.year}"
+
+
+def _ciudad(nombre: str) -> str:
+    """'Jalisco: Mercado de Abasto de Guadalajara' → 'Mercado de Abasto de Guadalajara'."""
+    return str(nombre).split(":")[-1].split(" · ")[0].strip()
+
+
+def _sparkline(valores: list[float], ancho: int = 132, alto: int = 34) -> str:
+    if len(valores) < 2:
+        return ""
+    lo, hi = min(valores), max(valores)
+    rango = (hi - lo) or 1.0
+    paso = ancho / (len(valores) - 1)
+    pts = " ".join(f"{i * paso:.1f},{alto - 3 - (v - lo) / rango * (alto - 6):.1f}" for i, v in enumerate(valores))
+    ux, uy = pts.split(" ")[-1].split(",")
+    return (f'<svg class="spark" viewBox="0 0 {ancho} {alto}" width="{ancho}" height="{alto}" role="img" aria-label="Precio de los últimos días">'
+            f'<polyline points="{pts}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
+            f'<circle cx="{ux}" cy="{uy}" r="3" fill="currentColor"/></svg>')
+
+
+def _familia(F: dict[str, Any]) -> list[dict[str, Any]]:
+    """Cotizaciones de hoy de la variedad principal (la del pronóstico o la señal), como hace el asistente."""
+    hoy = F.get("hoy") or []
+    principal = ((F.get("pronostico") or [{}])[0].get("variante") or ((F.get("senales") or [{}])[0]).get("variante"))
+    if principal:
+        fam = principal.split(" - ")[0]
+        fam = fam.rsplit(" #", 1)[0].strip()
+        misma = [h for h in hoy if str(h.get("variante", "")).startswith(fam)]
+        if misma:
+            return misma
+    return hoy
+
+
+def tarjeta_fruta(clave: str, F: dict[str, Any]) -> tuple[str, str | None]:
+    """Tarjeta de la portada para una fruta y la fecha de su último precio. Solo usa lo publicado en data/publico."""
+    nombre = F.get("nombre") or PRODUCTOS.get(clave, clave)
+    hoy = _familia(F)
+    if not hoy:
+        return (f'<article class="fruta"><h3>{html.escape(nombre)}</h3><p class="muted">El SNIIM no publicó cotizaciones de esta fruta en el último corte.</p>'
+                f'<a class="cta suave" href="asistente.html?q={html.escape(nombre.lower())}">Preguntar al asistente</a></article>', None)
+    unidad = hoy[0].get("unidad", "MXN/kg")
+    u = "pieza" if "pieza" in unidad else "kg"
+    fecha = max(h.get("fecha") or "" for h in hoy) or None
+    gdl = next((h for h in hoy if str(h.get("central")) == "140"), None)
+    precios = sorted(float(h["precio"]) for h in hoy if h.get("precio") is not None)
+    if gdl:
+        ref_precio, ref_txt = float(gdl["precio"]), "en Guadalajara"
+    else:
+        ref_precio, ref_txt = precios[len(precios) // 2], f"mediana de {len(precios)} centrales"
+    var = html.escape(str((gdl or hoy[0]).get("variante", "")).replace(" - Primera", ""))
+    filas = [f'<div class="precio"><span class="big">${_f(ref_precio)}</span><span class="u">/{u}</span></div>'
+             f'<div class="muted">{html.escape(ref_txt)} · {var}</div>']
+    if u == "kg" and len(hoy) > 1:
+        mejor = max(hoy, key=lambda h: h.get("precio") or 0)
+        filas.append(f'<div class="mejor"><small>Donde mejor pagan</small><b>${_f(mejor["precio"])}</b> <span>{html.escape(_ciudad(mejor["nombre"]))}</span></div>')
+    # Tendencia de los últimos días (solo frutas con captura diaria); si no, la señal del último mes frente a su historia.
+    diario = F.get("diario") or {}
+    serie_id = "140" if "140" in diario else (max(diario, key=lambda k: len(diario[k]["serie"])) if diario else None)
+    if serie_id:
+        x = diario[serie_id]
+        c = x.get("cambio_7d_pct") if x.get("cambio_7d_pct") is not None else x.get("cambio_30d_pct")
+        clase, txt = ("t-sube", f"▲ {c:+.0f} % en la semana") if c is not None and c >= 3 else ("t-baja", f"▼ {c:+.0f} % en la semana") if c is not None and c <= -3 else ("t-igual", "● estable en la semana" if c is not None else "● sin cambio medible")
+        filas.append(f'<div class="tend {clase}">{_sparkline([p for _, p in x["serie"]])}<span>{html.escape(txt)}<small>{x["dias"]} días publicados en 30</small></span></div>')
+    else:
+        s = next((s for s in F.get("senales") or [] if "Guadalajara" in str(s.get("central"))), (F.get("senales") or [None])[0])
+        if s and s.get("percentil") is not None:
+            p = float(s["percentil"])
+            clase, txt = ("t-sube", "Precio alto para la época") if p >= 60 else ("t-baja", "Precio bajo para la época") if p <= 40 else ("t-igual", "Precio normal para la época")
+            comp = f"más bajo que en {100 - p:.0f}" if p <= 40 else f"más alto que en {p:.0f}"
+            filas.append(f'<div class="tend {clase}"><span>● {txt}<small>{html.escape(_mes_largo(s["mes"]))}: {comp} de cada 100 meses</small></span></div>')
+    # Pronóstico honesto: solo si el modelo le ganó a repetir el precio del mes anterior.
+    pr = next((p for p in F.get("pronostico") or [] if p.get("horizonte") == 1), None)
+    vigente = pr is not None and (not F.get("corte") or str(pr.get("mes")) > str(F["corte"]))
+    if pr and not vigente:
+        filas.append(f'<div class="pron muted">Sin pronóstico vigente: el último mes con precio continuo fue antes de {html.escape(_mes_largo(pr["mes"]))} (fruta de temporada).</div>')
+    elif pr and pr.get("supera_ingenuo") is not False:
+        mejora = f" · {pr['mejora_vs_ingenuo_pct']:.0f} % menos error que repetir el precio" if pr.get("mejora_vs_ingenuo_pct") else ""
+        filas.append(f'<div class="pron"><b>{html.escape(_mes_largo(pr["mes"]).capitalize())}: ~${_f(pr["precio"])}</b> '
+                     f'<span class="muted">(probable entre {_f(pr["min80"])} y {_f(pr["max80"])}){html.escape(mejora)}</span></div>')
+    elif pr:
+        filas.append('<div class="pron"><b>Próximo mes: el mejor estimado es el precio actual</b> '
+                     '<span class="muted">(el modelo no le ganó a repetir el precio del mes anterior)</span></div>')
+    else:
+        filas.append('<div class="pron muted">Sin pronóstico: no hay 36 meses seguidos de precio (fruta de temporada o por pieza).</div>')
+    q = html.escape(f"precio {nombre.lower()}")
+    return (f'<article class="fruta" id="{clave}"><h3>{html.escape(nombre)}</h3>{"".join(filas)}'
+            f'<a class="cta suave" href="asistente.html?q={q}">Preguntar por {html.escape(nombre.lower())} →</a></article>', fecha)
+
+
+FRESCURA_JS = """<script>(function(){var e=document.getElementById('fresco');if(!e)return;var f=e.getAttribute('data-fecha');if(!f)return;
+var p=f.split('-'),d=new Date(+p[0],p[1]-1,+p[2]),h=new Date(),n=0;h=new Date(h.getFullYear(),h.getMonth(),h.getDate());
+while(d<h){d.setDate(d.getDate()+1);var w=d.getDay();if(w&&w<6)n++;}
+if(n>2){e.className+=' viejo';e.querySelector('b').textContent='Precios con '+n+' días hábiles de atraso';
+e.querySelector('small').textContent='La captura diaria o el SNIIM se retrasaron. Úselos con cuidado.';}})();</script>"""
+
+
 def inicio(base: Path = BASE_DIR) -> str:
-    preg = _js(base, "data/publico/preguntas_productor.json")
-    intel = _js(base, "data/publico/inteligencia.json")
-    fiab = _js(base, "calidad/reportes/fiabilidad.json")
-    pron = _csv(base, "data/publico/pronosticos_colima.csv")
-    senales = _csv(base, "data/publico/senales_mercado.csv")
-    tarjetas = []
-    for c, nombre in PRODUCTOS.items():
-        claves = FRUTAS[c]["claves"]
-        p = pron[pron["cultivo"].isin(claves) & pron["horizonte_meses"].eq(1)] if not pron.empty else pron
-        if "tipo_serie" in p and p["tipo_serie"].eq("origen_colima").any():
-            p = p[p["tipo_serie"].eq("origen_colima")]
-        s = senales[senales["cultivo"].isin(claves)].sort_values("meses_historia", ascending=False) if not senales.empty else senales
-        if not p.empty and not s.empty and "variante_id" in s:
-            misma = s[(s["variante_id"].astype(float) == float(p.iloc[0]["variante_id"])) & (s["mercado"].astype(str) == str(int(float(p.iloc[0]["mercado"]))))]
-            s = misma if not misma.empty else s  # el último precio y el pronóstico deben ser de la misma serie
-        resp = {r["pregunta"]: r for r in preg.get("respuestas", {}).get(c, [])}
-        r_pron = next((r for q, r in resp.items() if "próximo mes" in q), {})
-        conf_pron = r_pron.get("confianza", "no aplica")
-        pct_pron = r_pron.get("confianza_pct")
-        filas = []
-        if not s.empty:
-            r = s.iloc[0]
-            lugar = html.escape(str(r.get("nombre_mercado", "")).split(" · ")[0])
-            var_s = html.escape(str(r.get("variante", "")).replace(" - Primera", ""))
-            filas.append(f'<div class="muted">Último precio: {var_s}</div>')
-            filas.append(f'<div class="row"><span>{lugar} ({html.escape(str(r["ultimo_mes"]))})</span><b>{_f(r["ultimo_precio_mxn_kg"])} MXN/kg</b></div>')
-            filas.append(f'<div class="row"><span>Frente a su historia</span><b>percentil {_f(r["percentil_historico"], 0)}</b></div>')
-        if not p.empty:
-            r = p.iloc[0]
-            ref = " (referencia de mercado)" if r.get("tipo_serie") == "referencia_mercado" else ""
-            lugar = html.escape(str(r["nombre_mercado"]).split(" · ")[0])
-            var_p = html.escape(str(r.get("variante", "")).replace(" - Primera", ""))
-            filas.append(f'<div class="muted">Pronóstico: {var_p}{ref}</div>')
-            filas.append(f'<div class="row"><span>{lugar} ({html.escape(str(r["fecha_pronostico"]))})</span><b>{_f(r["precio_frecuente_mxn_kg"])} MXN/kg</b></div>')
-            filas.append(f'<div class="row"><span>Rango probable (80 %)</span><b>{_f(r["li80_mxn_kg"])} – {_f(r["ls80_mxn_kg"])}</b></div>')
-            plaza = html.escape(str(r["nombre_mercado"]))
-        else:
-            plaza = "—"
-            filas.append('<div class="row"><span>Pronóstico</span><b>sin serie elegible</b></div>')
-        decisiones = []
-        for clave, etiqueta in (("vender ahora o esperar", "¿Vendo o espero?"), ("central de abasto", "¿A qué central mando?")):
-            r_ = next((r for q, r in resp.items() if clave in q), None)
-            if r_ and r_.get("confianza") != "no aplica":
-                txt = _resumen(r_.get("veredicto") or r_["respuesta"])
-                decisiones.append(f'<div class="decision"><div class="muted">{etiqueta} {_pill(r_["confianza"], r_.get("confianza_pct"))}</div><p>{txt}</p></div>')
-        filas.append("".join(decisiones))
-        encabezado = f"Pronóstico en {plaza}" if plaza != "—" else "Aún sin 36 meses continuos para pronosticar"
-        tarjetas.append(f'<article class="card"><h3>{nombre}</h3><div class="muted">{encabezado}</div>{"".join(filas)}'
-                        f'<p>Pronóstico: {_pill(conf_pron, pct_pron)}</p><a class="cta" href="preguntas.html#{c}">{len(resp) or "Ver"} respuestas sobre {nombre.lower()} →</a></article>')
-    hallazgos = "".join(f"<li>{html.escape(h)}</li>" for h in intel.get("hallazgos", [])[:5])
-    v = fiab.get("periodos", {}).get("ventana_sello_14_dias", {})
+    frutas = {c: _js(base, f"data/publico/asistente/fruta_{c}.json") for c in PRODUCTOS}
+    tarjetas, fechas = [], []
+    for c, F in frutas.items():
+        if not F:
+            continue
+        t, f = tarjeta_fruta(c, F)
+        tarjetas.append((f is not None, t))
+        if f:
+            fechas.append(f)
+    tarjetas.sort(key=lambda x: not x[0])  # primero las que tienen precio
+    fecha = max(fechas) if fechas else None
+    ac = _js(base, "data/publico/aciertos_resumen.json")
+    ci = ac.get("contra_ingenuo") or {}
     alertas = _js(base, "data/publico/alertas.json").get("alertas", [])
-    lista_alertas = "".join(f'<li><b>{html.escape(a["titulo"])}</b><br><span class="muted">{html.escape(a["texto"][:180])}</span></li>' for a in alertas[:5])
-    tarjeta_alertas = (f'<h2>Alertas de hoy ({len(alertas)})</h2><div class="card"><ul>{lista_alertas or "<li>Sin alertas.</li>"}</ul>'
-                       '<p class="muted">Para recibirlas sin entrar al sitio, agregue <b>alertas.xml</b> a cualquier lector de RSS o a un servicio de "RSS a correo". '
-                       'El observatorio no pide ni guarda datos personales.</p><a class="cta" href="alertas.xml">Suscribirse (RSS)</a> '
-                       '<a class="cta" href="../data/publico/alertas.json">Alertas en JSON</a></div>')
-    asistente = ('<div class="card" style="border-left:5px solid #2e7d4f"><h2 style="margin-top:0">¿Quiere vender su cosecha?</h2>'
-                 '<p>El <b>asistente de venta</b> le dice el precio de hoy en cada central, a cuál conviene mandar, qué empresas compran (con teléfono) '
-                 'y le ayuda a ofrecer, negociar y cerrar cada venta. Es gratis y sus datos se guardan solo en su teléfono.</p>'
-                 '<a class="cta" href="asistente.html">Abrir el asistente</a> <a class="cta" href="asistente.html?q=tengo%20limon%20para%20vender">Vender limón</a></div>')
-    cuerpo = (f'{asistente}<h2>Precio por producto</h2><div class="grid">{"".join(tarjetas)}</div>'
-              f'{tarjeta_alertas}<h2>Hallazgos del mes</h2><div class="card"><ul>{hallazgos or "<li>Sin hallazgos en este corte.</li>"}</ul>'
-              f'<a class="cta" href="inteligencia.html">Ver reporte completo (imprimible)</a></div>'
-              '<h2>¿Qué quiere hacer?</h2><div class="grid">'
-              '<div class="card"><h3>Saber si me ofrecen buen precio</h3><p class="muted">Calculadora en huerta contra precio rural y mayorista.</p><a class="cta" href="preguntas.html">Abrir calculadora</a></div>'
-              '<div class="card"><h3>Ver dónde se produce y a dónde vender</h3><p class="muted">Mapa de municipios de Colima y de las centrales que pagan más o menos.</p><a class="cta" href="mapa.html">Abrir mapa</a></div>'
-              '<div class="card"><h3>Comparar centrales y costos</h3><p class="muted">Simulador de margen, flete y punto de equilibrio con sus costos.</p><a class="cta" href="cliente.html">Abrir vista de cliente</a></div>'
-              '<div class="card"><h3>Ver la serie y los modelos</h3><p class="muted">Historial, pronóstico con rango y evaluación de modelos.</p><a class="cta" href="index.html">Abrir panel técnico</a></div>'
-              '<div class="card"><h3>Descargar los datos</h3><p class="muted">CSV y API JSON con licencia abierta.</p><a class="cta" href="../data/publico/api/v1/index.json">Abrir API</a></div></div>'
-              f'<h2>Confianza del sistema</h2><div class="card"><div class="row"><span>Captura funcionando (últimos {v.get("dias", 14)} días)</span><b>{_f((v.get("disponibilidad") or 0) * 100, 0)} %</b></div>'
-              f'<div class="row"><span>Datos al</span><b>{html.escape(str(v.get("hasta", "—")))}</b></div>'
-              f'<p class="muted">Fuentes oficiales: SNIIM (Secretaría de Economía), SIAP (SADER), NOAA, INEGI, UN Comtrade. Cada cifra es rastreable a su archivo original. No es asesoría financiera.</p></div>')
-    return _pagina("Observatorio de Agro-Inteligencia Colimense", "Precios, pronósticos y decisiones de venta para las 10 frutas principales de Colima", "inicio.html", cuerpo)
+    lista_alertas = "".join(f'<li><b>{html.escape(a["titulo"])}</b> <span class="muted">{html.escape(a["texto"][:150])}</span></li>' for a in alertas[:4])
+    fresco = (f'<div id="fresco" class="fresco" data-fecha="{fecha or ""}"><b>Precios del {fecha_larga(fecha)}</b>'
+              f'<small>Último día publicado por el SNIIM (Secretaría de Economía). Se actualiza solo cada día hábil.</small></div>')
+    hero = ('<section class="hero"><div class="in"><p class="kicker">Observatorio de Agro-Inteligencia Colimense</p>'
+            '<h1>¿A cuánto se paga hoy su fruta?</h1>'
+            '<p class="lead">Precio de mayoreo de hoy en las centrales de abasto del país, hacia dónde va y a quién venderle. Gratis, con datos oficiales.</p>'
+            f'{fresco}<div class="acciones"><a class="cta grande" href="asistente.html">🎤 Preguntar al asistente</a>'
+            '<a class="cta grande claro" href="cliente.html">Soy comprador</a></div></div></section>')
+    confianza = ""
+    if ci.get("series"):
+        mejora = f", con {ci['mejora_media_pct']:.0f} % menos error en promedio" if ci.get("mejora_media_pct") is not None else ""
+        confianza = (f'<section class="card confia"><h2>Pronósticos que sí le ganan a lo obvio</h2>'
+                     f'<p>Antes de publicar un pronóstico lo comparamos con la regla más simple: <b>«el mes que entra se pagará igual que este»</b>. '
+                     f'En <b>{ci["el_modelo_gana"]} de {ci["series"]}</b> series el modelo acertó mejor en 12 meses de prueba{mejora}. '
+                     'En las demás le decimos la verdad: <b>el mejor estimado es el precio actual</b>.</p>'
+                     '<a class="cta suave" href="index.html">Ver cómo se calcula</a></section>')
+    tecnica = "".join(f'<li><a href="{h}">{html.escape(t)}</a> <span class="muted">— {html.escape(d)}</span></li>' for h, t, d in TECNICA)
+    cuerpo = (f'<h2 class="sec">Precio de hoy por fruta</h2><p class="muted">Precio frecuente de mayoreo, en pesos. ▲▼ cómo ha ido en los días publicados.</p>'
+              f'<div class="grid frutas">{"".join(t for _, t in tarjetas)}</div>'
+              f'{confianza}'
+              '<h2 class="sec">¿Qué quiere hacer?</h2><div class="grid">'
+              '<a class="card ir" href="asistente.html?q=quiero%20vender"><h3>Vender mi cosecha</h3><p class="muted">El asistente le dice a qué central mandar, le arma la oferta y le da compradores con teléfono.</p></a>'
+              '<a class="card ir" href="cliente.html"><h3>Comprar o comparar centrales</h3><p class="muted">Precios por central, costo de flete y margen para su ruta.</p></a>'
+              '<a class="card ir" href="mapa.html"><h3>Ver dónde se produce</h3><p class="muted">Mapa de producción y de las centrales que pagan más.</p></a>'
+              '<a class="card ir" href="preguntas.html"><h3>Preguntas del productor</h3><p class="muted">¿Me ofrecen buen precio? ¿Vendo o espero? Respuestas con sus datos.</p></a></div>'
+              f'<h2 class="sec">Alertas de hoy</h2><div class="card"><ul class="alertas">{lista_alertas or "<li>Sin alertas.</li>"}</ul>'
+              '<a class="cta suave" href="inteligencia.html">Reporte del mes (imprimible)</a> <a class="cta suave" href="alertas.xml">Recibir alertas (RSS)</a></div>'
+              f'<details class="tecnica" id="documentacion"><summary>Documentación técnica</summary><ul>{tecnica}</ul>'
+              '<p class="muted">Evidencia de las entregas E1–E4, operación y datos abiertos. Fuentes: SNIIM, SIAP, NOAA, INEGI, UN Comtrade. No es asesoría financiera.</p></details>')
+    return _pagina("Precios de fruta hoy · Observatorio Agro Colima", "", "inicio.html", hero + f"<main>{cuerpo}</main>" + FRESCURA_JS, sin_header=True)
 
 
 # --------------------------------------------------------------------------------------------------
@@ -286,7 +402,8 @@ def admin(base: Path = BASE_DIR) -> str:
         pl = plazas.groupby(["cultivo", "confianza"]).size().unstack(fill_value=0).reset_index()
     inv = inventario_bronce(base)
     motivos = cuarentena["motivo"].str.slice(0, 80).value_counts().head(8).rename_axis("motivo").reset_index(name="registros") if not cuarentena.empty and "motivo" in cuarentena else pd.DataFrame()
-    cuerpo = (f'<h2>Alertas</h2>{alertas_html}<h2>Indicadores de operación</h2><div class="grid">{kpi_html}</div>'
+    doc = "".join(f'<div class="row"><span><a href="{h}">{html.escape(t)}</a></span><span class="muted">{html.escape(d)}</span></div>' for h, t, d in TECNICA)
+    cuerpo = (f'<h2 id="documentacion">Documentación técnica</h2><div class="card">{doc}</div><h2>Alertas</h2>{alertas_html}<h2>Indicadores de operación</h2><div class="grid">{kpi_html}</div>'
               f'<h2>Captura diaria · últimos {len(dias)} días</h2><div class="card"><div class="dias">{cal_dias}</div>'
               '<p class="muted">Verde = día operativo (al menos una ejecución y ninguna fuente fallida); rojo = sin ejecución o con falla. Pase el cursor para ver el estado por fuente.</p></div>'
               f'<h2>Estado por fuente</h2>{_tabla(fuentes)}'
@@ -305,14 +422,15 @@ def admin(base: Path = BASE_DIR) -> str:
               f'<div class="row"><span>Integración continua (puerta 2)</span><a href="{REPO}/actions/workflows/validacion.yml">Ver</a></div>'
               f'<div class="row"><span>Hallazgos de auditoría</span><a href="{REPO}/blob/main/docs/calidad/auditoria/cierre_hallazgos.md">Ver</a></div>'
               f'<div class="row"><span>Solicitud del Sello TDL</span><a href="{REPO}/blob/main/docs/calidad/sello_tdl.md">Ver</a></div></div>')
-    return _pagina("Administración del observatorio", f"Operación, calidad y salud de los datos · métricas al {fiab.get('generado_utc', '—')[:16]} UTC", "admin.html", cuerpo)
+    return _pagina("Documentación técnica y operación", f"Operación, calidad y salud de los datos · métricas al {fiab.get('generado_utc', '—')[:16]} UTC", "admin.html", cuerpo)
 
 
 def barra(actual: str) -> str:
-    """Barra de navegación del portal para las vistas que no genera este módulo (cliente y laboratorio)."""
-    enlaces = "".join(f'<a href="{h}" style="color:{"#d9ed8c" if h == actual else "#e7eee9"};text-decoration:none;font:600 13px system-ui,sans-serif;'
-                      f'padding:6px 10px;border-radius:8px;white-space:nowrap">{n}</a>' for h, n in NAV)
-    return f'<nav class="oaic-nav" aria-label="Secciones" style="background:#143d31;padding:8px 16px;display:flex;gap:6px;overflow-x:auto">{enlaces}</nav>'
+    """Barra de navegación del portal, igual en todas las páginas (se inyecta en las que no genera este módulo)."""
+    estilo = "text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap"
+    enlaces = "".join(f'<a href="{h}"{" aria-current=page" if h == actual else ""} style="color:{"#d9ed8c" if h == actual else "#e7eee9"};{estilo}">{n}</a>' for h, n in NAV)
+    tecnica = f'<a href="{NAV_TECNICA}" style="color:#9fb7a9;{estilo};margin-left:auto;font-weight:500">Documentación técnica</a>'
+    return f'<nav class="oaic-nav" aria-label="Secciones" style="background:#143d31;padding:8px 16px;display:flex;gap:6px;overflow-x:auto">{enlaces}{tecnica}</nav>'
 
 
 def inyectar_barra(ruta: Path) -> bool:
@@ -334,7 +452,8 @@ def inyectar_barra(ruta: Path) -> bool:
 def ejecutar(base: Path = BASE_DIR) -> dict[str, str]:
     (base / "tablero/inicio.html").write_text(inicio(base), encoding="utf-8")
     (base / "tablero/admin.html").write_text(admin(base), encoding="utf-8")
-    for vista in ("cliente.html", "laboratorio.html", "asistente.html"):  # index.html ya trae su menú lateral
+    # Misma barra en todas las vistas que genera otro módulo (mapa.html la pone su propio generador; index.html trae su menú).
+    for vista in ("cliente.html", "laboratorio.html", "asistente.html", "preguntas.html", "inteligencia.html"):
         inyectar_barra(base / "tablero" / vista)
     return {"inicio": "tablero/inicio.html", "admin": "tablero/admin.html"}
 
