@@ -23,7 +23,7 @@
   ],
   "archivos": [
     {
-      "ruta": "/home/sebas/Escritorio/tdl-equipo-agrocolima/data/bronce/un_comtrade/2024/01/un_comtrade__destinos-mexico-080720-2024__2024-01-01_2024-12-31__20261127T194109Z-14998b.json",
+      "ruta": "data/bronce/un_comtrade/2024/01/un_comtrade__destinos-mexico-080720-2024__2024-01-01_2024-12-31__20261127T194109Z-14998b.json",
       "sha256": "17483992e30afa64899dbf6875ab4d8a7d4f60f45f2ebebbda9befe17250c7da",
       "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&cmdCode=080720&maxRecords=500&flowCode=M&partnerCode=484",
       "bytes": 10861
@@ -36,5 +36,10 @@
     ]
   },
   "esquema": "tdl-manifest/1",
-  "archivos_generados": 1
+  "archivos_generados": 1,
+  "correccion": {
+    "fecha_utc": "2026-11-29T09:20:00Z",
+    "campo": "archivos[].ruta",
+    "motivo": "1 rutas absolutas del disco local pasadas a rutas relativas a la raíz del proyecto; archivos, huellas SHA-256, bytes y URL sin cambio"
+  }
 }

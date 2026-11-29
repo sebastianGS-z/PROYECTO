@@ -16,8 +16,8 @@ export function herramientas(D) {
   return [
     { type: "function", function: { name: "precio_hoy", description: "Precios de mayoreo de hoy (SNIIM) de una fruta en las centrales: la más cercana al productor y donde mejor pagan, con semáforo de si es buen precio.",
       parameters: { type: "object", properties: { fruta }, required: ["fruta"] } } },
-    { type: "function", function: { name: "consulta_mercado", description: "Análisis del observatorio de una fruta sobre un tema: vender_o_esperar (probabilidad de que suba), pronostico (precio esperado del próximo mes con rango), caro_barato (precio frente a su historia), temporada (meses que mejor pagan), mejor_central, margen (cuánto le llega al productor), historia, ingreso_ha (ingreso por hectárea), cambiar_cultivo, riesgo, competencia, produccion, exportar, clima, aciertos, confianza.",
-      parameters: { type: "object", properties: { fruta, tema: { type: "string", enum: M.TEMAS_OBSERVATORIO() } }, required: ["fruta", "tema"] } } },
+    { type: "function", function: { name: "consulta_mercado", description: "Análisis del observatorio de una fruta sobre un tema: tendencia_diaria (precio de los últimos días publicados: el de ayer y si va subiendo o bajando; no es pronóstico), vender_o_esperar (probabilidad de que suba), pronostico (precio esperado del próximo mes con rango), caro_barato (precio frente a su historia), temporada (meses que mejor pagan), mejor_central, margen (cuánto le llega al productor), historia, ingreso_ha (ingreso por hectárea), cambiar_cultivo, riesgo, competencia, produccion, exportar, clima, aciertos, confianza.",
+      parameters: { type: "object", properties: { fruta, tema: { type: "string", enum: [...M.TEMAS_OBSERVATORIO(), "tendencia_diaria"] } }, required: ["fruta", "tema"] } } },
     { type: "function", function: { name: "comparar_centrales", description: "Qué central paga más que la referencia para una fruta, con cuánto flete extra conviene y la distancia desde el productor.",
       parameters: { type: "object", properties: { fruta }, required: ["fruta"] } } },
     { type: "function", function: { name: "buscar_compradores", description: "Empresas reales (DENUE, INEGI) que pueden comprar la fruta, cerca del productor, con teléfono. Se muestran en tarjetas en la pantalla.",
@@ -90,6 +90,7 @@ export function ejecutar(D, est, nombre, args = {}, ahora = new Date()) {
     case "comparar_centrales": return fruta ? { datos: resumenMensaje(M.mejorCentral(D, est, fruta)) } : faltaFruta;
     case "consulta_mercado": {
       if (!fruta) return faltaFruta;
+      if (args.tema === "tendencia_diaria") return { datos: resumenMensaje(M.tendenciaDiaria(D, est, fruta, "tendencia")) };
       const r = M.TEMAS_OBSERVATORIO().includes(args.tema) && M.respuestaObservatorio(D, fruta, args.tema);
       // Sin análisis de "mejor central" (pocos meses de datos): se manda la comparación de hoy, para que la IA no diga "no hay datos".
       if (args.tema === "mejor_central" && (!r || /todav[ií]a no|no hay al menos|se necesitan|a[uú]n no/i.test(r.texto || ""))) return { datos: resumenMensaje(M.mejorCentral(D, est, fruta)) };
@@ -145,7 +146,7 @@ export function contexto(D, est, ahora = new Date()) {
     `${p.cultivos && p.cultivos.length ? `; cultiva ${p.cultivos.join(", ")}` : ""}${est.fruta ? `; última fruta de la que habló: ${est.fruta}` : ""}. ` +
     `Frutas con datos: ${D.base.frutas.map((f) => `${f.clave} (${f.nombre})`).join(", ")}. Ofertas guardadas: ${(est.ofertas || []).length}. ` +
     `Próximos días: ${proximosDias(ahora)}.` +
-    (est.flujo && est.flujo.tipo === "oferta" && est.flujo.borrador ? ` Oferta que está registrando ahora (datos que él ya dio; úselos si pregunta por ella y no invente otros): ${M.resumenOferta(D, est.flujo.borrador)}.` : "");
+    (est.flujo && est.flujo.tipo === "oferta" && est.flujo.borrador ? ` Oferta que está registrando ahora (datos que él ya dio; úselos si pregunta por ella y no invente otros; si él corrige un dato, vale lo último que dijo): ${M.resumenOferta(D, est.flujo.borrador)}.` : "");
 }
 
 // "mañana: domingo 29 de noviembre; …": las fechas salen de aquí, no de la cuenta del modelo.
@@ -312,6 +313,16 @@ export function avisoSinIA(r, url) {
   return url && r && r.origen === "motor" && r.error ? AVISO_SIN_IA : "";
 }
 
+// La IA no puede nombrar centrales o mercados que no salieron de las herramientas ("la central de Abastos de
+// Michoacán" no existe): esa parte de la oración se quita.
+export function sinCentralesInventadas(D, texto, datos = []) {
+  const fuente = M.normalizar(JSON.stringify(datos || []));
+  return String(texto || "").replace(/\s*,?\s*\b(?:en|a|de|hasta)\s+(?:la|el)\s+([Cc]entral|[Mm]ercado|[Cc]entro|[Mm][oó]dulo)\s+de\s+[Aa]bastos?\s+(?:de\s+|del\s+)?([A-ZÁÉÍÓÚÑ][\wáéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][\wáéíóúñ]+)?)/g, (todo, _tipo, lugar) => {
+    const l = M.normalizar(lugar);
+    return fuente.includes(l) ? todo : "";
+  });
+}
+
 // Ni la IA ni el productor pueden pintar precios con las marcas de color de la página.
 export const sinMarcas = (t) => String(t || "").replace(/\{\{[vra]\|([^}]*)\}\}/g, "$1");
 
@@ -391,11 +402,25 @@ export async function conversar({ D, est, texto, url, fetchFn = fetch, ahora = n
     const r = M.responder(D, prueba, texto, ahora);
     // Va a la IA si es una pregunta o si el motor no la entendió. Las de precio, compradores o vender o esperar las
     // contesta el motor (que ya retoma la oferta); a la IA solo van las demás.
-    const noEntendio = r[0] && /^(No le entendí bien|Primero terminemos)/.test(r[0].texto || "") && r.length > 1;
+    const noEntendio = r[0] && /^(No le entendí bien|Primero terminemos|Eso no lo puedo contestar)/.test(r[0].texto || "") && r.length > 1;
     const delMotor = ["precio_hoy", "compradores", "vender_o_esperar"].includes(M.intencion(texto)) || M.esPreguntaCuenta(texto);
-    if (delMotor || (!M.preguntaClara(texto) && !noEntendio)) { for (const k of Object.keys(est)) delete est[k]; Object.assign(est, prueba); return { mensajes: r, origen: "motor" }; }
+    // Si el motor sí lo atendió (una corrección, otra fruta, una cuenta, un precio), se queda su respuesta: la IA no
+    // debe contradecir lo que el productor acaba de corregir. A la IA solo van las que el motor no entendió.
+    if (delMotor || !noEntendio) { for (const k of Object.keys(est)) delete est[k]; Object.assign(est, prueba); return { mensajes: r, origen: "motor" }; }
     const ia = await conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs, sinVenta: true });
-    if (ia.origen === "motor") return { mensajes: r, origen: "motor", error: ia.error }; // sin IA: como siempre
+    // Sin IA: contesta el motor, y su estado (el de la prueba) es el que vale, para que lo que se muestra y lo que queda
+    // guardado sean lo mismo.
+    if (ia.origen === "motor") { for (const k of Object.keys(est)) delete est[k]; Object.assign(est, prueba); return { mensajes: r, origen: "motor", error: ia.error }; }
+    // Si la IA habla de otra fruta que la del registro (por ejemplo entendió "aguacate" y el registro sigue con limón),
+    // no se pega la pregunta pendiente de la fruta vieja: se pregunta cuál es.
+    const b = est.flujo && est.flujo.borrador;
+    const frutasIA = frutasDeTexto(D, ia.mensajes.map((m) => m.texto || "").join(" "));
+    if (b && b.fruta && frutasIA.length && !frutasIA.includes(b.fruta)) {
+      const otra = frutasIA[0];
+      const t = `¿Qué fruta quiere vender: ${M.nombreFruta(D, otra).toLowerCase()} o ${M.nombreFruta(D, b.fruta).toLowerCase()}?`;
+      est.flujo.aclararFruta = [otra, b.fruta]; // es un paso real del registro: la respuesta se atiende ahí
+      return { mensajes: [...ia.mensajes, { texto: t, voz: t, botones: [{ texto: M.nombreFruta(D, otra), enviar: M.nombreFruta(D, otra) }, { texto: M.nombreFruta(D, b.fruta), enviar: M.nombreFruta(D, b.fruta) }] }], origen: ia.origen, motivo: ia.motivo };
+    }
     // La pregunta pendiente es SIEMPRE la del paso del registro (nunca otra respuesta del motor).
     const p = M.preguntaPendiente(D, est);
     return { mensajes: [...ia.mensajes, { ...p, texto: `Sigamos con su oferta: ${p.texto}`, voz: `Sigamos con su oferta. ${p.voz || p.texto}` }], origen: ia.origen, motivo: ia.motivo };
@@ -454,6 +479,7 @@ async function conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs, sinVe
         // Si rechaza un tema, se lee el texto (la VOZ a veces contesta lo que el texto rechazó).
         const voz = /^(Lo siento|Solo puedo)/i.test(ver.texto) ? null : ver.voz;
         let tx = cuentaSinMerma && !/merma/i.test(ver.texto) ? `${ver.texto}\n\nTodavía falta descontar la merma (suele ser de 2 a 5 %) y el empaque.` : ver.texto;
+        tx = sinCentralesInventadas(D, tx, datos);
         const ojo = avisoCentralLejana(tx, datos);
         if (ojo) tx = `${tx}\n\n${ojo}`;
         est.ia = [...est.ia, { role: "user", content: texto.slice(0, 500) }, { role: "assistant", content: String(msg.content || "").slice(0, 500) }].slice(-MAX_HISTORIAL);

@@ -202,6 +202,12 @@ def referencia_estacional(d: dict[str, Any], c: str) -> dict[str, Any] | None:
             "unidad": unidad, "plaza": "Guadalajara · Mercado de Abasto" if not gdl.empty else "centrales con cotización"}
 
 
+def _no_supera_ingenuo(r: pd.Series) -> bool:
+    """True si la serie publica el precio actual porque el modelo no le ganó al ingenuo (columna del observatorio)."""
+    v = r.get("supera_ingenuo")
+    return str(v).strip().lower() in {"false", "0"} or r.get("modelo_elegido") == "ingenuo"
+
+
 def r_proximo_mes(d: dict[str, Any], c: str) -> dict[str, Any]:
     q = f"¿A cuánto se va a pagar {PRODUCTOS[c]['articulo']} el próximo mes?"
     p = _pronostico(d, c)
@@ -243,6 +249,17 @@ def r_proximo_mes(d: dict[str, Any], c: str) -> dict[str, Any]:
     r = p.iloc[0]
     ref = r.get("tipo_serie") == "referencia_mercado"
     conf, motivo = _confianza_pronostico(r)
+    if _no_supera_ingenuo(r):
+        # El modelo no le ganó a "repetir el precio del mes pasado" en el holdout: no se publica un número distinto.
+        mi, mm = _f(r.get("mae_ingenuo_mxn_kg")), _f(r.get("mae_modelo_candidato_mxn_kg"))
+        texto = (f"En {r['nombre_mercado']} ({r['variante']}) **el mejor estimado para {r['fecha_pronostico']} es el precio actual**: "
+                 f"el del último mes cerrado ({r['fecha_ultimo_dato']}) fue {_f(r['precio_frecuente_mxn_kg'])} MXN/kg; para hoy, vea el precio del día. En 12 meses de prueba, el modelo estadístico se equivocó en promedio {mm} MXN/kg y "
+                 f"repetir el precio del mes anterior, {mi}; como no le ganó, no se publica un pronóstico distinto. "
+                 f"4 de cada 5 veces el precio del mes siguiente quedó entre {_f(r['li80_mxn_kg'])} y {_f(r['ls80_mxn_kg'])} MXN/kg.")
+        return _r(q, texto, min(conf, 60), "sin pronóstico mejor que el precio actual (el modelo no superó al ingenuo)",
+                  "Negocie con el precio de hoy por central (pregunta 6) y revise la tendencia de los últimos días.",
+                  "SNIIM · comparación contra el precio del mes anterior", str(r["fecha_ultimo_dato"]),
+                  veredicto=f"Sin pronóstico confiable: el mejor estimado es el precio actual (en {r['fecha_ultimo_dato']} fue {_f(r['precio_frecuente_mxn_kg'])} MXN/kg).")
     texto = (f"En {r['nombre_mercado']} ({r['variante']}{', origen ' + str(r['origen']) if ref else ''}) se espera alrededor de "
              f"**{_f(r['precio_frecuente_mxn_kg'])} MXN/kg** para {r['fecha_pronostico']}. 4 de cada 5 veces el precio cae entre "
              f"{_f(r['li80_mxn_kg'])} y {_f(r['ls80_mxn_kg'])} MXN/kg; 19 de cada 20, entre {_f(r['li95_mxn_kg'])} y {_f(r['ls95_mxn_kg'])}.")
@@ -277,6 +294,14 @@ def r_vender_o_esperar(d: dict[str, Any], c: str) -> dict[str, Any]:
     conf = min(conf, 45) if len(sel) < 12 else conf
     _, castigo = _verificacion_parcial(d, r)
     conf -= castigo
+    if _no_supera_ingenuo(r):
+        return _r(q, f"Último precio observado ({sel['mes_validacion'].iloc[-1]}) en {r['nombre_mercado']}: {_f(ultimo)} MXN/kg. Para esta serie **no hay un pronóstico "
+                     f"mejor que el precio actual** (el modelo no le ganó a repetir el precio del mes anterior). Con los {len(sel)} cambios reales de un mes a otro, "
+                     f"en **{prob * 100:.0f} %** de los escenarios el precio queda por encima del actual: {lectura}.",
+                  min(conf, 50), "sin pronóstico mejor que el precio actual; probabilidad con los cambios mensuales históricos",
+                  "Si la fruta ya está lista, vender por partes reduce el riesgo; esperar solo conviene si aguanta sin perder calidad.",
+                  "SNIIM · cambios mensuales fuera de muestra", str(r["fecha_ultimo_dato"]),
+                  veredicto=f"Sin pronóstico confiable: en **{prob * 100:.0f} %** de los escenarios el precio supera al actual ({_f(ultimo)} MXN/kg): {lectura}.")
     return _r(q, f"Último precio observado ({sel['mes_validacion'].iloc[-1]}) en {r['nombre_mercado']}: {_f(ultimo)} MXN/kg. Para {r['fecha_pronostico']} el pronóstico es "
                  f"{_f(r['precio_frecuente_mxn_kg'])} ({cambio:+.0f} %). Aplicando los {len(sel)} errores reales del modelo, en **{prob * 100:.0f} %** de los escenarios el precio "
                  f"queda por encima del actual: {lectura}.",

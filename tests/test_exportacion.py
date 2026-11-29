@@ -73,3 +73,28 @@ def test_resumen_detecta_oportunidad_y_prima(tmp_path):
     assert r["prima_exportacion_pct"] == 100.0 and r["base_precio_nacional"] == "todos los orígenes"
     assert r["oportunidades"] and r["oportunidades"][0]["pais"] == "P109"
     assert ex.resumen(tmp_path, base)["guanabana"]["disponible"] is False
+
+
+def test_paises_que_compran_y_requisitos_publicados():
+    from config.settings import BASE_DIR
+    from src.inteligencia import paises_es
+    res = json.loads((BASE_DIR / "data/publico/exportacion_resumen.json").read_text(encoding="utf-8"))["frutas"]
+    lim = res["limon"]
+    assert lim["paises"] and len(lim["paises"]) == lim["paises_destino"]  # todos los que compraron, no solo 8
+    assert lim["paises"][0]["pais"] == "Estados Unidos" and lim["paises"][0]["portal"] == "840"
+    assert all(p["valor_usd"] > 0 for p in lim["paises"])
+    assert paises_es.portal(276) == "UE" and paises_es.portal(392) is None
+    assert paises_es.requisitos(392) == [paises_es.SENASICA]
+
+
+def test_centrales_adicionales_en_el_mapa():
+    from config.settings import BASE_DIR
+    from src.inteligencia import mapa
+    extra = mapa.centrales_adicionales(BASE_DIR)
+    sniim = {str(f["properties"].get("mercado_id")) for f in json.loads((BASE_DIR / "data/publico/mapa_mercados_sniim.geojson").read_text(encoding="utf-8"))["features"]}
+    assert len(extra) >= 10 and not ({f["properties"]["mercado_id"] for f in extra} & sniim)
+    for f in extra:
+        p = f["properties"]
+        assert p["sniim"] is False and p["comparaciones"] == [] and p["negocios_denue"] >= 2
+        lon, lat = f["geometry"]["coordinates"]
+        assert 14 < lat < 33 and -118 < lon < -86

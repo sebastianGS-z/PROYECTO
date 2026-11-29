@@ -36,6 +36,30 @@ def derive_status(consultas: list[dict[str, Any]]) -> str:
     return EXITOSA
 
 
+def ruta_relativa(ruta: Path | str, base: Path | None = None) -> str:
+    """Ruta del archivo relativa a la raíz del proyecto ("data/bronce/<fuente>/…"), nunca absoluta.
+
+    Un manifiesto con la ruta del disco de quien capturó (/home/…/data/bronce/…) no existe en GitHub Actions y hace
+    fallar la validación de Bronce aunque el archivo sí esté en el repositorio."""
+    p = Path(ruta)
+    if base is not None:
+        try:
+            return p.resolve().relative_to(Path(base).resolve()).as_posix()
+        except ValueError:
+            pass
+    partes = p.as_posix().split("/")
+    for i in range(len(partes) - 1):  # desde "data/bronce" (o "data/<capa>"), donde sea que esté el proyecto
+        if partes[i] == "data" and partes[i + 1] in ("bronce", "plata", "oro", "publico", "diagnostico"):
+            return "/".join(partes[i:])
+    if p.is_absolute():
+        from config.settings import BASE_DIR
+        try:
+            return p.resolve().relative_to(BASE_DIR.resolve()).as_posix()
+        except ValueError:
+            raise ValueError(f"ruta fuera del proyecto en el manifiesto: {p}") from None
+    return p.as_posix()
+
+
 @dataclass
 class Manifest:
     run_id: str
@@ -63,8 +87,7 @@ class Manifest:
             self.errores.append(f"{clave}: {error}")
 
     def add_archivo(self, ruta: Path, sha256: str, url: str, tamano: int, base: Path | None = None) -> None:
-        rel = ruta.relative_to(base).as_posix() if base else ruta.as_posix()
-        self.archivos.append({"ruta": rel, "sha256": sha256, "url": url, "bytes": tamano})
+        self.archivos.append({"ruta": ruta_relativa(ruta, base), "sha256": sha256, "url": url, "bytes": tamano})
 
     def finalizar(self) -> "Manifest":
         ahora = datetime.now(timezone.utc)

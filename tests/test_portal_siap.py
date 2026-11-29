@@ -56,10 +56,18 @@ def base(tmp_path):
     return tmp_path
 
 
-def test_inicio_muestra_productos_y_confianza(base):
+def test_inicio_muestra_precio_de_hoy_pronostico_y_fecha(base):
+    d = base / "data/publico/asistente"
+    d.mkdir(parents=True)
+    (d / "fruta_limon.json").write_text(json.dumps({
+        "clave": "limon", "nombre": "Limón", "corte": "2026-10",
+        "hoy": [{"central": "140", "nombre": "Jalisco: Mercado de Abasto de Guadalajara", "variante": "Limón #5 - Primera", "precio": 22.5, "unidad": "MXN/kg", "fecha": "2026-11-25"}],
+        "senales": [{"variante": "Limón #5 - Primera", "central": "Guadalajara · Mercado de Abasto", "mes": "2026-10", "precio": 23.0, "percentil": 44}],
+        "pronostico": [{"mes": "2026-11", "horizonte": 1, "variante": "Limón #5 - Primera", "precio": 21.0, "min80": 15.0, "max80": 27.0, "supera_ingenuo": True}]}))
     pagina = portal.inicio(base)
-    assert "Limón" in pagina and "21.00 MXN/kg" in pagina and "15.00 – 27.00" in pagina and "Confianza media" in pagina
-    assert "Hallazgo X" in pagina and "90 %" in pagina and "sin serie elegible" in pagina  # papaya sin pronóstico
+    assert "Limón" in pagina and "$22.50" in pagina and "~$21.00" in pagina and "entre 15.00 y 27.00" in pagina
+    assert "Precio normal para la época" in pagina and 'data-fecha="2026-11-25"' in pagina
+    assert "Papaya" not in pagina  # sin archivo de la fruta no se inventa tarjeta
 
 
 def test_admin_levanta_alertas_y_contabilidad(base):

@@ -19,7 +19,11 @@ CONFIG_DIR = BASE_DIR / "config"
 #: Colima usa UTC-6 todo el año desde 2022 (México eliminó el horario de verano).
 COLIMA_TZ = timezone(timedelta(hours=-6), "UTC-6")
 
-DEFAULT_USER_AGENT = "TDL-Observatorio/1.0 (proyecto academico; contacto: equipo@correo.mx)"
+# ÚNICO lugar del correo de contacto del User-Agent (scraping ético: la fuente debe poder escribirle al equipo).
+# PENDIENTE(correo-real): reemplazar por el correo real del equipo. En GitHub Actions se puede fijar sin tocar el
+# código con la variable o secreto TDL_USER_AGENT.
+CONTACTO_EQUIPO = "equipo@correo.mx"
+DEFAULT_USER_AGENT = f"TDL-Observatorio/1.0 (proyecto academico; contacto: {CONTACTO_EQUIPO})"
 
 
 def _load_dotenv(path: Path) -> None:
