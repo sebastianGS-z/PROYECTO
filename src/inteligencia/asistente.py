@@ -31,6 +31,7 @@ from typing import Any
 import pandas as pd
 
 from config.settings import BASE_DIR
+from src.inteligencia.paises_es import NOMBRES as PAISES_ES, SINONIMOS as SINONIMOS_PAIS
 from src.inteligencia.catalogo import FRUTAS, fruta_de
 from src.inteligencia.tendencia import tendencias
 
@@ -123,7 +124,8 @@ def base_json(base: Path) -> dict[str, Any]:
     mun = _json(base, "data/publico/geo/municipios_colima.geojson").get("features", [])
     centrales = [{"id": str(f["properties"]["mercado_id"]), "nombre": f["properties"]["mercado"], "ciudad": f["properties"]["ciudad"],
                   "estado": f["properties"]["estado"], "lat": round(f["geometry"]["coordinates"][1], 4),
-                  "lon": round(f["geometry"]["coordinates"][0], 4)} for f in cen]
+                  "lon": round(f["geometry"]["coordinates"][0], 4),
+                  **({"sniim": False, "negocios_denue": f["properties"].get("negocios_denue")} if f["properties"].get("sniim") is False else {})} for f in cen]
     municipios = []
     for f in mun:
         lat, lon = _centroide(f["geometry"])
@@ -134,6 +136,9 @@ def base_json(base: Path) -> dict[str, Any]:
             "generado_utc": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"),
             "frutas": [{"clave": k, "nombre": v["nombre"], "articulo": v["articulo"], "sinonimos": SINONIMOS.get(k, [k])} for k, v in FRUTAS.items()],
             "municipios": municipios, "centrales": centrales,
+            # Nombres de países (y cómo los dice un productor) para entender "¿puedo mandar limón a Japón?"
+            "paises": {**{re.sub(r"\s*\(.*\)", "", _sin_acentos(v)): {"iso": k, "nombre": v} for k, v in PAISES_ES.items()},
+                       **{k: {"iso": v, "nombre": PAISES_ES.get(v, k)} for k, v in SINONIMOS_PAIS.items()}},
             "nota_distancias": f"Distancia en línea recta × {FACTOR_CARRETERA}: aproximación a la distancia por carretera.",
             "alertas": alertas.get("alertas", [])}
 
