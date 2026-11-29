@@ -70,3 +70,92 @@ test("en la voz natural, la velocidad se aplica al reproducir y se limita a un r
   assert.equal(V.velocidadReproduccion(0.1), 0.7);
   assert.equal(V.velocidadReproduccion(undefined), 1);
 });
+
+test("voz natural: quita el silencio de las orillas y deja un margen corto", () => {
+  const sr = 1000;
+  const pcm = new Float32Array(1000); // 1 s: 300 ms de silencio, 400 ms de voz, 300 ms de silencio
+  for (let i = 300; i < 700; i++) pcm[i] = Math.sin(i) * 0.5;
+  const r = V.recortarSilencio(pcm, sr, { inicioMs: 20, finMs: 60, fundidoMs: 0 });
+  assert.ok(r.length >= 400 && r.length <= 400 + 20 + 60 + 2, `largo ${r.length}`);
+  assert.equal(V.recortarSilencio(new Float32Array(50), sr).length, 0, "solo silencio: nada que sonar");
+});
+
+test("voz natural: pausas como al hablar y elección de la voz instalada", () => {
+  assert.ok(V.pausaTras("¿Vendo?") > V.pausaTras("Limón hoy.") && V.pausaTras("Limón hoy.") > V.pausaTras("en Guadalajara,"));
+  assert.ok(V.pausaTras("Hola.", 1.2) < V.pausaTras("Hola.", 0.8), "más rápido, pausas más cortas");
+  assert.equal(V.vozNaturalElegida([]), null);
+  assert.equal(V.vozNaturalElegida(["es_MX-ald-medium"]), "es_MX-ald-medium");
+  assert.equal(V.vozNaturalElegida(["es_MX-ald-medium", "es_MX-claude-high"]), "es_MX-claude-high", "sin preferencia: la de mejor calidad");
+  assert.equal(V.vozNaturalElegida(["es_MX-ald-medium", "es_MX-claude-high"], "es_MX-ald-medium"), "es_MX-ald-medium");
+  assert.equal(V.vozNaturalElegida(["es_MX-ald-medium"], "es_MX-claude-high"), "es_MX-ald-medium", "la preferida ya no está instalada");
+});
+
+test("frases: corta por oraciones completas, no a media frase", () => {
+  const t = "En Mercado de Abasto de Guadalajara, la central más cercana, está en 21 pesos con 67 el kilo. ¿Quiere que le diga si conviene esperar?";
+  assert.deepEqual(V.frases(t), ["En Mercado de Abasto de Guadalajara, la central más cercana, está en 21 pesos con 67 el kilo.", "¿Quiere que le diga si conviene esperar?"]);
+});
+
+test("voz: lo que escribe la IA se dice bien (negritas, cuentas, rangos, fechas, razones sociales, números en palabras)", () => {
+  const d = (t) => V.frases(V.paraDecir(t));
+  assert.deepEqual(d("Le quedaría **40,000 MXN**. – Ingreso bruto: 2,000 kg × 21.50 = 43,000 MXN."),
+    ["Le quedaría cuarenta mil pesos.", "Ingreso bruto: dos mil kilos por veintiuno punto cinco, igual a cuarenta y tres mil pesos."]);
+  assert.deepEqual(d("Contacte a \"Empaque Del Pacífico S.A. de C.V.\" (56 km)."), ["Contacte a Empaque Del Pacífico, cincuenta y seis kilómetros."]);
+  assert.deepEqual(d("Ingreso por ha (≈ $409 mil), con 53 t/ha."), ["Ingreso por hectárea, unos cuatrocientos nueve mil pesos, con cincuenta y tres toneladas por hectárea."]);
+  assert.deepEqual(d("Merma de 2–5 %. Baja a 18.9 MXN/kg en 2026-12. Hay 21 compradores y 1 central."),
+    ["Merma de dos a cinco por ciento.", "Baja a dieciocho punto nueve pesos el kilo en diciembre de dos mil veintiséis.", "Hay veintiún compradores y una central."]);
+  assert.deepEqual(d("Empaque Sa De Cv, en Coahuayana, Mich., aprox. 43 km"), ["Empaque, en Coahuayana, Michoacán, aproximadamente cuarenta y tres kilómetros."]);
+});
+
+test("números en palabras", () => {
+  assert.equal(V.numeroEnPalabras(0), "cero");
+  assert.equal(V.numeroEnPalabras(100), "cien");
+  assert.equal(V.numeroEnPalabras(2026), "dos mil veintiséis");
+  assert.equal(V.numeroEnPalabras(21000), "veintiún mil");
+  assert.equal(V.numeroEnPalabras(1500000), "un millón quinientos mil");
+  assert.equal(V.numeroEnPalabras(144264), "ciento cuarenta y cuatro mil doscientos sesenta y cuatro");
+  assert.equal(V.enPalabras("21 pesos con 67"), "veintiún pesos con sesenta y siete");
+  assert.equal(V.enPalabras("el 1 de diciembre"), "el uno de diciembre");
+});
+
+test("voz del navegador: une oraciones en bloques para no hacer huecos", () => {
+  assert.deepEqual(V.bloques(["Uno.", "Dos.", "x".repeat(230)]), ["Uno. Dos.", "x".repeat(230)]);
+});
+
+test("voz: cifras grandes redondeadas, 'pesos kg', 'peso' en plural y decimales que no son dinero", () => {
+  const d = (t) => V.paraDecir(t);
+  assert.equal(d("Le quedan unos 210,199 pesos."), "Le quedan unos doscientos diez mil pesos.");
+  assert.equal(d("Le quedan 40,000 pesos."), "Le quedan cuarenta mil pesos.");
+  assert.equal(d("En La Paz, 46 pesos kg."), "En La Paz, cuarenta y seis pesos el kilo.");
+  assert.equal(d("a 21 peso el kilo"), "a veintiún pesos el kilo.");
+  assert.equal(d("1.50 t de guayaba"), "uno punto cinco toneladas de guayaba.");
+});
+
+test("voz: 'por kilogramo' se dice 'el kilo' y un precio con centavos antes de 'el kilo' lleva 'pesos'", () => {
+  const d = (t) => V.paraDecir(t);
+  assert.equal(d("El limón se paga 21.67 pesos por kilogramo en la central."), "El limón se paga veintiún pesos con sesenta y siete el kilo en la central.");
+  assert.equal(d("a 18.85 el kilo"), "a dieciocho pesos con ochenta y cinco el kilo.");
+  assert.equal(d("pida al menos 6 pesos por kilogramo"), "pida al menos seis pesos el kilo.");
+});
+
+test("voz: palabras en mayúsculas que no son siglas se leen como palabra; precios con MXN/kg sin 'pesos' doble", () => {
+  assert.equal(V.sinFormato("Central de Abasto INDIA, Tijuana, según el SNIIM."), "Central de Abasto India, Tijuana, según el SNIIM.");
+  assert.equal(V.paraDecir("$21.50 MXN/kg"), "veintiún pesos con cincuenta el kilo.");
+  assert.equal(V.paraDecir("35.00 MXN/pieza"), "treinta y cinco pesos la pieza.");
+  assert.equal(V.paraDecir("Pagan $ 21.50 pesos el kilo."), "Pagan veintiún pesos con cincuenta el kilo.");
+});
+
+test("voz: '$8 pesos', '$7.50/kg ($150.00 la caja)', coma decimal y miles con espacio", () => {
+  assert.equal(V.paraDecir("La oferta de $8 pesos el kilo es normal."), "La oferta de ocho pesos el kilo es normal.");
+  assert.equal(V.paraDecir("Limón · 400 kg · en huerta · $7.50/kg ($150.00 la caja)."), "Limón, cuatrocientos kilos, en huerta, siete pesos con cincuenta el kilo, ciento cincuenta pesos la caja.");
+  assert.equal(V.paraDecir("El mamón cuesta 21,50 pesos el kilo."), "El mamón cuesta veintiún pesos con cincuenta el kilo.");
+  assert.equal(V.paraDecir("obtendría unos 65 200 pesos."), "obtendría unos sesenta y cinco mil pesos.");
+});
+
+test("voz por la vía del motor: '$7 pesos', '67 000' con espacio angosto y siglas que se pueden decir", async () => {
+  const M = await import(path.join(raiz, "tablero/asistente/motor.js"));
+  const dicho = (t) => V.paraDecir(M.vozMensajes([{ texto: "x", voz: t }]));
+  assert.equal(dicho("La oferta de $7 pesos el kilo es normal."), "La oferta de siete pesos el kilo es normal.");
+  assert.equal(dicho("Le queda 67 000 pesos."), "Le queda sesenta y siete mil pesos.");
+  assert.equal(dicho("Salen del SIAP y de las empresas registradas en el INEGI."), "Salen del servicio de estadística agrícola y de las empresas registradas en el INEGI.");
+  assert.equal(V.siglasDichas("precios del SNIIM y compradores del DENUE"), "precios de la Secretaría de Economía y compradores del directorio de empresas del INEGI");
+});

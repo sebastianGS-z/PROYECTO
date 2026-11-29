@@ -19,6 +19,12 @@ header.top button{background:transparent;border:1px solid #6c8f80;color:#fff;bor
 .msg{max-width:92%;margin:0 0 10px;padding:10px 12px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 1px 1px rgba(0,0,0,.04)}
 .msg.bot{background:var(--surface);border:1px solid var(--line);border-top-left-radius:4px}
 .msg.yo{background:var(--me);margin-left:auto;border-top-right-radius:4px}
+.modo{font-size:12px;color:var(--muted);margin:-4px 0 10px 4px}
+#respaldo{display:none;max-width:820px;margin:0 auto 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:14px}
+#respaldo.on{display:block}
+#respaldo .acc{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+#respaldo button{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+#respaldo button.p{background:#143d31;color:#fff;border-color:#143d31}
 .meta{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
 .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600}
 .pill.alta{background:#dcefdf;color:var(--ok)}.pill.media{background:#f6ebd5;color:#8a5f16}.pill.baja{background:#f5dcd6;color:var(--red)}
@@ -71,6 +77,8 @@ details.exp{margin-top:8px;font-size:14px;color:var(--muted)}details.exp summary
 .contacto a{color:var(--forest);text-decoration:none}.contacto small{font-weight:400;font-size:12px;color:var(--muted)}
 #voz{background:transparent;border:1px solid #6c8f80;color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
 #voz[aria-pressed="false"]{opacity:.6}
+.pensando{opacity:.7;font-style:italic;animation:lat 1.2s ease-in-out infinite}@keyframes lat{50%{opacity:.35}}
+.natv{border-top:1px solid var(--line);padding:8px 0;font-size:14px}.natv:first-child{border-top:0}.natv .acc{margin-top:6px}
 #escuchando{display:none;text-align:center;font-size:14px;color:var(--red);font-weight:700;margin:0 0 6px}
 #escuchando.on{display:block}
 @media print{body>*:not(dialog){display:none!important}dialog{position:static;box-shadow:none;max-width:none;width:100%}.dlg-acc{display:none}}
@@ -89,6 +97,8 @@ details.exp{margin-top:8px;font-size:14px;color:var(--muted)}details.exp summary
   <button data-m="voz">Voz: elegir y probar</button>
   <button data-m="borrar">Borrar todo de este teléfono</button>
 </div>
+<div id="respaldo" role="status"><b>💾 Guarde un respaldo de sus ofertas.</b> Se guardan solo en este teléfono: si lo pierde o lo cambia, se pierden. El respaldo es un archivo que puede guardar o mandarse por WhatsApp.
+  <div class="acc"><button class="p" id="hacerRespaldo">Guardar respaldo</button><button id="noRespaldo">Ahora no</button></div></div>
 <main id="chat" aria-live="polite"><div id="cargando">Cargando precios y compradores…</div></main>
 <footer class="entrada">
   <p id="escuchando" aria-live="assertive">🎙️ Le escucho… hable ahora</p>
@@ -105,9 +115,9 @@ details.exp{margin-top:8px;font-size:14px;color:var(--muted)}details.exp summary
     <b>Voz natural (recomendada)</b>
     <p id="natEstado" style="margin:4px 0;font-size:14px"></p>
     <progress id="natProg" max="1" value="0" style="width:100%" hidden></progress>
-    <div class="acc"><button type="button" id="natInstalar">Instalar voz natural</button><button type="button" id="natQuitar" hidden>Quitar voz natural</button></div>
+    <div id="natVoces"></div>
     <div id="natMotor" hidden style="margin-top:8px;font-size:14px">
-      <label><input type="radio" name="motor" value="natural"> Usar la voz natural</label><br>
+      <label><input type="radio" name="motor" value="natural"> Usar la voz natural elegida</label><br>
       <label><input type="radio" name="motor" value="navegador"> Usar la voz del dispositivo</label>
     </div>
     <p style="margin:6px 0 0;font-size:12px;color:var(--muted)" id="natCredito"></p>
@@ -124,6 +134,8 @@ import * as M from "./asistente/motor.js";
 import * as Mem from "./asistente/memoria.js";
 import * as V from "./asistente/voz.js";
 import * as VN from "./asistente/voz-natural.js";
+import * as IA from "./asistente/ia.js";
+import { IA_URL } from "./asistente/config.js";
 
 const RUTA = "../data/publico/asistente/";
 const $ = (s) => document.querySelector(s);
@@ -160,13 +172,13 @@ async function asegurarCompradores() {
 
 function guardar() { Mem.guardar("estado", est); Mem.guardar("chat", historial.slice(-300)); }
 
-function pintar(m, quien) {
+function pintar(m, quien, plano = false) {
   const d = document.createElement("div");
   d.className = `msg ${quien}`;
   let h = "";
   if (quien === "bot" && (hayVoz || naturalLista)) h += `<button class="hablar" title="Escuchar" aria-label="Escuchar esta respuesta">🔊</button>`;
   if (m.semaforo) h += `<div class="sem ${esc(m.semaforo.color)}"><span class="luz" aria-hidden="true"></span><span>${esc(m.semaforo.titulo)}${m.semaforo.detalle ? `<small>${esc(m.semaforo.detalle)}</small>` : ""}</span></div>`;
-  h += md(m.texto || "");
+  h += quien === "yo" || plano ? esc(m.texto || "") : md(m.texto || ""); // lo del productor y lo restaurado de un respaldo nunca pintan precios ni negritas
   if (m.detalle) h += `<details class="exp"><summary>Ver explicación con números</summary>${md(m.detalle)}</details>`;
   if (quien === "bot" && (m.fuente || m.confianza)) {
     h += `<span class="meta">${m.confianza && m.confianza !== "no aplica" ? `<span class="pill ${esc(m.confianza)}">Confianza ${m.confianza_pct != null ? esc(m.confianza_pct) + " %" : esc(m.confianza)}</span> ` : ""}${m.fuente ? "Fuente: " + esc(m.fuente) : ""}</span>`;
@@ -263,32 +275,34 @@ function tarjetas(t) {
 function decir(mensajes, conVoz = true) {
   for (const m of mensajes) { pintar(m, "bot"); historial.push({ q: "bot", m: { ...m, tarjetas: m.tarjetas && m.tarjetas.tipo === "ofertas" ? m.tarjetas : m.tarjetas && { ...m.tarjetas } } }); }
   guardar();
-  if (conVoz && vozActiva && mensajes.length) hablar(mensajes.map((m) => M.paraVoz(m)).filter(Boolean).join(" "));
+  if (conVoz && vozActiva && mensajes.length) hablar(M.vozMensajes(mensajes)); // solo lo esencial: el resto se queda en pantalla
 }
 
 // ---------------------------------------------------------------- voz: escuchar y contestar hablando
 const hayVoz = "speechSynthesis" in window;
 let vozActiva = hayVoz;
 let conversacion = false; // después de contestar, vuelve a escuchar
-let prefVoz = { nombre: null, velocidad: 0.95 };
+let prefVoz = { nombre: null, velocidad: 1 };
 const vozEspanol = () => (hayVoz ? V.elegirVoz(speechSynthesis.getVoices(), prefVoz.nombre) : null);
 let turno = 0; // cada lectura nueva invalida la anterior (evita que se encimen)
-let naturalLista = false; // voz natural (Piper) instalada en este navegador
-const audio = new Audio();
-let terminarAudio = null;
+let naturales = []; // voces naturales (Piper) instaladas en este navegador
+let naturalLista = false; // hay al menos una instalada
+const vozNatural = () => V.vozNaturalElegida(naturales, prefVoz.natural);
+function actualizarNaturales(lista) { naturales = lista || []; naturalLista = !!vozNatural(); Mem.guardar("vozNatural", naturalLista); }
 
 function hablar(texto, forzar = false) {
   const motor = V.motorVoz(prefVoz, naturalLista, hayVoz);
   if (!motor || (!vozActiva && !forzar) || !texto) { if (conversacion) escuchar(); return; }
   callar();
   const mio = turno;
-  const partes = V.frases(V.pronunciable(texto), 170);
+  const partes = V.frases(V.paraDecir(texto));
   if (motor === "natural") hablarNatural(partes, mio); else hablarNavegador(partes, mio);
 }
 
-// Voz del dispositivo (Web Speech API), frase por frase: más claro y Chrome no corta lecturas largas.
+// Voz del dispositivo (Web Speech API): una oración por vez, con la entonación de cada una completa.
 function hablarNavegador(partes, mio) {
   if (!hayVoz) { if (conversacion) escuchar(); return; }
+  partes = V.bloques(partes); // menos cortes: la voz del navegador hace una pausa entre lecturas
   const v = vozEspanol();
   const siguiente = (i) => {
     if (mio !== turno) return;
@@ -304,46 +318,103 @@ function hablarNavegador(partes, mio) {
   siguiente(0);
 }
 
-// Voz natural: genera la frase siguiente mientras suena la actual, para que no haya silencios entre frases.
-function reproducir(wav) {
-  return new Promise((ok) => {
-    const url = URL.createObjectURL(wav);
-    terminarAudio = () => { URL.revokeObjectURL(url); terminarAudio = null; ok(); };
-    audio.src = url;
-    audio.playbackRate = V.velocidadReproduccion(prefVoz.velocidad);
-    audio.onended = audio.onerror = () => terminarAudio && terminarAudio();
-    audio.play().catch(() => terminarAudio && terminarAudio());
-  });
+// Voz natural con Web Audio: cada frase se programa para empezar justo cuando acaba la anterior (más una pausa
+// natural), así se oye como una sola respuesta continua. La frase siguiente se genera mientras suena la actual.
+let ctxAudio = null;
+const sonando = new Set();
+function audioCtx() {
+  const C = window.AudioContext || window.webkitAudioContext;
+  if (!C) return null;
+  ctxAudio ??= new C();
+  if (ctxAudio.state === "suspended") ctxAudio.resume().catch(() => {});
+  return ctxAudio;
 }
+// Los navegadores solo dejan sonar audio después de que la persona toca la página: se prepara en el primer toque.
+addEventListener("pointerdown", () => { if (naturalLista) audioCtx(); }, { passive: true });
+
 async function hablarNatural(partes, mio) {
-  let proxima = VN.sintetizar(partes[0]);
+  const c = audioCtx();
+  const voz = vozNatural();
+  if (!c || !voz) { hablarNavegador(partes, mio); return; }
+  const vel = V.velocidadReproduccion(prefVoz.velocidad);
+  const pedidos = [];
+  const pedir = (i) => (i < partes.length ? (pedidos[i] ??= VN.sintetizar(partes[i], voz, vel)) : null);
+  pedir(0); pedir(1);
+  let fin = 0, ultima = null;
   for (let i = 0; i < partes.length; i++) {
-    let wav;
-    try { wav = await proxima; } catch {
-      if (mio === turno) hablarNavegador(partes.slice(i), mio); // si la voz natural falla, sigue con la del dispositivo
+    let r;
+    try { r = await pedir(i); } catch {
+      if (mio !== turno) return;
+      // Si la voz natural falla, sigue con la del dispositivo en cuanto termine lo que ya está sonando.
+      setTimeout(() => { if (mio === turno) hablarNavegador(partes.slice(i), mio); }, Math.max(0, (fin - c.currentTime) * 1000));
       return;
     }
     if (mio !== turno) return;
-    if (i + 1 < partes.length) proxima = VN.sintetizar(partes[i + 1]);
-    await reproducir(wav);
-    if (mio !== turno) return;
+    pedir(i + 2);
+    if (!r.pcm || !r.pcm.length) continue;
+    const buf = c.createBuffer(1, r.pcm.length, r.sr);
+    buf.copyToChannel(r.pcm, 0);
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    src.connect(c.destination);
+    const inicio = Math.max(c.currentTime + 0.04, fin);
+    src.start(inicio);
+    fin = inicio + buf.duration + V.pausaTras(partes[i], vel);
+    sonando.add(src);
+    src.onended = () => sonando.delete(src);
+    ultima = src;
   }
-  if (conversacion) escuchar();
+  if (ultima) await new Promise((ok) => ultima.addEventListener("ended", ok, { once: true }));
+  if (mio === turno && conversacion) escuchar();
 }
-const callar = () => { turno++; if (hayVoz) speechSynthesis.cancel(); audio.pause(); if (terminarAudio) terminarAudio(); };
+const callar = () => {
+  turno++;
+  if (hayVoz) speechSynthesis.cancel();
+  for (const s of sonando) { try { s.stop(); } catch { /* ya terminó */ } }
+  sonando.clear();
+};
 
 function pintarNatural() {
   const ok = VN.disponible();
   $("#natCredito").textContent = VN.CREDITO;
-  $("#natInstalar").hidden = !ok || naturalLista;
-  $("#natQuitar").hidden = !naturalLista;
   $("#natMotor").hidden = !naturalLista;
   for (const r of document.querySelectorAll('input[name="motor"]')) r.checked = r.value === (prefVoz.motor === "navegador" ? "navegador" : "natural");
   $("#natEstado").textContent = !ok ? "Este navegador no permite la voz natural. Use Chrome o el navegador de Android actualizado."
-    : naturalLista ? "Instalada en este teléfono. Funciona sin internet para hablar."
-      : `Suena como una persona. Se descarga una sola vez (${VN.TAMANO_MB} MB): use Wi-Fi. Después queda guardada en este teléfono.`;
-  $("#natInstalar").textContent = `Instalar voz natural (${VN.TAMANO_MB} MB, una vez)`;
+    : naturalLista ? "Funciona sin internet para hablar. Puede instalar las dos, probarlas y quedarse con la que se entienda mejor."
+      : "Suena como una persona. Se descarga una sola vez (use Wi-Fi) y queda guardada en este teléfono. Pruebe las dos y elija.";
+  const elegida = vozNatural();
+  $("#natVoces").innerHTML = !ok ? "" : VN.VOCES.map((v) => {
+    const tiene = naturales.includes(v.id);
+    return `<div class="natv" data-v="${v.id}"><b>${esc(v.nombre)}</b> · ${tiene ? (v.id === elegida ? "✅ en uso" : "instalada") : `aprox. ${v.mb} MB`}
+      <div class="acc">${tiene ? `<button type="button" data-a="probar">▶ Probar</button>${v.id === elegida ? "" : '<button type="button" data-a="usar">Usar esta</button>'}<button type="button" data-a="quitar">Quitar</button>`
+        : `<button type="button" data-a="instalar">Instalar (aprox. ${v.mb} MB)</button>`}</div></div>`;
+  }).join("");
 }
+$("#natVoces").onclick = async (e) => {
+  const b = e.target.closest("button[data-a]");
+  if (!b) return;
+  const id = b.closest("[data-v]").dataset.v, a = b.dataset.a;
+  audioCtx();
+  if (a === "probar") { const antes = prefVoz.natural, motor = prefVoz.motor; prefVoz.natural = id; prefVoz.motor = "natural"; hablar(FRASE_PRUEBA, true); prefVoz.natural = antes; prefVoz.motor = motor; return; }
+  if (a === "usar") { prefVoz.natural = id; prefVoz.motor = "natural"; Mem.guardar("prefVoz", prefVoz); pintarNatural(); hablar("Listo. Voy a hablar con esta voz.", true); return; }
+  if (a === "quitar") { callar(); try { await VN.quitar(id); } catch { /* ya no estaba */ } actualizarNaturales(await VN.instaladas()); pintarNatural(); return; }
+  // instalar
+  const pr = $("#natProg");
+  for (const x of $("#natVoces").querySelectorAll("button")) x.disabled = true;
+  pr.hidden = false; pr.value = 0;
+  $("#natEstado").textContent = "Descargando la voz… no cierre esta página.";
+  try {
+    await VN.instalar(id, (x, total) => { pr.value = x; $("#natEstado").textContent = `Descargando la voz… ${Math.round(x * 100)} %${total ? ` de ${Math.round(total / 1e6)} MB` : ""}`; });
+    await VN.sintetizar("Listo.", id); // confirma que el modelo quedó guardado y funciona
+    actualizarNaturales(await VN.instaladas());
+    prefVoz.natural = id; prefVoz.motor = "natural"; Mem.guardar("prefVoz", prefVoz);
+    pintarNatural();
+    hablar("Listo. Así suena esta voz. Toque Probar en la otra para compararlas.", true);
+  } catch (err) {
+    $("#natEstado").textContent = `No se pudo instalar la voz: ${err.message}. Revise su conexión e intente de nuevo.`;
+    pintarNatural();
+  } finally { pr.hidden = true; }
+};
 function pintarAjustesVoz() {
   pintarNatural();
   if (!hayVoz) { $("#selVoz").innerHTML = "<option>Sin voces en el dispositivo</option>"; $("#avisoVoz").textContent = "Este dispositivo no tiene voces propias: use la voz natural."; return; }
@@ -359,27 +430,9 @@ function pintarAjustesVoz() {
 if (hayVoz) speechSynthesis.onvoiceschanged = () => { if ($("#dlgVoz").open) pintarAjustesVoz(); };
 $("#selVoz").onchange = (e) => { prefVoz.nombre = e.target.value; Mem.guardar("prefVoz", prefVoz); pintarAjustesVoz(); };
 $("#velVoz").oninput = (e) => { prefVoz.velocidad = Number(e.target.value); $("#velTxt").textContent = `${Math.round(prefVoz.velocidad * 100)} %`; Mem.guardar("prefVoz", prefVoz); };
-$("#probarVoz").onclick = () => hablar("Hola. El limón hoy en Guadalajara está en 21 pesos con 67 el kilo. Es un precio normal para esta época.", true);
+const FRASE_PRUEBA = "Limón hoy: precio normal para esta época. En Guadalajara está en 21 pesos con 67 el kilo. ¿Quiere que le diga si le conviene esperar?";
+$("#probarVoz").onclick = () => { audioCtx(); hablar(FRASE_PRUEBA, true); };
 $("#cerrarVoz").onclick = () => { callar(); $("#dlgVoz").close(); };
-$("#natInstalar").onclick = async () => {
-  const b = $("#natInstalar"), pr = $("#natProg");
-  b.disabled = true; pr.hidden = false; pr.value = 0;
-  $("#natEstado").textContent = "Descargando la voz natural… no cierre esta página.";
-  try {
-    await VN.instalar((x) => { pr.value = x; $("#natEstado").textContent = `Descargando la voz natural… ${Math.round(x * 100)} %`; });
-    await VN.sintetizar("Listo."); // confirma que el modelo quedó guardado y funciona
-    naturalLista = true; prefVoz.motor = "natural";
-    Mem.guardar("vozNatural", true); Mem.guardar("prefVoz", prefVoz);
-    pintarNatural();
-    hablar("Listo. Esta es la voz natural del asistente.", true);
-  } catch (err) {
-    $("#natEstado").textContent = `No se pudo instalar la voz natural: ${err.message}. Revise su conexión e intente de nuevo.`;
-  } finally { b.disabled = false; pr.hidden = true; }
-};
-$("#natQuitar").onclick = async () => {
-  try { await VN.quitar(); } catch { /* ya no estaba */ }
-  naturalLista = false; Mem.guardar("vozNatural", false); pintarNatural();
-};
 for (const r of document.querySelectorAll('input[name="motor"]')) r.onchange = () => { prefVoz.motor = r.value; Mem.guardar("prefVoz", prefVoz); };
 $("#voz").onclick = () => { vozActiva = !vozActiva; $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = vozActiva ? "🔊 Voz" : "🔇 Sin voz"; if (!vozActiva) callar(); Mem.guardar("voz", vozActiva); };
 if (!hayVoz && !VN.disponible()) $("#voz").style.display = "none";
@@ -390,9 +443,49 @@ async function enviar(texto) {
   pintar({ texto }, "yo");
   historial.push({ q: "yo", m: { texto } });
   await asegurarCompradores();
-  const r = M.responder(D, est, texto, new Date());
-  decir(r);
+  // La IA razona la respuesta con los datos del observatorio; sin internet o si falla, contesta el motor de reglas.
+  const pensando = IA_URL && !IA.usarMotor(est, texto, D) ? burbujaPensando() : null;
+  const r = await IA.conversar({ D, est, texto, url: IA_URL, ahora: new Date() });
+  if (pensando) pensando.remove();
+  decir(r.mensajes);
+  avisarModo(IA.avisoSinIA(r, IA_URL));
+  revisarRespaldo();
   asegurarCompradores(); // si cambió su ubicación, deja listos los compradores de su zona para la siguiente pregunta
+}
+
+// "Modo sin IA": una línea gris debajo de la respuesta, como mucho una vez cada 10 minutos (no asusta ni estorba).
+let ultimoAvisoModo = 0;
+function avisarModo(txt) {
+  if (!txt || Date.now() - ultimoAvisoModo < 600000) return;
+  ultimoAvisoModo = Date.now();
+  const p = document.createElement("p");
+  p.className = "modo";
+  p.textContent = `ⓘ ${txt}`;
+  chat.appendChild(p);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+// Recordatorio semanal de respaldo (solo con ofertas guardadas; "Ahora no" lo calla una semana).
+async function revisarRespaldo() {
+  const ver = Mem.necesitaRespaldo(est, await Mem.leer("ultimoRespaldo", null), await Mem.leer("respaldoDescartado", null), new Date());
+  $("#respaldo").classList.toggle("on", ver);
+}
+function exportarRespaldo() {
+  Mem.exportar(est, historial);
+  Mem.guardar("ultimoRespaldo", new Date().toISOString());
+  $("#respaldo").classList.remove("on");
+}
+$("#hacerRespaldo").onclick = exportarRespaldo;
+$("#noRespaldo").onclick = () => { Mem.guardar("respaldoDescartado", new Date().toISOString()); $("#respaldo").classList.remove("on"); };
+
+function burbujaPensando() {
+  const d = document.createElement("div");
+  d.className = "msg bot pensando";
+  d.setAttribute("aria-live", "polite");
+  d.textContent = "Pensando…";
+  chat.appendChild(d);
+  d.scrollIntoView({ block: "end", behavior: "smooth" });
+  return d;
 }
 
 async function hacer(a) {
@@ -412,6 +505,7 @@ async function hacer(a) {
     $("#dlg").showModal();
   }
   decir(r.mensajes || []);
+  revisarRespaldo();
 }
 
 $("#f").onsubmit = (e) => { e.preventDefault(); const t = $("#t").value; $("#t").value = ""; enviar(t); };
@@ -424,48 +518,70 @@ $("#menu").onclick = (e) => {
   if (!k) return;
   $("#menu").classList.remove("on");
   if (k === "ofertas") enviar("mis ofertas");
-  if (k === "exportar") Mem.exportar(est, historial);
+  if (k === "exportar") exportarRespaldo();
   if (k === "borrar") enviar("borrar mis datos");
   if (k === "voz") { pintarAjustesVoz(); $("#dlgVoz").showModal(); }
 };
 $("#importar").onchange = async (e) => {
   try {
-    const r = await Mem.importar(e.target.files[0]);
+    const r = await Mem.importar(e.target.files[0]); // valida todo antes de tocar el estado
     est = r.estado; historial = r.chat; chat.innerHTML = "";
-    for (const h of historial) pintar(h.m, h.q);
+    for (const h of historial) pintar({ texto: h.m.texto }, "yo-restaurado" === h.q ? "yo" : h.q, true);
+    guardar();
     decir([{ texto: "Recuperé su respaldo." }]);
-  } catch (err) { decir([{ texto: `No pude leer el archivo: ${err.message}` }]); }
+  } catch (err) { decir([{ texto: /respaldo válido/.test(err.message) ? err.message : "El archivo no es un respaldo válido." }]); }
   $("#menu").classList.remove("on");
 };
 
 // Micrófono: el productor habla, el texto aparece en la caja y se envía solo al terminar de hablar;
 // la respuesta se muestra y se lee en voz alta. Tocar de nuevo el micrófono termina la conversación.
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec = null, escuchandoAhora = false;
+let rec = null, escuchandoAhora = false, vaciosSeguidos = 0;
 function escuchar() {
   if (!rec || escuchandoAhora) return;
   try { rec.start(); } catch { /* ya estaba escuchando */ }
 }
+function avisoMic(txt) { const e = $("#escuchando"); if (e) e.textContent = txt; }
 if (!Rec) { $("#mic").title = "Este navegador no permite hablar; use Chrome en Android o computadora"; $("#mic").onclick = () => decir([{ texto: "Su navegador no permite hablarme. Abra esta página en Chrome (Android o computadora) para usar la voz, o escriba su pregunta." }], false); }
 else {
+  // Antes: modo de una sola frase (continuous = false). Chrome cerraba el micrófono en la primera pausa corta y se
+  // perdían las primeras palabras si la persona hablaba antes de que el micrófono abriera; por eso había que repetir.
+  // Ahora: escucha continua, se avisa "Hable ahora" solo cuando el micrófono ya recibe audio, y se envía tras
+  // un silencio de ~1.3 s. Si no oyó nada, vuelve a intentar sola un par de veces en modo conversación.
   rec = new Rec();
-  rec.lang = "es-MX"; rec.interimResults = true; rec.continuous = false;
-  let finalTxt = "";
-  rec.onstart = () => { escuchandoAhora = true; finalTxt = ""; $("#mic").classList.add("on"); $("#escuchando").classList.add("on"); callar(); };
+  rec.lang = "es-MX"; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1;
+  let finales = "", provisional = "", silencio = null, sinVoz = null;
+  const programarFin = (ms) => { clearTimeout(silencio); silencio = setTimeout(() => { try { rec.stop(); } catch { /* ya paró */ } }, ms); };
+  rec.onstart = () => { escuchandoAhora = true; finales = ""; provisional = ""; callar(); $("#mic").classList.add("on"); $("#escuchando").classList.add("on"); avisoMic("Abriendo micrófono…"); };
+  rec.onaudiostart = () => { avisoMic("🎤 Hable ahora…"); clearTimeout(sinVoz); sinVoz = setTimeout(() => { if (!finales && !provisional) { try { rec.stop(); } catch { /* ya paró */ } } }, 7000); };
   rec.onresult = (e) => {
-    const t = [...e.results].map((r) => r[0].transcript).join(" ");
-    $("#t").value = t;
-    if (e.results[e.results.length - 1].isFinal) finalTxt = t;
+    finales = ""; provisional = "";
+    for (const r of e.results) { if (r.isFinal) finales += " " + r[0].transcript; else provisional += " " + r[0].transcript; }
+    finales = finales.trim(); provisional = provisional.trim();
+    $("#t").value = `${finales} ${provisional}`.trim();
+    avisoMic("🎤 Escuchando…");
+    clearTimeout(sinVoz);
+    programarFin(provisional ? 1800 : 1300); // espera un poco más si la frase aún no se cierra
   };
-  rec.onerror = (e) => { if (e.error === "not-allowed") { conversacion = false; decir([{ texto: "No tengo permiso para usar el micrófono. Permítalo en el candado de la barra de direcciones." }], false); } };
+  rec.onerror = (e) => {
+    const msg = { "not-allowed": "No tengo permiso para usar el micrófono. Permítalo en el candado de la barra de direcciones.",
+      "service-not-allowed": "No tengo permiso para usar el micrófono. Permítalo en el candado de la barra de direcciones.",
+      "audio-capture": "No encuentro un micrófono. Revise que esté conectado y que ninguna otra aplicación lo esté usando.",
+      network: "Para entender lo que dice, Chrome necesita internet. Revise su conexión o escriba su pregunta." }[e.error];
+    if (msg) { conversacion = false; decir([{ texto: msg }], false); }
+  };
   rec.onend = () => {
+    clearTimeout(silencio); clearTimeout(sinVoz);
     escuchandoAhora = false; $("#mic").classList.remove("on"); $("#escuchando").classList.remove("on");
-    const t = (finalTxt || $("#t").value).trim();
-    if (t) { $("#t").value = ""; enviar(t); } else conversacion = false;
+    const t = (`${finales} ${provisional}`.trim() || $("#t").value).trim();
+    if (t) { vaciosSeguidos = 0; $("#t").value = ""; enviar(t); return; }
+    if (conversacion && vaciosSeguidos++ < 2) { setTimeout(escuchar, 250); return; } // no oyó nada: lo intenta de nuevo
+    vaciosSeguidos = 0; conversacion = false;
   };
   $("#mic").onclick = () => {
-    if (escuchandoAhora || conversacion) { conversacion = false; rec.stop(); callar(); return; }
-    conversacion = true; vozActiva = hayVoz || naturalLista; $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = "🔊 Voz"; $("#t").value = ""; escuchar();
+    if (escuchandoAhora || conversacion) { conversacion = false; try { rec.stop(); } catch { /* ya paró */ } callar(); return; }
+    audioCtx();
+    vaciosSeguidos = 0; conversacion = true; vozActiva = hayVoz || naturalLista; $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = "🔊 Voz"; $("#t").value = ""; escuchar();
   };
 }
 
@@ -475,7 +591,8 @@ else {
   await asegurarCompradores();
   const quiereVoz = await Mem.leer("voz", true);
   prefVoz = { ...prefVoz, ...(await Mem.leer("prefVoz", {})) };
-  naturalLista = VN.disponible() && (await Mem.leer("vozNatural", false));
+  // Solo se consulta el almacenamiento de voces si alguna vez se instaló una (así no se arranca el worker en vano).
+  if (VN.disponible() && (await Mem.leer("vozNatural", false))) actualizarNaturales(await VN.instaladas());
   vozActiva = (hayVoz || naturalLista) && quiereVoz;
   $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = vozActiva ? "🔊 Voz" : "🔇 Sin voz";
   historial = await Mem.leer("chat", []);
@@ -488,6 +605,7 @@ else {
   else {
     const n = (est.ofertas || []).filter((o) => !["cerrada", "cancelada"].includes(o.estado)).length;
     // El saludo de regreso no se guarda en el historial (si no, se acumula uno por cada visita).
+    revisarRespaldo();
     pintar({ texto: `Bienvenido de nuevo${est.perfil && est.perfil.nombre ? `, ${est.perfil.nombre}` : ""}.${n ? ` Tiene ${n} oferta${n > 1 ? "s" : ""} en curso.` : ""} ¿En qué le ayudo?`, botones: M.menu(D, est) }, "bot");
   }
 })();

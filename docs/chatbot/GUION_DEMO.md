@@ -7,7 +7,7 @@
 | 1 | Abrir el asistente | Saludo, alertas de hoy y botones de inicio. Aviso: "Sus datos se guardan solo en este teléfono" |
 | 2 | Escribir `soy de tecoman` | "Anotado. Municipio: Tecomán" |
 | 2b | Tocar 🎤 y decir "¿a cuánto está el limón?" (Chrome o Android; permitir el micrófono) | El texto aparece solo, se envía al terminar de hablar y el asistente **contesta en voz** y en pantalla; luego vuelve a escuchar. Tocar 🎤 otra vez termina la conversación. El botón 🔊 Voz apaga o prende la lectura |
-| 2b′ | En **Mis datos → Voz: elegir y probar**, tocar **Instalar voz natural** (63 MB, una vez; mejor con Wi-Fi) y luego **▶ Probar** | La voz suena como una persona y lee frase por frase sin silencios largos; se puede volver a la voz del dispositivo o quitarla |
+| 2b′ | En **Mis datos → Voz: elegir y probar**, instalar una voz natural (**calidad media**, ~63 MB, o **calidad alta**, ~110 MB; una vez, mejor con Wi-Fi) y tocar **▶ Probar** en cada una; **Usar esta** deja la elegida | La voz suena como una persona y lee la respuesta de corrido, sin silencios entre frases; solo dice lo esencial (los números largos, listas y fuentes se quedan en pantalla) |
 | 2c | Decir o escribir `soy de Apatzingán, Michoacán` | Ubica al productor en otro estado: distancias y compradores cambian a su zona |
 | 3 | Escribir con faltas: `a cuanto esta el limon` | Semáforo grande (🟢 buen precio, 🟡 normal, 🔴 bajo) y precios de cada central en **verde** (paga más que Guadalajara) o **rojo** (paga menos); los detalles con más números van en "Ver explicación" |
 | 4 | Tocar **¿Vendo o espero?** | Probabilidad de que suba, con su % de confianza y qué hacer |

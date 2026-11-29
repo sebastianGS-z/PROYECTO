@@ -237,11 +237,14 @@ test("los precios de la lista llevan color frente a la central de referencia", (
 });
 
 test("texto para voz: sin marcas, con pesos y por ciento dichos en palabras", () => {
-  const v = M.paraVoz({ texto: "**Limón**: {{v|21.67}} MXN/kg (+5 %)\n• Guadalajara ~260 km", voz: null });
-  assert.doesNotMatch(v, /\*\*|\{\{|•|MXN/);
+  const v = M.paraVoz({ voz: "**Limón**: {{v|21.67}} MXN/kg, +5 % · Guadalajara ~260 km" });
+  assert.doesNotMatch(v, /\*\*|\{\{|•|·|MXN/);
   assert.match(v, /21 pesos con 67/);
   assert.match(v, /por ciento/);
   assert.match(v, /kilómetros/);
+  // Sin frase propia se lee solo lo esencial: el encabezado, sin listas ni paréntesis.
+  const e = M.paraVoz({ texto: "**Limón**: {{v|21.67}} MXN/kg (SNIIM, mayoreo)\n• Guadalajara ~260 km\n• Colima ~40 km" });
+  assert.equal(e, "Limón: 21 pesos con 67 el kilo.");
   assert.equal(M.paraVoz({ texto: "largo", voz: "corto" }), "corto");
   const r = M.precioHoy(D, { perfil: { municipio: "Tecomán" } }, "limon");
   assert.ok(r.voz && r.voz.length < 400, "el precio trae un resumen corto para leer en voz alta");
@@ -328,4 +331,21 @@ test("el precio sugerido usa el precio al productor del estado del productor (SI
   const s = M.sugerirPrecio(N2, e, { fruta: "limon", entrega: "huerta" });
   assert.equal(s.rural.precio_kg, 7.5);
   assert.match(M.textoPrecioSugerido(N2, e, { fruta: "limon", entrega: "huerta" }, s), /Michoacán.+7\.50/);
+});
+
+test("voz: cada respuesta se lee corta, solo lo esencial y sin marcas de pantalla", () => {
+  const est = { perfil: { municipio: "Tecomán" } };
+  const turnos = FRASES.map(([f]) => M.responder(D, {}, f, HOY));
+  for (const f of ["tengo ocho toneladas de limón número 5 para el lunes", "en huerta", "que propongan", "si", "mis ofertas", "quien compra coco"]) turnos.push(M.responder(D, est, f, HOY));
+  for (const ms of turnos) {
+    const v = M.vozMensajes(ms);
+    assert.ok(v.length > 0, `sin voz: ${JSON.stringify(ms[0].texto).slice(0, 80)}`);
+    assert.ok(v.length <= M.MAX_VOZ + 80, `voz larga (${v.length}): ${v}`);
+    assert.doesNotMatch(v, /\*\*|\{\{|•|MXN|\bpesos pesos\b|\n/, v);
+    for (const m of ms) if (m.tarjetas) assert.equal(typeof m.voz, "string", "las tarjetas se ven, no se leen: el mensaje trae su frase hablada");
+  }
+  assert.equal(M.hablarPesos(21.67), "21 pesos con 67");
+  assert.equal(M.hablarPesos(35), "35 pesos");
+  assert.equal(M.hablarPesos(470.5), "471 pesos");
+  assert.equal(M.recortarVoz("Uno. Dos. " + "x".repeat(300), 20), "Uno. Dos.");
 });

@@ -1,0 +1,25 @@
+# Servidor del asistente con IA. Desplegar: ver servidor/asistente-ia/README.md
+name = "oaic-asistente-ia"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Registros del Worker (gratis): el conteo por proveedor y los 503 se ven en el panel de Cloudflare → Workers → Logs
+# o con `npx wrangler tail`. No guarda IP ni texto de las preguntas.
+[observability]
+enabled = true
+
+# Workers AI (respaldo cuando Groq llega a su límite). Plan gratuito: 10,000 "neuronas" al día.
+[ai]
+binding = "AI"
+
+[vars]
+# Páginas que pueden usar este servidor (además de localhost para pruebas). Separadas por coma.
+ORIGENES = "https://sebastiangs-z.github.io"
+GROQ_MODEL = "openai/gpt-oss-120b"
+# Modelos de Groq que se prueban en orden si el principal se agota (cada uno tiene su propio tope gratuito), antes de
+# Workers AI. Separados por coma; "" lo desactiva.
+GROQ_MODEL_RESPALDO = "openai/gpt-oss-20b"
+CF_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+
+# La clave de Groq NO va aquí: se guarda como secreto con
+#   npx wrangler secret put GROQ_API_KEY
