@@ -16,8 +16,8 @@ export function herramientas(D) {
   return [
     { type: "function", function: { name: "precio_hoy", description: "Precios de mayoreo de hoy (SNIIM) de una fruta en las centrales: la más cercana al productor y donde mejor pagan, con semáforo de si es buen precio.",
       parameters: { type: "object", properties: { fruta }, required: ["fruta"] } } },
-    { type: "function", function: { name: "consulta_mercado", description: "Análisis del observatorio de una fruta sobre un tema: vender_o_esperar (probabilidad de que suba), pronostico (precio esperado del próximo mes con rango), caro_barato (precio frente a su historia), temporada (meses que mejor pagan), mejor_central, margen (cuánto le llega al productor), historia, ingreso_ha (ingreso por hectárea), cambiar_cultivo, riesgo, competencia, produccion, exportar, clima, aciertos, confianza.",
-      parameters: { type: "object", properties: { fruta, tema: { type: "string", enum: M.TEMAS_OBSERVATORIO() } }, required: ["fruta", "tema"] } } },
+    { type: "function", function: { name: "consulta_mercado", description: "Análisis del observatorio de una fruta sobre un tema: tendencia_diaria (precio de los últimos días publicados: el de ayer y si va subiendo o bajando; no es pronóstico), vender_o_esperar (probabilidad de que suba), pronostico (precio esperado del próximo mes con rango), caro_barato (precio frente a su historia), temporada (meses que mejor pagan), mejor_central, margen (cuánto le llega al productor), historia, ingreso_ha (ingreso por hectárea), cambiar_cultivo, riesgo, competencia, produccion, exportar, clima, aciertos, confianza.",
+      parameters: { type: "object", properties: { fruta, tema: { type: "string", enum: [...M.TEMAS_OBSERVATORIO(), "tendencia_diaria"] } }, required: ["fruta", "tema"] } } },
     { type: "function", function: { name: "comparar_centrales", description: "Qué central paga más que la referencia para una fruta, con cuánto flete extra conviene y la distancia desde el productor.",
       parameters: { type: "object", properties: { fruta }, required: ["fruta"] } } },
     { type: "function", function: { name: "buscar_compradores", description: "Empresas reales (DENUE, INEGI) que pueden comprar la fruta, cerca del productor, con teléfono. Se muestran en tarjetas en la pantalla.",
@@ -90,6 +90,7 @@ export function ejecutar(D, est, nombre, args = {}, ahora = new Date()) {
     case "comparar_centrales": return fruta ? { datos: resumenMensaje(M.mejorCentral(D, est, fruta)) } : faltaFruta;
     case "consulta_mercado": {
       if (!fruta) return faltaFruta;
+      if (args.tema === "tendencia_diaria") return { datos: resumenMensaje(M.tendenciaDiaria(D, est, fruta, "tendencia")) };
       const r = M.TEMAS_OBSERVATORIO().includes(args.tema) && M.respuestaObservatorio(D, fruta, args.tema);
       // Sin análisis de "mejor central" (pocos meses de datos): se manda la comparación de hoy, para que la IA no diga "no hay datos".
       if (args.tema === "mejor_central" && (!r || /todav[ií]a no|no hay al menos|se necesitan|a[uú]n no/i.test(r.texto || ""))) return { datos: resumenMensaje(M.mejorCentral(D, est, fruta)) };

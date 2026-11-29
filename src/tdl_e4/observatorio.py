@@ -42,6 +42,10 @@ def ventanas(n: int) -> tuple[int, int]:
     """Meses de selección y de holdout según la longitud de la serie (más historia → validación más exigente)."""
     return (PASOS_SERIE_LARGA, PASOS_SERIE_LARGA) if n >= SERIE_LARGA else (SELECTION_STEPS, HOLDOUT_STEPS)
 MODEL_NAMES = ("suavizamiento_simple", "holt", "holt_winters_aditivo", "arima_aic", "sarima_aic", "sarima_log", "combinacion")
+# Referencias ingenuas: un pronóstico solo vale la pena si le gana a "el mismo precio que el mes pasado" y a "el mismo
+# precio que ese mes del año pasado". Compiten en el mismo backtest, pero no se eligen como modelo: si el modelo no
+# les gana en el holdout, se publica el precio actual como mejor estimado (y se dice así).
+BASELINES = ("ingenuo", "estacional_ingenuo")
 MARKET_NAMES = {
     "80": "Colima · Centros de distribución",
     "100": "CDMX · Central de Abasto de Iztapalapa",
@@ -131,6 +135,14 @@ def _fit_predict(model: str, values: np.ndarray, steps: int) -> np.ndarray:
 
 
 def _ajustar(model: str, values: np.ndarray, steps: int) -> np.ndarray:
+    if model == "ingenuo":
+        if len(values) < 1:
+            raise ValueError("ingenuo requiere al menos un dato")
+        return np.repeat(float(values[-1]), steps)
+    if model == "estacional_ingenuo":
+        if len(values) < 12:
+            raise ValueError("estacional ingenuo requiere 12 meses")
+        return np.array([float(values[len(values) - 12 + (k % 12)]) for k in range(steps)])
     if model == "combinacion":
         # Promedio simple de los modelos individuales que convergen: reduce el riesgo de que un solo modelo
         # sobrerreaccione a un episodio extremo. Compite en la misma validación que los demás.
@@ -226,7 +238,7 @@ def _backtest(series: pd.Series) -> tuple[pd.DataFrame, pd.DataFrame]:
         return pd.DataFrame(), pd.DataFrame()
     rows: list[dict[str, Any]] = []
     predictions: list[dict[str, Any]] = []
-    for model in MODEL_NAMES:
+    for model in MODEL_NAMES + BASELINES:
         for segment, splits in (
             ("seleccion", range(selection_start, holdout_start)),
             ("holdout", range(holdout_start, len(values))),
@@ -350,7 +362,8 @@ def generar_observatorio(gold_path: Path | None = None, output_dir: Path | None 
                 eligibility.append(meta | {"meses": int(len(indexed)), "pronosticable": False,
                                            "motivo": "ningun_modelo_obtuvo_validaciones_suficientes"})
                 continue
-            selection_scores = score_table[score_table["segmento"].eq("seleccion")].sort_values(
+            es_modelo = ~score_table["modelo"].isin(BASELINES)
+            selection_scores = score_table[score_table["segmento"].eq("seleccion") & es_modelo].sort_values(
                 ["mae_mxn_kg", "rmse_mxn_kg"], kind="stable")
             holdout_scores = score_table[score_table["segmento"].eq("holdout")]
             if selection_scores.empty:
@@ -369,6 +382,19 @@ def generar_observatorio(gold_path: Path | None = None, output_dir: Path | None 
                                            "motivo": "modelo_elegido_sin_resultado_holdout"})
                 continue
             winner_holdout = winner_holdout.iloc[0]
+            # ¿El modelo le gana a las referencias ingenuas en el holdout (meses que no usó para elegirse)?
+            base_hold = holdout_scores[holdout_scores["modelo"].isin(BASELINES)].set_index("modelo")["mae_mxn_kg"]
+            mae_ingenuo = float(base_hold["ingenuo"]) if "ingenuo" in base_hold else float("nan")
+            mae_estacional = float(base_hold["estacional_ingenuo"]) if "estacional_ingenuo" in base_hold else float("nan")
+            mejor_base = np.nanmin([mae_ingenuo, mae_estacional]) if np.isfinite([mae_ingenuo, mae_estacional]).any() else float("nan")
+            mae_modelo = float(winner_holdout["mae_mxn_kg"])
+            supera = bool(np.isfinite(mejor_base) and mae_modelo < mejor_base)
+            mejora_pct = round((mejor_base - mae_modelo) / mejor_base * 100, 1) if np.isfinite(mejor_base) and mejor_base > 0 else None
+            candidato = winner
+            if not supera and "ingenuo" in base_hold:
+                # El modelo no aporta: el mejor estimado es el precio actual (con el error del ingenuo).
+                winner = "ingenuo"
+                winner_holdout = holdout_scores[holdout_scores["modelo"].eq("ingenuo")].iloc[0]
             try:
                 future = _fit_predict(winner, indexed.to_numpy(dtype="float64"), horizon)
             except Exception as exc:
@@ -419,6 +445,9 @@ def generar_observatorio(gold_path: Path | None = None, output_dir: Path | None 
                     "n_errores_intervalo": intervalo["n_errores"],
                     "cobertura_80_holdout": intervalo["cobertura_80_holdout"],
                     "modelo_elegido": winner, "meses_entrenamiento": int(len(indexed)),
+                    "modelo_candidato": candidato, "supera_ingenuo": supera,
+                    "mae_modelo_candidato_mxn_kg": mae_modelo, "mae_ingenuo_mxn_kg": mae_ingenuo,
+                    "mae_estacional_ingenuo_mxn_kg": mae_estacional, "mejora_vs_ingenuo_pct": mejora_pct,
                     "fecha_pronostico": str(last + step), "horizonte_meses": step,
                     "precio_frecuente_mxn_kg": max(0.0, float(point)),
                     "mae_backtest_mxn_kg": float(winner_holdout["mae_mxn_kg"]),
@@ -430,10 +459,12 @@ def generar_observatorio(gold_path: Path | None = None, output_dir: Path | None 
                     "fecha_fin_holdout": holdout_last_month,
                     "fecha_primer_dato": str(periods[0]), "linaje_serie_sha256": input_lineage,
                     "fecha_ultimo_dato": str(last),
-                    "nota": "estimacion con intervalo empirico 80/95 %; sin garantia; validar antes de uso comercial",
+                    "nota": ("estimacion con intervalo empirico 80/95 %; sin garantia; validar antes de uso comercial" if supera else
+                             "el modelo no le gano al precio del mes pasado en el holdout: el mejor estimado es el precio actual"),
                 })
             eligibility.append(meta | {"meses": int(len(indexed)), "pronosticable": True,
-                                       "modelo_elegido": winner,
+                                       "modelo_elegido": winner, "modelo_candidato": candidato, "supera_ingenuo": supera,
+                                       "mejora_vs_ingenuo_pct": mejora_pct,
                                        "n_validaciones_seleccion": int(selection_scores.iloc[0]["n_validaciones"]),
                                        "n_validaciones_holdout": int(winner_holdout["n_validaciones"]),
                                        "periodo_seleccion": [selection_first_month, selection_last_month],
@@ -723,7 +754,7 @@ def _write_dashboard(path: Path, forecasts: list[dict[str, Any]], comparisons: l
                                     "historial": history, "metricas": metrics,
                                     "calidad": quality, "reporte": report}),
                          ensure_ascii=False, default=str, allow_nan=False).replace("<", "\\u003c")
-    template = Path(__file__).resolve().parents[2] / "tablero" / "plantilla.html"
+    template = Path(__file__).resolve().parent / "plantilla.html"  # fuera de tablero/: no se publica en Pages
     fallback = _render_fallback(history, forecasts, metrics, report, quality)
     html = template.read_text(encoding="utf-8").replace("__PAYLOAD__", payload).replace("__FALLBACK__", fallback)
     path.parent.mkdir(parents=True, exist_ok=True)

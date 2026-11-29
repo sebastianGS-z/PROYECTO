@@ -89,7 +89,7 @@ def _tabla(df: pd.DataFrame, cols: list[tuple[str, str]], nd: int = 2) -> str:
             v = r.get(c)
             celdas.append(f"<td>{_fmt(v, nd) if isinstance(v, (int, float)) and not isinstance(v, bool) else html.escape(str(v if v is not None else '—'))}</td>")
         filas.append("<tr>" + "".join(celdas) + "</tr>")
-    return f"<table><thead><tr>{head}</tr></thead><tbody>{''.join(filas)}</tbody></table>"
+    return f"<div class=\"wrap\"><table><thead><tr>{head}</tr></thead><tbody>{''.join(filas)}</tbody></table></div>"
 
 
 def _tabla_export(e: dict[str, Any]) -> str:
@@ -138,7 +138,7 @@ def _calendario_html(cal: pd.DataFrame) -> str:
     head = "".join(f"<th>{m}</th>" for m in MESES)
     conf = ", ".join(f"{NOMBRE_CULTIVO.get(c, c)}: {g['confianza_patron'].iloc[0]} (Kruskal-Wallis p = {g['p_estacionalidad_kruskal'].iloc[0]:.2f})"
                      for c, g in ref.groupby("cultivo") if "confianza_patron" in g)
-    return (f'<table class="cal"><thead><tr><th></th>{head}</tr></thead><tbody>{"".join(filas)}</tbody></table>'
+    return (f'<div class="wrap"><table class="cal"><thead><tr><th></th>{head}</tr></thead><tbody>{"".join(filas)}</tbody></table></div>'
             f'<p class="muted">% frente a la tendencia, Guadalajara · Mercado de Abasto. Verde = pagó más en promedio; rojo = pagó menos. '
             f'Confianza del patrón: {html.escape(conf)}. Con confianza baja, la diferencia entre meses no se distingue del azar: úsese como pista.</p>')
 
@@ -169,7 +169,7 @@ th{{background:#f1f5f1;color:var(--muted)}}.wrap{{overflow-x:auto}}.muted{{color
 table.cal td,table.cal th{{text-align:center;padding:5px 4px}}.c3{{background:#b9dba4}}.c2{{background:#e0efd4}}.c0{{background:#fff}}.c-2{{background:#f6dfd8}}.c-3{{background:#eab8aa}}
 .note{{background:#fff;border-left:4px solid #c08a32;padding:8px 12px;border-radius:6px;font-size:12.5px}}
 .print{{float:right;background:var(--lime);color:var(--forest);border:0;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer}}
-@media print{{body{{background:#fff;font-size:11px}}header{{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}}header a,.print{{display:none}}main{{padding:0}}
+@media print{{body{{background:#fff;font-size:11px}}.wrap{{overflow:visible}}header{{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}}header a,.print{{display:none}}main{{padding:0}}
 h2{{break-after:avoid}}table{{break-inside:avoid}}.kpi{{border-color:#999}}@page{{size:A4;margin:12mm}}}}
 </style></head><body>
 <header><div class="in"><button class="print" onclick="window.print()">Imprimir / PDF</button><a href="inicio.html">← Inicio</a> · <a href="mapa.html">Mapa</a> · <a href="preguntas.html">Preguntas</a>

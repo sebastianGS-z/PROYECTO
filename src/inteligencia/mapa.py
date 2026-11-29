@@ -31,6 +31,8 @@ import pandas as pd
 from config.settings import BASE_DIR
 from src.inteligencia.catalogo import FRUTAS, fruta_de
 from src.inteligencia.comercial import TECOMAN, _haversine
+from src.inteligencia.paises_es import nombre as nombre_pais
+from src.inteligencia.paises_es import portal
 
 CULTIVOS_MAPA = 14  # cultivos con más volumen que se ofrecen en el selector
 PRIORITARIOS = ["Limón", "Papaya", "Plátano", "Mango", "Coco fruta", "Sandía", "Tamarindo", "Guayaba", "Aguacate", "Guanábana"]
@@ -231,7 +233,7 @@ def exportacion(base: Path) -> dict[str, Any]:
         paises = {}
         for _, x in a.iterrows():
             paises[str(int(x["iso_numerico"])).zfill(3)] = {
-                "pais": x["pais"], "desde_mexico_usd": round(float(x["valor_usd"])) if pd.notna(x["valor_usd"]) else 0,
+                "pais": nombre_pais(x["iso_numerico"], x["pais"]), "portal": portal(x["iso_numerico"]), "desde_mexico_usd": round(float(x["valor_usd"])) if pd.notna(x["valor_usd"]) else 0,
                 "toneladas": round(float(x["kg"]) / 1000) if pd.notna(x["kg"]) else 0,
                 "mxn_kg": round(float(x["mxn_kg_desde_mexico"]), 2) if pd.notna(x["mxn_kg_desde_mexico"]) else None,
                 "mundo_usd": round(float(x["mundo_usd"])) if pd.notna(x["mundo_usd"]) else None,
@@ -239,7 +241,7 @@ def exportacion(base: Path) -> dict[str, Any]:
         out[fruta] = {"nombre": r["nombre"], "disponible": True, "anio": r["anio"], "hs": r["hs"], "hs_nota": r.get("hs_nota", ""),
                       "prima_exportacion_pct": r.get("prima_exportacion_pct"), "valor_unitario_exportacion_mxn_kg": r.get("valor_unitario_exportacion_mxn_kg"),
                       "precio_mayorista_nacional_mxn_kg": r.get("precio_mayorista_nacional_mxn_kg"), "destinos": r["destinos"],
-                      "oportunidades": r["oportunidades"], "paises": paises}
+                      "oportunidades": r["oportunidades"], "paises": paises, "requisitos": r.get("requisitos", {})}
     return out
 
 
@@ -265,9 +267,24 @@ def centrales(base: Path) -> dict[str, Any]:
             "mercado_id": str(p["mercado_id"]), "mercado": p["mercado"], "ciudad": p["ciudad"], "estado": p["estado"],
             "cotizaciones_ultimo_dia": p.get("num_cotizaciones", 0), "fecha_corte": p.get("fecha_corte"),
             "km_desde_tecoman": round(_haversine(TECOMAN[0], TECOMAN[1], lat, lon)), "comparaciones": comparaciones.get(str(p["mercado_id"]), [])}})
+    feats += centrales_adicionales(base)
     return {"type": "FeatureCollection", "properties": {"origen": {"nombre": "Tecomán, Colima", "lat": TECOMAN[0], "lon": TECOMAN[1]},
                                                        "nota": "Ubicación aproximada: centro de la ciudad, no el inmueble del mercado. Distancia en línea recta."},
             "features": feats}
+
+
+def centrales_adicionales(base: Path) -> list[dict[str, Any]]:
+    """Centrales activas que el SNIIM no cotiza (``config/centrales_adicionales.json``): ubicación y evidencia, sin precio."""
+    p = base / "config/centrales_adicionales.json"
+    if not p.is_file():
+        return []
+    out = []
+    for c in json.loads(p.read_text(encoding="utf-8"))["centrales"]:
+        out.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [c["lon"], c["lat"]]}, "properties": {
+            "mercado_id": c["id"], "mercado": c["mercado"], "ciudad": c["ciudad"], "estado": c["estado"], "sniim": False,
+            "cotizaciones_ultimo_dia": 0, "fecha_corte": None, "negocios_denue": c["negocios_denue"], "fuentes": c.get("fuentes", []),
+            "km_desde_tecoman": round(_haversine(TECOMAN[0], TECOMAN[1], c["lat"], c["lon"])), "comparaciones": []}})
+    return out
 
 
 HTML = r"""<!doctype html>
@@ -442,11 +459,13 @@ function colorDif(c){if(!c)return '#8a9690';if(c.confianza==='baja')return '#c9b
 function vistaCen(){
  if(capaCen)capaCen.remove();capaCen=L.layerGroup().addTo(map);
  const o=CEN.properties.origen;L.circleMarker([o.lat,o.lon],{radius:9,color:'#fff',weight:2,fillColor:'#c08a32',fillOpacity:1}).bindTooltip('<b>Tecomán, Colima</b><br>origen de referencia').addTo(capaCen);
- const filas=[];
+ const filas=[],otras=[];
  for(const f of CEN.features){const p=f.properties,[lon,lat]=f.geometry.coordinates;
   const comps=p.comparaciones.filter(c=>c.producto===prodCen);const mejor=comps.sort((a,b)=>({alta:0,media:1,baja:2}[a.confianza]-({alta:0,media:1,baja:2}[b.confianza])))[0];
   const col=colorDif(mejor);const r=mejor?7+Math.min(10,Math.abs(mejor.diferencia_mxn_kg)):4;
   if(mejor)L.polyline([[o.lat,o.lon],[lat,lon]],{color:col,weight:mejor.confianza==='baja'?1:2.5,opacity:.6,dashArray:mejor.confianza==='baja'?'4 6':null}).addTo(capaCen);
+  if(p.sniim===false){otras.push(p);L.circleMarker([lat,lon],{radius:5,color:'#2563eb',weight:2,fillColor:'#fff',fillOpacity:1}).bindTooltip(esc(p.ciudad)+' · sin precio SNIIM')
+   .bindPopup(`<h4>${esc(p.mercado)}</h4>${fmt(p.km_desde_tecoman)} km en línea recta desde Tecomán<br><b>El SNIIM no publica precios de esta central.</b> Está activa: el DENUE (INEGI, nov 2026) registra ${fmt(p.negocios_denue)} negocios de compra-venta de fruta dentro de ella.${(p.fuentes||[]).length?`<br>${p.fuentes.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">nota ${i+1}</a>`).join(' · ')}`:''}`).addTo(capaCen);continue;}
   const html=`<h4>${esc(p.mercado)}</h4>${fmt(p.km_desde_tecoman)} km en línea recta desde Tecomán · ${fmt(p.cotizaciones_ultimo_dia)} cotizaciones el ${esc(p.fecha_corte)}<br>${comps.length?comps.map(c=>`<hr style="border:0;border-top:1px solid #ddd"><b>${esc(c.variante)}</b> de origen Colima, ${esc(c.desde)} a ${esc(c.hasta)}<br>Precio promedio aquí: <b>${fmt(c.precio_plaza,2)} MXN/kg</b><br>En ${esc(c.referencia)} (referencia), mismos meses: <b>${fmt(c.precio_referencia,2)} MXN/kg</b><br>Diferencia: <b>${c.diferencia_mxn_kg>0?'+':''}${fmt(c.diferencia_mxn_kg,2)} MXN/kg</b> en ${c.meses} meses (aquí pagó más en ${fmt(c.pct_mayor)} % de ellos)<br>Flete extra máximo para que convenga: ${fmt(c.flete_equilibrio_mxn_kg,2)} MXN/kg<br><span class="pill ${esc(c.confianza)}">confianza ${c.confianza_pct??'—'} % (${esc(c.confianza)})</span>`).join(''):'<br>Sin comparación pareada para este producto.'}`;
   L.circleMarker([lat,lon],{radius:r,color:'#fff',weight:1.5,fillColor:col,fillOpacity:mejor?.95:.55}).bindTooltip(esc(p.ciudad)).bindPopup(html).addTo(capaCen);
   if(mejor)filas.push({n:(p.mercado.split(':')[1]||p.mercado).trim(),d:mejor.diferencia_mxn_kg,c:mejor.confianza,pc:mejor.confianza_pct,pp:mejor.precio_plaza,pr:mejor.precio_referencia,k:p.km_desde_tecoman,ref:mejor.referencia,meses:mejor.meses});}
@@ -456,9 +475,10 @@ function vistaCen(){
  <div class="explica"><b>¿Contra qué se compara?</b> Contra <b>${esc(ref)}</b>. Para cada central se toman solo los meses en que ella y ${esc(ref)} cotizaron la misma variedad de ${esc(prodCen.toLowerCase())} de origen Colima (SNIIM), y se resta: <b>precio en la central − precio en ${esc(ref)}</b>. Verde: esa central pagó más; rojo: pagó menos. El porcentaje es la confianza de esa diferencia (prueba estadística y número de meses).</div>
  <table><thead><tr><th>Central</th><th>Ahí</th><th>${esc(ref.split(' · ')[0])}</th><th>Diferencia</th><th>Confianza</th></tr></thead><tbody>${filas.map(x=>`<tr><td>${esc(x.n)}<br><span class="muted">${fmt(x.k)} km · ${x.meses} meses</span></td><td>${fmt(x.pp,2)}</td><td>${fmt(x.pr,2)}</td><td style="color:${x.c==='baja'?'inherit':x.d>0?'#1d7a3a':'#b34a37'};font-weight:700">${x.d>0?'+':''}${fmt(x.d,2)}</td><td><span class="pill ${esc(x.c)}">${x.pc??'—'} %</span></td></tr>`).join('')||'<tr><td colspan="5">Sin comparaciones</td></tr>'}</tbody></table><p class="muted">Precios en MXN/kg, promedio de los meses comparados.</p>
  ${SIN_COMP.length?`<p class="muted"><b>Frutas sin comparación de centrales:</b> ${SIN_COMP.map(esc).join(', ')}. No hay al menos 3 meses en que dos centrales coticen la misma fruta de origen Colima.</p>`:''}
+ ${otras.length?`<div class="muted" style="margin-top:10px"><b>Otras ${otras.length} centrales activas sin precio SNIIM</b> (<span style="color:#2563eb">○ borde azul</span> en el mapa). Sirven para buscar compradores, no para comparar precios:</div><table><tbody>${otras.sort((a,b)=>a.km_desde_tecoman-b.km_desde_tecoman).map(p=>`<tr><td>${esc((p.mercado.split(':')[1]||p.mercado).trim())}<br><span class="muted">${esc(p.estado)} · ${fmt(p.km_desde_tecoman)} km</span></td><td>${fmt(p.negocios_denue)} negocios de fruta (DENUE)</td></tr>`).join('')}</tbody></table>`:''}
  <p class="muted">Una central conviene si su "flete extra máximo" (en la ventana emergente) es mayor que lo que de verdad cuesta enviar ahí frente a la plaza de referencia. ${esc(CEN.properties.nota)}</p>`;
  document.getElementById('s-pc').onchange=e=>{prodCen=e.target.value;vistaCen()};
- setLeyenda(`<b>${esc(prodCen)}</b>: precio en la central − precio en ${esc(ref.split(' · ')[0])}<br><i style="background:#1d7a3a"></i>paga más (comprobado)<br><i style="background:#b34a37"></i>paga menos (comprobado)<br><i style="background:#c9b98a"></i>no distinguible del azar<br><i style="background:#8a9690"></i>sin comparación<br><i style="background:#c08a32;border-radius:50%"></i>Tecomán`);
+ setLeyenda(`<b>${esc(prodCen)}</b>: precio en la central − precio en ${esc(ref.split(' · ')[0])}<br><i style="background:#1d7a3a"></i>paga más (comprobado)<br><i style="background:#b34a37"></i>paga menos (comprobado)<br><i style="background:#c9b98a"></i>no distinguible del azar<br><i style="background:#8a9690"></i>sin comparación<br><i style="background:#fff;border:2px solid #2563eb;border-radius:50%"></i>activa, sin precio SNIIM<br><i style="background:#c08a32;border-radius:50%"></i>Tecomán`);
 }
 // ---------------- Exportación ----------------
 const frutasExp=Object.entries(EXP).filter(([k,v])=>v.disponible).map(([k,v])=>k);let frutaExp=frutasExp.includes('limon')?'limon':frutasExp[0];let mundo=null,capaExp=null;
@@ -476,15 +496,21 @@ async function vistaExp(){
   onEachFeature:(f,l)=>{const id=String(f.id).padStart(3,'0'),x=paises[id];const nombre=x?.pais||f.properties.name;
    l.bindTooltip(`<b>${esc(nombre)}</b>${x?.desde_mexico_usd?'<br>USD '+fmt(x.desde_mexico_usd/1e6,1)+' millones desde México':''}`,{sticky:true});
    if(x)l.bindPopup(`<h4>${esc(nombre)} · ${esc(e.nombre)} ${e.anio}</h4>Compró a México: <b>USD ${fmt(x.desde_mexico_usd/1e6,2)} millones</b> (${fmt(x.toneladas)} t)<br>Valor por kilo: <b>${fmt(x.mxn_kg,2)} MXN/kg</b><br>Importó del mundo: USD ${fmt((x.mundo_usd||0)/1e6,1)} millones<br>Participación de México: <b>${fmt(x.participacion_mexico_pct,1)} %</b>${opp.has(id)?'<br><b style="color:#2563eb">Oportunidad: mercado grande donde México vende poco</b>':''}`);}}).addTo(map);
- const fila=x=>`<tr><td>${esc(x.pais)}</td><td>${fmt(x.valor_usd/1e6,1)}</td><td>${fmt(x.mxn_kg,2)}</td><td>${x.crecimiento_pct==null?'—':(x.crecimiento_pct>0?'+':'')+fmt(x.crecimiento_pct)+' %'}</td></tr>`;
+ const fila=x=>`<tr><td>${esc(x.pais_es||x.pais)}</td><td>${fmt(x.valor_usd/1e6,1)}</td><td>${fmt(x.mxn_kg,2)}</td><td>${x.crecimiento_pct==null?'—':(x.crecimiento_pct>0?'+':'')+fmt(x.crecimiento_pct)+' %'}</td></tr>`;
  panel.innerHTML=`<label for="s-ef">Fruta</label><select id="s-ef">${frutasExp.map(k=>`<option value="${k}" ${k===frutaExp?'selected':''}>${esc(EXP[k].nombre)}</option>`).join('')}</select>
  <div class="explica"><b>¿Qué se ve?</b> Países que reportaron comprar ${esc((e.nombre||'').toLowerCase())} a México en ${e.anio} (UN Comtrade, código HS ${esc(e.hs)}). Más verde = compraron más. <span style="color:#2563eb;font-weight:700">Borde azul</span> = oportunidad: importan mucho del mundo y menos del 10 % viene de México.</div>
  <div class="kpi"><div><span>Valor de exportación</span><b>${fmt(e.valor_unitario_exportacion_mxn_kg,2)} MXN/kg</b></div><div><span>Mercado nacional</span><b>${fmt(e.precio_mayorista_nacional_mxn_kg,2)} MXN/kg</b></div></div>
  ${e.prima_exportacion_pct!=null?`<p>La exportación pagó <b>${e.prima_exportacion_pct>0?'+':''}${fmt(e.prima_exportacion_pct)} %</b> frente a las centrales nacionales.</p>`:''}
  <div class="muted">Principales compradores (USD millones, MXN/kg, crecimiento)</div><table><tbody>${(e.destinos||[]).map(fila).join('')}</tbody></table>
- ${(e.oportunidades||[]).length?`<div class="muted" style="margin-top:8px">Oportunidades (importan del mundo, USD millones · % de México)</div><table><tbody>${e.oportunidades.map(o=>`<tr><td>${esc(o.pais)}</td><td>${fmt(o.importa_del_mundo_usd/1e6,0)}</td><td>${fmt(o.participacion_mexico_pct,1)} %</td></tr>`).join('')}</tbody></table>`:''}
+ ${(e.oportunidades||[]).length?`<div class="muted" style="margin-top:8px">Oportunidades (importan del mundo, USD millones · % de México)</div><table><tbody>${e.oportunidades.map(o=>`<tr><td>${esc(o.pais_es||o.pais)}</td><td>${fmt(o.importa_del_mundo_usd/1e6,0)}</td><td>${fmt(o.participacion_mexico_pct,1)} %</td></tr>`).join('')}</tbody></table>`:''}
+ ${(()=>{const comp=Object.entries(paises).filter(([k,x])=>x.desde_mexico_usd>0).sort((a,b)=>b[1].desde_mexico_usd-a[1].desde_mexico_usd);const R=e.requisitos||{};const P=R.portales||{};
+   return comp.length?`<label for="s-pais">¿Le interesa un país? (${comp.length} compraron a México en ${e.anio})</label><select id="s-pais"><option value="">Elija un país…</option>${comp.map(([k,x])=>`<option value="${k}">${esc(x.pais)}</option>`).join('')}</select><div id="pais-info"></div>`:''})()}
  <p class="muted">${esc(e.hs_nota||'')} Valores aduanales (no precio al productor). Exportar requiere certificación fitosanitaria, empaque, logística en frío y un comprador confirmado. Frutas sin datos: ${Object.entries(EXP).filter(([k,v])=>!v.disponible).map(([k,v])=>esc(v.nombre)).join(', ')||'ninguna'}.</p>`;
  document.getElementById('s-ef').onchange=ev=>{frutaExp=ev.target.value;vistaExp()};
+ const sp=document.getElementById('s-pais');if(sp)sp.onchange=ev=>{const k=ev.target.value,x=paises[k],R=e.requisitos||{},P=R.portales||{};const info=document.getElementById('pais-info');if(!x){info.innerHTML='';return;}
+  const links=[...(x.portal&&P[x.portal]?[P[x.portal]]:[]),...(R.mexico?[R.mexico]:[])].map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.nombre)}</a>`).join('<br>');
+  info.innerHTML=`<div class="explica"><b>${esc(x.pais)}</b> compró a México <b>${fmt(x.toneladas)} t</b> de ${esc((e.nombre||'').toLowerCase())} en ${e.anio} (USD ${fmt(x.desde_mexico_usd/1e6,2)} millones), a unos <b>${fmt(x.mxn_kg,2)} MXN/kg</b> en aduana. México es el ${fmt(x.participacion_mexico_pct,1)} % de lo que importa.${opp.has(k)?'<br><b style="color:#2563eb">Oportunidad: mercado grande donde México vende poco.</b>':''}<br>Es una opción, no una venta segura. Requisitos:<br>${links}</div>`;
+  capaExp.eachLayer(l=>{if(String(l.feature.id).padStart(3,'0')===k){map.fitBounds(l.getBounds(),{maxZoom:4});l.openPopup();}});};
  setLeyenda(`<b>${esc(e.nombre||'')} ${e.anio||''}</b> · compras a México<br>${escala.map((c,i)=>`<i style="background:${c}"></i>${i===0?'menos':i===escala.length-1?'más':''}`).join('<br>')}<br><i style="background:#93c5fd;border:2px dashed #2563eb"></i>oportunidad`);
 }
 function capa(c){for(const k of ['prod','nac','cen','exp'])document.getElementById('t-'+k).setAttribute('aria-pressed',c===k);

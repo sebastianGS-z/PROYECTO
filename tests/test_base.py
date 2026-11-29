@@ -1,6 +1,7 @@
 import pytest
 import requests
 
+from config.settings import DEFAULT_USER_AGENT
 from extractores.base import BaseExtractor, EmptyResponseError, HttpError, RequestFailed, RobotsDisallowed, RobotsUnavailable
 from tests.conftest import ROBOTS_OK, FakeResponse, FakeSession
 
@@ -14,7 +15,7 @@ def ext(settings, rutas):
 
 def test_user_agent_configurado(settings):
     e, s = ext(settings, {"/datos": [FakeResponse(200, b"ok")]})
-    assert s.headers["User-Agent"] == "TDL-Observatorio/1.0 (proyecto academico; contacto: equipo@correo.mx)"
+    assert s.headers["User-Agent"] == DEFAULT_USER_AGENT and "contacto: " in DEFAULT_USER_AGENT
 
 
 def test_lee_robots_y_bloquea_ruta_prohibida(settings):

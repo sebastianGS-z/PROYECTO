@@ -53,7 +53,8 @@ def validacion(base: Path) -> pd.DataFrame:
                           "real_mxn_kg": round(x.real_mxn_kg, 2), "error_pct": round((x.pronostico_mxn_kg / x.real_mxn_kg - 1) * 100, 1),
                           "dentro_rango_80": bool(abs(x.pronostico_mxn_kg - x.real_mxn_kg) <= ancho),
                           # Un mes sin cambio real no tiene dirección que acertar: se excluye en vez de contarlo como fallo.
-                          "direccion_correcta": (bool(np.sign(x.pronostico_mxn_kg - prev) == np.sign(x.real_mxn_kg - prev))
+                          # El ingenuo repite el precio anterior: no predice dirección, así que no se le cuenta.
+                          "direccion_correcta": None if p["modelo_elegido"] == "ingenuo" else (bool(np.sign(x.pronostico_mxn_kg - prev) == np.sign(x.real_mxn_kg - prev))
                                                  if pd.notna(prev) and abs(x.real_mxn_kg - prev) > 0.005 * prev else None)})
     return pd.DataFrame(filas)
 
@@ -90,7 +91,20 @@ def registrar(base: Path) -> pd.DataFrame:
     return hist
 
 
-def resumen(val: pd.DataFrame, hist: pd.DataFrame) -> dict[str, Any]:
+def contra_ingenuo(pron: pd.DataFrame) -> dict[str, dict[str, Any]]:
+    """Por serie: error del mejor modelo frente a "repetir el precio del mes anterior" en el holdout (columnas del observatorio)."""
+    if pron is None or pron.empty or "supera_ingenuo" not in pron:
+        return {}
+    h1 = pron[pron["horizonte_meses"].eq(1)].assign(serie=lambda x: _clave(x)).drop_duplicates("serie")
+    num = lambda v: None if pd.isna(v) else round(float(v), 2)  # noqa: E731
+    return {r["serie"]: {"supera_ingenuo": str(r["supera_ingenuo"]).strip().lower() in {"true", "1"},
+                         "modelo_candidato": r.get("modelo_candidato"), "mae_modelo_mxn_kg": num(r.get("mae_modelo_candidato_mxn_kg")),
+                         "mae_ingenuo_mxn_kg": num(r.get("mae_ingenuo_mxn_kg")), "mae_estacional_ingenuo_mxn_kg": num(r.get("mae_estacional_ingenuo_mxn_kg")),
+                         "mejora_vs_ingenuo_pct": num(r.get("mejora_vs_ingenuo_pct"))} for _, r in h1.iterrows()}
+
+
+def resumen(val: pd.DataFrame, hist: pd.DataFrame, comparacion: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
+    comparacion = comparacion or {}
     por_serie = {}
     for serie, g in val.groupby("serie"):
         d = g["direccion_correcta"].dropna()
@@ -98,7 +112,8 @@ def resumen(val: pd.DataFrame, hist: pd.DataFrame) -> dict[str, Any]:
                             "error_medio_abs_pct": round(float(g["error_pct"].abs().mean()), 1),
                             "aciertos_rango_80_pct": round(float(g["dentro_rango_80"].mean() * 100), 0),
                             "aciertos_direccion_pct": round(float(d.mean() * 100), 0) if len(d) else None,
-                            "desde": str(g["mes"].min()), "hasta": str(g["mes"].max())}
+                            "desde": str(g["mes"].min()), "hasta": str(g["mes"].max()), **comparacion.get(serie, {})}
+    gana = [v for v in comparacion.values() if v["supera_ingenuo"]]
     evaluados = hist[hist["real_mxn_kg"].notna()] if not hist.empty else hist
     return {"esquema": "oaic-aciertos/1", "generado_utc": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"),
             "metodo": "Pronóstico a un mes fuera de muestra (walk-forward) del modelo elegido, comparado con el precio real del mes.",
@@ -106,6 +121,10 @@ def resumen(val: pd.DataFrame, hist: pd.DataFrame) -> dict[str, Any]:
                             "la cobertura real se mide con el registro permanente. El error y la dirección sí son fuera de muestra. "
                             "Los meses en que el precio no cambió (menos de 0.5 %) no cuentan para la dirección."),
             "por_serie": por_serie,
+            "contra_ingenuo": {"series": len(comparacion), "el_modelo_gana": len(gana),
+                               "mejora_media_pct": round(float(np.mean([v["mejora_vs_ingenuo_pct"] for v in gana if v["mejora_vs_ingenuo_pct"] is not None])), 1) if gana else None,
+                               "regla": ("Solo se publica pronóstico donde el modelo tuvo menor error (MAE, 12 meses de holdout) que repetir el precio del mes anterior. "
+                                         "En las demás series el mejor estimado es el precio actual.")} if comparacion else None,
             "registro_permanente": {"pronosticos_emitidos": int(len(hist)), "ya_evaluados": int(len(evaluados)),
                                     "aciertos_rango_80_pct": round(float(evaluados["dentro_rango_80"].astype(bool).mean() * 100), 0) if len(evaluados) else None,
                                     "nota": "El registro empezó el 2026-11-27; se llena conforme llegan los meses pronosticados."}}
@@ -116,7 +135,8 @@ def ejecutar(base: Path = BASE_DIR) -> dict[str, Any]:
     pub = base / "data/publico"
     val.to_csv(pub / "aciertos_pronostico.csv", index=False)
     hist = registrar(base)
-    res = resumen(val, hist)
+    ruta_pron = base / "data/oro/pronosticos_colima.csv"
+    res = resumen(val, hist, contra_ingenuo(pd.read_csv(ruta_pron)) if ruta_pron.is_file() else None)
     (pub / "aciertos_resumen.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
     return res
 
