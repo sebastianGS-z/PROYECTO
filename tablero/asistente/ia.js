@@ -391,7 +391,7 @@ export async function conversar({ D, est, texto, url, fetchFn = fetch, ahora = n
     const r = M.responder(D, prueba, texto, ahora);
     // Va a la IA si es una pregunta o si el motor no la entendió. Las de precio, compradores o vender o esperar las
     // contesta el motor (que ya retoma la oferta); a la IA solo van las demás.
-    const noEntendio = r[0] && /^(No le entendí bien|Primero terminemos)/.test(r[0].texto || "") && r.length > 1;
+    const noEntendio = r[0] && /^(No le entendí bien|Primero terminemos|Eso no lo puedo contestar)/.test(r[0].texto || "") && r.length > 1;
     const delMotor = ["precio_hoy", "compradores", "vender_o_esperar"].includes(M.intencion(texto)) || M.esPreguntaCuenta(texto);
     // Si el motor sí lo atendió (una corrección, otra fruta, una cuenta, un precio), se queda su respuesta: la IA no
     // debe contradecir lo que el productor acaba de corregir. A la IA solo van las que el motor no entendió.

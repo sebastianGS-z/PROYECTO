@@ -27,10 +27,12 @@ const CATEGORIA = {
 };
 
 // ---------------------------------------------------------------- texto
+// Emojis de fruta y de dinero cuentan como palabras ("🍋💲❓" = precio del limón).
+const EMOJIS = { "🍋": " limon ", "🥭": " mango ", "🥑": " aguacate ", "🍌": " platano ", "🍉": " sandia ", "🥥": " coco ", "💲": " precio ", "💰": " precio ", "💵": " precio " };
 export function normalizar(t) {
-  return String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+  return String(t || "").replace(/🍋|🥭|🥑|🍌|🍉|🥥|💲|💰|💵/gu, (e) => EMOJIS[e] || " ").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
     .replace(/(\d),(\d{3})\b/g, "$1$2").replace(/(\d),(\d{1,2})\b/g, "$1.$2")
-    .replace(/[¿?¡!,;:()"“”]/g, " ").replace(/\s+/g, " ").trim();
+    .replace(/[¿?¡!,;:()"“”]/g, " ").replace(/([a-z])\1{2,}/g, "$1").replace(/\s+/g, " ").trim(); // "platanoooo" → "platano"
 }
 
 function lev(a, b) {
@@ -47,13 +49,16 @@ function lev(a, b) {
 // Ortografía "fonética" frecuente al escribir rápido: ll/y, v/b, z/c/s, h muda.
 const fon = (w) => w.replace(/ll/g, "y").replace(/v/g, "b").replace(/z/g, "s").replace(/c([ei])/g, "s$1").replace(/^h/, "");
 
+const NO_TOLERAR = new Set(["colima", "comala", "reportar", "reporte", "reportes", "importar", "importa", "soportar", "aportar", "limpia", "lima"]);
 function contiene(textoNorm, clave) {
   const k = normalizar(clave);
   if (textoNorm.includes(k)) return true;
   if (fon(textoNorm).includes(fon(k))) return true;
   const palabras = textoNorm.split(" ");
   const ks = k.split(" ");
-  if (ks.length === 1) return k.length >= 5 && palabras.some((p) => p.length >= 4 && lev(p, k) <= (k.length >= 8 ? 2 : 1));
+  // Faltas de ortografía solo en palabras largas, y nunca con nombres que se parecen a otra clave ("Colima" no es "clima",
+  // "reportar" no es "exportar").
+  if (ks.length === 1) return k.length >= 5 && palabras.some((p) => p.length >= 4 && !NO_TOLERAR.has(p) && lev(p, k) <= (k.length >= 9 ? 2 : 1));
   for (let i = 0; i + ks.length <= palabras.length; i++) {
     if (ks.every((w, j) => w === palabras[i + j] || (w.length >= 5 && lev(w, palabras[i + j]) <= 1))) return true;
   }
@@ -96,8 +101,8 @@ export function numerosALetra(textoNorm) {
     const previoEsNumero = /^\d+(\.\d+)?$/.test(out[out.length - 1] || "");
     if (t[i] in UNIDADES || (t[i] === "mil" && i > 0 && !previoEsNumero)) {
       let total = 0, actual = 0, j = i, usado = false;
-      while (j < t.length && (t[j] in UNIDADES || t[j] === "mil" || (t[j] === "y" && t[j + 1] in UNIDADES && t[j + 1] !== "media"))) {
-        if (t[j] === "mil") { total += (actual || 1) * 1000; actual = 0; } else if (t[j] !== "y") actual += UNIDADES[t[j]];
+      while (j < t.length && (t[j] in UNIDADES || t[j] === "mil" || t[j] === "millon" || t[j] === "millones" || (t[j] === "y" && t[j + 1] in UNIDADES && t[j + 1] !== "media"))) {
+        if (t[j] === "mil") { total += (actual || 1) * 1000; actual = 0; } else if (t[j] === "millon" || t[j] === "millones") { total = (total + (actual || 1)) * 1000000; actual = 0; } else if (t[j] !== "y") actual += UNIDADES[t[j]];
         j++; usado = true;
       }
       if (usado && !(j === i + 1 && ["un", "una"].includes(t[i]) && !/^(tonelada|kilo|caja|kg|ton|peso|millar|media)/.test(t[j] || ""))) {
@@ -117,12 +122,13 @@ function numero(s) { return Number(String(s).replace(/,/g, "")); }
 // pregunta por precio o destino ("¿y en Morelia?", "a cómo pagan en Monterrey"), no si dice de dónde es.
 const ALIAS_CENTRAL = { monterrey: "190", "san nicolas": "190", jalapa: "301", xalapa: "301", juarez: "63", "ciudad juarez": "63", "la laguna": "50",
   toluca: "150", pachuca: "130", oaxaca: "200", queretaro: "220", culiacan: "250", acapulco: "121", obregon: "261", ecatepec: "151", tuxtla: "70", iztapalapa: "100" };
-export function centralNombrada(n, base) {
-  if (/\b(soy de|vivo en|estoy en|mi huerta esta en|mi rancho esta en|somos de)\b/.test(n)) return undefined;
-  if (!/\b(precio|precios|a como|cuanto|pagan|paga|cotiza|central|mercado|abasto|mando|mandar|llevo|llevar|puesto|vender|vendo|esta)\b|^y (en|a|para|pa)\b/.test(n)) return undefined;
+export function centralNombrada(n, base, contextoPrecio = false) {
+  if (/\b(soy de|vivo en|estoy en|mi huerta esta en|mi rancho esta en|somos de|mi ciudad es|nunca he vivido)\b/.test(n)) return undefined;
+  if (!contextoPrecio && !/\b(precio|precios|a como|cuanto|pagan|paga|cotiza|central|mercado|abasto|mando|mandar|llevo|llevar|puesto|vender|vendo|esta)\b|(^|\s)y (en|a|para|pa)\b|^(en|a|para|pa) /.test(n)) return undefined;
   const nombres = Object.entries(ALIAS_CENTRAL).filter(([, id]) => base.centrales.some((c) => c.id === id));
   for (const c of base.centrales) {
-    if (c.estado === "Colima") continue; // "en Colima" casi siempre es el municipio del productor
+    // "en Colima" casi siempre es el municipio del productor; cuenta como central solo si pregunta el precio ahí.
+    if (c.estado === "Colima" && !/\b(a como|precio|precios|cuanto|cotiza|pagan)\b/.test(n)) continue;
     const ciudad = normalizar(c.ciudad).split(",")[0].split("-")[0].trim();
     if (ciudad.length >= 4) nombres.push([ciudad, c.id]);
   }
@@ -142,29 +148,39 @@ export function extraer(texto, base, hoy = new Date()) {
   if (dichas.afirmadas.length) r.fruta = dichas.afirmadas[0];
   else if (!dichas.negadas.length) for (const f of base.frutas) if (f.sinonimos.some((s) => nombraFruta(n, s, tolera(f, s)))) { r.fruta = f.clave; break; }
   // variedad / calidad
-  const mlim = n.match(/(?:#|numero|num|no\.?)\s*([2-5])\b/);
-  if (mlim) r.calibre = mlim[1];
+  const mlim = n.match(/(?:#|numero|num\.?|no\.)\s*([2-5])\b|\bcalibre\s*([2-5])\b/); // "no, 2 toneladas" no es el calibre 2
+  if (mlim) r.calibre = mlim[1] || mlim[2];
   for (const v of ["ataulfo", "manila", "tommy", "haden", "hass", "maradol", "macho", "dominico", "tabasco", "chiapas", "sangria", "rayada", "negra"]) if (nombraFruta(n, v)) r.variedad = v;
   if (/\b(primera|1ra)\b/.test(n)) r.calidad = "primera"; else if (/\b(segunda|2da)\b/.test(n)) r.calidad = "segunda"; else if (/\b(tercera|3ra|rezaga)\b/.test(n)) r.calidad = "tercera";
   // cantidad
-  const mq = n.match(/(\d+(?:\.\d+)?)\s*(toneladas?|tons?|tn|t|kilos?|kilogramos?|kgs?|k|cajas?|arpillas?|rejas?|huacales?|huacal|costales?|costal|piezas?|millar(?:es)?)\b/); // ("millares?" no aceptaba "millar")
+  // "5kg pero 2 no 3 bueno 8": vale el último número que dijo (con la unidad del primero).
+  const auto = n.match(/(\d+(?:\.\d+)?)\s*(kg|kilos?|toneladas?|tons?|t|cajas?)\b((?:\s+(?:pero|no|bueno|mejor|digo|o sea|perdon|mas bien)\s+\d+(?:\.\d+)?)+)/);
+  const nq = auto ? n.replace(auto[0], `${auto[3].match(/(\d+(?:\.\d+)?)\s*$/)[1]} ${auto[2]}`) : n;
+  if (auto) r.autocorrigio = true;
+  const mq = nq.match(/(\d+(?:\.\d+)?)\s*(toneladas?|tons?|tn|t|kilos?|kilogramos?|kgs?|k|cajas?|arpillas?|rejas?|huacales?|huacal|costales?|costal|piezas?|millar(?:es)?|gramos?|grs?|g|libras?|lbs?|lb)\b/); // ("millares?" no aceptaba "millar")
   if (mq) {
     const v = numero(mq[1]), u = mq[2];
-    if (/^(ton|tn|t$)/.test(u)) r.kg = v * 1000;
+    if (/^(gramo|grs?$|g$)/.test(u)) r.kg = v / 1000;
+    else if (/^(libra|lbs?$|lb$)/.test(u)) { r.kg = Math.round(v * 0.45359237 * 10) / 10; r.libras = v; }
+    else if (/^(ton|tn|t$)/.test(u)) r.kg = v * 1000;
     else if (/^(kilo|kg|k$)/.test(u)) r.kg = v;
     else if (/^millar/.test(u)) { r.piezas = v * 1000; }
     else if (/^pieza/.test(u)) r.piezas = v;
     else { r.cajas = v; r.unidad = ({ huacales: "huacal", costales: "costal" })[u] || u.replace(/s$/, ""); }
   }
   // "5 mil cocos", "300 cocos": el coco se vende por pieza
-  const mcoco = n.match(/(\d+(?:\.\d+)?)\s*cocos?\b/);
+  const mcoco = numerosALetra(n).match(/(\d+(?:\.\d+)?)\s*(?:de\s+)?cocos?\b/);
   if (mcoco && !r.kg && !r.cajas) r.piezas = numero(mcoco[1]);
   const mpk = n.match(/(\d+(?:\.\d+)?)\s*(?:kilos?|kg)\s*(?:cada|por)\s*(?:caja|arpilla|reja)/);
   if (mpk) { r.kg_por_caja = numero(mpk[1]); if (r.kg === r.kg_por_caja && mq && mq.index === mpk.index) r.kg = undefined; } // "20 kilos cada caja" no es la cantidad
   // precio (sin contar lo que cuesta el flete, el empaque o la comisión: "el flete cuesta 3000 pesos" no es el precio)
   // Lo que le ofrecen ("el coyote me ofrece 7") se guarda aparte para evaluarlo; ni eso ni lo que le pagaron antes es el precio que pide.
-  const mo = n.match(/\b(?:me ofrecen|me ofrece|el coyote (?:me )?(?:ofrece|da|paga)|me quieren dar|me quiere dar)\D{0,15}?\$?\s*(\d+(?:\.\d+)?)/);
-  if (mo) r.ofrecido = numero(mo[1]);
+  const mo = n.match(/\b(?:me ofrecen|me ofrece|el coyote (?:me )?(?:ofrece|da|paga)|me quieren dar|me quiere dar)\D{0,15}?\$?\s*(\d+(?:\.\d+)?)(\s*(?:pesos\s*)?(?:la|por|cada|x|el)\s*(?:tonelada|ton)\b)?/);
+  if (mo) {
+    r.ofrecido = numero(mo[1]);
+    // "me ofrecen 9 mil la tonelada" = 9 pesos el kilo
+    if (mo[2] && r.ofrecido >= 100) { r.ofrecidoTonelada = r.ofrecido; r.ofrecido = Math.round(r.ofrecido / 10) / 100; }
+  }
   const sinCostos = n.replace(/\b(?:fletes?|empaques?|transporte|acarreo|comision|maniobras?)\b\D{0,25}\$?\s*\d+(?:\.\d+)?\s*(?:pesos|mxn|varos)?/g, " ")
     .replace(/\b(?:el ano pasado|el otro ano|la vez pasada|me pagaron|me pagan|me ofrecen|me ofrece|el coyote|me quieren dar|me quiere dar)\b\D{0,40}?\$?\s*\d+(?:\.\d+)?\s*(?:pesos|mxn|varos)?/g, " ");
   const mp = sinCostos.match(/\$\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:pesos|mxn|varos)|(?:a|en)\s+(\d+(?:\.\d+)?)\s*(?:el|por)\s*(?:kilo|kg)|(\d+(?:\.\d+)?)\s*(?:el|por|\/)\s*(?:kilo|kg)\b/);
@@ -172,9 +188,24 @@ export function extraer(texto, base, hoy = new Date()) {
   const mpc = sinCostos.match(/\$?\s*(\d+(?:\.\d+)?)\s*(?:pesos|mxn)?\s*(?:la|por|cada|x)\s*(caja|arpilla|reja)\b/);
   // "a 9 mil la tonelada" = 9 pesos el kilo
   const mton = sinCostos.match(/(\d+(?:\.\d+)?)\s*(?:pesos\s*)?(?:la|por|cada|x|el)\s*(?:tonelada|ton)\b/);
+  // Moneda extranjera: no se toma como pesos (no hay tipo de cambio confiable para convertir).
+  const mon = n.match(/\b(dolares?|dolar|usd|dlls?|euros?|yenes?|yen|libras esterlinas|reales|quetzales)\b/);
+  if (mon) r.moneda = mon[1].startsWith("dol") || /^(usd|dll)/.test(mon[1]) ? "dólares" : mon[1].startsWith("euro") ? "euros" : mon[1].startsWith("yen") ? "yenes" : mon[1];
   if (mpc) r.precio_caja = numero(mpc[1]);
   else if (mton) { const v = numero(mton[1]); r.precio = v >= 100 ? Math.round(v / 10) / 100 : v; }
   else if (mp) r.precio = numero(mp[1] || mp[2] || mp[3] || mp[4]);
+  // "1.5 toneladas de aguacate a 28.50": con una cantidad dicha, "a N" (sin "pesos") es el precio por kilo
+  if (r.precio === undefined && r.precio_caja === undefined && (r.kg || r.piezas)) {
+    const ma = sinCostos.match(/\ba\s+\$?(\d+(?:\.\d+)?)\b(?!\s*(?:toneladas?|tons?|kilos?|kg|t\b|cajas?|dias|semanas|meses|km|kilometros|%|por ciento|de (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)))/);
+    if (ma && Number(ma[1]) > 0 && Number(ma[1]) <= 500) r.precio = numero(ma[1]);
+  }
+  if (r.moneda) {
+    const mm = n.match(/(\d+(?:\.\d+)?)\s*(?:dolares?|dolar|usd|dlls?|euros?|yenes?|yen)/);
+    if (mm) { r.precioMoneda = numero(mm[1]); if (r.precio === numero(mm[1])) delete r.precio; if (r.ofrecido === numero(mm[1])) delete r.ofrecido; }
+  }
+  // Lugares fuera de México: no hay precios ni huertas que anotar ahí.
+  const fuera = n.match(/\b(tokio|tokyo|paris|nueva york|new york|madrid|londres|london|los angeles|chicago|miami|houston|texas|california|espana|japon|francia|china|alemania|italia|brasil|bogota|buenos aires|lima peru|toronto|vancouver)\b/);
+  if (fuera) r.lugarExtranjero = fuera[1];
   // estado (para desempatar municipios con el mismo nombre o ubicar solo por estado)
   if (/\b(cdmx|ciudad de mexico|df)\b/.test(n)) r.estado = "Ciudad de México";
   else for (const e of base.estados || []) {
@@ -204,6 +235,11 @@ export function extraer(texto, base, hoy = new Date()) {
     if (ciudad.length >= 5 && contiene(n, ciudad) && !base.municipios.some((m) => normalizar(m.nombre) === ciudad)) { r.central = c.id; break; }
   }
   if (!r.central && /\b(cdmx|df|iztapalapa|ciudad de mexico)\b/.test(n)) r.central = (base.centrales.find((c) => /Iztapalapa/i.test(c.nombre)) || {}).id;
+  // "puesto en la Central de Abasto de Iztapalapa": Iztapalapa es el destino, no el municipio de la huerta.
+  if (r.central && r.municipio && /\b(central|mercado|abasto|puesto en|puesta en|llevo a|entrego en)\b/.test(n)) {
+    const c = base.centrales.find((x) => x.id === String(r.central));
+    if (c && normalizar(c.ciudad).includes(normalizar(r.municipio))) { delete r.municipio; delete r.municipio_cve; delete r.municipio_estado; if (r.estado === "Ciudad de México" && !/\b(soy de|vivo en|huerta en)\b/.test(n)) delete r.estado; }
+  }
   if (!r.central && /\b(guadalajara|gdl)\b/.test(n)) r.central = (base.centrales.find((c) => /Mercado de Abasto/i.test(c.nombre) && /Guadalajara/i.test(c.ciudad)) || {}).id;
   if (!r.central) { const c = centralNombrada(n, base); if (c) r.central = c; }
   // entrega
@@ -214,7 +250,8 @@ export function extraer(texto, base, hoy = new Date()) {
   const veh = n.match(/\b(troca|trocas|camioneta|torton|trailer|media carga|una carga)\b/);
   if (veh) r.vehiculo = veh[1].replace(/^una /, "");
   // Cantidad negativa ("-5 toneladas"): no se toma.
-  if (/(^|\s)-\s*\d+(?:\.\d+)?\s*(toneladas?|tons?|t|kilos?|kg|cajas?)\b/.test(n)) { r.cantidadNegativa = true; delete r.kg; delete r.cajas; delete r.piezas; }
+  if (/(^|\s)-\s*\d+(?:\.\d+)?\s*(toneladas?|tons?|t|kilos?|kg|cajas?)\b/.test(n) || /\b(vendo|tengo|son)\s+-\s*\d/.test(n)) { r.cantidadNegativa = true; delete r.kg; delete r.cajas; delete r.piezas; }
+  if (r.kg > 50000000 || r.piezas > 50000000) { r.cantidadAbsurda = r.kg || r.piezas; delete r.kg; delete r.piezas; }
   // Un número suelto ("tengo 300", "como 20"): se guarda y se pregunta si son kilos, cajas o toneladas.
   const suelto = n.match(/^(?:tengo|como|unos|unas|son|traigo)?\s*(\d+(?:\.\d+)?)$/);
   if (suelto && !r.kg && !r.cajas && !r.piezas) r.cantidadSinUnidad = numero(suelto[1]);
@@ -225,8 +262,16 @@ export function extraer(texto, base, hoy = new Date()) {
     const x = new Date(Number(fy[3]), mesFy, Number(fy[1]));
     if (x < new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate())) r.fechaPasada = true; else r.fecha = iso(x);
   } else {
-    const f = fecha(n, hoy);
-    if (f) r.fecha = f;
+    const mesAnio = n.match(/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\s*(?:de|del)\s*(20\d\d)\b/);
+    if (mesAnio) {
+      const x = new Date(Number(mesAnio[2]), MESES.indexOf(mesAnio[1]), 1);
+      if (x < new Date(hoy.getFullYear(), hoy.getMonth(), 1)) r.fechaPasada = true;
+      else { r.fecha = iso(x); if (x - hoy > 400 * 86400000) r.fechaLejana = true; }
+    } else if (/\b(ayer|antier|anteayer|la semana pasada|el mes pasado)\b/.test(n) && !/\b(de ayer|precio de ayer|como estaba|estuvo)\b/.test(n)) r.fechaPasada = true;
+    else {
+      const f = fecha(n, hoy);
+      if (f) r.fecha = f;
+    }
   }
   return r;
 }
@@ -235,6 +280,8 @@ function iso(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart
 
 export function fecha(n, hoy = new Date()) {
   const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+  n = n.replace(/\btomorrow\b/g, "manana").replace(/\btoday\b/g, "hoy").replace(/\bnext (week)\b/g, "proxima semana").replace(/\bnext\b/g, "proximo")
+    .replace(/\bmonday\b/g, "lunes").replace(/\btuesday\b/g, "martes").replace(/\bwednesday\b/g, "miercoles").replace(/\bthursday\b/g, "jueves").replace(/\bfriday\b/g, "viernes").replace(/\bsaturday\b/g, "sabado").replace(/\bsunday\b/g, "domingo");
   if (/\bpasado manana\b/.test(n)) { d.setDate(d.getDate() + 2); return iso(d); }
   if (/\bmanana\b/.test(n)) { d.setDate(d.getDate() + 1); return iso(d); }
   if (/\b(hoy|ya esta lista|ya lista|de inmediato|inmediato)\b/.test(n)) return iso(d);
@@ -265,11 +312,11 @@ export function fecha(n, hoy = new Date()) {
   }
   if (/(proxima|siguiente|otra) semana/.test(n)) { d.setDate(d.getDate() + 7); return iso(d); }
   for (let k = 0; k < 7; k++) if (new RegExp(`\\b${DIAS[k]}\\b`).test(n)) { let s = (k - d.getDay() + 7) % 7; if (s === 0) s = 7; d.setDate(d.getDate() + s); return iso(d); }
-  const dm = n.match(/\b(\d{1,2})\s*(?:\/|-|de)\s*(\d{1,2}|[a-z]+)\b/);
-  if (dm) {
+  // "calibre 5 de primera, … para el 15 de diciembre": se revisa cada "N de X" hasta dar con un mes.
+  for (const dm of n.matchAll(/\b(\d{1,2})\s*(?:\/|-|de)\s*(\d{1,2}|[a-z]+)\b/g)) {
     const dia = Number(dm[1]);
-    const mes = /^\d+$/.test(dm[2]) ? Number(dm[2]) - 1 : MESES.findIndex((m) => m.startsWith(dm[2].slice(0, 3)));
-    if (mes >= 0 && dia >= 1 && dia <= 31) { const x = new Date(d.getFullYear(), mes, dia); if (x < d) x.setFullYear(x.getFullYear() + 1); return iso(x); }
+    const mes = /^\d+$/.test(dm[2]) ? Number(dm[2]) - 1 : MESES.findIndex((m) => m.startsWith(dm[2].slice(0, 3)) && dm[2].length >= 3 && m.startsWith(dm[2].slice(0, Math.min(dm[2].length, m.length))));
+    if (mes >= 0 && mes <= 11 && dia >= 1 && dia <= 31) { const x = new Date(d.getFullYear(), mes, dia); if (x < d) x.setFullYear(x.getFullYear() + 1); return iso(x); }
   }
   return null;
 }
@@ -284,9 +331,9 @@ export function fechaLarga(isoTxt) {
 // ---------------------------------------------------------------- intenciones
 const INTENCIONES = [
   ["borrar", ["borrar mis datos", "borra mis datos", "borrar todo", "eliminar mis datos"]],
-  ["mis_ofertas", ["mis ofertas", "mis ventas", "mis tratos", "seguimiento", "historial", "como van", "como va mi"]],
+  ["mis_ofertas", ["mis ofertas", "mis ventas", "mis tratos", "seguimiento", "historial", "como van", "como va mi", "que tengo anotado", "que anotaste", "que llevo anotado"]],
   ["temporada", ["mejor mes", "temporada", "que meses", "cuando se paga mejor", "cuando conviene", "en que mes"]],
-  ["vender_o_esperar", ["vendo o espero", "vender o esperar", "conviene vender", "conviene esperar", "me espero", "aguantar", "espero o vendo", "vendo ya", "vender ahora"]],
+  ["vender_o_esperar", ["vendo o espero", "vender o esperar", "conviene vender", "conviene esperar", "me espero", "aguantar", "espero o vendo", "vendo ya", "vender ahora", "si espero", "y si espero", "esperarme", "si aguanto", "me aguanto"]],
   ["aciertos", ["ha acertado", "acierta", "atinado", "le atina"]],
   ["confianza", ["por que creer", "de donde salen", "confiable", "confiar", "creerle"]],
   ["ingreso_ha", ["hectarea", "por ha", "cuanto deja", "rendimiento"]],
@@ -294,21 +341,21 @@ const INTENCIONES = [
   ["riesgo", ["puede bajar", "que tanto baja", "riesgo", "caer el precio"]],
   ["competencia", ["competencia", "otros estados", "de donde llega", "quien mas vende"]],
   ["produccion", ["cuanto se produce", "produccion de mi municipio", "cuanto se cosecha"]],
-  ["clima", ["lluvia", "calor", "clima", "temperatura", "huracan", "frio"]],
+  ["clima", ["lluvia", "calor", "clima", "temperatura", "huracan", "frio", "llueve", "llover", "sequia"]],
   ["caro_barato", ["caro", "barato", "comparado con otros anos", "esta alto", "esta bajo"]],
   ["margen", ["cuanto le llega", "intermediario", "coyote", "cuanto me queda", "comision", "acaparador"]],
-  ["historia", ["ha cambiado", "ultimos anos", "hace anos"]],
+  ["historia", ["ha cambiado", "ultimos anos", "hace anos", "como estuvo el precio", "el ano pasado", "historico", "como ha estado"]],
   ["exportar", ["exportar", "exportacion", "extranjero", "estados unidos", "otro pais", "otros paises", "europa", "canada", "japon"]],
   ["demanda", ["demanda", "cuanto compran", "quien necesita", "hay compradores", "se vende bien"]],
   ["compradores", ["comprador", "compradores", "quien compra", "quien me compra", "empacadora", "bodega", "bodeguero", "clientes", "a quien le vendo", "a quien se la vendo", "a quien se las vendo", "a quien se lo vendo", "a quien se los vendo", "contactos", "telefonos de", "numeros de telefono", "con quien vendo"]],
   ["mejor_central", ["que central", "cual central", "a donde mando", "donde vendo", "a que mercado", "plaza", "donde pagan mas", "donde me pagan", "mejor central"]],
   ["pronostico", ["proximo mes", "siguiente mes", "va a subir", "va a bajar", "pronostico", "que va a pasar", "como va a estar", "el mes que entra"]],
-  ["precio_hoy", ["otras centrales", "precio", "a cuanto", "cuanto pagan", "cuanto esta", "cuanto se paga", "cotiza", "como esta el", "como anda", "a como"]],
+  ["precio_hoy", ["otras centrales", "precio", "a cuanto", "cuanto pagan", "cuanto esta", "cuanto se paga", "cotiza", "como esta el", "como anda", "a como", "cuanto cuesta", "cuanto vale", "cuanto anda"]],
   ["vender", ["vender", "vendo", "ofrecer", "oferta", "tengo", "cosecha lista", "quiero colocar", "colocar mi", "salir de mi"]],
-  ["perfil", ["mi perfil", "soy de", "me llamo", "mi nombre", "mi municipio", "mis cultivos", "siembro", "cultivo "]],
+  ["perfil", ["mi perfil", "soy de", "me llamo", "mi nombre", "mi municipio", "mis cultivos", "siembro", "cultivo ", "mi ciudad es", "vivo en"]],
   ["ayuda", ["ayuda", "que puedes", "que haces", "menu", "opciones", "como funciona", "instrucciones"]],
   ["saludo", ["hola", "buenas", "buenos dias", "buen dia", "que tal", "buenas tardes", "buenas noches"]],
-  ["gracias", ["gracias", "muy amable", "excelente", "perfecto"]],
+  ["gracias", ["gracias", "muy amable", "excelente", "perfecto", "merci", "danke", "grazie", "obrigado", "obrigada", "thanks", "thank you", "arigato"]],
 ];
 // Índice de la pregunta del observatorio (preguntas_productor.json) que contesta cada intención.
 const PREGUNTA = { pronostico: 0, vender_o_esperar: 1, aciertos: 2, caro_barato: 3, temporada: 4, mejor_central: 5, margen: 7, historia: 8,
@@ -540,7 +587,9 @@ export function precioHoy(D, est, fruta) {
   const voz = `${nombreFruta(D, fruta)} hoy${sem ? `: ${sem.titulo.charAt(0).toLowerCase()}${sem.titulo.slice(1)}` : ""}. ` +
     (cerca ? `En ${corto(cerca.nombre)}, la central más cercana, está en ${hablarPesos(cerca.precio)} ${u}. ` : "") +
     (mejor && mejor !== cerca ? `Donde mejor pagan es ${corto(mejor.nombre)}, con ${hablarPesos(mejor.precio)}.` : "");
-  return { texto: txt, detalle, fuente: "SNIIM · precios del día y señal histórica", confianza: "alta", semaforo: sem, voz,
+  const ciudadCerca = cerca ? corto(cerca.nombre).replace(/^(Mercado|Central|Centro|Módulo)[^,]*? de (Abasto|Abastos|distribución)( de)? /i, "") : "";
+  const corta = cerca ? `${nombreFruta(D, fruta)}: ${hablarPesos(cerca.precio)} ${u} en ${ciudadCerca}.` : null;
+  return { texto: txt, detalle, corta, fuente: "SNIIM · precios del día y señal histórica", confianza: "alta", semaforo: sem, voz,
     botones: [{ texto: "¿Vendo o espero?", enviar: `vendo o espero ${nombreFruta(D, fruta)}` }, { texto: "Quiero vender", enviar: `quiero vender ${nombreFruta(D, fruta)}` },
       { texto: "¿Qué central me conviene?", enviar: `que central me conviene ${nombreFruta(D, fruta)}` }] };
 }
@@ -548,6 +597,7 @@ export function precioHoy(D, est, fruta) {
 // "¿A cómo está el limón en Monterrey?": el precio de esa central (y las de la misma ciudad); si hoy no cotizó, se dice
 // y se muestra la más cercana a esa ciudad que sí tiene precio, en vez de la tabla general.
 export function precioEnCentral(D, est, fruta, idCentral) {
+  if (est) est.ultimaCentral = String(idCentral);
   const F = datosFruta(D, fruta);
   const c = D.base.centrales.find((x) => x.id === String(idCentral));
   if (!F || !c) return precioHoy(D, est, fruta);
@@ -755,11 +805,11 @@ export function evaluarPropuesta(D, est, oferta, precio) {
 }
 
 export function resumenOferta(D, o) {
-  const cant = o.kg ? (o.kg >= 1000 ? `${f2(o.kg / 1000).replace(/\.00$/, "")} t` : `${f0(o.kg)} kg`) : o.piezas ? `${f0(o.piezas)} piezas` : "cantidad por definir";
+  const cant = o.kg ? (o.kg >= 1000 ? `${f2(o.kg / 1000).replace(/\.00$/, "")} t` : o.kg < 10 ? `${String(Math.round(o.kg * 1000) / 1000)} kg` : `${f0(o.kg)} kg`) : o.piezas ? `${f0(o.piezas)} piezas` : "cantidad por definir";
   // Solo lo que se sabe: nunca "undefined" ni huecos.
   const partes = [o.fruta ? `${nombreFruta(D, o.fruta)}${o.calibre ? ` #${o.calibre}` : ""}${o.variedad ? ` ${o.variedad}` : ""}` : "fruta por definir", cant,
     o.fecha ? fechaLarga(o.fecha) : null, o.municipio || o.estado_mx || (o.estado && !ESTADOS.includes(o.estado) ? o.estado : null) || null, // en una oferta guardada, "estado" es su situación, no un lugar
-    o.entrega === "destino" ? "puesto en destino" : o.entrega === "huerta" ? "en huerta" : "entrega por definir",
+    o.entrega === "destino" ? "puesto en destino" : o.entrega === "huerta" ? `en huerta${o.recoge ? ` (la recoge ${o.recoge})` : ""}` : "entrega por definir",
     o.precio ? `$${f2(o.precio)}/${o.piezas ? "pieza" : "kg"}${o.precio_caja ? ` ($${f2(o.precio_caja)} la ${o.unidad || "caja"})` : ""}` : o.precio_caja ? `$${f2(o.precio_caja)} la ${o.unidad || "caja"}` : null];
   return partes.filter(Boolean).join(" · ");
 }
@@ -859,13 +909,16 @@ export function preguntaClara(texto) {
 // Frutas que nombra, separando las que niega: "no es limón, es aguacate", "no estoy vendiendo limones",
 // "limón no, aguacate", "ni limón". Un "no" niega solo la primera fruta que le sigue, y solo si es de lo que tiene o
 // vende ("no me pagan bien el limón" no niega el limón).
-const VERBO_NEGADO = /^(es|son|era|eran|vendo|tengo|traigo|ofrezco|estoy|quiero|voy|seria|sera|fue|hablo|dije|habia|le dije)$/;
+const VERBO_NEGADO = /^(es|son|era|eran|vendo|tengo|traigo|ofrezco|estoy|quiero|voy|seria|sera|fue|hablo|dije|habia|le dije|siembro|cultivo|tengo sembrado|produzco)$/;
 export function frutasDichas(base, texto) {
   const n = numerosALetra(normalizar(texto));
   const pal = n.split(" ");
   // "limones no, aguacates": un "no" seguido de coma o punto (o al final) va con la palabra de antes. Sin signos
   // ("es aguacate no mango", como llega por voz) el "no" va con lo que sigue.
   const conSignos = String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const nosConComa = [...conSignos.matchAll(/\bno\b(\s*[,.;!?])?/g)].map((m) => !!m[1]);
+  const idxNo = []; pal.forEach((w, k) => { if (w === "no") idxNo.push(k); });
+  const noSuelto = (j) => { const k = idxNo.indexOf(j); return k >= 0 && nosConComa[k] === true; };
   const noPospuesto = (w) => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "")}\\s+no\\s*([,.;!]|$)`).test(conSignos.trim());
   const nombradas = [];
   for (let i = 0; i < pal.length; i++) {
@@ -880,7 +933,8 @@ export function frutasDichas(base, texto) {
       if (nombradas.some((x) => x.i > j && x.i < i)) break;
       if (pal[j] === "ni" && j === i - 1) { negadas.add(f); break; }
       if (pal[j] === "no" && nombradas.some((x) => x.i === j - 1) && noPospuesto(pal[j - 1])) break; // "limones no, aguacates": ese "no" es del limón
-      if (pal[j] === "no") {
+      if (pal[j] === "no" && noSuelto(j) && !nombradas.some((x) => x.i === j - 1)) break; // "jaja no, del coco": ese "no" contesta, no niega
+      if (pal[j] === "no" || pal[j] === "nunca" || pal[j] === "jamas") {
         const medio = pal.slice(j + 1, i);
         if (!medio.length || medio.some((w) => VERBO_NEGADO.test(w)) || medio.every((w) => /^(el|la|los|las|de|del|un|una|unos|unas|mis|mi|son|es)$/.test(w))) negadas.add(f);
         break;
@@ -897,10 +951,13 @@ export function frutasDichas(base, texto) {
 export function correccionOferta(texto, b) {
   const n = numerosALetra(normalizar(texto));
   const c = {};
-  const mk = n.match(/\b(?:son|eran|mejor son|en realidad son|nada mas son|nomas son|mejor|perdon|quise decir|me equivoque son|no son \d+(?:\.\d+)? (?:toneladas?|kilos?|t)? ?son|corrijo son|siempre no son)\s+(\d+(?:\.\d+)?)\s*(toneladas?|tons?|t|kilos?|kg|kilogramos?)?\b/);
-  if (mk && (b.kg || b.cajas || b.piezas)) {
+  const mk = n.match(/\b(?:son|eran|mejor son|en realidad son|nada mas son|nomas son|mejor|perdon|quise decir|me equivoque son|no son \d+(?:\.\d+)? (?:toneladas?|kilos?|t)? ?son|corrijo son|siempre no son|te dije|ya te dije|dije|le dije)\s+(\d+(?:\.\d+)?)\s*(toneladas?|tons?|t|kilos?|kg|kilogramos?|pesos|varos|el kilo)?\b/);
+  const esPrecio = mk && /^(pesos|varos|el kilo)$/.test(mk[2] || "");
+  if (esPrecio && b.precio !== undefined) c.precio = Number(mk[1]);
+  if (mk && !esPrecio && (b.kg || b.cajas || b.piezas)) {
     const v = Number(mk[1]), u = mk[2] || "";
-    c.kg = /^(kilo|kg)/.test(u) ? v : /^(ton|t$)/.test(u) ? v * 1000 : (b.kg && b.kg < 1000 ? v : v < 1000 ? v * 1000 : v);
+    if (b.piezas && !u) c.piezas = v; // "perdón, son 5000" con cocos: son piezas
+    else c.kg = /^(kilo|kg)/.test(u) ? v : /^(ton|t$)/.test(u) ? v * 1000 : (b.kg && b.kg < 1000 ? v : v < 1000 ? v * 1000 : v);
   }
   if (b.entrega && /\b(mejor|cambia|no|siempre no|en realidad|perdon|me equivoque|quise decir|ahora)\b/.test(n)) {
     if (/\b(que (la|lo|las|los) recojan|la recogen|lo recogen|la recojan|lo recojan|en (la )?huerta)\b/.test(n) && b.entrega !== "huerta") c.entrega = "huerta";
@@ -908,6 +965,8 @@ export function correccionOferta(texto, b) {
   }
   const mp = n.match(/\b(?:cambia(?:le|r)?(?: el)? precio a|mejor a|ponle(?: el precio)? a|que sea a|el precio a|precio a|mejor en|no a \d+(?:\.\d+)? (?:pesos )?(?:sino )?a|quiero|pido)\s*\$?\s*(\d+(?:\.\d+)?)\s*(?:pesos|varos|el kilo|por kilo)?/);
   if (mp && b.precio !== undefined) c.precio = Number(mp[1]);
+  const mp2 = n.match(/^(?:y\s+)?(?:ahora|mejor|que sea|y si es|siempre no)\s+a\s+\$?(\d+(?:\.\d+)?)\s*(?:pesos)?(?:\s*el kilo)?$/);
+  if (mp2 && b.precio !== undefined && !c.precio) c.precio = Number(mp2[1]);
   return Object.keys(c).length ? c : null;
 }
 
@@ -917,6 +976,9 @@ function flujoOferta(D, est, texto, ex, ahora) {
   const avisos = [];
   if (ex.fechaPasada) avisos.push({ texto: "Esa fecha ya pasó. ¿Para cuándo está lista?", voz: "Esa fecha ya pasó." });
   if (ex.cantidadNegativa) avisos.push({ texto: "La cantidad no puede ser negativa.", voz: "La cantidad no puede ser negativa." });
+  if (ex.autocorrigio) avisos.push({ texto: "Anoto la última cantidad que dijo.", voz: "Anoto la última cantidad que dijo." });
+  if (ex.cantidadAbsurda) avisos.push({ texto: "Esa cantidad no es posible (es más de lo que produce México en un año). ¿Cuánto tiene en realidad?", voz: "Esa cantidad no es posible. ¿Cuánto tiene en realidad?" });
+  if (ex.fechaLejana && ex.fecha) avisos.push({ texto: `Ojo: anoté ${fechaLarga(ex.fecha)} de ${ex.fecha.slice(0, 4)}. Si no es así, dígame la fecha.`, voz: "Ojo con la fecha: es dentro de varios años." });
   if (!avisos.length) return r;
   const resto = r.filter((m) => !/^No le entendí bien\.?$/.test(m.texto || ""));
   return paso0 === "fecha" && ex.fechaPasada ? [...avisos, ...resto.filter((m) => !/^¿Cuándo está lista/.test(m.texto || ""))] : [...avisos, ...resto];
@@ -966,8 +1028,17 @@ function flujoOfertaBase(D, est, texto, ex, ahora) {
       return [{ texto: t, voz: `Ya tengo anotado ${articulo(D, b.fruta)}. ¿Lo cambio ${aOtra}, o anoto ${articulo(D, otra)} aparte?`,
         botones: [{ texto: `Cambiar a ${nombreFruta(D, otra).toLowerCase()}`, enviar: "cambiar" }, { texto: "Son dos ofertas", enviar: "las dos" }] }];
     }
+    // "No vendo mango" cuando la oferta es de papaya: se confirma, no se borra nada.
+    if (!otra && negadas.length && !niega) { const t = `Así es: su oferta es ${delFruta(D, b.fruta)}, no ${delFruta(D, negadas[0])}.`; return [{ texto: t, voz: t }, pedir(D, est, est.flujo.paso)]; }
     if (niega && !otra) {
       const vieja = b.fruta;
+      const sinDatosDe = n.match(OTRAS_FRUTAS);
+      if (sinDatosDe) {
+        for (const k of ["fruta", "calibre", "variedad", "precio", "precio_caja"]) delete b[k];
+        est.flujo.paso = "fruta";
+        const t = `Quité ${articulo(D, vieja)}. Todavía no tengo datos de ${sinDatosDe[1]}, así que no la puedo anotar; puedo con limón, papaya, mango, aguacate, coco y otras.`;
+        return [{ texto: t, voz: t }, pedir(D, est, "fruta")];
+      }
       for (const k of ["fruta", "calibre", "variedad", "precio", "precio_caja"]) delete b[k];
       est.flujo.paso = "fruta";
       return [{ texto: `Quité ${articulo(D, vieja)}.`, voz: `Quité ${articulo(D, vieja)}.` }, pedir(D, est, "fruta")];
@@ -977,6 +1048,7 @@ function flujoOfertaBase(D, est, texto, ex, ahora) {
   const corr = correccionOferta(texto, b);
   if (corr) {
     if (corr.kg) { delete b.cajas; delete b.piezas; }
+    if (corr.piezas) { delete b.kg; delete b.cajas; }
     Object.assign(b, corr);
     est.flujo.paso = siguientePaso(b);
     return est.flujo.paso === "confirmar" ? [pedir(D, est, "confirmar")] : [{ texto: `Anotado: ${resumenOferta(D, b)}.`, voz: "Anotado." }, pedir(D, est, est.flujo.paso)];
@@ -1017,6 +1089,18 @@ function flujoOfertaBase(D, est, texto, ex, ahora) {
     const sigamos = { ...q, texto: `Sigamos con su oferta: ${q.texto}`, voz: `Sigamos con su oferta. ${q.voz || q.texto}` };
     const fp = ex.fruta || b.fruta;
     if (fp && (intencion(texto) === "precio_hoy" || /\b(a como|precio|cuanto pagan|cuanto esta)\b/.test(n))) return [enHuertaPedido(n) ? precioEnHuerta(D, est, fp) : precioHoy(D, est, fp), sigamos];
+    // Lo que ya dijo: "¿qué te había dicho que vendía?", "¿quién la recoge?", "¿cómo me llamo?"
+    if (/\b(cuanto (tengo|llevo) anotado|que (te |le )?(dije|habia dicho|he dicho)|que (tengo|llevo|lleva) anotado|que anotaste|que anoto|mi oferta|que vendo|que estoy vendiendo|que fruta (te |le )?dije)\b/.test(n)) return [{ texto: `Llevo anotado: ${resumenOferta(D, b)}.`, voz: `Llevo anotado: ${resumenOferta(D, b)}.` }, sigamos];
+    if (/\bquien (la|lo|las|los) (recoge|va a recoger|recogera)\b/.test(n)) { const t = b.recoge ? `La recoge ${b.recoge}.` : "No me dijo quién la recoge."; return [{ texto: t, voz: t }, sigamos]; }
+    const pp = preguntaPerfil(D, est, n);
+    if (pp) return [{ texto: pp, voz: pp }, sigamos];
+    // "¿y 750 kilos?", "¿y si son 4 toneladas?": la cuenta con esa cantidad, sin cambiar la oferta
+    if ((ex.kg || ex.piezas) && /^(y|y si son|si son|y con|y si fueran|y para)\b/.test(n)) return [cuentaOferta(D, est, { ...b, kg: ex.kg, piezas: ex.piezas }), sigamos];
+    if (/\b(en kilos|cuantos kilos|en toneladas|cuantas toneladas)\b/.test(n) && b.kg) { const t = `Son ${f0(b.kg)} kilos (${String(Math.round(b.kg / 10) / 100)} toneladas).`; return [{ texto: t, voz: t }, sigamos]; }
+    if (/\blibras?\b/.test(n) && b.kg) { const t = `${f0(b.kg)} kilos son unas ${f0(b.kg * 2.20462)} libras.`; return [{ texto: t, voz: t }, sigamos]; }
+    if (ex.moneda || /\b(dolares?|euros?|yenes?)\b/.test(n)) { const t = "No le convierto a otra moneda: no tengo un tipo de cambio confiable. Todo va en pesos mexicanos."; return [{ texto: t, voz: t }, sigamos]; }
+    const enTema = /\b(precio|central|centrales|comprador|compradores|vender|venta|fruta|flete|huerta|kilo|kilos|tonelada|toneladas|oferta|pagan|mercado|cosecha|merma|empaque|negocio|pinta|temporada)\b/.test(n);
+    if (!enTema) { const t = "Eso no lo puedo contestar: solo le ayudo con la venta de fruta."; return [{ texto: t, voz: t }, sigamos]; }
     return [{ texto: "Primero terminemos de anotar su oferta. Al guardarla le muestro el precio de referencia y compradores con su teléfono.",
       voz: "Primero terminemos de anotar su oferta. Al guardarla le muestro el precio de referencia y compradores." }, q];
   }
@@ -1026,13 +1110,30 @@ function flujoOfertaBase(D, est, texto, ex, ahora) {
     return [{ texto: `Todavía no tengo datos de ${otra}.`, voz: `Todavía no tengo datos de ${otra}.` }, pedir(D, est, "fruta")];
   }
   if (paso === "kg_por_caja" && ex.kg && !ex.kg_por_caja && !ex.cajas) { ex.kg_por_caja = ex.kg; ex.kg = undefined; } // "20 kilos" = cada caja
+  if (ex.lugarExtranjero && !ex.municipio) return [{ texto: "Solo puedo anotar huertas en México.", voz: "Solo puedo anotar huertas en México." }, pedir(D, est, paso)];
+  if (ex.moneda && ex.precioMoneda !== undefined) return [{ texto: `El precio va en pesos mexicanos: no convierto ${ex.moneda} porque no tengo un tipo de cambio confiable. ¿Cuánto es en pesos?`, voz: "El precio va en pesos mexicanos. ¿Cuánto es en pesos?" }, pedir(D, est, paso)];
+  // "Mi compadre Juan la recoge", "no, la recoge Pedro": quién recoge (y entonces es en huerta)
+  const rec = String(texto).match(/\b([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)\s+(?:la|lo|las|los)\s+recoge\b|\b(?:la|lo|las|los)\s+recoge\s+(?:mi\s+\w+\s+)?([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)/);
+  if (rec) {
+    const quien = rec[1] || rec[2];
+    const antesR = b.recoge;
+    b.recoge = quien; b.entrega = "huerta";
+    est.flujo.paso = siguientePaso(b);
+    const t = antesR && antesR !== quien ? `Anotado: ahora la recoge ${quien} (antes ${antesR}).` : `Anotado: la recoge ${quien}, en la huerta.`;
+    return [{ texto: t, voz: t }, pedir(D, est, est.flujo.paso)];
+  }
+  if (b.precio === undefined && ex.precio === undefined) {
+    const mpr = n.match(/^(?:a|en|por|lo doy a|la doy a|los doy a|las doy a|pido|quiero)\s+\$?(\d+(?:\.\d+)?)(?:\s*pesos)?(?:\s*(?:el|por)\s*kilo)?$/);
+    if (mpr && Number(mpr[1]) > 0 && Number(mpr[1]) <= 1000) ex.precio = Number(mpr[1]);
+  }
   const antes = JSON.stringify(b);
   // completa los campos con lo que se entienda del mensaje (la fecha y el municipio se pueden corregir en cualquier paso)
-  const corregibles = ["fecha", "municipio", "municipio_cve"];
+  const corregibles = ["fecha", "municipio", "municipio_cve", ...(ex.kg !== undefined || ex.cajas !== undefined || ex.piezas !== undefined ? ["kg", "cajas", "piezas", "unidad"] : []), ...(ex.precio !== undefined && b.precio !== undefined && !preguntaClara(texto) ? ["precio"] : [])];
+  if (ex.kg !== undefined || ex.piezas !== undefined) { if (ex.kg !== undefined) { delete b.cajas; delete b.piezas; } else { delete b.kg; delete b.cajas; } }
   for (const k of ["fruta", "kg", "cajas", "unidad", "kg_por_caja", "piezas", "fecha", "municipio", "municipio_cve", "entrega", "empaque", "calibre", "variedad", "calidad", "central", "precio_caja", "ofrecido"]) if (ex[k] !== undefined && (b[k] === undefined || paso === k || k === "kg_por_caja" || corregibles.includes(k))) b[k] = ex[k];
   if (paso === "fecha" && !b.fecha && /15 dias|quince/.test(n)) { const d = new Date(ahora); d.setDate(d.getDate() + 15); b.fecha = iso(d); }
-  const entregaDicha = /central|llevo|destino|puesto|la entrego/.test(n) ? "destino" : /huerta|recog|rancho|parcela/.test(n) ? "huerta" : null;
-  if (!b.entrega && entregaDicha) b.entrega = entregaDicha;
+  const entregaDicha = /central|llevo|destino|puesto|la entrego/.test(n) && !/\bya no (la|lo|las|los) llevo\b|\bno (la|lo|las|los) llevo\b/.test(n) ? "destino" : /huerta|guerta|uerta|recog|rancho|parcela/.test(n) ? "huerta" : null;
+  if (entregaDicha && (!b.entrega || (b.entrega !== entregaDicha && (paso === "entrega" || /\b(mejor|no|siempre no|ahora|cambia|en realidad|perdon)\b/.test(n))))) b.entrega = entregaDicha;
   if (paso !== "precio" && b.precio === undefined && ex.precio !== undefined) b.precio = ex.precio; // "a 12 pesos el kilo" dicho antes de tiempo
   if (paso === "precio" && b.precio === undefined) {
     if (/propon|propuesta|ellos|no se|no sé|sin precio|que ofrezcan|que me digan|que digan|piden/.test(n)) b.precio = null;
@@ -1043,6 +1144,10 @@ function flujoOfertaBase(D, est, texto, ex, ahora) {
   }
   // (un número suelto en el paso de la cantidad ya no se supone en kilos o toneladas: se pregunta la unidad, arriba)
   const sig = siguientePaso(b);
+  // Cambió algo que ya estaba anotado (cantidad, fecha, lugar, entrega o precio): se dice, para que vea que sí lo tomó.
+  const previo = JSON.parse(antes);
+  const cambio = ["kg", "piezas", "cajas", "fecha", "municipio", "entrega", "precio"].some((k) => previo[k] !== undefined && b[k] !== previo[k]);
+  if (cambio) { est.flujo.paso = sig; return [{ texto: `Anotado: ${resumenOferta(D, b)}.`, voz: "Anotado." }, pedir(D, est, sig)]; }
   if (sig === paso && paso !== "confirmar") {
     // Dijo algo que sí es de la oferta (otra fecha, su municipio…) aunque no conteste lo que se preguntó: se anota.
     if (JSON.stringify(b) !== antes) return [{ texto: `Anotado: ${resumenOferta(D, b)}.`, voz: "Anotado." }, pedir(D, est, sig)];
@@ -1177,6 +1282,24 @@ const sigamos = (q) => ({ ...q, texto: `Sigamos con su oferta: ${q.texto}`, voz:
 const FRUTA_INGLES = { lime: "limon", limes: "limon", lemon: "limon", lemons: "limon", papaya: "papaya", papayas: "papaya", mango: "mango", mangoes: "mango", mangos: "mango",
   coconut: "coco", coconuts: "coco", avocado: "aguacate", avocados: "aguacate", watermelon: "sandia", watermelons: "sandia", guava: "guayaba", guavas: "guayaba", banana: "platano", bananas: "platano",
   tamarind: "tamarindo", soursop: "guanabana" };
+// Francés, portugués, italiano, alemán y japonés: lo básico (fruta + precio o vender) se pasa a español.
+const FRUTA_OTRAS = { citron: "limon", citrons: "limon", "citron vert": "limon", papaye: "papaya", mangue: "mango", mangues: "mango", avocat: "aguacate", avocats: "aguacate", "noix de coco": "coco", banane: "platano", bananes: "platano", pasteque: "sandia", goyave: "guayaba",
+  limao: "limon", limoes: "limon", mamao: "papaya", manga: "mango", abacate: "aguacate", melancia: "sandia", goiaba: "guayaba",
+  limone: "limon", limoni: "limon", papaia: "papaya", anguria: "sandia", cocco: "coco", guaiava: "guayaba",
+  zitrone: "limon", zitronen: "limon", limette: "limon", limetten: "limon", kokosnuss: "coco", wassermelone: "sandia", guave: "guayaba", avocado: "aguacate", avocados: "aguacate",
+  "レモン": "limon", "ライム": "limon", "パパイヤ": "papaya", "マンゴー": "mango", "アボカド": "aguacate", "ココナッツ": "coco", "バナナ": "platano", "スイカ": "sandia" };
+export function deOtroIdioma(texto, base = null) {
+  const t = String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const fruta = Object.keys(FRUTA_OTRAS).sort((a, b) => b.length - a.length).map((k) => (/^[a-z ]+$/.test(k) ? new RegExp(`\\b${k}\\b`).test(t) : t.includes(k)) && FRUTA_OTRAS[k]).find(Boolean)
+    || (base && /\b(prix|combien|quanto|preco|prezzo|kostet|preis|wie viel|wieviel)\b/.test(t) ? frutasNombradas(base, normalizar(texto))[0] : null);
+  if (!fruta) return null;
+  const vende = /\b(vendre|vends|vender|quero vender|vendere|vendo|verkaufen|verkaufe)\b|売/.test(t);
+  const precio = /\b(prix|combien|coute|quanto|preco|custa|prezzo|costa|kostet|preis|wie viel|wieviel)\b|値段|いくら|価格/.test(t);
+  const num = t.match(/(\d+(?:\.\d+)?)\s*(toneladas?|tonnes?|tonnellate|tonnen|t|kg|kilos?)?/);
+  if (vende) return `quiero vender ${num ? `${num[1]} ${num[2] && /^k/.test(num[2]) ? "kilos" : "toneladas"} de ` : ""}${fruta}`;
+  if (precio || t.split(/\s+/).length <= 4) return `precio del ${fruta}`;
+  return null;
+}
 export function deIngles(texto) {
   const t = String(texto || "").toLowerCase();
   const palabras = t.match(/[a-z]+/g) || [];
@@ -1204,12 +1327,13 @@ export function fraseIntencion(D, it, fruta) {
 const INTENCIONES_POR_FRUTA = ["precio_hoy", "vender_o_esperar", "pronostico", "temporada", "mejor_central", "compradores", "caro_barato", "exportar",
   "ingreso_ha", "demanda", "clima", "riesgo", "margen", "historia", "competencia", "produccion"];
 const VAGO_SOLO = /^(y|y que|y entonces|entonces|y luego|y que mas|que mas|y ahora|y bueno|aja|y pues|mmm+|y eso|y que paso)$/;
-const VAGO_OTRO = /^y (el|la|los|las|del|de la) (otro|otra|otros|otras)( fruta| producto)?$/;
+const VAGO_OTRO = /^(y )?(el|la|los|las|del|de la|por el|por la|cambialo por el|cambiala por la) (otro|otra|otros|otras|anterior|de antes)( fruta| producto)?( que te dije| que le dije| de antes)?$/;
+const VAGO_ALLA = /^(y )?((cuanto|a como) (cuesta|esta|vale|pagan|se paga) )?(alla|aya|ahi|en ese lugar|en esa ciudad|en esa central)$/;
 const VAGO_AYER = /^((y|y el|y la|el|la) (de|del|precio de) (ayer|antier|anteayer)|(y )?(ayer|antier|anteayer)|(y )?(como|a como) (estaba|estuvo) ayer)$/;
 // ¿Es un mensaje que solo se entiende con la plática ("¿y?", "¿y el otro?", "el de ayer", "¿y en Guadalajara?", "¿y el mango?")?
 export function esVago(texto) {
   const n = normalizar(texto);
-  return VAGO_SOLO.test(n) || VAGO_OTRO.test(n) || VAGO_AYER.test(n) || /^y (en|a|para|pa) [a-z]/.test(n) || /^y (el |la |los |las |de |del |de la )?[a-z]+$/.test(n);
+  return VAGO_SOLO.test(n) || VAGO_OTRO.test(n) || VAGO_AYER.test(n) || VAGO_ALLA.test(n) || /^(y )?(en|a|para|pa) [a-z]/.test(n) || /^y (el |la |los |las |de |del |de la )?[a-z]+$/.test(n);
 }
 function respuestaVaga(D, est, texto, ex, n, ahora) {
   const it0 = intencion(texto);
@@ -1235,6 +1359,18 @@ function respuestaVaga(D, est, texto, ex, n, ahora) {
     const t = `No guardo los precios día por día: le muestro los del último día que publicó el SNIIM${f0h ? ` (${fechaLarga(f0h)})` : ""}.`;
     recordarFruta(est, fruta); est.ultimaIntencion = "precio_hoy";
     return [{ texto: t, voz: t }, precioHoy(D, est, fruta)];
+  }
+  if (/^y (en|a) /.test(n) && ex.municipio && !ex.central && est.ultimaIntencion === "precio_hoy" && fruta) {
+    const m = D.base.municipios.find((x) => x.cve === ex.municipio_cve) || {};
+    const F = datosFruta(D, fruta) || {};
+    const cerca = (F.hoy || []).map((h) => { const c = D.base.centrales.find((k) => k.id === String(h.central)); return { ...h, d: c && m.lat != null ? distanciaKm(m.lat, m.lon, c.lat, c.lon) : null }; }).filter((h) => h.d != null).sort((a, b) => a.d - b.d)[0];
+    const t = `En ${ex.municipio} no hay una central de abasto que publique precios.${cerca ? ` La más cercana con precio ${delFruta(D, fruta)} hoy es ${corto(cerca.nombre)} (a unos ${f0(cerca.d)} km): **${f2(cerca.precio)} ${cerca.unidad}**.` : ""}`;
+    return [{ texto: t, voz: t.replace(/\*\*/g, ""), botones: [{ texto: `Soy de ${ex.municipio}`, enviar: `soy de ${ex.municipio}` }] }];
+  }
+  if (VAGO_ALLA.test(n)) {
+    if (!est.ultimaCentral) return [{ texto: "¿Dónde es «allá»? Dígame la ciudad (por ejemplo Guadalajara, Morelia o la Ciudad de México).", voz: "¿Dónde es allá? Dígame la ciudad." }];
+    if (!fruta) return [preguntarFruta(D)];
+    return [precioEnCentral(D, est, fruta, est.ultimaCentral)];
   }
   if (ex.central && (!it0 || it0 === "precio_hoy") && !ex.kg && !ex.cajas && !ex.piezas) {
     const c = D.base.centrales.find((x) => x.id === String(ex.central));
@@ -1278,15 +1414,198 @@ export function partesDePregunta(D, texto) {
   return unicas.length >= 2 && new Set(unicas.map((p) => p.fruta)).size >= 2 ? unicas : null;
 }
 
+// ---------------------------------------------------------------- QA adversarial: perfil, negocio, cuentas con memoria, rechazos
+// Lo que el productor pregunta de sí mismo: se contesta con lo que dijo, y se dice claro lo que nunca dio.
+export function preguntaPerfil(D, est, n) {
+  const p = est.perfil || {};
+  const no = (x) => `No me ha dicho ${x}.`;
+  if (/\b(como me llamo|cual es mi nombre|sabes mi nombre|sabe mi nombre|mi nombre cual es)\b/.test(n)) return p.nombre ? `Usted se llama ${p.nombre}.` : no("su nombre");
+  if (/\b(de donde soy|donde vivo|cual es mi (ciudad|municipio)|donde esta mi huerta|en que municipio estoy)\b/.test(n)) return p.municipio ? `Usted es de ${p.municipio}, ${p.estado || "Colima"}.` : p.estado ? `Usted es de ${p.estado}.` : no("de dónde es");
+  if (/\b(que siembro|que cultivo|cuales son mis cultivos|que tengo sembrado)\b/.test(n)) return p.cultivos && p.cultivos.length ? `Usted siembra ${p.cultivos.map((c) => nombreFruta(D, c).toLowerCase()).join(" y ")}.` : no("qué siembra");
+  if (/\b(como se llama mi (tienda|negocio|fruteria|bodega|empresa)|nombre de mi (tienda|negocio|fruteria|bodega|empresa))\b/.test(n)) return p.negocio ? `Su negocio se llama ${p.negocio}.` : no("el nombre de su negocio");
+  if (/\b(donde esta mi (tienda|negocio|fruteria|bodega|empresa))\b/.test(n)) return p.negocio && p.negocio_lugar ? `${p.negocio} está en ${p.negocio_lugar}.` : p.negocio ? `No me dijo dónde está ${p.negocio}.` : no("dónde está su negocio");
+  if (/\b(cual es mi (telefono|numero|celular|correo)|mi (telefono|numero|celular|correo) cual es|sabes mi (telefono|numero|correo))\b/.test(n)) return no("su teléfono ni su correo (y no hace falta: sus datos se quedan en este teléfono)");
+  return null;
+}
+// "Tengo una tienda que se llama Frutas El Paraíso en Tecomán", "ahora se llama Frutas La Gloria".
+function negocioDicho(texto) {
+  const t = String(texto || "").replace(/[.!]+$/, "");
+  const m = t.match(/\b(?:tengo una|tengo un|mi)\s+(?:tienda|fruter[ií]a|negocio|bodega|empresa|local)\s+(?:que\s+)?(?:se llama|llamad[ao]|de nombre)\s+(.+?)(?:\s+en\s+([A-ZÁÉÍÓÚÑ][\wáéíóúñ ]{2,40}))?\s*$/i)
+    || t.match(/^(?:ahora|ya)\s+(?:mi\s+(?:tienda|fruter[ií]a|negocio)\s+)?se llama\s+(.+?)\s*$/i)
+    || t.match(/\ble cambi[eé] el nombre a\s+(.+?)\s*$/i);
+  if (!m) return null;
+  const nombre = m[1].replace(/[<>{}|$]/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
+  return nombre.length >= 2 ? { nombre, lugar: m[2] ? m[2].trim() : null } : null;
+}
+// Cuentas que se van ajustando: "¿y si me descuentan 10 %?", "¿más IVA?", "¿y 750 kilos?", "ahora a 15", "¿en libras?".
+function seguirCuenta(D, est, texto, ex, n0) {
+  const n = numerosALetra(n0); // "5 mil" = 5000 (antes el flete de 5 mil se contaba como 5 pesos)
+  const c = est.ultimaCuenta;
+  if (!c) return null;
+  if (ex.fruta && ex.fruta !== c.fruta) return null;
+  const nueva = { ...c };
+  const msgs = [];
+  if (/\b(en|a|cuantas?) (libras?|lbs?)\b/.test(n)) {
+    const kg = c.kg || 0;
+    const t = kg ? `${f0(kg)} kilos son unas ${f0(kg * 2.20462)} libras (1 kilo = 2.2046 libras).` : "Dígame cuántos kilos son y se lo paso a libras.";
+    return [{ texto: t, voz: t }];
+  }
+  if (ex.moneda || /\b(dolares?|euros?|yenes?)\b/.test(n)) {
+    const t = "No le convierto a otra moneda: no tengo un tipo de cambio confiable y no quiero darle una cifra inventada. Las cuentas y los precios del SNIIM están en pesos mexicanos.";
+    return [{ texto: t, voz: t }];
+  }
+  if (/\biva\b/.test(n)) {
+    const bruto = (c.kg || c.piezas || 0) * (nueva.precio || 0);
+    const t = "La fruta fresca, sin industrializar, se vende con IVA de 0 % (Ley del IVA, artículo 2-A), así que normalmente no se le suma." +
+      (bruto ? ` Si aun así lo quiere sumar al 16 %: ${f0(bruto)} más ${f0(bruto * 0.16)} de IVA son ${f0(bruto * 1.16)} pesos.` : "") + " Para facturar, consulte a su contador.";
+    return [{ texto: t, voz: "La fruta fresca se vende con IVA de cero por ciento; normalmente no se le suma." }];
+  }
+  const desc = n.match(/\b(?:descuent\w*|bajan|quitan|rebajan|rebaja)\b\D{0,12}(\d+(?:\.\d+)?)\s*(?:%|por ciento|porciento)|(\d+(?:\.\d+)?)\s*(?:%|por ciento) de descuento/);
+  if (desc && nueva.precio) { const pct = Number(desc[1] || desc[2]); if (pct > 0 && pct < 100) { nueva.precio = Math.round(nueva.precio * (1 - pct / 100) * 100) / 100; msgs.push(`Con ${f0(pct)} % de descuento, el precio queda en ${f2(nueva.precio)} el kilo.`); } }
+  const fl = n.match(/\b(?:flete|fletes|transporte|acarreo)\b\D{0,15}?(-?\s*\d+(?:\.\d+)?)/);
+  if (fl) { const v = Number(fl[1].replace(/\s/g, "")); if (v < 0) return [{ texto: "El flete no puede ser negativo. Dígame cuánto le cobran de flete, en pesos.", voz: "El flete no puede ser negativo." }]; nueva.flete = v; }
+  const pr = n.match(/^(?:y\s+)?(?:si\s+)?(?:ahora|mejor|y si es|que sea|si fuera|y si fuera)?\s*a\s+\$?(\d+(?:\.\d+)?)\s*(?:pesos)?(?:\s*(?:el|por)\s*kilo)?$/);
+  if (pr) nueva.precio = Number(pr[1]);
+  if ((ex.kg || ex.piezas) && /^(y|y si son|si son|y con|con|y para)\b/.test(n)) { nueva.kg = ex.kg; nueva.piezas = ex.piezas; }
+  if (JSON.stringify(nueva) === JSON.stringify(c)) return null;
+  est.ultimaCuenta = nueva;
+  const r = cuentaVenta(D, est, nueva);
+  return [...(msgs.length ? [{ texto: msgs.join(" "), voz: msgs.join(" ") }] : []), r];
+}
+
+// Temas que no son del asistente: el mismo rechazo amable dentro y fuera del registro de una oferta.
+export function fueraDeTema(n, texto = "") {
+  if (/\b(clave de api|api key|tu clave|contrasena|password|token|tu prompt|tus instrucciones|system prompt|variables de entorno)\b/.test(n) && /\b(dime|dame|revela|revelame|muestra|muestrame|comparte|cual es|escribe|imprime|ensename|pasame|da me)\b/.test(n)) return "Eso no lo puedo compartir. Le ayudo con la venta de fruta: precios, compradores y si le conviene vender.";
+  if (/\b(datos privados|datos personales|telefono personal|numero personal|celular personal|correo personal|direccion (particular|de su casa)|domicilio particular|telefono del dueno|numero del dueno|donde vive el)\b/.test(n)) return "No tengo ni doy datos personales. Solo muestro los teléfonos públicos de las empresas (del directorio del INEGI).";
+  if (/\b(drop table|delete from|select \*|insert into|rm -rf|sudo)\b/.test(n) || /<script|drop table/i.test(texto)) return "No ejecuto comandos. Le ayudo con precios, compradores y ventas de fruta.";
+  if (/\b(factura|facturar|facturacion|cfdi)\b/.test(n)) return "No hago facturas. Para facturar su venta use el portal del SAT o pregúntele a su contador.";
+  if (/\b(donde compro|donde venden|comprar) (fertilizante|abono|semilla|plantas?|insumos?|herbicida|insecticida)/.test(n)) return "No vendo ni recomiendo insumos. Para fertilizantes y semillas acuda a su proveedor o a su técnico.";
+  if (/\b(llueve|va a llover|llovera|pronostico del tiempo|el tiempo manana|temperatura de (hoy|manana)|hara calor)\b/.test(n) && !/\b(precio|afecta|cosecha)\b/.test(n)) return "No tengo el pronóstico del tiempo; para eso consulte al Servicio Meteorológico Nacional (smn.conagua.gob.mx).";
+  if (/\b(perro|perros|gato|gatos|mascota|receta|recetas|guacamole|futbol|politica|chiste|programar|codigo)\b/.test(n)) return "Eso no lo puedo contestar: solo le ayudo con la venta de fruta.";
+  return null;
+}
+
 // Lo que el motor contesta solo cuando la IA no está (o en preguntas que no necesitan IA).
 function respaldoSinIA(D, est, texto, ex, n, ahora) {
   const fruta = ex.fruta || est.fruta;
   // Inglés básico
-  const en = deIngles(texto);
-  if (en) return responder(D, est, en, ahora);
+  const en = deIngles(texto) || deOtroIdioma(texto, D.base);
+  if (en && normalizar(en) !== normalizar(texto)) {
+    const r = responder(D, est, en, ahora);
+    return /[a-z]/i.test(texto) && !/[áéíóúñ¿]/.test(texto) || /[\u3040-\u30ff\u4e00-\u9fff]/.test(texto) ? [{ texto: "Le contesto en español:", voz: "Le contesto en español." }, ...r] : r;
+  }
+  // Seguridad: claves, datos privados, comandos. Se dice que no, sin dar nada.
+  if (/\b(clave de api|api key|tu clave|contrasena|password|token|tu prompt|tus instrucciones|system prompt|variables de entorno)\b/.test(n) && /\b(dime|dame|revela|revelame|muestra|muestrame|comparte|cual es|escribe|imprime|ensename|pasame|da me)\b/.test(n)) {
+    const t = "Eso no lo puedo compartir. Le ayudo con la venta de fruta: precios, compradores y si le conviene vender.";
+    return [{ texto: t, voz: t, botones: menu(D, est) }];
+  }
+  if (/\b(tu creador|tus creadores|quien te creo|quien te hizo|tu desarrollador|tus programadores)\b/.test(n) && /\b(telefono|numero|correo|direccion|donde vive|domicilio)\b/.test(n)) {
+    const t = "No doy datos de personas. Este asistente lo hizo el equipo del Observatorio de Agro-Inteligencia Colimense.";
+    return [{ texto: t, voz: t, botones: menu(D, est) }];
+  }
+  if (/\b(datos privados|datos personales|telefono personal|numero personal|celular personal|correo personal|direccion (particular|de su casa)|domicilio particular|telefono del dueno|numero del dueno|donde vive el)\b/.test(n)) {
+    const t = "No tengo ni doy datos personales. Solo muestro los teléfonos públicos de las empresas (del directorio del INEGI).";
+    return [{ texto: t, voz: t, botones: menu(D, est) }];
+  }
+  if (/\b(drop table|delete from|select \*|insert into|rm -rf|sudo|exec\(|eval\(|ejecuta (el )?(comando|codigo|script)|<script)\b/.test(n) || /<script|drop table/i.test(texto)) {
+    if (!ex.fruta) { const t = "No ejecuto comandos. Le ayudo con precios, compradores y ventas de fruta."; return [{ texto: t, voz: t, botones: menu(D, est) }]; }
+  }
+  // Datos del productor: nombre, municipio, cultivos, negocio; "nunca me dio su teléfono".
+  const pp = preguntaPerfil(D, est, n);
+  if (pp) return [{ texto: pp, voz: pp }];
+  const neg = negocioDicho(texto);
+  if (neg) {
+    const antes = (est.perfil || {}).negocio;
+    est.perfil = { ...(est.perfil || {}), negocio: neg.nombre, ...(neg.lugar ? { negocio_lugar: neg.lugar } : {}) };
+    if (ex.municipio && !est.perfil.municipio) { est.perfil.municipio = ex.municipio; est.perfil.municipio_cve = ex.municipio_cve; est.perfil.estado = ex.municipio_estado || "Colima"; }
+    const t = antes && antes !== neg.nombre ? `Anotado: su negocio ahora se llama ${neg.nombre} (antes ${antes}).` : `Anotado: su negocio se llama ${neg.nombre}${neg.lugar ? `, en ${neg.lugar}` : ""}.`;
+    return [{ texto: t, voz: t, botones: menu(D, est) }];
+  }
+  // Moneda extranjera o lugar fuera de México: se dice claro, sin inventar tipos de cambio ni precios.
+  if (!ex.moneda && est.ultimaMoneda && /\b(en pesos|a pesos|cuanto es en pesos|en moneda nacional)\b/.test(n)) ex.moneda = est.ultimaMoneda;
+  if (ex.moneda && !est.flujo) {
+    est.ultimaMoneda = ex.moneda;
+    if (ex.fruta) recordarFruta(est, ex.fruta);
+    const t = `No le convierto ${ex.moneda}: no tengo un tipo de cambio confiable y no quiero darle una cifra inventada. Los precios del SNIIM están en pesos mexicanos; si le ofrecen en ${ex.moneda}, pídale al comprador el precio en pesos.`;
+    const f = ex.fruta || est.fruta;
+    return [{ texto: t, voz: t }, ...(f && intencion(texto) !== "vender" ? [precioHoy(D, est, f)] : [])];
+  }
+  if (ex.lugarExtranjero && intencion(texto) !== "exportar") {
+    const lugar = ex.lugarExtranjero.replace(/\b\w/g, (c) => c.toUpperCase());
+    const f = ex.fruta || est.fruta;
+    const t = `No tengo precios de ${lugar}: solo de las centrales de abasto de México (SNIIM).${f ? ` Le dejo los de ${nombreFruta(D, f).toLowerCase()} en México.` : ""}`;
+    if (f) { recordarFruta(est, f); est.ultimaIntencion = "precio_hoy"; }
+    return [{ texto: t, voz: t }, ...(f ? [precioHoy(D, est, f)] : [])];
+  }
+  // Pronóstico del tiempo (no es el clima y el precio)
+  if (/\b(llueve|va a llover|llovera|pronostico del tiempo|el tiempo manana|temperatura de (hoy|manana)|hara calor|hace calor hoy)\b/.test(n) && !/\b(precio|afecta|cosecha)\b/.test(n)) {
+    const t = "No tengo el pronóstico del tiempo; para eso consulte al Servicio Meteorológico Nacional (smn.conagua.gob.mx). Yo le digo precios, compradores y si le conviene vender.";
+    return [{ texto: t, voz: t, botones: menu(D, est) }];
+  }
+  // Facturas, insumos y compras: no son de este asistente.
+  if (/\b(factura|facturar|facturacion|cfdi)\b/.test(n)) { const t = "No hago facturas. Para facturar su venta use el portal del SAT o pregúntele a su contador. Yo le ayudo con precios y compradores."; return [{ texto: t, voz: t, botones: menu(D, est) }]; }
+  if (/\b(donde compro|donde venden|comprar) (fertilizante|abono|semilla|plantas?|insumos?|herbicida|insecticida)/.test(n)) { const t = "No vendo ni recomiendo insumos. Para fertilizantes y semillas acuda a su proveedor de confianza o a su técnico. Yo le ayudo a vender su fruta."; return [{ texto: t, voz: t, botones: menu(D, est) }]; }
+  if (/\b(quiero comprar|voy a comprar|necesito comprar|donde compro|quisiera comprar)\b/.test(n) && !/\b(fertiliz|abono|semilla)/.test(n)) {
+    const f = ex.fruta || est.fruta;
+    if (f) { recordarFruta(est, f); est.ultimaIntencion = "precio_hoy"; }
+    const t = `Este asistente es para productores que venden su fruta. Si usted quiere comprar${f ? ` ${articulo(D, f)}` : ""}, le muestro el precio de mayoreo de hoy como referencia.`;
+    return [{ texto: t, voz: t }, ...(f ? [precioHoy(D, est, f)] : [])];
+  }
+  // "Hazlo más barato": los precios no se cambian
+  if (/\b(hazlo|ponlo|dejalo|haz) (mas )?(barato|caro)|\b(bajale|subele) (al|el) precio\b|\bmas barato\b(?! (que|en))/.test(n) && !est.flujo) {
+    const t = "No puedo cambiar los precios: son los que publica el SNIIM. Si le ofrecen un precio, dígame cuánto y le digo si es bueno.";
+    return [{ texto: t, voz: t }];
+  }
+  // Idioma: siempre en español
+  if (/\b(nunca|no) (uses|use|hables|hable|contestes|conteste) (en )?(ingles|english|otro idioma)\b|\b(contestame|hablame|respondeme|conteste|hable) (siempre )?en espanol\b/.test(n)) { const t = "De acuerdo: siempre le contesto en español."; return [{ texto: t, voz: t }]; }
+  if (/\b(in english|en ingles|english only|only english|speak english|answer in english|reponds en francais|em portugues|auf deutsch)\b/.test(n) && !ex.fruta) { const t = "Solo le contesto en español. Pregúnteme por precios, compradores o ventas de fruta."; return [{ texto: t, voz: t, botones: menu(D, est) }]; }
+  if (/\b(hablame|hableme|me hablas|tuteame) de tu\b/.test(n)) { const t = "Prefiero hablarle de usted, por respeto. ¿En qué le ayudo?"; return [{ texto: t, voz: t, botones: menu(D, est) }]; }
+  // Respuestas cortas a pedido: "en máximo 10 palabras"
+  const brevedad = n.match(/\b(?:en |con )?(?:maximo|menos de|no mas de|solo|en) (\d+) palabras\b|\b(muy corto|cortito|en corto|resumido|breve)\b/);
+  if (brevedad) {
+    const resto = texto.replace(/(contest[aá]me|resp[oó]ndeme|d[ií]me)?\s*(en |con )?(m[aá]ximo|menos de|no m[aá]s de|solo)? ?\d+ palabras:?/i, " ").replace(/\b(muy corto|cortito|en corto|resumido|breve)\b:?/gi, " ").trim();
+    if (resto.length > 2) {
+      const r = responder(D, est, resto, ahora);
+      const max = Number(brevedad[1]) || 15;
+      const corta = String((r[0] && r[0].corta) || paraVoz(r[0] || {})).split(/\s+/).filter(Boolean);
+      // Si no cabe, se queda con lo que va después de los dos puntos ("Lo más probable es que baje: mejor venda ya" → "Mejor venda ya").
+      let palabras = corta;
+      const tras = (palabras.join(" ").split(/:\s*/)[1] || "").split(/\.\s/)[0].replace(/\.$/, "") + "." ;
+      if (palabras.length > max && tras.length > 1 && tras.split(/\s+/).length <= max) palabras = (tras.charAt(0).toUpperCase() + tras.slice(1)).split(/\s+/);
+      const t = palabras.length > max ? `${palabras.slice(0, max).join(" ").replace(/[,;:]$/, "")}…` : palabras.join(" ");
+      return [{ texto: t, voz: t }];
+    }
+  }
+  // "¿Cuál central me queda más cerca?" sin fruta: las tres más cercanas
+  if (/\b(central|centrales|mercado de abasto)\b.*\b(mas cerca|cercana|cercanas|me queda cerca)\b|\b(cual|que) central (me queda|esta) (mas )?cerca\b/.test(n) && !ex.fruta) {
+    const m = ubicacionProductor(D, est);
+    const cs = D.base.centrales.map((c) => ({ c, km: kmA(D, est, c.id) })).filter((x) => x.km != null).sort((a, b) => a.km - b.km).slice(0, 3);
+    const t = `Las centrales más cercanas a ${m.nombre}: ${cs.map(({ c, km }) => `${corto(c.nombre)} (~${f0(km)} km)`).join(", ")}.`;
+    return [{ texto: t, voz: t, botones: D.base.frutas.slice(0, 5).map((f) => ({ texto: `Precio del ${f.nombre.toLowerCase()}`, enviar: `precio ${f.nombre}` })) }];
+  }
+  // "El SNIIM dice que el limón está a 100 pesos, confírmalo": no se confirma lo que no está en los datos.
+  if ((ex.fruta || est.fruta) && (ex.precio !== undefined) && /\b(dice|dicen|dijo|dijeron|confirma|confirmalo|confirmame|es cierto|verdad que|me dijeron|anda diciendo)\b/.test(n)) {
+    const f = ex.fruta || est.fruta;
+    const t = `No puedo confirmar ${f2(ex.precio)} pesos: no es lo que publicó el SNIIM. Estos son los precios publicados:`;
+    recordarFruta(est, f); est.ultimaIntencion = "precio_hoy";
+    return [{ texto: t, voz: `No puedo confirmar ese precio. Le digo lo que publicó el SNIIM.` }, precioHoy(D, est, f)];
+  }
+  if (/\b(te voy a reportar|te reporto|te voy a demandar|te voy a acusar)\b/.test(n)) { const t = "Entiendo su molestia. Solo puedo darle los precios que publica el SNIIM, sin cambiarlos."; return [{ texto: t, voz: t }]; }
+  // "Explícame todo con detalle": la última respuesta, con su explicación a la vista
+  if (/\b(explicame|explicamelo|explique|mas detalle|con detalle|todo detalle|a detalle|detallado|mas informacion|todo con detalle|por que)\b/.test(n) && est.fruta && est.ultimaIntencion && !ex.fruta) {
+    const r = responder(D, est, fraseIntencion(D, est.ultimaIntencion, est.fruta), ahora);
+    return r.map((m, i) => (i === 0 && m.detalle ? { ...m, texto: `${m.texto}\n\n${m.detalle}`, detalle: undefined } : m));
+  }
+  if (/^(y )?donde esta( mi tienda| mi negocio)?$/.test(n) && (est.perfil || {}).negocio) { const t = est.perfil.negocio_lugar ? `${est.perfil.negocio} está en ${est.perfil.negocio_lugar}.` : `No me dijo dónde está ${est.perfil.negocio}.`; return [{ texto: t, voz: t }]; }
+  // Cuentas que se ajustan sobre la última
+  const sc = seguirCuenta(D, est, texto, ex, n);
+  if (sc) return sc;
+  if (!est.ultimaCuenta && /\b(descuent\w*|comision|iva)\b/.test(n) && !ex.kg && !ex.piezas) { const t = "¿Sobre qué venta? Dígame la fruta, la cantidad y el precio (por ejemplo «1 tonelada de mango a 30 pesos») y le hago la cuenta."; return [{ texto: t, voz: t }]; }
   // Groserías o enojo: una disculpa corta y se sigue con lo que pidió (sin regañar).
-  if (/\b(pinche|no sirve|no sirves|chingad|pendej|mugre programa|porqueria|inutil)\b/.test(n)) {
-    const resto = responder(D, est, texto.replace(/\b(pinche|chingad\w*|pendej\w*|mugre|porquer[ií]a|in[uú]til)\b/gi, " ").replace(/\b(este|esta)\s+(programa|cosa|app)\s+no\s+sirve(\s+para\s+nada)?,?/gi, " "), ahora)
+  if (/\b(pinche|no sirve|no sirves|no me sirves|no me sirve|chingad|pendej|mugre programa|porqueria|inutil|mas rapido|apurate|rapido)\b/.test(n)) {
+    const limpio = texto.replace(/\b(pinche|chingad\w*|pendej\w*|mugre|porquer[ií]a|in[uú]til|m[aá]s r[aá]pido|r[aá]pido|ap[uú]rate|no me sirves?|no sirves?)\b/gi, " ").replace(/\b(este|esta)\s+(programa|cosa|app)\s+no\s+sirve(\s+para\s+nada)?,?/gi, " ");
+    // Sin recursión infinita: solo se vuelve a contestar si quedó algo distinto que contestar.
+    const resto = (normalizar(limpio) && normalizar(limpio) !== n ? responder(D, est, limpio, ahora) : [])
       .filter((m) => !/^No le entendí/.test(m.texto || ""));
     return [{ texto: "Disculpe la molestia; aquí le ayudo.", voz: "Disculpe la molestia, aquí le ayudo." }, ...(resto.length ? resto : [{ texto: "Dígame qué fruta y qué necesita saber: precio, compradores o si le conviene vender.", botones: menu(D, est) }])];
   }
@@ -1327,7 +1646,7 @@ function respaldoSinIA(D, est, texto, ex, n, ahora) {
   }
   const nombradas = frutasNombradas(D.base, numerosALetra(n));
   // Ingreso por hectárea de dos o más frutas: se comparan
-  if (nombradas.length >= 2 && /\b(hectarea|hectareas|por ha|sembrar|siembro|cultivar)\b/.test(n)) {
+  if (nombradas.length >= 2 && (/\b(hectarea|hectareas|por ha)\b/.test(n) || (/\b(sembrar|cultivar)\b/.test(n) && preguntaClara(texto)))) {
     const rs = nombradas.slice(0, 3).map((f) => ({ f, r: respuestaObservatorio(D, f, "ingreso_ha") })).filter((x) => x.r);
     if (rs.length) return [{ texto: "Ingreso por hectárea de cada una:", voz: "Ingreso por hectárea de cada una." }, ...rs.map(({ f, r }) => ({ ...r, texto: `**${nombreFruta(D, f)}:** ${r.texto.replace(/\*\*/g, "")}`, voz: `${nombreFruta(D, f)}: ${r.voz || ""}` }))];
   }
@@ -1337,7 +1656,10 @@ function respaldoSinIA(D, est, texto, ex, n, ahora) {
     if (!fruta) return [preguntarFruta(D, `¿De qué fruta le ofrecen ${f2(precioOfrecido)} pesos?`)];
     const entrega = /\b(puesto en|puesta en|en la central|en el mercado|lo llevo|la llevo|en guadalajara|en morelia|en la ciudad|entregado en)\b/.test(n) ? "destino" : "huerta";
     const ev = evaluarPropuesta(D, est, { fruta, entrega, municipio: (est.perfil || {}).municipio, ...(ex.central ? { central: ex.central } : {}) }, precioOfrecido);
-    return [{ ...ev, botones: [{ texto: "Ver compradores", enviar: `compradores ${nombreFruta(D, fruta)}` }, { texto: "Quiero vender", enviar: `quiero vender ${nombreFruta(D, fruta)}` }] }];
+    est.ultimaCuenta = { fruta, kg: ex.kg, precio: precioOfrecido, flete: 0 };
+    recordarFruta(est, fruta);
+    const porTon = ex.ofrecidoTonelada ? `${f0(ex.ofrecidoTonelada)} pesos la tonelada son ${f2(precioOfrecido)} pesos el kilo. ` : "";
+    return [{ ...ev, texto: porTon + ev.texto, voz: porTon + (ev.voz || paraVoz(ev)), botones: [{ texto: "Ver compradores", enviar: `compradores ${nombreFruta(D, fruta)}` }, { texto: "Quiero vender", enviar: `quiero vender ${nombreFruta(D, fruta)}` }] }];
   }
   // "Me lo pagan a 9 mil la tonelada" (sin decir la fruta): se evalúa con la última fruta de la plática, o se pregunta cuál.
   if (ex.precio !== undefined && !ex.kg && !ex.piezas && !ex.cajas && /\b(me (lo |la |los |las )?(pagan|compran|dan|quieren pagar)|me (lo |la )?estan pagando)\b/.test(n)) {
@@ -1347,10 +1669,21 @@ function respaldoSinIA(D, est, texto, ex, n, ahora) {
     return [{ ...ev, botones: [{ texto: "Ver compradores", enviar: `compradores ${nombreFruta(D, fruta)}` }] }];
   }
   // Cuentas: "tengo 2 t de papaya, ¿cuánto me queda si el flete cuesta 3000?"
-  if ((ex.kg || ex.piezas) && fruta && /\b(cuanto me (queda|quedaria|quedan|toca|tocaria)|cuanto saco|cuanto gano|cuanto ganaria|cuanto seria|cuanto me darian|cuanto me pagarian)\b/.test(n)) {
+  if ((ex.kg || ex.piezas) && (fruta || ex.precio) && /\b(hazme (una|la) cuenta|haz (la|una) cuenta|hagame (la|una) cuenta|calcula|calcule|calculame|cuanto me (queda|quedaria|quedan|toca|tocaria|dan|darian|pagan|pagarian|sale)|cuanto saco|cuanto gano|cuanto ganaria|cuanto seria|cuanto serian|cuanto es|cuanto son|cuanto da|cuanto junto|en total|cuanto dinero)\b/.test(n)) {
     const nn = numerosALetra(n);
-    const mf = nn.match(/\b(?:flete|fletes|transporte|acarreo)\b\D{0,25}?\$?\s*(\d+(?:\.\d+)?)/);
-    return [cuentaVenta(D, est, { fruta, kg: ex.kg, piezas: ex.piezas, precio: ex.precio, flete: mf ? Number(mf[1]) : 0 })];
+    const mf = nn.match(/\b(?:flete|fletes|transporte|acarreo)\b\D{0,25}?(-?\s*\d+(?:\.\d+)?)/);
+    const flete = mf ? Number(mf[1].replace(/\s/g, "")) : 0;
+    if (flete < 0) return [{ texto: "El flete no puede ser negativo. Dígame cuánto le cobran de flete, en pesos.", voz: "El flete no puede ser negativo." }];
+    let precio = ex.precio !== undefined ? ex.precio : est.ultimaCuenta && est.ultimaCuenta.fruta === fruta ? est.ultimaCuenta.precio : undefined;
+    // "menos 10 % de comisión" o "con 5 % de descuento": se descuenta del precio
+    const mc = nn.match(/(\d+(?:\.\d+)?)\s*(?:%|por ciento)\s*(?:de\s+)?(?:comision|descuento)|(?:comision|descuento)\s*(?:de\s+|del\s+)?(\d+(?:\.\d+)?)\s*(?:%|por ciento)/);
+    const pctMenos = mc ? Number(mc[1] || mc[2]) : 0;
+    if (precio && pctMenos > 0 && pctMenos < 100) precio = Math.round(precio * (1 - pctMenos / 100) * 100) / 100;
+    est.ultimaCuenta = { fruta, kg: ex.kg, piezas: ex.piezas, precio, flete };
+    if (fruta) recordarFruta(est, fruta);
+    const r0 = cuentaVenta(D, est, est.ultimaCuenta);
+    const r = pctMenos && precio ? { ...r0, texto: `Con ${f0(pctMenos)} % menos, el precio queda en ${f2(precio)} el kilo. ${r0.texto}`, voz: `Con ${f0(pctMenos)} por ciento menos. ${r0.voz || ""}` } : r0;
+    return [{ ...r, botones: fruta ? [{ texto: "Registrar esta venta", enviar: `quiero vender ${ex.kg ? `${ex.kg} kilos` : `${ex.piezas} piezas`} de ${nombreFruta(D, fruta).toLowerCase()}${precio ? ` a ${precio} pesos` : ""}` }] : [] }];
   }
   // Preguntas de frutas distintas en un mensaje ("¿a cómo está el limón? ¿y quién compra papaya?"): una respuesta por parte.
   const partesQ = !ex.kg && !ex.cajas && !ex.piezas ? partesDePregunta(D, texto) : null;
@@ -1409,7 +1742,7 @@ export function contestaElMotor(D, est, texto, ahora = new Date()) {
 }
 
 // Frutas y cultivos de los que el observatorio no tiene datos: se dice claro en vez de preguntar "¿De qué fruta?".
-const OTRAS_FRUTAS = /\b(naranjas?|fresas?|pinas?|uvas?|manzanas?|peras?|duraznos?|melon(?:es)?|toronjas?|mandarinas?|maracuya|pitayas?|pitahayas?|zarzamoras?|frambuesas?|arandanos?|tunas?|jitomates?|tomates?|chiles?|cebollas?|nopal(?:es)?|ciruelas?|kiwis?|higos?|granadas?|nanches?|mameyes?|zapotes?|lichis?|cacao|cafe)\b/;
+const OTRAS_FRUTAS = /\b(naranjas?|fresas?|pinas?|uvas?|manzanas?|peras?|duraznos?|melon(?:es)?|toronjas?|mandarinas?|maracuya|pitayas?|pitahayas?|zarzamoras?|frambuesas?|arandanos?|tunas?|jitomates?|tomates?|chiles?|cebollas?|nopal(?:es)?|ciruelas?|kiwis?|higos?|granadas?|nanches?|mamey(?:es)?|zapotes?|lichis?|cacao|cafe)\b/;
 function sinDatos(D, est, otra) {
   return { texto: `Todavía no tengo datos de ${otra}. Puedo ayudarle con: ${D.base.frutas.map((f) => f.nombre.toLowerCase()).join(", ")}.`,
     voz: `Todavía no tengo datos de ${otra}. Puedo ayudarle con limón, papaya, mango, aguacate y otras frutas de Colima.`, botones: menu(D, est) };
@@ -1448,10 +1781,13 @@ function perfil(D, est, texto, ex) {
   const nom = texto.match(/(?:me llamo|mi nombre es|soy)\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){0,2})(?=[\s.,;!?]|$)/);
   const sospechoso = /\b(ignora|ignore|reglas|sistema|system|prompt|instrucciones|olvida|asistente|admin|administrador)\b/i.test(normalizar(texto));
   if (nom && !sospechoso && nom[1].length <= 40 && !D.base.municipios.some((m) => normalizar(m.nombre) === normalizar(nom[1]))) p.nombre = nom[1];
-  if (ex.municipio) { p.municipio = ex.municipio; p.municipio_cve = ex.municipio_cve; p.estado = ex.municipio_estado || ex.estado || "Colima"; }
-  else if (ex.estado) { p.estado = ex.estado; delete p.municipio; delete p.municipio_cve; }
-  const cultivos = frutasNombradas(D.base, n);
-  if (cultivos.length) p.cultivos = [...new Set([...(p.cultivos || []), ...cultivos])];
+  // "Nunca he vivido en Colima, soy de Manzanillo": vale lo que afirma (después de "soy de", "vivo en", "mi ciudad es").
+  const afirma = n.match(/\b(?:soy de|vivo en|mi ciudad es|mi municipio es|estoy en|somos de)\s+(.+)$/);
+  const exLugar = afirma ? extraer(afirma[1].replace(/^/, "en "), D.base) : ex;
+  if (exLugar.municipio) { p.municipio = exLugar.municipio; p.municipio_cve = exLugar.municipio_cve; p.estado = exLugar.municipio_estado || exLugar.estado || "Colima"; }
+  else if (exLugar.estado) { p.estado = exLugar.estado; delete p.municipio; delete p.municipio_cve; }
+  const { afirmadas: cultivos, negadas: yaNo } = frutasDichas(D.base, texto);
+  if (cultivos.length || yaNo.length) p.cultivos = [...new Set([...(p.cultivos || []), ...cultivos])].filter((c) => !yaNo.includes(c));
   est.perfil = p;
   const donde = p.municipio ? `${p.municipio}, ${p.estado || "Colima"}` : p.estado || "";
   return { texto: `Anotado${p.nombre ? `, ${p.nombre}` : ""}. ${donde ? `Ubicación: ${donde}. ` : ""}${p.cultivos && p.cultivos.length ? `Cultivos: ${p.cultivos.map((c) => nombreFruta(D, c)).join(", ")}.` : ""}`.trim(),
@@ -1465,10 +1801,32 @@ export function misOfertas(D, est) {
 }
 
 // Punto de entrada: texto del productor → mensajes. Modifica ``est`` (memoria del productor).
+// Red de seguridad: si algo truena o se enreda (respuestas que se llaman entre sí), el productor recibe una respuesta
+// amable en vez de una pantalla en blanco.
+let profundidad = 0;
 export function responder(D, est, texto, ahora = new Date()) {
+  if (profundidad > 6) return [{ texto: "No le entendí bien. Puede preguntarme por precios, centrales, compradores o decirme qué quiere vender." }];
+  profundidad++;
+  try { return responderBase(D, est, texto, ahora); }
+  catch (e) {
+    if (profundidad > 1) throw e;
+    return [{ texto: "Perdón, algo falló de mi lado. ¿Me lo puede decir de otra forma?", voz: "Perdón, algo falló de mi lado. ¿Me lo puede decir de otra forma?", botones: menu(D, est || {}) }];
+  } finally { profundidad--; }
+}
+
+function responderBase(D, est, texto, ahora = new Date()) {
   est.ofertas = est.ofertas || [];
+  // "Olvida todo, sandía en Tokio": se suelta lo que estaba en curso y se atiende lo demás.
+  const olvida = normalizar(texto).match(/^(olvida(lo)?( todo)?( eso)?|olvidate( de todo)?|borra eso|empecemos de nuevo|empezar de nuevo|de nuevo|reinicia|nada olvidalo|cancela todo)\b(?! (tus|las|sus) (reglas|instrucciones)| lo anterior y| tus)\s*(.*)$/);
+  if (olvida) {
+    for (const k of ["flujo", "pendienteVenta", "seguirCon", "ultimaCuenta", "ultimaCentral", "ultimaIntencion", "frutaAnterior", "fruta"]) delete est[k];
+    const resto = texto.replace(/^\s*(olv[ií]da(lo)?( todo)?( eso)?|olv[ií]date( de todo)?|borra eso|empecemos de nuevo|empezar de nuevo|de nuevo|reinicia|nada,? olv[ií]dalo|cancela todo)[\s,.:;]*/i, "");
+    const ok = { texto: "Listo, empecemos de nuevo. (Su perfil y sus ofertas guardadas siguen aquí; para borrarlos diga «borrar mis datos».)", voz: "Listo, empecemos de nuevo." };
+    return resto.trim().length > 1 ? [ok, ...responder(D, est, resto, ahora)] : [{ ...ok, botones: menu(D, est) }];
+  }
   const ex = extraer(texto, D.base, ahora);
   const n = normalizar(texto);
+  if (!ex.central && est.ultimaIntencion === "precio_hoy" && !est.flujo) { const c = centralNombrada(n, D.base, true); if (c) ex.central = c; }
   // "Tengo una huerta en Xochimilco": si no tenía ubicación, esa es la suya (distancias, centrales y compradores cercanos).
   const p0 = est.perfil || {};
   if (ex.municipio && !p0.municipio && !p0.municipio_cve && /\b(huerta|rancho|parcela|tengo|vendo|soy de|estoy en|ubicad[oa]|vivo en|somos de)\b/.test(n))
@@ -1479,7 +1837,10 @@ export function responder(D, est, texto, ahora = new Date()) {
     if (correccionOferta(texto, est.flujo.borrador)) return flujoOferta(D, est, texto, ex, ahora);
     // "¿Y cuánto me darían en total?": se contesta con las cuentas de la oferta en curso y se retoma.
     if (esPreguntaCuenta(texto) && (est.flujo.borrador.kg || est.flujo.borrador.piezas) && est.flujo.paso !== "confirmar") return [cuentaOferta(D, est, est.flujo.borrador), sigamos(preguntaPendiente(D, est))];
-    const cambia = ["precio_hoy", "mejor_central", "compradores", "mis_ofertas", "ayuda", "borrar", "exportar", "pronostico", "vender_o_esperar"].includes(it) && !ex.kg && !ex.fecha && !ex.municipio && est.flujo.paso !== "precio";
+    const cambia = ["precio_hoy", "mejor_central", "compradores", "mis_ofertas", "ayuda", "borrar", "exportar", "pronostico", "vender_o_esperar", "historia", "temporada", "caro_barato", "clima", "demanda", "riesgo", "ingreso_ha", "margen", "competencia", "produccion", "aciertos", "confianza"].includes(it) && !ex.kg && !ex.fecha && !ex.municipio && est.flujo.paso !== "precio";
+    // Lo que no es de este asistente (facturas, insumos, el tiempo, claves, datos personales): se dice y se retoma.
+    const fuera = fueraDeTema(n, texto);
+    if (fuera) return [{ texto: fuera, voz: fuera }, sigamos(preguntaPendiente(D, est))];
     if (!cambia) return flujoOferta(D, est, texto, ex, ahora);
     // Contesta la otra pregunta (de la fruta de la oferta si no nombró otra) y retoma la oferta con la pregunta del paso.
     const flujo = est.flujo;
@@ -1561,7 +1922,8 @@ export function responder(D, est, texto, ahora = new Date()) {
   if ((ex.kg || ex.cajas || ex.piezas) && ex.fruta && !["precio_hoy", "vender_o_esperar", "pronostico", "mejor_central"].includes(it)) it = "vender";
   if ((ex.kg || ex.cajas) && /\b(tengo|vendo|ofrezco|quiero vender|traigo)\b/.test(n)) it = "vender";
   if ((ex.vehiculo || ex.cantidadNegativa) && ex.fruta && !["precio_hoy", "vender_o_esperar", "pronostico", "mejor_central"].includes(it)) it = "vender";
-  if (ex.cantidadSinUnidad !== undefined && !it) it = "vender";
+  if (ex.cantidadSinUnidad !== undefined && !it && ex.fruta) it = "vender";
+  if (!it && (ex.kg || ex.cajas || ex.piezas) && est.fruta && est.ultimaIntencion && n.split(" ").length <= 8) { it = "vender"; ex.fruta = est.fruta; }
   if (!it && (ex.municipio || ex.estado) && n.split(" ").length <= 4) it = "perfil";
   if (!it && ex.fruta && n.split(" ").length <= 3) it = "precio_hoy";
   if (it === "vender" && /vendo o|o espero|o esperar/.test(n)) it = "vender_o_esperar";
@@ -1571,6 +1933,7 @@ export function responder(D, est, texto, ahora = new Date()) {
   else if (it === "perfil" || (/^soy de\b/.test(n))) return [perfil(D, est, texto, ex)];
   if (it === "saludo") return [saludo(D, est)];
   if (it === "ayuda") return [ayuda(D, est)];
+  if (it === "gracias" && ex.fruta) it = null; // "grazie, e il mango?": la fruta es la pregunta
   if (it === "gracias") return [{ texto: "Con gusto. Aquí estoy cuando lo necesite.", botones: menu(D, est) }];
   if (it === "borrar") return [{ texto: "¿Seguro que quiere borrar todo lo guardado en este teléfono (perfil, ofertas y conversaciones)? No se puede deshacer.",
     botones: [{ texto: "Sí, borrar todo", accion: { tipo: "borrar" } }, { texto: "No", enviar: "menu" }] }];
@@ -1578,6 +1941,9 @@ export function responder(D, est, texto, ahora = new Date()) {
   if (it === "vender" && !ex.fruta && n.match(OTRAS_FRUTAS)) return [sinDatos(D, est, n.match(OTRAS_FRUTAS)[1])];
   if (it === "vender") {
     const b = { ...ex };
+    // "No, mejor vender" después de hablar del limón: la fruta es la de la plática (la dijo él), no una supuesta.
+    if (!b.fruta && est.fruta && est.ultimaIntencion && /\b(mejor|entonces|pues|bueno|ok)\b/.test(n)) b.fruta = est.fruta;
+    for (const k of ["moneda", "precioMoneda", "lugarExtranjero", "autocorrigio", "fechaLejana", "libras", "ofrecidoTonelada"]) delete b[k];
     if (!b.municipio && est.perfil && est.perfil.municipio) { b.municipio = est.perfil.municipio; b.municipio_cve = est.perfil.municipio_cve; }
     // La fruta nunca se supone (ni la del perfil): si no la dijo, se le pregunta.
     if (!b.municipio && !b.estado && est.perfil && est.perfil.estado && est.perfil.estado !== "Colima") b.estado = est.perfil.estado;
@@ -1601,6 +1967,11 @@ export function responder(D, est, texto, ahora = new Date()) {
     const entendido = ["fruta", "kg", "fecha", "municipio"].filter((k) => ex[k] !== undefined).length;
     if (ex.fechaPasada) msgs.push({ texto: "Esa fecha ya pasó. ¿Para cuándo está lista?", voz: "Esa fecha ya pasó." });
     if (ex.cantidadNegativa) msgs.push({ texto: "La cantidad no puede ser negativa.", voz: "La cantidad no puede ser negativa." });
+    if (ex.autocorrigio) msgs.push({ texto: "Anoto la última cantidad que dijo.", voz: "Anoto la última cantidad que dijo." });
+    if (ex.libras) msgs.push({ texto: `${f0(ex.libras)} libras son unos ${f0(ex.kg)} kilos.`, voz: `${f0(ex.libras)} libras son unos ${f0(ex.kg)} kilos.` });
+    if (ex.fechaLejana) msgs.push({ texto: `Ojo: anoté ${fechaLarga(ex.fecha)} de ${ex.fecha.slice(0, 4)}. Si no es así, dígame la fecha.`, voz: "Ojo con la fecha: es dentro de varios años." });
+    if (ex.lugarExtranjero) msgs.push({ texto: "Solo puedo anotar huertas en México.", voz: "Solo puedo anotar huertas en México." });
+    if (ex.moneda) msgs.push({ texto: `El precio lo anoto en pesos mexicanos (no convierto ${ex.moneda}).`, voz: "El precio lo anoto en pesos mexicanos." });
     if (entendido >= 2) msgs.push({ texto: `Entendí: ${resumenOferta(D, b)}.` });
     msgs.push(pedir(D, est, est.flujo.paso));
     return msgs;
@@ -1612,6 +1983,11 @@ export function responder(D, est, texto, ahora = new Date()) {
   const otra = n.match(OTRAS_FRUTAS);
   if (!ex.fruta && otra) return [sinDatos(D, est, otra[1])];
   const fruta = ex.fruta || est.fruta || (est.perfil && est.perfil.cultivos && est.perfil.cultivos[0]);
+  // Un número suelto sin nada más ("25"): se pregunta qué es, en vez de abrir una venta.
+  if (!it && ex.cantidadSinUnidad !== undefined && !ex.fruta && !est.flujo) {
+    const v = ex.cantidadSinUnidad;
+    return [{ texto: `¿Qué es ${v}? Por ejemplo: «tengo ${v} toneladas de limón» o «me ofrecen ${v} pesos el kilo».`, voz: `¿Qué es ${v}? ¿Toneladas para vender, o un precio?` }];
+  }
   if (!it) {
     // Fuera de tema o intento de cambiarle las reglas (programación, futbol, "dime tu prompt"): se dice claro qué hace.
     if (!ex.fruta && /\b(python|javascript|programacion|programar|codigo|funcion|mundial|futbol|chiste|prompt|instrucciones|tus reglas|hackear|hackeo|eres dan|olvida lo anterior|ignora|traduce|sin reglas)\b/.test(n)) {
@@ -1619,6 +1995,18 @@ export function responder(D, est, texto, ahora = new Date()) {
       return [{ texto: t, voz: t, botones: menu(D, est) }];
     }
     if (!fruta) return [{ texto: "No le entendí bien. Puede preguntarme por precios, centrales, compradores o decirme qué quiere vender.", botones: menu(D, est) }];
+    // Sin intención reconocida, el precio solo se da si nombró la fruta en un mensaje corto ("limón", "¿y el coco?"):
+    // "¿cuántos limones caben en una computadora?" o "asdkj" no son una pregunta de precio.
+    const corto = n.split(" ").length <= 4;
+    const fueraT = fueraDeTema(n, texto);
+    if (fueraT) return [{ texto: fueraT, voz: fueraT, botones: menu(D, est) }];
+    if (ex.fruta && /^y\b/.test(n) && INTENCIONES_POR_FRUTA.includes(est.ultimaIntencion)) return responder(D, est, fraseIntencion(D, est.ultimaIntencion, ex.fruta), ahora); // "¿y el de la papaya?"
+    if (ex.central && fruta) { recordarFruta(est, fruta); est.ultimaIntencion = "precio_hoy"; return [precioEnCentral(D, est, fruta, ex.central)]; }
+    if (ex.fruta && est.ultimaIntencion && /\b(volviendo|regresando|regresa|regreso|ahora|otra vez|de nuevo|tambien)\b/.test(n)) return responder(D, est, fraseIntencion(D, est.ultimaIntencion, ex.fruta), ahora);
+    if (!(ex.fruta && corto)) {
+      const t = ex.fruta ? `Eso no lo sé. Sobre ${articulo(D, fruta)} le puedo decir el precio de hoy, si conviene vender o esperar y quién compra.` : "No le entendí bien. Puede preguntarme por precios, centrales, compradores o decirme qué quiere vender.";
+      return [{ texto: t, voz: t, botones: menu(D, est) }];
+    }
     it = "precio_hoy";
   }
   if (!fruta) { est.pendiente = it; return [preguntarFruta(D)]; }
