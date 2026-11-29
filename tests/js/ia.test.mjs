@@ -1134,3 +1134,85 @@ test("6.8 dictado propio: navegadores sin servicio de voz, mensajes del micrófo
   assert.equal(W.limpiarTranscripcion("Gracias por ver el video."), "");
   assert.equal(W.limpiarTranscripcion("gracias"), "gracias");
 });
+
+// ---------------------------------------------------------------- ronda 7: cambios y contradicciones en el registro
+test("7.1 la plática de sebas: limón en Xochimilco en 20 días → '¿sabes qué? tengo 15 toneladas de aguacate a pie de huerta'", async () => {
+  const r = conv(["Tengo una huerta de limones ubicada en Xochimilco y los tengo listos para dentro de 20 días"], { perfil: {} });
+  assert.equal(r.est.flujo.borrador.fecha, "2026-12-17", "'dentro de 20 días' se entiende");
+  assert.equal(r.est.flujo.borrador.municipio, "Xochimilco");
+  assert.equal(r.est.perfil.municipio, "Xochimilco", "su huerta queda como su ubicación");
+  const a = conv(["¿Sabes qué? Tengo 15 toneladas de aguacate para vender a pie de huerta"], r.est);
+  assert.match(a.t, /Cambié su oferta: ahora es el aguacate, no el limón/);
+  assert.deepEqual([a.est.flujo.borrador.fruta, a.est.flujo.borrador.kg, a.est.flujo.borrador.entrega, a.est.flujo.borrador.municipio], ["aguacate", 15000, "huerta", "Xochimilco"]);
+  assert.equal(a.est.flujo.borrador.fecha, undefined, "los 20 días eran del limón: se pregunta");
+  const p = conv(["dame el precio del aguacate en huerta"], a.est);
+  assert.match(p.t, /Aguacate en huerta/);
+  assert.match(p.t, /Iztapalapa/, "la central cercana a Xochimilco, no Guadalajara");
+  assert.doesNotMatch(p.t, /Limón/);
+  assert.match(conv(["no estoy vendiendo limones, estoy vendiendo aguacates"], a.est).t, /Así es: su oferta es del aguacate, no del limón/);
+  const g = conv(["en 20 días", "a 25 pesos", "sí"], a.est);
+  assert.equal(g.est.ofertas[0].fruta, "aguacate");
+  // con la IA en línea: lo atiende el motor (la IA no recibe la corrección para contradecirla)
+  const e = conv(["Tengo una huerta de limones ubicada en Xochimilco y los tengo listos para dentro de 20 días"], { perfil: {} }).est;
+  let llamo = false;
+  const ia = await IA.conversar({ D, est: e, texto: "¿Sabes qué? Tengo 15 toneladas de aguacate para vender a pie de huerta", url: "https://x/chat", ahora: HOY, fetchFn: async () => { llamo = true; return respuesta({ content: "Anotado su limón.\nVOZ: Anotado." }); } });
+  assert.equal(llamo, false);
+  assert.match(ia.mensajes[0].texto, /ahora es el aguacate/);
+});
+
+test("7.2 batería de cambios y contradicciones en todos los campos del registro (37 casos)", () => {
+  const b = (ps, est = { perfil: { municipio: "Tecomán" } }) => { const r = conv(ps, est); return { ...r, b: (r.est.flujo && r.est.flujo.borrador) || {} }; };
+  const casos = [
+    // fruta
+    [["tengo limón para el viernes", "no es limón, es aguacate"], (x) => x.b.fruta === "aguacate" && x.b.fecha === "2026-12-04"],
+    [["quiero vender 5 toneladas de limón", "me equivoqué, es papaya"], (x) => x.b.fruta === "papaya" && x.b.kg === 5000],
+    [["tengo 5 toneladas de limón", "perdón, quise decir mango"], (x) => x.b.fruta === "mango" && x.b.kg === 5000],
+    [["tengo 5 toneladas de limón", "no vendo limón vendo coco"], (x) => x.b.fruta === "coco"],
+    [["tengo limon en huerta", "no son limones son papayas"], (x) => x.b.fruta === "papaya" && x.b.entrega === "huerta"],
+    [["tengo limón", "sabes que tengo 15 toneladas de aguacate a pie de huerta"], (x) => x.b.fruta === "aguacate" && x.b.kg === 15000 && x.b.entrega === "huerta"],
+    [["tengo 5 toneladas de limón", "tengo 3 toneladas de mango"], (x) => x.b.fruta === "limon" && /¿Cambio la oferta al mango, o anoto el mango aparte\?/.test(x.t)],
+    [["tengo 5 toneladas de limón", "tengo 3 toneladas de mango", "cambiar"], (x) => x.b.fruta === "mango" && x.b.kg === 3000],
+    [["tengo 5 toneladas de limón", "tengo 3 toneladas de mango", "las dos"], (x) => x.b.fruta === "limon" && x.est.pendienteVenta && x.est.pendienteVenta.fruta === "mango"],
+    [["tengo 5 toneladas de limón", "limones no, aguacates"], (x) => x.b.fruta === "aguacate"],
+    [["tengo 5 toneladas de limón", "mejor vendo la papaya, 2 toneladas"], (x) => x.b.fruta === "papaya" && x.b.kg === 2000],
+    [["tengo limón", "no es limón"], (x) => x.b.fruta === undefined && x.est.flujo.paso === "fruta"],
+    [["tengo 5 toneladas de limón", "no me pagan bien el limón"], (x) => x.b.fruta === "limon"],
+    [["tengo 5 toneladas de limón para el viernes", "¿a cómo está el aguacate?"], (x) => x.b.fruta === "limon" && /Aguacate · precios/.test(x.t) && /Sigamos con su oferta/.test(x.t)],
+    [["no vendo limón, vendo aguacate, 4 toneladas"], (x) => x.b.fruta === "aguacate" && x.b.kg === 4000],
+    [["tengo 5 toneladas de limón", "ni limón ni nada, es guayaba"], (x) => x.b.fruta === "guayaba"],
+    [["quiero vender 5 toneladas de mango", "perdón, es aguacate, no mango"], (x) => x.b.fruta === "aguacate" && x.b.kg === 5000],
+    [["quiero vender 5 toneladas de mango", "es aguacate no mango"], (x) => x.b.fruta === "aguacate"],
+    [["tengo 5 toneladas de limón", "mango no, papaya"], (x) => x.b.fruta === "papaya"],
+    // cantidad
+    [["tengo 10 toneladas de limón para el viernes", "no, son 8"], (x) => x.b.kg === 8000],
+    [["tengo 10 toneladas de limón para el viernes", "perdón, son 800 kilos"], (x) => x.b.kg === 800],
+    [["tengo 10 toneladas de limón para el viernes", "mejor 12 toneladas"], (x) => x.b.kg === 12000],
+    [["tengo 10 toneladas de limón para el viernes", "no son 10 son 8 toneladas"], (x) => x.b.kg === 8000],
+    // fecha
+    [["tengo 5 toneladas de limón", "dentro de 20 días"], (x) => x.b.fecha === "2026-12-17"],
+    [["tengo 5 toneladas de limón", "en un mes"], (x) => x.b.fecha === "2026-12-27"],
+    [["tengo 5 toneladas de limón", "en una semana"], (x) => x.b.fecha === "2026-12-04"],
+    [["tengo 5 toneladas de limón para el viernes", "no, mejor el lunes"], (x) => x.b.fecha === "2026-11-30"],
+    // lugar
+    [["tengo 5 toneladas de limón para el viernes", "en Xochimilco"], (x) => x.b.municipio === "Xochimilco", { perfil: {} }],
+    [["tengo 5 toneladas de limón para el viernes en Xochimilco", "no, la huerta está en Armería"], (x) => x.b.municipio === "Armería", { perfil: {} }],
+    [["tengo 5 toneladas de limón para el viernes en Apatzingán, Michoacán"], (x) => x.b.municipio === "Apatzingán", { perfil: {} }],
+    // entrega
+    [["tengo 5 toneladas de limón para el viernes en huerta", "mejor la llevo a la central"], (x) => x.b.entrega === "destino"],
+    [["tengo 5 toneladas de limón para el viernes, la llevo a la central", "siempre no, que la recojan"], (x) => x.b.entrega === "huerta"],
+    [["tengo 5 toneladas de limón para el viernes, la llevo a la central", "no ahora ya no la llevo que la recojan en la huerta"], (x) => x.b.entrega === "huerta"],
+    [["tengo 5 toneladas de limón para el viernes, la llevo a la central", "¿sabes qué? mejor que la recojan"], (x) => x.b.entrega === "huerta" && !/Primero terminemos/.test(x.t)],
+    // precio
+    [["tengo 5 toneladas de limón para el viernes en huerta a 12 pesos", "cámbiale el precio a 11"], (x) => x.b.precio === 11],
+    [["tengo 5 toneladas de limón para el viernes en huerta a 12 pesos", "mejor a 13 pesos"], (x) => x.b.precio === 13],
+    [["tengo 5 toneladas de limón para el viernes en huerta a 12 pesos", "no a 12 sino a 14"], (x) => x.b.precio === 14],
+    [["tengo 5 toneladas de limón para el viernes en huerta a 12 pesos", "quiero 15 pesos el kilo"], (x) => x.b.precio === 15],
+  ];
+  const fallas = [];
+  for (const [ps, ok, est] of casos) { const x = b(ps, est); if (!ok(x)) fallas.push(`${ps.join(" → ")} ⇒ ${JSON.stringify({ fruta: x.b.fruta, kg: x.b.kg, fecha: x.b.fecha, municipio: x.b.municipio, entrega: x.b.entrega, precio: x.b.precio })} ${x.t.slice(0, 120)}`); }
+  assert.ok(casos.length >= 37);
+  assert.deepEqual(fallas, []);
+  // fuera del registro: "¿cuánto pagan el aguacate a pie de huerta?" es precio en huerta
+  assert.match(conv(["¿cuánto pagan el aguacate a pie de huerta?"]).t, /Aguacate en huerta/);
+  assert.match(conv(["tengo 5 toneladas de limón para el viernes", "dame el precio del aguacate en venta de huerta"]).t, /Aguacate en huerta/);
+});

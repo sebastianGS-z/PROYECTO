@@ -145,7 +145,7 @@ export function contexto(D, est, ahora = new Date()) {
     `${p.cultivos && p.cultivos.length ? `; cultiva ${p.cultivos.join(", ")}` : ""}${est.fruta ? `; última fruta de la que habló: ${est.fruta}` : ""}. ` +
     `Frutas con datos: ${D.base.frutas.map((f) => `${f.clave} (${f.nombre})`).join(", ")}. Ofertas guardadas: ${(est.ofertas || []).length}. ` +
     `Próximos días: ${proximosDias(ahora)}.` +
-    (est.flujo && est.flujo.tipo === "oferta" && est.flujo.borrador ? ` Oferta que está registrando ahora (datos que él ya dio; úselos si pregunta por ella y no invente otros): ${M.resumenOferta(D, est.flujo.borrador)}.` : "");
+    (est.flujo && est.flujo.tipo === "oferta" && est.flujo.borrador ? ` Oferta que está registrando ahora (datos que él ya dio; úselos si pregunta por ella y no invente otros; si él corrige un dato, vale lo último que dijo): ${M.resumenOferta(D, est.flujo.borrador)}.` : "");
 }
 
 // "mañana: domingo 29 de noviembre; …": las fechas salen de aquí, no de la cuenta del modelo.
@@ -393,7 +393,9 @@ export async function conversar({ D, est, texto, url, fetchFn = fetch, ahora = n
     // contesta el motor (que ya retoma la oferta); a la IA solo van las demás.
     const noEntendio = r[0] && /^(No le entendí bien|Primero terminemos)/.test(r[0].texto || "") && r.length > 1;
     const delMotor = ["precio_hoy", "compradores", "vender_o_esperar"].includes(M.intencion(texto)) || M.esPreguntaCuenta(texto);
-    if (delMotor || (!M.preguntaClara(texto) && !noEntendio)) { for (const k of Object.keys(est)) delete est[k]; Object.assign(est, prueba); return { mensajes: r, origen: "motor" }; }
+    // Si el motor sí lo atendió (una corrección, otra fruta, una cuenta, un precio), se queda su respuesta: la IA no
+    // debe contradecir lo que el productor acaba de corregir. A la IA solo van las que el motor no entendió.
+    if (delMotor || !noEntendio) { for (const k of Object.keys(est)) delete est[k]; Object.assign(est, prueba); return { mensajes: r, origen: "motor" }; }
     const ia = await conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs, sinVenta: true });
     if (ia.origen === "motor") return { mensajes: r, origen: "motor", error: ia.error }; // sin IA: como siempre
     // La pregunta pendiente es SIEMPRE la del paso del registro (nunca otra respuesta del motor).
