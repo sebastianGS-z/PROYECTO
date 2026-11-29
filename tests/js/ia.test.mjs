@@ -1164,11 +1164,11 @@ test("7.2 batería de cambios y contradicciones en todos los campos del registro
   const b = (ps, est = { perfil: { municipio: "Tecomán" } }) => { const r = conv(ps, est); return { ...r, b: (r.est.flujo && r.est.flujo.borrador) || {} }; };
   const casos = [
     // fruta
-    [["tengo limón para el viernes", "no es limón, es aguacate"], (x) => x.b.fruta === "aguacate" && x.b.fecha === "2026-12-04"],
-    [["quiero vender 5 toneladas de limón", "me equivoqué, es papaya"], (x) => x.b.fruta === "papaya" && x.b.kg === 5000],
-    [["tengo 5 toneladas de limón", "perdón, quise decir mango"], (x) => x.b.fruta === "mango" && x.b.kg === 5000],
+    [["tengo limón para el viernes", "no es limón, es aguacate"], (x) => x.b.fruta === "aguacate" && x.b.sugerido.fecha === "2026-12-04"],
+    [["quiero vender 5 toneladas de limón", "me equivoqué, es papaya"], (x) => x.b.fruta === "papaya" && x.b.kg === undefined && x.r.at(-1).botones[0].texto === "Igual: 5 toneladas"],
+    [["tengo 5 toneladas de limón", "perdón, quise decir mango", "Igual: 5 toneladas".replace("Igual: ", "")], (x) => x.b.fruta === "mango" && x.b.kg === 5000],
     [["tengo 5 toneladas de limón", "no vendo limón vendo coco"], (x) => x.b.fruta === "coco"],
-    [["tengo limon en huerta", "no son limones son papayas"], (x) => x.b.fruta === "papaya" && x.b.entrega === "huerta"],
+    [["tengo limon en huerta", "no son limones son papayas"], (x) => x.b.fruta === "papaya" && x.b.sugerido.entrega === "huerta"],
     [["tengo limón", "sabes que tengo 15 toneladas de aguacate a pie de huerta"], (x) => x.b.fruta === "aguacate" && x.b.kg === 15000 && x.b.entrega === "huerta"],
     [["tengo 5 toneladas de limón", "tengo 3 toneladas de mango"], (x) => x.b.fruta === "limon" && /una oferta del limón[^¿]*¿Cambio la oferta al mango, o anoto el mango aparte\?/.test(x.t)],
     [["tengo 5 toneladas de limón", "tengo 3 toneladas de mango", "cambiar"], (x) => x.b.fruta === "mango" && x.b.kg === 3000],
@@ -1180,7 +1180,7 @@ test("7.2 batería de cambios y contradicciones en todos los campos del registro
     [["tengo 5 toneladas de limón para el viernes", "¿a cómo está el aguacate?"], (x) => x.b.fruta === "limon" && /Aguacate · precios/.test(x.t) && /Sigamos con su oferta/.test(x.t)],
     [["no vendo limón, vendo aguacate, 4 toneladas"], (x) => x.b.fruta === "aguacate" && x.b.kg === 4000],
     [["tengo 5 toneladas de limón", "ni limón ni nada, es guayaba"], (x) => x.b.fruta === "guayaba"],
-    [["quiero vender 5 toneladas de mango", "perdón, es aguacate, no mango"], (x) => x.b.fruta === "aguacate" && x.b.kg === 5000],
+    [["quiero vender 5 toneladas de mango", "perdón, es aguacate, no mango"], (x) => x.b.fruta === "aguacate" && x.b.sugerido.kg === 5000],
     [["quiero vender 5 toneladas de mango", "es aguacate no mango"], (x) => x.b.fruta === "aguacate"],
     [["tengo 5 toneladas de limón", "mango no, papaya"], (x) => x.b.fruta === "papaya"],
     // cantidad
@@ -1380,4 +1380,39 @@ test("9.1 guion de QA de sebas (ejemplos textuales y variaciones): contexto, dat
     if (!si.test(t) || no.test(t)) fallas.push(`${ps.join(" → ")} ⇒ ${t.slice(0, 220)}`);
   }
   assert.deepEqual(fallas, []);
+});
+
+test("9.2 queja por la fruta equivocada a media oferta ('¿por qué me das limones si vendo vacates?') cambia la oferta; con IA no se manda a la IA", async () => {
+  const base = ["Tengo una huerta de limones ubicada en Xochimilco y los tengo listos para dentro de 20 días", "tengo 15 toneladas en huerta"];
+  for (const q of ["¿Por qué me estás dando una oferta para limones cuando yo estoy vendiendo vacates?", "por que limon si yo vendo aguacate", "te dije que tengo aguacates, no limones", "oye pero son aguacates", "¿por qué limones? yo tengo guacates"]) {
+    const r = conv([...base, q], { perfil: {} });
+    assert.match(r.t, /Cambié su oferta: ahora es el aguacate, no el limón\. Aguacate · cantidad por definir · Xochimilco/, q);
+    assert.match(r.t, /¿Cuánto aguacate tiene\?/, q); // vuelve a preguntar en orden, sin saltar al precio
+    assert.doesNotMatch(r.t, /Precio de referencia|Limón c\/semilla/, q);
+    assert.equal(r.r.at(-1).botones[0].texto, "Igual: 15 toneladas", q);
+    assert.equal(r.est.flujo.borrador.fruta, "aguacate", q);
+  }
+  assert.equal(M.extraer("tengo 3 toneladas de vacates", D.base).fruta, "aguacate");
+  const e = conv(base, { perfil: {} }).est;
+  let llamo = false;
+  const ia = await IA.conversar({ D, est: e, texto: "¿Por qué me estás dando una oferta para limones cuando yo estoy vendiendo vacates?", url: "https://x/chat", ahora: HOY,
+    fetchFn: async () => { llamo = true; return respuesta({ content: "Lo siento.\nVOZ: Lo siento." }); } });
+  assert.equal(llamo, false, "la corrección la atiende el registro, no la IA");
+  assert.match(ia.mensajes[0].texto, /ahora es el aguacate/);
+});
+
+test("9.3 si la IA habla de otra fruta que la del registro, no se pega la pregunta de la fruta vieja; la IA no inventa centrales", async () => {
+  const e = conv(["tengo 15 toneladas de limón en huerta para el viernes"], { perfil: { municipio: "Tecomán" } }).est;
+  const ia = await IA.conversar({ D, est: e, texto: "¿por qué me das eso si lo mío es otra cosa?", url: "https://x/chat", ahora: HOY,
+    fetchFn: async () => respuesta({ content: "Lo siento por la confusión. Para ayudarle con el aguacate, necesito saber cuántos aguacates va a entregar y la fecha exacta de entrega en la central de Abastos de Michoacán.\nVOZ: Lo siento." }) });
+  const t = ia.mensajes.map((m) => m.texto).join(" ¦ ");
+  assert.match(t, /¿Qué fruta quiere vender: aguacate o limón\?/);
+  assert.doesNotMatch(t, /Sigamos con su oferta|Precio de referencia/);
+  assert.doesNotMatch(t, /Michoacán/, "la central inventada se quita");
+  assert.equal(IA.sinCentralesInventadas(D, "Llévela a la Central de Abasto de Morelia.", [{ nombre: "Mercado de Abasto de Morelia" }]), "Llévela a la Central de Abasto de Morelia.");
+  assert.equal(IA.sinCentralesInventadas(D, "Entréguela en la central de Abastos de Michoacán.", []), "Entréguela.");
+  // al elegir "Aguacate", el registro cambia y pregunta en orden
+  const r2 = conv([ia.mensajes.at(-1).botones[0].enviar], e);
+  assert.match(r2.t, /ahora es el aguacate, no el limón/);
+  assert.match(r2.t, /¿Cuánto aguacate tiene\?/);
 });

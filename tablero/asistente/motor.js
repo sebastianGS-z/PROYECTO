@@ -32,7 +32,9 @@ const EMOJIS = { "🍎": " manzana ", "🍏": " manzana ", "🍊": " naranja ", 
 export function normalizar(t) {
   return String(t || "").replace(/🍎|🍏|🍊|🍓|🍋|🥭|🥑|🍌|🍉|🥥|💲|💰|💵/gu, (e) => EMOJIS[e] || " ").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
     .replace(/(\d),(\d{3})\b/g, "$1$2").replace(/(\d),(\d{1,2})\b/g, "$1.$2")
-    .replace(/[¿?¡!,;:()"“”]/g, " ").replace(/([a-z])\1{2,}/g, "$1").replace(/(?<!\d)\.|\.(?!\d)/g, " ").replace(/\s+/g, " ").trim(); // "platanoooo" → "platano"; el punto final no estorba
+    .replace(/[¿?¡!,;:()"“”]/g, " ").replace(/([a-z])\1{2,}/g, "$1").replace(/(?<!\d)\.|\.(?!\d)/g, " ")
+    // Cómo llega por voz o escrito de prisa: "vacates", "guacates", "ahuacates" = aguacates
+    .replace(/\b(?:vacate|guacate|ahuacate|auacate|awacate|aguacat|abacate|avocate|aguakate|wacate)(s?)\b/g, "aguacate$1").replace(/\s+/g, " ").trim(); // "platanoooo" → "platano"; el punto final no estorba
 }
 
 function lev(a, b) {
@@ -857,6 +859,18 @@ function siguientePaso(b) {
 }
 
 function pedir(D, est, paso) {
+  const q = pedirBase(D, est, paso);
+  const sug = est.flujo && est.flujo.borrador && est.flujo.borrador.sugerido;
+  if (!sug) return q;
+  const b = est.flujo.borrador;
+  const boton = paso === "cantidad" && (sug.kg || sug.piezas) ? { texto: `Igual: ${sug.kg ? (sug.kg >= 1000 ? `${String(sug.kg / 1000)} toneladas` : `${sug.kg} kilos`) : `${sug.piezas} piezas`}`, enviar: sug.kg ? (sug.kg >= 1000 ? `${String(sug.kg / 1000)} toneladas` : `${sug.kg} kilos`) : `${sug.piezas} piezas` }
+    : paso === "fecha" && sug.fecha ? { texto: `Igual: ${fechaLarga(sug.fecha)}`, enviar: `${Number(sug.fecha.slice(8))} de ${MESES[Number(sug.fecha.slice(5, 7)) - 1]}` }
+      : paso === "entrega" && sug.entrega ? { texto: `Igual: ${sug.entrega === "destino" ? "la llevo a la central" : "en huerta"}`, enviar: sug.entrega === "destino" ? "puesto en la central" : "en huerta" } : null;
+  void b;
+  return boton ? { ...q, botones: [boton, ...(q.botones || [])] } : q;
+}
+
+function pedirBase(D, est, paso) {
   const b = est.flujo.borrador;
   const F = nombreFruta(D, b.fruta);
   switch (paso) {
@@ -1036,6 +1050,16 @@ function flujoOfertaBase(D, est, texto, ex, ahora) {
       return [{ texto: t, voz: t }, pedir(D, est, est.flujo.paso)];
     }
   }
+  // "¿Por qué me das una oferta de limones si yo estoy vendiendo aguacates?": la fruta que dice que vende es la buena.
+  if (b.fruta) {
+    const vendida = frutaQueVende(D, texto);
+    const otrasDichas = frutasDichas(D.base, texto).afirmadas.filter((f) => f !== b.fruta);
+    if (vendida && vendida === b.fruta && otrasDichas.length && /\b(por que|porque|si yo|cuando yo|te dije|ya te dije|pero)\b/.test(n)) {
+      const t = `Así es: su oferta ya es ${delFruta(D, b.fruta)} (${resumenOferta(D, b)}).`;
+      return [{ texto: t, voz: t }, pedir(D, est, est.flujo.paso)];
+    }
+    if (vendida && vendida !== b.fruta && (frutasDichas(D.base, texto).afirmadas.includes(b.fruta) || /\b(por que|porque|si yo|cuando yo|te dije|ya te dije|le dije|no es|equivoc|pero es|pero son|oye pero)/.test(n))) return cambiarFruta(D, est, vendida, ex, texto, true);
+  }
   // Otra fruta dicha a media oferta: si niega la anotada ("no es limón, es aguacate"), se corrigió o cambió de idea
   // ("¿sabes qué? tengo 15 toneladas de aguacate"), se cambia; si ya tenía cantidad y no queda claro, se pregunta.
   if (b.fruta) {
@@ -1175,7 +1199,8 @@ function flujoOfertaBase(D, est, texto, ex, ahora) {
   // Cambió algo que ya estaba anotado (cantidad, fecha, lugar, entrega o precio): se dice, para que vea que sí lo tomó.
   const previo = JSON.parse(antes);
   const cambio = ["kg", "piezas", "cajas", "fecha", "municipio", "entrega", "precio"].some((k) => previo[k] !== undefined && b[k] !== previo[k]);
-  if (cambio) { est.flujo.paso = sig; return [{ texto: `Anotado: ${resumenOferta(D, b)}.`, voz: "Anotado." }, pedir(D, est, sig)]; }
+  const corrigioConNoEs = /\bno (?:es|son|era|eran)\b.+\b(?:es|son|sino)\b/.test(n) && JSON.stringify(b) !== antes;
+  if (cambio || corrigioConNoEs) { est.flujo.paso = sig; return [{ texto: `Anotado: ${resumenOferta(D, b)}.`, voz: "Anotado." }, pedir(D, est, sig)]; }
   if (sig === paso && paso !== "confirmar") {
     // Dijo algo que sí es de la oferta (otra fecha, su municipio…) aunque no conteste lo que se preguntó: se anota.
     if (JSON.stringify(b) !== antes) return [{ texto: `Anotado: ${resumenOferta(D, b)}.`, voz: "Anotado." }, pedir(D, est, sig)];
@@ -1211,6 +1236,19 @@ function segundaOferta(D, est, pend, ahora, primera = {}) {
   return [{ texto: t, voz: `Ahora seguimos con ${articulo(D, pend.fruta)}.` }, q];
 }
 
+// La fruta que dice que vende o tiene ("yo estoy vendiendo aguacates", "lo que tengo es mango").
+export function frutaQueVende(D, texto) {
+  const n = numerosALetra(normalizar(texto));
+  const re = /\b(estoy vendiendo|estamos vendiendo|vendo|vendemos|tengo|tenemos|traigo|ofrezco|lo que tengo es|lo que vendo es|lo mio es|es|son)\s+((?:de |el |la |los |las |puro |puros |pura |puras |mis |mi |unos |unas |\d+(?:\.\d+)? (?:toneladas?|kilos?|t|kg) (?:de )?)*\S+)/g;
+  const hallados = [...n.matchAll(re)].filter((m) => !/\b(no|nunca|ni)\s+$/.test(n.slice(Math.max(0, m.index - 6), m.index)));
+  for (const m of hallados.reverse()) {
+    if (/^(es|son)$/.test(m[1]) && !/\b(no es|no son|pero es|pero son|si son|si es|que son|que es|son puros|es puro)\b/.test(n)) continue;
+    const fs = frutasDichas(D.base, m[2]).afirmadas;
+    if (fs.length) return fs[0];
+  }
+  return null;
+}
+
 // Cambia la fruta del borrador. Si fue un error de dedo o de palabra ("es aguacate, no limón"), lo demás se queda;
 // si cambió de idea ("¿sabes qué? tengo 15 toneladas de aguacate"), solo se queda el lugar: la cantidad, la fecha, la
 // entrega y el precio eran de la otra fruta (se toma lo que diga ahora y se pregunta lo que falte).
@@ -1219,12 +1257,18 @@ function cambiarFruta(D, est, nueva, ex, texto, error) {
   const vieja = b.fruta;
   b.fruta = nueva;
   for (const k of ["calibre", "variedad", "calidad", "precio", "precio_caja", "ofrecido"]) delete b[k];
-  if (!error) for (const k of ["kg", "cajas", "piezas", "unidad", "kg_por_caja", "sinUnidad", "fecha", "entrega", "empaque"]) delete b[k];
-  if (ex.kg !== undefined || ex.cajas !== undefined || ex.piezas !== undefined) for (const k of ["kg", "cajas", "piezas", "unidad", "kg_por_caja"]) delete b[k];
+  // Cantidad, fecha y entrega eran de la otra fruta: se vuelven a preguntar en orden (cantidad → fecha → lugar →
+  // entrega → precio). Si fue un error de palabra, lo de antes queda como botón "Igual: …" para no volver a escribirlo.
+  const previo = { kg: b.kg, piezas: b.piezas, fecha: b.fecha, entrega: b.entrega };
+  for (const k of ["kg", "cajas", "piezas", "unidad", "kg_por_caja", "sinUnidad", "fecha", "entrega", "empaque", "sugerido"]) delete b[k];
+  if (error && Object.values(previo).some((v) => v !== undefined)) b.sugerido = previo;
+  // "No, son 6 de papaya": la cantidad dicha en la misma frase (con la unidad de antes) sí cuenta
+  const corrC = correccionOferta(texto, { kg: previo.kg, piezas: previo.piezas });
+  if (corrC && (corrC.kg || corrC.piezas) && ex.kg === undefined && ex.piezas === undefined) { if (corrC.kg) b.kg = corrC.kg; else b.piezas = corrC.piezas; }
   for (const k of ["kg", "cajas", "unidad", "kg_por_caja", "piezas", "fecha", "municipio", "municipio_cve", "estado", "entrega", "empaque", "calibre", "variedad", "calidad", "precio", "precio_caja"]) if (ex[k] !== undefined) b[k] = ex[k];
   if (!b.entrega) { const n = normalizar(texto); const e = /\b(huerta|recog|rancho|parcela)\b/.test(n) ? "huerta" : /\b(central|lo llevo|la llevo|puesto)\b/.test(n) ? "destino" : null; if (e) b.entrega = e; }
   est.flujo.paso = siguientePaso(b);
-  const t = `Cambié su oferta: ahora es ${articulo(D, nueva)}, no ${articulo(D, vieja)}. ${resumenOferta(D, b)}.`;
+  const t = `Cambié su oferta: ahora es ${articulo(D, nueva)}, no ${articulo(D, vieja)}. ${resumenOferta(D, b)}.${b.sugerido ? " Le vuelvo a preguntar los datos, por si cambian." : ""}`;
   return [{ texto: t, voz: `Listo, cambié su oferta a ${articulo(D, nueva)}.` }, pedir(D, est, est.flujo.paso)];
 }
 

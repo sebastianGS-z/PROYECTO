@@ -312,6 +312,16 @@ export function avisoSinIA(r, url) {
   return url && r && r.origen === "motor" && r.error ? AVISO_SIN_IA : "";
 }
 
+// La IA no puede nombrar centrales o mercados que no salieron de las herramientas ("la central de Abastos de
+// Michoacán" no existe): esa parte de la oración se quita.
+export function sinCentralesInventadas(D, texto, datos = []) {
+  const fuente = M.normalizar(JSON.stringify(datos || []));
+  return String(texto || "").replace(/\s*,?\s*\b(?:en|a|de|hasta)\s+(?:la|el)\s+([Cc]entral|[Mm]ercado|[Cc]entro|[Mm][oó]dulo)\s+de\s+[Aa]bastos?\s+(?:de\s+|del\s+)?([A-ZÁÉÍÓÚÑ][\wáéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][\wáéíóúñ]+)?)/g, (todo, _tipo, lugar) => {
+    const l = M.normalizar(lugar);
+    return fuente.includes(l) ? todo : "";
+  });
+}
+
 // Ni la IA ni el productor pueden pintar precios con las marcas de color de la página.
 export const sinMarcas = (t) => String(t || "").replace(/\{\{[vra]\|([^}]*)\}\}/g, "$1");
 
@@ -398,6 +408,15 @@ export async function conversar({ D, est, texto, url, fetchFn = fetch, ahora = n
     if (delMotor || !noEntendio) { for (const k of Object.keys(est)) delete est[k]; Object.assign(est, prueba); return { mensajes: r, origen: "motor" }; }
     const ia = await conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs, sinVenta: true });
     if (ia.origen === "motor") return { mensajes: r, origen: "motor", error: ia.error }; // sin IA: como siempre
+    // Si la IA habla de otra fruta que la del registro (por ejemplo entendió "aguacate" y el registro sigue con limón),
+    // no se pega la pregunta pendiente de la fruta vieja: se pregunta cuál es.
+    const b = est.flujo && est.flujo.borrador;
+    const frutasIA = frutasDeTexto(D, ia.mensajes.map((m) => m.texto || "").join(" "));
+    if (b && b.fruta && frutasIA.length && !frutasIA.includes(b.fruta)) {
+      const otra = frutasIA[0];
+      const t = `¿Qué fruta quiere vender: ${M.nombreFruta(D, otra).toLowerCase()} o ${M.nombreFruta(D, b.fruta).toLowerCase()}?`;
+      return { mensajes: [...ia.mensajes, { texto: t, voz: t, botones: [{ texto: M.nombreFruta(D, otra), enviar: `es ${M.nombreFruta(D, otra).toLowerCase()}, no ${M.nombreFruta(D, b.fruta).toLowerCase()}` }, { texto: M.nombreFruta(D, b.fruta), enviar: "sigamos" }] }], origen: ia.origen, motivo: ia.motivo };
+    }
     // La pregunta pendiente es SIEMPRE la del paso del registro (nunca otra respuesta del motor).
     const p = M.preguntaPendiente(D, est);
     return { mensajes: [...ia.mensajes, { ...p, texto: `Sigamos con su oferta: ${p.texto}`, voz: `Sigamos con su oferta. ${p.voz || p.texto}` }], origen: ia.origen, motivo: ia.motivo };
@@ -456,6 +475,7 @@ async function conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs, sinVe
         // Si rechaza un tema, se lee el texto (la VOZ a veces contesta lo que el texto rechazó).
         const voz = /^(Lo siento|Solo puedo)/i.test(ver.texto) ? null : ver.voz;
         let tx = cuentaSinMerma && !/merma/i.test(ver.texto) ? `${ver.texto}\n\nTodavía falta descontar la merma (suele ser de 2 a 5 %) y el empaque.` : ver.texto;
+        tx = sinCentralesInventadas(D, tx, datos);
         const ojo = avisoCentralLejana(tx, datos);
         if (ojo) tx = `${tx}\n\n${ojo}`;
         est.ia = [...est.ia, { role: "user", content: texto.slice(0, 500) }, { role: "assistant", content: String(msg.content || "").slice(0, 500) }].slice(-MAX_HISTORIAL);
