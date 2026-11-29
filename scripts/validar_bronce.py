@@ -34,6 +34,9 @@ def validar(bronze_dir: Path, run_id: str | None = None) -> tuple[int, list[str]
         data = json.loads(man.read_text(encoding="utf-8"))
         raiz = man.parents[4]  # <raiz>/data/bronce/<fuente>/manifests/manifest.json -> <raiz>
         for arch in data.get("archivos", []):
+            if Path(arch["ruta"]).is_absolute() or ".." in Path(arch["ruta"]).parts:
+                errores.append(f"{man.name}: ruta absoluta o fuera del proyecto ({arch['ruta'][:80]}); debe ser relativa a la raíz, p. ej. data/bronce/…")
+                continue
             ruta = raiz / arch["ruta"]
             if not ruta.is_file():
                 errores.append(f"{man.name}: falta {arch['ruta']}")

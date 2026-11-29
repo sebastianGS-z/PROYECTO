@@ -21,7 +21,7 @@
   ],
   "archivos": [
     {
-      "ruta": "/home/sebas/Escritorio/tdl-equipo-agrocolima/data/bronce/siap/2024/01/siap__cierre-agricola-municipal-2024__2024-01-01_2024-12-31__20261127T172535Z-41b790.csv",
+      "ruta": "data/bronce/siap/2024/01/siap__cierre-agricola-municipal-2024__2024-01-01_2024-12-31__20261127T172535Z-41b790.csv",
       "sha256": "cffa7d638d74b4fc18966154c411ff207530d8be962abc9e311d2b08f3ffbb11",
       "url": "https://nube.agricultura.gob.mx/index.php?view=10AE434F-A2158368-A120BC5A-EDF4AFAA&ANIO=2024",
       "bytes": 5959152
@@ -34,5 +34,10 @@
     ]
   },
   "esquema": "tdl-manifest/1",
-  "archivos_generados": 1
+  "archivos_generados": 1,
+  "correccion": {
+    "fecha_utc": "2026-11-29T09:20:00Z",
+    "campo": "archivos[].ruta",
+    "motivo": "1 rutas absolutas del disco local pasadas a rutas relativas a la raíz del proyecto; archivos, huellas SHA-256, bytes y URL sin cambio"
+  }
 }
