@@ -349,6 +349,28 @@ export function fechaLarga(isoTxt) {
   return `${DIAS[x.getDay()].replace("miercoles", "miércoles").replace("sabado", "sábado")} ${d} de ${MESES[m - 1]}`;
 }
 
+// ---------------------------------------------------------------- frescura de los datos
+// Días hábiles (lunes a viernes) entre dos fechas ISO, sin contar la primera. El SNIIM no publica en fin de semana.
+export function diasHabiles(desdeIso, hasta = new Date()) {
+  if (!desdeIso) return null;
+  const [y, m, d] = desdeIso.split("-").map(Number);
+  const x = new Date(y, m - 1, d), fin = new Date(hasta.getFullYear(), hasta.getMonth(), hasta.getDate());
+  let n = 0;
+  while (x < fin) { x.setDate(x.getDate() + 1); if (x.getDay() !== 0 && x.getDay() !== 6) n++; }
+  return n;
+}
+// Fecha del último precio publicado (el más reciente de todas las frutas) y si ya está viejo (> 2 días hábiles).
+export function frescura(D, ahora = new Date()) {
+  const fechas = Object.values(D.frutas || {}).flatMap((F) => (F.hoy || []).map((h) => h.fecha)).filter(Boolean).sort();
+  const fecha = fechas[fechas.length - 1] || null;
+  const dias = diasHabiles(fecha, ahora);
+  const viejo = dias != null && dias > 2;
+  const texto = !fecha ? "Sin precios publicados por ahora." : viejo
+    ? `⚠ Los precios son del ${fechaLarga(fecha)} (${dias} días hábiles de atraso): la captura o el SNIIM se retrasaron. Úselos con cuidado.`
+    : `Precios al ${fechaLarga(fecha)} (SNIIM).`;
+  return { fecha, dias, viejo, texto };
+}
+
 // ---------------------------------------------------------------- intenciones
 const INTENCIONES = [
   ["borrar", ["borrar mis datos", "borra mis datos", "borrar todo", "eliminar mis datos"]],
@@ -370,6 +392,8 @@ const INTENCIONES = [
   ["demanda", ["demanda", "cuanto compran", "quien necesita", "hay compradores", "se vende bien"]],
   ["compradores", ["comprador", "compradores", "quien compra", "quien me compra", "empacadora", "bodega", "bodeguero", "clientes", "a quien le vendo", "a quien se la vendo", "a quien se las vendo", "a quien se lo vendo", "a quien se los vendo", "contactos", "telefonos de", "numeros de telefono", "con quien vendo"]],
   ["mejor_central", ["que central", "cual central", "a donde mando", "donde vendo", "a que mercado", "plaza", "donde pagan mas", "donde me pagan", "mejor central"]],
+  ["tendencia_diaria", ["va subiendo", "va bajando", "esta subiendo", "esta bajando", "sigue subiendo", "sigue bajando", "sube o baja", "subiendo o bajando",
+    "ha subido", "ha bajado", "ultimos dias", "en la semana", "esta semana el precio", "como ha ido", "como ha venido", "tendencia"]],
   ["pronostico", ["proximo mes", "siguiente mes", "va a subir", "va a bajar", "pronostico", "que va a pasar", "como va a estar", "el mes que entra"]],
   ["precio_hoy", ["otras centrales", "precio", "a cuanto", "cuanto pagan", "cuanto esta", "cuanto se paga", "cotiza", "como esta el", "como estaba", "como esta la", "como anda", "a como", "cuanto cuesta", "cuanto vale", "cuanto anda"]],
   ["vender", ["vender", "vendo", "ofrecer", "oferta", "tengo", "cosecha lista", "quiero colocar", "colocar mi", "salir de mi"]],
@@ -443,6 +467,8 @@ function semaforoPrecio(F) {
 function semaforoTendencia(F) {
   const s = senalRef(F);
   const p = (F.pronostico || []).find((x) => x.horizonte === 1);
+  if (p && p.supera_ingenuo === false) return semaforo("amarillo", "Sin pronóstico confiable: el mejor estimado es el precio actual",
+    "El modelo no le ganó a repetir el precio del mes pasado; vea cómo va el precio en los últimos días.");
   if (!s || !p || !s.precio) return null;
   const cambio = (p.precio / s.precio - 1) * 100;
   if (cambio <= -5) return semaforo("rojo", "El precio probablemente baje: mejor venda pronto", `Se espera ${pct(cambio)} para ${p.mes}.`);
@@ -615,6 +641,61 @@ export function precioHoy(D, est, fruta) {
       { texto: "¿Qué central me conviene?", enviar: `que central me conviene ${nombreFruta(D, fruta)}` }] };
 }
 
+// ---------------------------------------------------------------- precio de los últimos días (serie diaria publicada)
+// F.diario = { idCentral: { variante, serie: [[fecha, precio], …], cambio_7d_pct, cambio_30d_pct } }. Solo días que el
+// SNIIM publicó: "ayer" es el día publicado anterior, y si no fue ayer de calendario se dice la fecha.
+function centralDiaria(D, est, F) {
+  const ids = Object.keys(F.diario || {});
+  if (!ids.length) return null;
+  if (est && est.ultimaCentral && ids.includes(String(est.ultimaCentral))) return String(est.ultimaCentral);
+  if (ids.includes("140")) return "140"; // Guadalajara, la referencia de Colima
+  const conKm = ids.map((id) => ({ id, km: kmA(D, est || {}, id) })).filter((x) => x.km != null).sort((a, b) => a.km - b.km);
+  return conKm.length ? conKm[0].id : ids.sort((a, b) => F.diario[b].serie.length - F.diario[a].serie.length)[0];
+}
+
+export function tendenciaDiaria(D, est, fruta, modo = "tendencia") {
+  const F = datosFruta(D, fruta) || {};
+  const id = centralDiaria(D, est, F);
+  if (!id) {
+    const del = delFruta(D, fruta);
+    const t = `${del.charAt(0).toUpperCase()}${del.slice(1)} no tengo precios día por día: el SNIIM no lo publica a diario en las centrales que sigo. Le muestro el último precio publicado.`;
+    return { ...precioHoy(D, est, fruta), texto: `${t}\n\n${precioHoy(D, est, fruta).texto}`, voz: t };
+  }
+  const x = F.diario[id];
+  const c = D.base.centrales.find((k) => k.id === id);
+  const lugar = c ? corto(c.nombre) : `central ${id}`;
+  const serie = x.serie || [];
+  const [fu, pu] = serie[serie.length - 1];
+  const variedad = String(x.variante || "").replace(" - Primera", "");
+  if (modo === "ayer") {
+    if (serie.length < 2) return { texto: `Solo tengo un día publicado ${delFruta(D, fruta)} en ${lugar}: ${f2(pu)} el ${fechaLarga(fu)}.` };
+    const [fa, pa] = serie[serie.length - 2];
+    const cambio = pa ? (pu / pa - 1) * 100 : 0;
+    const dif = Math.abs(cambio) < 1 ? "casi igual" : cambio > 0 ? `subió ${pct(cambio)}` : `bajó ${pct(cambio)}`;
+    const t = `**${nombreFruta(D, fruta)} en ${lugar}** (${variedad}): el ${fechaLarga(fa)} estaba en **${f2(pa)}** y el ${fechaLarga(fu)}, último día publicado, en **${pinta(col(pu, pa, 0.01), f2(pu))} MXN/kg**: ${dif}.`;
+    return { texto: t, fuente: "SNIIM · precios diarios publicados", confianza: "alta",
+      voz: `${nombreFruta(D, fruta)} en ${lugar}: el ${fechaLarga(fa)} estaba en ${hablarPesos(pa)} y el ${fechaLarga(fu)} en ${hablarPesos(pu)}; ${dif.replace("+", "")}.`,
+      botones: [{ texto: "¿Va subiendo?", enviar: `va subiendo el ${nombreFruta(D, fruta).toLowerCase()}` }, { texto: "Precio de hoy", enviar: `precio ${nombreFruta(D, fruta)}` }] };
+  }
+  const c7 = x.cambio_7d_pct, c30 = x.cambio_30d_pct;
+  const base = c7 != null ? c7 : c30;
+  const sem = base == null ? null : base >= 3 ? semaforo("verde", "Va subiendo", `${pct(base)} en ${c7 != null ? "una semana" : "tres semanas"}.`)
+    : base <= -3 ? semaforo("rojo", "Va bajando", `${pct(base)} en ${c7 != null ? "una semana" : "tres semanas"}.`)
+      : semaforo("amarillo", "Se mantiene estable", `${pct(base)} en ${c7 != null ? "una semana" : "tres semanas"}.`);
+  const ultimos = serie.slice(-6).map(([f, p]) => `${f.slice(8)}/${f.slice(5, 7)}: ${f2(p)}`).join(" · ");
+  const precios = serie.map((s2) => s2[1]);
+  const t = `**${nombreFruta(D, fruta)} en ${lugar}: ${sem ? sem.titulo.toLowerCase() : "sin cambio medible"}**\n` +
+    `Último precio: **${f2(pu)} MXN/kg** (${fechaLarga(fu)}, ${variedad}).\n` +
+    (c7 != null ? `• Frente a hace una semana: ${pinta(c7 >= 3 ? "v" : c7 <= -3 ? "r" : "a", pct(c7))}\n` : "") +
+    (c30 != null ? `• Frente a hace tres semanas: ${pinta(c30 >= 3 ? "v" : c30 <= -3 ? "r" : "a", pct(c30))}\n` : "") +
+    `• En ${serie.length} días publicados (30 días): mínimo ${f2(Math.min(...precios))}, máximo ${f2(Math.max(...precios))}.\n` +
+    `Últimos días: ${ultimos}`;
+  return { texto: t, semaforo: sem, fuente: "SNIIM · precios diarios publicados (no se rellenan los días sin dato)", confianza: "alta",
+    detalle: "Solo cuenta lo que ya pasó; no es un pronóstico. Para el mes que entra pregunte por el pronóstico.",
+    voz: `${nombreFruta(D, fruta)} en ${lugar}: ${sem ? sem.titulo.toLowerCase() : "sin cambio medible"}. Está en ${hablarPesos(pu)} el kilo${c7 != null && Math.abs(c7) >= 1 ? `; en una semana ${c7 > 0 ? "subió" : "bajó"} ${Math.abs(Math.round(c7))} por ciento` : ""}.`,
+    botones: [{ texto: "¿Vendo o espero?", enviar: `vendo o espero ${nombreFruta(D, fruta)}` }, { texto: "Precio de hoy", enviar: `precio ${nombreFruta(D, fruta)}` }] };
+}
+
 // "¿A cómo está el limón en Monterrey?": el precio de esa central (y las de la misma ciudad); si hoy no cotizó, se dice
 // y se muestra la más cercana a esa ciudad que sí tiene precio, en vez de la tabla general.
 export function precioEnCentral(D, est, fruta, idCentral) {
@@ -711,7 +792,7 @@ export function sugerirPrecio(D, est, oferta) {
   }
   const ref = destino[0];
   if (!ref) return null;
-  const pron = (F.pronostico || []).find((p) => p.horizonte === 1);
+  const pron = (F.pronostico || []).find((p) => p.horizonte === 1 && p.supera_ingenuo !== false);
   const parts = (F.margen || []).filter((m) => m.participacion_pct != null).map((m) => m.participacion_pct);
   const pmin = parts.length ? Math.min(...parts) : null, pmax = parts.length ? Math.max(...parts) : null;
   const huerta = parts.length ? [ref.precio * pmin / 100, ref.precio * pmax / 100] : null;
@@ -1426,13 +1507,13 @@ export function recordarFruta(est, fruta) {
   if (est.fruta && est.fruta !== fruta) est.frutaAnterior = est.fruta;
   est.fruta = fruta;
 }
-const FRASE_INTENCION = { precio_hoy: "precio de", compradores: "compradores de", demanda: "hay compradores de" };
+const FRASE_INTENCION = { tendencia_diaria: "como ha ido el precio de", precio_hoy: "precio de", compradores: "compradores de", demanda: "hay compradores de" };
 // Una frase que el motor entiende para repetir una intención con otra fruta ("vendo o espero" + "mango").
 export function fraseIntencion(D, it, fruta) {
   const claves = (INTENCIONES.find(([k]) => k === it) || [])[1];
   return `${FRASE_INTENCION[it] || (claves ? claves[0] : "precio de")} ${nombreFruta(D, fruta).toLowerCase()}`;
 }
-const INTENCIONES_POR_FRUTA = ["precio_hoy", "vender_o_esperar", "pronostico", "temporada", "mejor_central", "compradores", "caro_barato", "exportar",
+const INTENCIONES_POR_FRUTA = ["precio_hoy", "tendencia_diaria", "vender_o_esperar", "pronostico", "temporada", "mejor_central", "compradores", "caro_barato", "exportar",
   "ingreso_ha", "demanda", "clima", "riesgo", "margen", "historia", "competencia", "produccion"];
 const VAGO_SOLO = /^(y|y que|y entonces|entonces|y luego|y que mas|que mas|y ahora|y bueno|aja|y pues|mmm+|y eso|y que paso)$/;
 const VAGO_OTRO = /^(y )?(el|la|los|las|del|de la|por el|por la|cambialo por el|cambiala por la) (otro|otra|otros|otras|anterior|de antes)( fruta| producto)?( que te dije| que le dije| de antes)?$/;
@@ -1464,8 +1545,10 @@ function respuestaVaga(D, est, texto, ex, n, ahora) {
   if (VAGO_AYER.test(n) || (/\b(ayer|antier|anteayer)\b/.test(n) && it0 === "precio_hoy" && !ex.kg)) {
     if (!fruta) return [preguntarFruta(D, "Le muestro el último precio publicado.")];
     const F = datosFruta(D, fruta) || {};
+    recordarFruta(est, fruta);
+    if (Object.keys(F.diario || {}).length) { est.ultimaIntencion = "tendencia_diaria"; return [tendenciaDiaria(D, est, fruta, "ayer")]; }
     const f0h = ((F.hoy || [])[0] || {}).fecha;
-    const t = `No guardo los precios día por día: le muestro los del último día que publicó el SNIIM${f0h ? ` (${fechaLarga(f0h)})` : ""}.`;
+    const t = `De ${articulo(D, fruta)} el SNIIM no publica precio todos los días en las centrales que sigo: le muestro los del último día publicado${f0h ? ` (${fechaLarga(f0h)})` : ""}.`;
     recordarFruta(est, fruta); est.ultimaIntencion = "precio_hoy";
     return [{ texto: t, voz: t }, precioHoy(D, est, fruta)];
   }
@@ -2354,9 +2437,14 @@ function responderBase(D, est, texto, ahora = new Date()) {
   if (!fruta) { est.pendiente = it; return [preguntarFruta(D)]; }
   recordarFruta(est, fruta);
   est.ultimaIntencion = it;
+  if (it === "precio_hoy" && /\b(ayer|antier|anteayer)\b/.test(n) && Object.keys((datosFruta(D, fruta) || {}).diario || {}).length) {
+    est.ultimaIntencion = "tendencia_diaria";
+    return [tendenciaDiaria(D, est, fruta, "ayer")];
+  }
   if (it === "precio_hoy" && ex.central) return [precioEnCentral(D, est, fruta, ex.central)];
   if (it === "precio_hoy" && enHuertaPedido(n)) return [precioEnHuerta(D, est, fruta)];
   if (it === "precio_hoy") return [precioHoy(D, est, fruta)];
+  if (it === "tendencia_diaria") return [tendenciaDiaria(D, est, fruta, /\b(ayer|antier|anteayer)\b/.test(n) ? "ayer" : "tendencia")];
   if (it === "mejor_central") return [mejorCentral(D, est, fruta)];
   if (it === "demanda") return [demanda(D, est, fruta)];
   if (it === "compradores") {

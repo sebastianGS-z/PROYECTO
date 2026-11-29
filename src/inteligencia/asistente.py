@@ -32,6 +32,7 @@ import pandas as pd
 
 from config.settings import BASE_DIR
 from src.inteligencia.catalogo import FRUTAS, fruta_de
+from src.inteligencia.tendencia import tendencias
 
 SALIDA = "data/publico/asistente"
 FACTOR_CARRETERA = 1.3  # distancia en línea recta × 1.3 ≈ por carretera (aproximación declarada)
@@ -155,7 +156,7 @@ def _precios_hoy(base: Path, clave: str) -> list[dict[str, Any]]:
 
 def fruta_json(base: Path, clave: str, cal: pd.DataFrame, sen: pd.DataFrame, pron: pd.DataFrame, plazas: pd.DataFrame,
                preg: dict[str, Any], export: dict[str, Any], aciertos: dict[str, Any], demanda: dict[str, Any],
-               margen: pd.DataFrame | None = None) -> dict[str, Any]:
+               margen: pd.DataFrame | None = None, tendencia: dict[str, Any] | None = None) -> dict[str, Any]:
     es = lambda df: df[df["cultivo"].map(fruta_de).eq(clave)] if df is not None and not df.empty and "cultivo" in df else pd.DataFrame()  # noqa: E731
     s = es(sen)
     p = es(pron)
@@ -174,10 +175,16 @@ def fruta_json(base: Path, clave: str, cal: pd.DataFrame, sen: pd.DataFrame, pro
                        "tipo": r.get("tipo_serie"), "precio": _f(r["precio_frecuente_mxn_kg"]), "min80": _f(r["li80_mxn_kg"]), "max80": _f(r["ls80_mxn_kg"]),
                        "error_pct": _f(r.get("mape_backtest_pct"), 1), "modelo": r.get("modelo_elegido"),
                        "aciertos_rango_pct": (serie_ac.get(k) or {}).get("aciertos_rango_80_pct"),
-                       "aciertos_direccion_pct": (serie_ac.get(k) or {}).get("aciertos_direccion_pct")})
+                       "aciertos_direccion_pct": (serie_ac.get(k) or {}).get("aciertos_direccion_pct"),
+                       # Regla de publicación: si el modelo no le ganó a repetir el precio del mes anterior, el precio es el actual.
+                       "supera_ingenuo": (None if "supera_ingenuo" not in r or pd.isna(r["supera_ingenuo"])
+                                          else str(r["supera_ingenuo"]).strip().lower() in {"true", "1"}),
+                       "mejora_vs_ingenuo_pct": _f(r.get("mejora_vs_ingenuo_pct"), 1)})
     return {
         "clave": clave, "nombre": FRUTAS[clave]["nombre"], "corte": preg.get("corte"),
         "hoy": _precios_hoy(base, clave),
+        # Últimos 30 días publicados por central (solo frutas con captura diaria): para "¿cómo estaba ayer?" y "¿va subiendo?".
+        "diario": (tendencia or {}).get(clave, {}),
         "senales": [{"variante": r["variante"], "central": r["nombre_mercado"], "base": r.get("base"), "mes": r["ultimo_mes"], "precio": _f(r["ultimo_precio_mxn_kg"]),
                      "percentil": _f(r["percentil_historico"], 0), "meses": int(r["meses_historia"]), "lectura": r["lectura"]} for _, r in s.iterrows()],
         "pronostico": pronos,
@@ -344,12 +351,13 @@ def ejecutar(base: Path = BASE_DIR) -> dict[str, Any]:
     cal, sen = _leer(base, "data/publico/calendario_venta.csv"), _leer(base, "data/publico/senales_mercado.csv")
     pron, plazas = _leer(base, "data/publico/pronosticos_colima.csv"), _leer(base, "data/publico/plazas_colima.csv")
     margen = _leer(base, "data/publico/margen_productor.csv")
+    tend = tendencias(base)
     archivos = (indice or {}).get("archivos", {})
     total = sum(a["empresas"] for a in archivos.values())
     b["directorio"] = {"empresas": total, "fecha_descarga": (indice or {}).get("fecha_descarga"), "fuente": fuente}
     escribir(out / "base.json", b)
     for k in FRUTAS:
-        fj = fruta_json(base, k, cal, sen, pron, plazas, preg, export, aciertos, (indice or {}).get("por_estado", {}), margen)
+        fj = fruta_json(base, k, cal, sen, pron, plazas, preg, export, aciertos, (indice or {}).get("por_estado", {}), margen, tend)
         pf = prod["frutas"].get(k) or {}
         fj["rural_estados"] = {e["estado"]: {"anio": prod["anio"], "precio_kg": e["precio_kg"], "vol_t": e["vol_t"]} for e in pf.get("estados", [])}
         escribir(out / f"fruta_{k}.json", fj)

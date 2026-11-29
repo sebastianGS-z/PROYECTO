@@ -950,8 +950,9 @@ test("6.1 mensajes vagos según la plática: '¿y?', '¿y el mango?', '¿y el ot
   conv(["¿y el otro?"], est);
   assert.equal(est.fruta, "limon");
   const a = conv(["el de ayer"], est);
-  assert.match(a.t, /No guardo los precios día por día/);
-  assert.match(a.t, /Limón · precios del/);
+  // Con serie diaria publicada contesta con el día anterior; sin ella, lo dice y muestra el último día publicado.
+  if (Object.keys(D.frutas.limon.diario || {}).length) assert.match(a.t, /último día publicado/);
+  else { assert.match(a.t, /no publica precio todos los días/); assert.match(a.t, /Limón · precios del/); }
   // sin plática: se pregunta en vez de inventar
   assert.match(conv(["¿y el otro?"], { perfil: {} }).t, /¿De cuál otra fruta\?/);
   assert.match(conv(["¿y?"], { perfil: {} }).t, /¿Qué quiere saber\?/);
@@ -1502,4 +1503,70 @@ test("9.7 candado: el precio de referencia del paso del precio es siempre de la 
     assert.ok(M.esDeLaFruta(D, f, (est.flujo.sugerido || {}).variante) || /Todavía no tengo precio de referencia/.test(t), f);
   }
   assert.equal(M.esDeLaFruta(D, "aguacate", "Limón c/semilla # 5"), false);
+});
+
+// ---------------------------------------------------------------- precio de los últimos días y regla del pronóstico (datos sintéticos)
+const conSerie = (fruta, diario, extra = {}) => ({ ...D, frutas: { ...D.frutas, [fruta]: { ...D.frutas[fruta], diario, ...extra } } });
+const serieGdl = { "140": { variante: "Limón c/semilla # 5 - Primera", dias: 6,
+  serie: [["2026-11-16", 20], ["2026-11-18", 20.5], ["2026-11-19", 21], ["2026-11-23", 22], ["2026-11-24", 22.5], ["2026-11-25", 23]],
+  cambio_7d_pct: 9.5, cambio_30d_pct: null } };
+
+test("tendencia diaria: '¿cómo estaba ayer?' usa el día publicado anterior, con fechas, sin inventar", () => {
+  const D2 = conSerie("limon", serieGdl);
+  const est = { perfil: { municipio: "Tecomán" } };
+  const r = M.responder(D2, est, "¿cómo estaba ayer el limón?", HOY);
+  const t = r.map((m) => m.texto).join(" ");
+  assert.match(t, /martes 24 de noviembre estaba en \*\*22[.,]50\*\*/);
+  assert.match(t, /miércoles 25 de noviembre, último día publicado/);
+  assert.match(t, /subió/);
+  assert.match(r[0].voz, /22 pesos con 50/);
+});
+
+test("tendencia diaria: '¿va subiendo?' compara contra hace una semana y da mínimo y máximo", () => {
+  const D2 = conSerie("limon", serieGdl);
+  const r = M.responder(D2, { perfil: { municipio: "Tecomán" } }, "¿va subiendo el limón?", HOY);
+  assert.equal(r[0].semaforo.titulo, "Va subiendo");
+  assert.match(r[0].texto, /Frente a hace una semana/);
+  assert.match(r[0].texto, /mínimo 20[.,]00, máximo 23[.,]00/);
+  assert.match(r[0].detalle, /no es un pronóstico/);
+  const baja = conSerie("limon", { "140": { ...serieGdl["140"], cambio_7d_pct: -6 } });
+  assert.equal(M.responder(baja, { perfil: {} }, "el limón va bajando?", HOY)[0].semaforo.titulo, "Va bajando");
+  const igual = conSerie("limon", { "140": { ...serieGdl["140"], cambio_7d_pct: 1 } });
+  assert.equal(M.responder(igual, { perfil: {} }, "como ha ido el precio del limón", HOY)[0].semaforo.titulo, "Se mantiene estable");
+});
+
+test("tendencia diaria: fruta sin serie diaria lo dice y muestra el último precio publicado", () => {
+  const D2 = conSerie("mango", {});
+  const r = M.responder(D2, { perfil: { municipio: "Tecomán" } }, "¿va subiendo el mango?", HOY);
+  assert.match(r[0].texto, /no tengo precios día por día/);
+  assert.ok(!r[0].semaforo || !/subiendo/i.test(r[0].semaforo.titulo));
+});
+
+test("regla del pronóstico: si el modelo no le gana al ingenuo, el mejor estimado es el precio actual", () => {
+  const pron = (D.frutas.papaya.pronostico || []).map((p) => ({ ...p, supera_ingenuo: false, modelo: "ingenuo" }));
+  const D2 = conSerie("papaya", D.frutas.papaya.diario || {}, { pronostico: pron.length ? pron : [{ mes: "2026-11", horizonte: 1, variante: "Papaya Maradol - Primera", central: "Guadalajara · Mercado de Abasto", precio: 18, min80: 15, max80: 21, supera_ingenuo: false }] });
+  const r = M.responder(D2, { perfil: { municipio: "Tecomán" } }, "¿cuánto va a estar la papaya el próximo mes?", HOY);
+  assert.match(r[0].semaforo.titulo, /mejor estimado es el precio actual/);
+  // la referencia de precio de una oferta no muestra un pronóstico que no le gana al ingenuo
+  const s = M.sugerirPrecio(D2, { perfil: { municipio: "Tecomán" } }, { fruta: "papaya" });
+  if (s) assert.equal(s.pronostico, null);
+});
+
+test("IA: consulta_mercado con tema tendencia_diaria devuelve la serie publicada, sin pronóstico", () => {
+  const D2 = conSerie("limon", serieGdl);
+  const tema = IA.herramientas(D2).find((h) => h.function.name === "consulta_mercado").function.parameters.properties.tema;
+  assert.ok(tema.enum.includes("tendencia_diaria"));
+  const r = IA.ejecutar(D2, { perfil: {} }, "consulta_mercado", { fruta: "limon", tema: "tendencia_diaria" }).datos;
+  assert.match(JSON.stringify(r), /Va subiendo|va subiendo/);
+});
+
+test("frescura: días hábiles sin fines de semana y aviso a partir de 3 días hábiles", () => {
+  assert.equal(M.diasHabiles("2026-11-25", new Date(2026, 10, 27)), 2); // miércoles → viernes
+  assert.equal(M.diasHabiles("2026-11-27", new Date(2026, 10, 30)), 1); // viernes → lunes
+  const D2 = { frutas: { a: { hoy: [{ fecha: "2026-11-24" }] }, b: { hoy: [{ fecha: "2026-11-25" }] } } };
+  const ok = M.frescura(D2, new Date(2026, 10, 27));
+  assert.equal(ok.fecha, "2026-11-25"); assert.equal(ok.viejo, false); assert.match(ok.texto, /Precios al miércoles 25 de noviembre/);
+  const viejo = M.frescura(D2, new Date(2026, 10, 30));
+  assert.equal(viejo.viejo, true); assert.match(viejo.texto, /3 días hábiles de atraso/);
+  assert.equal(M.frescura({ frutas: {} }).fecha, null);
 });
