@@ -1139,6 +1139,86 @@ function siguientePaso(b) {
   return "confirmar";
 }
 
+// ---------------------------------------------------------------- oferta en curso: qué contesta el motor y qué la IA
+// "IA primero" también a media oferta: el motor anota solo una respuesta LIMPIA al paso que se pidió (una cantidad cuando
+// pidió cantidad, una fecha cuando pidió fecha, un sí al confirmar, un botón). Todo lo demás (otra fruta, una negación o
+// queja, otro tema, varias cosas juntas o algo raro) lo lee la IA con la oferta como contexto y la corrige con
+// actualizar_oferta; si la IA falla, contesta el motor con todas sus correcciones.
+export function respuestaLimpia(D, est, texto, ahora = new Date()) {
+  const f = est.flujo;
+  if (!f || f.tipo !== "oferta") return false;
+  const n = normalizar(texto);
+  const pal = n.split(" ").filter(Boolean);
+  if (!pal.length || pal.length > 7) return false;
+  const b = f.borrador || {};
+  const paso = f.paso || siguientePaso({ ...b });
+  // Botones del registro: aclarar fruta, cambiar o anotar aparte, "Igual: …".
+  if (f.aclararFruta) return pal.length <= 3 && frutasDichas(D.base, texto).afirmadas.length === 1 && !/\b(no|pero)\b/.test(n);
+  if (f.otraFruta) return /^(cambiar|cambiala|las dos|son dos|dos ofertas|aparte|anotala aparte)$/.test(n);
+  if (/^igual\b/.test(n)) return true;
+  const dichas = frutasDichas(D.base, texto);
+  if (dichas.negadas.length || dichas.afirmadas.some((x) => x !== b.fruta)) return false; // otra fruta o "no es limón"
+  const ex = extraer(texto, D.base, ahora);
+  const corto = /^(si|no|ok|va|dale|claro|correcto|esta bien|asi esta bien|guardala|guardar|cancelar|cancela)$/.test(n);
+  if (paso === "confirmar") return corto || /^(si|ok|va|dale|claro)\b.{0,20}$/.test(n);
+  if (/\b(no|pero|mejor|perdon|equivoque|cambia|cambiale|otra|otro|porque|por que|oye|nunca|ya te dije|te dije|que onda|ademas)\b/.test(n)) return false;
+  switch (paso) {
+    case "fruta": return dichas.afirmadas.length === 1 && pal.length <= 4;
+    case "cantidad": return !!(ex.kg || ex.cajas || ex.piezas) || /^\d+(\.\d+)?$/.test(n);
+    case "kg_por_caja": return !!ex.kg || /^\d+(\.\d+)?$/.test(n);
+    case "fecha": return !!ex.fecha || /^(hoy|manana|pasado manana|ya|ahorita|esta semana|la otra semana)$/.test(n);
+    case "municipio": return !!(ex.municipio || ex.estado);
+    case "entrega": return /\b(huerta|destino|central|recogen|recoge|la llevo|lo llevo|yo la llevo|puesto|rancho)\b/.test(n);
+    case "precio": return ex.precio !== undefined || /^(a )?\$?\d+(\.\d+)?( pesos)?( el kilo| por kilo)?$/.test(n) || /\b(que proponga|el comprador|no se|lo que den)\b/.test(n);
+    default: return false;
+  }
+}
+
+// La IA corrige campos del borrador (actualizar_oferta) con las mismas reglas del motor; después el registro sigue con el
+// siguiente paso en orden. Devuelve lo que quedó anotado o el error de cada campo (nunca anota algo inválido).
+export function actualizarOferta(D, est, campos = {}, ahora = new Date()) {
+  const f = est.flujo;
+  if (!f || f.tipo !== "oferta" || !f.borrador) return { error: "no hay una oferta en curso" };
+  const b = f.borrador;
+  const hechos = [], errores = [];
+  if (campos.fruta) {
+    const nueva = D.frutas[campos.fruta] ? campos.fruta : frutasNombradas(D.base, normalizar(String(campos.fruta)))[0];
+    if (!nueva || !D.frutas[nueva]) errores.push(`fruta: no tengo datos de «${campos.fruta}»`);
+    else if (nueva !== b.fruta) { cambiarFruta(D, est, nueva, {}, "", true); hechos.push(`fruta: ${nombreFruta(D, nueva)}`); }
+  }
+  const kg = campos.kg != null ? Number(campos.kg) : campos.toneladas != null ? Number(campos.toneladas) * 1000 : null;
+  if (kg != null) {
+    if (!(kg > 0) || kg > 5000000) errores.push("cantidad: debe ser mayor que cero y razonable");
+    else { for (const k of ["cajas", "piezas", "unidad", "kg_por_caja", "sinUnidad"]) delete b[k]; b.kg = kg; hechos.push(`cantidad: ${kg >= 1000 ? `${kg / 1000} t` : `${kg} kg`}`); }
+  }
+  if (campos.fecha) {
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(campos.fecha) ? new Date(`${campos.fecha}T12:00:00`) : null;
+    const hoy = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+    if (!d || Number.isNaN(d.getTime()) || d < hoy || d - hoy > 366 * 864e5) errores.push("fecha: debe ser AAAA-MM-DD, de hoy a un año");
+    else { b.fecha = campos.fecha; hechos.push(`fecha: ${fechaLarga(campos.fecha)}`); }
+  }
+  if (campos.municipio) {
+    const ex = extraer(`en ${campos.municipio}`, D.base, ahora);
+    if (!ex.municipio && !ex.estado) errores.push(`lugar: no reconozco «${campos.municipio}»`);
+    else {
+      if (ex.municipio) { b.municipio = ex.municipio; b.municipio_cve = ex.municipio_cve; b.estado = ex.municipio_estado || ex.estado || b.estado; } else b.estado = ex.estado;
+      hechos.push(`lugar: ${ex.municipio || ex.estado}`);
+    }
+  }
+  if (campos.entrega) {
+    if (!["huerta", "destino"].includes(campos.entrega)) errores.push("entrega: huerta o destino");
+    else { b.entrega = campos.entrega; hechos.push(`entrega: ${campos.entrega === "huerta" ? "en huerta" : "puesto en destino"}`); }
+  }
+  if (campos.precio != null) {
+    const p = Number(campos.precio);
+    if (!(p > 0) || p > 1000) errores.push("precio: por kilo, mayor que cero");
+    else { b.precio = p; delete b.precio_caja; hechos.push(`precio: $${f2(p)}/kg`); }
+  }
+  f.paso = siguientePaso(b);
+  return { anotado: hechos, errores, oferta: resumenOferta(D, b), siguiente_paso: f.paso,
+    aviso: "No haga usted la pregunta del siguiente paso: el registro la hace en seguida." };
+}
+
 function pedir(D, est, paso) {
   const q = pedirBase(D, est, paso);
   const sug = est.flujo && est.flujo.borrador && est.flujo.borrador.sugerido;
@@ -2487,6 +2567,57 @@ export function explicarPagina(D) {
   return { texto: t, voz: info ? `${info.titulo}. ${info.muestra.split(". ")[0]}.` : t };
 }
 
+// ---------------------------------------------------------------- mostrar en el mapa lo que se pregunta
+// "¿Cuánto limón produce Michoacán?": las cifras (SIAP) y el mapa ajustado. Formato estable del mapa (hilo del mapa):
+//   mapa.html#produccion/estado=16/cultivo=limon/anio=2025   · municipios de un estado
+//   mapa.html#mexico/cultivo=limon/anio=2024                   · todo el país por estado
+//   mapa.html#clima/estado=08/variable=tmin/dia=1             · variable tmax|tmin|lluvia|prob, día 0 a 6
+//   mapa.html#centrales/fruta=papaya · mapa.html#exportacion/fruta=limon
+// y window.mapaIr({pestana, estado, cultivo, anio, variable, dia, fruta}) → {ok, avisos, hash}. Si el mapa todavía no
+// tiene mapaIr, flotante.js usa lo que ya tiene (capa, abrirEstado y sus listas).
+export const PESTANAS_MAPA = { produccion_municipal: "produccion", produccion_estados: "mexico", centrales: "centrales", exportacion: "exportacion", clima: "clima",
+  produccion: "produccion", mexico: "mexico", prod: "produccion", nac: "mexico", cen: "centrales", exp: "exportacion" };
+export function claveEstado(D, estado) {
+  if (!estado) return null;
+  const n = normalizar(String(estado));
+  if (/^\d{1,2}$/.test(n)) return n.padStart(2, "0");
+  const e = (D.base.estados || []).find((x) => normalizar(x.nombre) === n) || (D.base.estados || []).find((x) => normalizar(x.nombre).startsWith(n) || n.startsWith(normalizar(x.nombre)));
+  return e ? e.clave : null;
+}
+export function vistaMapa(D, { pestana, estado, fruta, anio, variable, dia } = {}) {
+  const tab = PESTANAS_MAPA[pestana] || (estado ? "produccion" : "mexico");
+  const cve = claveEstado(D, estado);
+  const partes = [tab];
+  if (cve && (tab === "produccion" || tab === "clima")) partes.push(`estado=${cve}`);
+  if (fruta && (tab === "produccion" || tab === "mexico")) partes.push(`cultivo=${fruta}`);
+  if (fruta && (tab === "centrales" || tab === "exportacion")) partes.push(`fruta=${fruta}`);
+  if (anio && (tab === "produccion" || tab === "mexico")) partes.push(`anio=${Number(anio)}`);
+  if (tab === "clima" && variable) partes.push(`variable=${variable}`);
+  if (tab === "clima" && dia != null) partes.push(`dia=${Number(dia)}`);
+  return { pestana: tab, estado: cve, estado_nombre: cve ? ((D.base.estados || []).find((e) => e.clave === cve) || {}).nombre || estado : null,
+    cultivo: fruta || null, cultivo_nombre: fruta ? nombreFruta(D, fruta) : null, fruta: fruta || null, anio: anio ? Number(anio) : null,
+    variable: tab === "clima" ? variable || null : null, dia: tab === "clima" && dia != null ? Number(dia) : null, url: `mapa.html#${partes.join("/")}` };
+}
+const QUE_MUESTRA = { produccion: "producción por municipio", mexico: "producción por estado", centrales: "centrales de abasto", exportacion: "países que compran", clima: "clima" };
+export function mostrarEnMapa(D, est, { pestana, estado, fruta, anio, variable, dia } = {}) {
+  const v = vistaMapa(D, { pestana, estado, fruta, anio, variable, dia });
+  const prod = ((D.proyecto || {}).produccion || {})[fruta] || null;
+  let t = "";
+  if (fruta && prod) {
+    const mismo = (a, b2) => { const x = normalizar(a), y = normalizar(b2); return x === y || x.startsWith(`${y} `) || y.startsWith(`${x} `); };
+    const e = v.estado_nombre ? (prod.estados || []).find((x) => mismo(x.estado, v.estado_nombre)) : null;
+    if (e) v.estado_nombre = e.estado; // el nombre corto ("Veracruz", no "Veracruz de Ignacio de la Llave")
+    if (v.estado_nombre && e) t = `${v.estado_nombre} produjo **${f0(e.vol_t)} toneladas** de ${nombreFruta(D, fruta).toLowerCase()} en ${prod.anio} (SIAP)${e.ha ? `, en ${f0(e.ha)} hectáreas` : ""}${e.precio_kg ? `, a ${f2(e.precio_kg)} pesos el kilo en campo` : ""}. En todo el país: ${f0(prod.total_t)} t.`;
+    else if (v.estado_nombre) t = `El SIAP no pone a ${v.estado_nombre} entre los estados que más producen ${nombreFruta(D, fruta).toLowerCase()} (${prod.anio}). Los que más: ${(prod.estados || []).slice(0, 3).map((x) => `${x.estado} (${f0(x.vol_t)} t)`).join(", ")}.`;
+    else t = `En ${prod.anio} México produjo ${f0(prod.total_t)} t de ${nombreFruta(D, fruta).toLowerCase()}; los estados que más: ${(prod.estados || []).slice(0, 3).map((x) => `${x.estado} (${f0(x.vol_t)} t)`).join(", ")}.`;
+  } else if (fruta) t = `No tengo producción registrada de ${nombreFruta(D, fruta).toLowerCase()} en el SIAP.`;
+  const enMapa = (D.pagina || {}).pagina === "mapa.html";
+  // En el mapa se pide moverlo; si el mapa no puede mostrar algo, sus avisos llegan después (no se presume que ya se ve).
+  t += enMapa ? `\nMuevo el mapa a ${QUE_MUESTRA[v.pestana]}${v.estado_nombre && v.pestana === "produccion" ? ` de ${v.estado_nombre}` : ""}${v.cultivo_nombre ? `, ${v.cultivo_nombre.toLowerCase()}` : ""}${v.pestana === "produccion" || v.pestana === "mexico" ? ": el color más oscuro es más producción" : ""}.`
+    : "\nToque «Ver en el mapa» para verlo con colores.";
+  return { texto: t.trim(), voz: t.split("\n")[0].replace(/\*\*/g, ""), mapa: v, botones: [{ texto: "🗺️ Ver en el mapa", accion: { tipo: "mapa", ...v } }] };
+}
+
 // ---------------------------------------------------------------- historial del productor (solo lo guardado en este teléfono)
 const CON_TRATO = ["acordada", "entregada", "cobrada", "cerrada"];
 const ACTIVAS = ["borrador", "lista", "contactando", "negociando"];
@@ -2742,6 +2873,9 @@ function responderBase(D, est, texto, ahora = new Date()) {
   if ((ex.vehiculo || ex.cantidadNegativa) && ex.fruta && !["precio_hoy", "vender_o_esperar", "pronostico", "mejor_central"].includes(it)) it = "vender";
   if (ex.cantidadSinUnidad !== undefined && !it && ex.fruta) it = "vender";
   if (!it && (ex.kg || ex.cajas || ex.piezas) && est.fruta && est.ultimaIntencion && n.split(" ").length <= 8) { it = "vender"; ex.fruta = est.fruta; }
+  // "Muéstrame en el mapa…", "¿cuánto limón produce Michoacán?": cifras y el mapa ajustado (o el botón para abrirlo).
+  if ((/\b(en el mapa|muestrame|ensename|ver en el mapa|en mapa)\b/.test(n) || (/\b(produce|producen|produccion|cosecha|se da|se cultiva)\b/.test(n) && (ex.estado || ex.municipio_estado))) && (ex.fruta || ex.estado))
+    return [mostrarEnMapa(D, est, { pestana: /\b(clima|lluvia|calor|helada|frio)\b/.test(n) ? "clima" : /\bcentral/.test(n) ? "centrales" : /\bexport|pais/.test(n) ? "exportacion" : ex.estado || ex.municipio_estado ? "produccion_municipal" : "produccion_estados", estado: ex.estado || ex.municipio_estado, fruta: ex.fruta })];
   if (!it && (ex.municipio || ex.estado) && n.split(" ").length <= 4) it = "perfil";
   if (!it && ex.fruta && n.split(" ").length <= 3) it = "precio_hoy";
   if (it === "vender" && /vendo o|o espero|o esperar/.test(n)) it = "vender_o_esperar";

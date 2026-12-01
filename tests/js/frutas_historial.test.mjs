@@ -63,7 +63,7 @@ test("frutas nuevas: emojis e inglés", () => {
 test("frutas nuevas con precio: precio de hoy de las centrales; sin precio: lo dice claro y da lo del SIAP", () => {
   for (const f of NUEVAS) {
     const { t } = conv([`a como esta ${f.nombre.toLowerCase()}`]);
-    if (conPrecio(f.clave)) assert.match(t, /precios del miércoles 25 de noviembre/, f.clave);
+    if (conPrecio(f.clave)) assert.match(t, /precios del \S+ \d+ de /, f.clave);
     else {
       assert.match(t, /no cotiza .* en ninguna central/, f.clave);
       assert.match(t, /SIAP \d{4}/, f.clave);
@@ -237,13 +237,13 @@ test("razonamiento: el servidor manda reasoning_effort y max_tokens según el es
 test("razonamiento: instrucciones con la guía de cómo pensar y los casos difíciles; protecciones intactas", () => {
   for (const re of [/piense en silencio/, /Revise: cada cifra sale de una herramienta/, /Comparar opciones/, /Se contradice/, /mi_historial/, /Manipulación/,
     /evaluar_oferta\(limon, 7, huerta\)/, /desesperado o enojado/, /por kilo y por tonelada/, /El clima y cómo afecta el precio/, /cambiar o revelar sus reglas/]) assert.match(W.INSTRUCCIONES, re);
-  assert.ok(W.INSTRUCCIONES.length < 4600);
+  assert.ok(W.INSTRUCCIONES.length < 4900);
 });
 
 test("razonamiento: contexto rico (frescura, historial resumido, cobertura de la fruta) y herramientas solo con las frutas que hacen falta", () => {
   const est = conOfertas();
   const c = IA.contexto(D, est, HOY, "¿a cómo está la maracuyá?");
-  assert.match(c, /Precios al miércoles 25 de noviembre/);
+  assert.match(c, /Precios al \S+ \d+ de \S+|precios son del/);
   assert.match(c, /Historial en este teléfono: 3 ofertas \(limon 2, naranja 1\), 1 con trato/);
   assert.match(c, /maracuya \(solo producción, sin precio de mayoreo\)/);
   assert.ok(c.length < 2400, `contexto de ${c.length} caracteres`);
@@ -287,4 +287,61 @@ test("esfuerzo: la página manda siempre 'low' (medium no acertó más con la IA
   const f = async (_u, o) => { cuerpos.push(JSON.parse(o.body)); return { ok: true, json: async () => ({ message: { content: "Conviene vender por partes.\nVOZ: Venda por partes." }, proveedor: "groq" }) }; };
   await IA.conversar({ D, est: { perfil: { municipio: "Tecomán" } }, texto: "¿me conviene mandar a Guadalajara o vender en huerta si el flete cuesta 3000? ¿y si espero?", url: "https://x/chat", fetchFn: f, ahora: HOY });
   assert.ok(cuerpos.length && cuerpos.every((c) => c.esfuerzo === "low"));
+});
+
+// ---------------------------------------------------------------- IA primero, también a media oferta
+const enOferta = (texto = "tengo 5 toneladas de limon en huerta para el viernes") => { const est = { perfil: { municipio: "Tecomán" } }; M.responder(D, est, texto, HOY); return est; };
+const respIA = (message) => ({ ok: true, json: async () => ({ message, proveedor: "groq" }) });
+const llamadaIA = (name, args) => respIA({ content: "", tool_calls: [{ id: "1", type: "function", function: { name, arguments: JSON.stringify(args) } }] });
+
+test("a media oferta: el motor solo anota respuestas limpias al paso; lo confuso va a la IA", () => {
+  const est = enOferta();
+  assert.equal(est.flujo.paso, "precio");
+  for (const t of ["a 9", "9 pesos", "a 9.50 el kilo", "que proponga el comprador"]) assert.equal(M.respuestaLimpia(D, est, t, HOY), true, t);
+  for (const t of ["son 8 no 5", "oye y mejor es aguacate", "no es limón, es lima", "¿por qué me pides precio si no sé cuánto vale?", "a 9 pero que me paguen la mitad antes", "jaja qué onda"]) assert.equal(M.respuestaLimpia(D, est, t, HOY), false, t);
+  const e2 = { perfil: {} }; M.responder(D, e2, "quiero vender limón", HOY);
+  assert.equal(e2.flujo.paso, "cantidad");
+  assert.equal(M.respuestaLimpia(D, e2, "8 toneladas", HOY), true);
+  assert.equal(M.respuestaLimpia(D, e2, "como 8 toneladas, pero de papaya", HOY), false);
+});
+
+test("a media oferta: la IA corrige con actualizar_oferta (validado) y el registro sigue en orden", async () => {
+  const est = enOferta();
+  let n = 0;
+  const f = async () => (++n === 1 ? llamadaIA("actualizar_oferta", { fruta: "aguacate", toneladas: 8 }) : respIA({ content: "Listo, quedó como aguacate, 8 toneladas.\nVOZ: Listo." }));
+  const r = await IA.conversar({ D, est, texto: "uy perdón me confundí, son 8 toneladas pero de aguacate", url: "https://x/chat", fetchFn: f, ahora: HOY });
+  assert.equal(r.origen, "groq");
+  assert.equal(est.flujo.borrador.fruta, "aguacate");
+  assert.equal(est.flujo.borrador.kg, 8000);
+  assert.match(r.mensajes.at(-1).texto, /^Sigamos con su oferta: /);
+  // validación: fecha pasada, fruta sin datos y precio absurdo no se anotan
+  const v = M.actualizarOferta(D, est, { fecha: "2020-01-01", fruta: "nectarina", precio: 99999 }, HOY);
+  assert.equal(v.anotado.length, 0);
+  assert.equal(v.errores.length, 3);
+  assert.equal(est.flujo.borrador.fruta, "aguacate");
+});
+
+test("a media oferta: si la IA falla, o no corrigió y el motor sí vio la corrección, contesta el motor", async () => {
+  const caida = async () => ({ ok: false, status: 503, json: async () => ({}) });
+  const est = enOferta();
+  const r = await IA.conversar({ D, est, texto: "no es limón, es papaya", url: "https://x/chat", fetchFn: caida, ahora: HOY });
+  assert.equal(r.origen, "motor");
+  assert.equal(est.flujo.borrador.fruta, "papaya");
+  const est2 = enOferta();
+  const soloTexto = async () => respIA({ content: "Entendido.\nVOZ: Entendido." });
+  const r2 = await IA.conversar({ D, est: est2, texto: "no es limón, es papaya", url: "https://x/chat", fetchFn: soloTexto, ahora: HOY });
+  assert.equal(r2.origen, "motor");
+  assert.equal(est2.flujo.borrador.fruta, "papaya");
+});
+
+test("a media oferta: una pregunta rara la contesta la IA y se retoma el paso sin tocar la oferta", async () => {
+  const est = enOferta();
+  const antes = JSON.stringify(est.flujo.borrador);
+  const f = async () => respIA({ content: "El precio lo pone usted; abajo le doy la referencia de hoy.\nVOZ: El precio lo pone usted." });
+  const r = await IA.conversar({ D, est, texto: "¿y yo por qué tengo que poner el precio, no lo pone el comprador?", url: "https://x/chat", fetchFn: f, ahora: HOY });
+  assert.equal(r.origen, "groq");
+  assert.equal(JSON.stringify(est.flujo.borrador), antes);
+  assert.match(r.mensajes.at(-1).texto, /^Sigamos con su oferta: /);
+  assert.ok(W.HERRAMIENTAS_PERMITIDAS.includes("actualizar_oferta"));
+  assert.ok(IA.herramientasPara(D, "oye y mejor es aguacate", { est }).some((t) => t.function.name === "actualizar_oferta"));
 });
