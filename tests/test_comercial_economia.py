@@ -190,7 +190,8 @@ def test_validaciones_detectan_registros_incompletos_y_aceptan_completos():
     from src.modelos.enums import Moneda, TipoCotizacion
 
     assert validar_cliente(ClientePotencial(razon_social="Frutas Uno", municipio="Colima", estado="Colima",
-                                            proxima_accion="Verificar necesidad", fecha_proxima_accion=date(2026, 11, 30))) == []
+                                            proxima_accion="Verificar necesidad", fecha_proxima_accion=date(2026, 11, 30),
+                                            fecha_identificacion=date(2026, 11, 20))) == []  # fecha fija: con "hoy" la prueba caducó el 1 de diciembre
     assert len(validar_cliente(ClientePotencial())) >= 3
     hoy = date(2026, 11, 20)
     cot = Cotizacion(tipo=TipoCotizacion.VENTA, contraparte_nombre="Frutas Uno", producto="limón", precio_unitario=18.5,
