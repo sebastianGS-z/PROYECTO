@@ -37,12 +37,17 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2   # en un PR, HEAD es el commit de unión y HEAD^1 la punta de main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
       - name: Instalar dependencias con versiones exactas
         run: python -m pip install -r requirements-lock.txt
+      - name: Los datos y páginas generadas solo los publica la captura diaria
+        if: github.event_name == 'pull_request'
+        run: python scripts/verificar_generados.py --base HEAD^1
       - name: Linter (ruff, configuración en pyproject.toml)
         run: ruff check --output-format=github .
       - name: Vulnerabilidades de dependencias (pip-audit)
@@ -50,7 +55,7 @@ jobs:
       - name: Pruebas unitarias sin red con cobertura mínima de 60 %
         run: python -m pytest -q --cov --cov-report=term --cov-report=xml
       - name: Pruebas del asistente de venta (Node, sin dependencias)
-        run: node --test tests/js/motor.test.mjs tests/js/voz.test.mjs
+        run: node --test tests/js/motor.test.mjs tests/js/voz.test.mjs tests/js/ia.test.mjs
       - name: "Puerta de datos: regenerar Plata y Oro desde Bronce versionado"
         run: python main.py capas
       - name: Rechazar si la puerta de calidad envió registros a cuarentena sin reportarlos

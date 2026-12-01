@@ -21,6 +21,7 @@ concurrency:
 # Permisos mínimos: solo escribir contenido para publicar los datos con GITHUB_TOKEN.
 permissions:
   contents: write
+  issues: write   # solo para abrir o comentar el aviso cuando la captura falla
 
 jobs:
   captura:
@@ -145,4 +146,19 @@ jobs:
           fi
           if [ "${{ steps.validar.outcome }}" != "success" ]; then
             echo "::error::La validación de la Capa Bronce falló"; exit 1
+          fi
+
+      - name: Avisar con un issue si la captura falló
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create captura-fallida --color B60205 --description "La captura diaria falló" --force
+          abierto=$(gh issue list --state open --label captura-fallida --json number --jq '.[0].number // empty')
+          if [ -n "$abierto" ]; then
+            gh issue comment "$abierto" --body "Volvió a fallar el $(date -u +%F): $URL"
+          else
+            gh issue create --label captura-fallida --title "Falló la captura diaria del $(date -u +%F)" \
+              --body "La corrida $URL no publicó datos. Mientras no se corrija, el sitio muestra precios con atraso. Revise el resumen de la corrida y los logs."
           fi
