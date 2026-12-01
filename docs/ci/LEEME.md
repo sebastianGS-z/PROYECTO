@@ -1,11 +1,11 @@
 # Cambios de workflow para pegar a mano
 
-`workflows.patch` reúne los cambios pendientes de `.github/workflows/`, que solo se aplican a mano. La primera parte
+`workflows-delta.patch` reúne los cambios pendientes de `.github/workflows/`, que solo se aplican a mano. La primera parte
 (aviso con issue si falla, puerta de datos generados en los PR y `ia.test.mjs` en CI) ya se aplicó en main el 1 dic
 (43ce6064); este parche trae lo que falta, empezando por el arreglo de la publicación de la captura:
 
 ```bash
-git apply docs/ci/workflows.patch
+git apply docs/ci/workflows-delta.patch
 git add .github/workflows && git commit -m "ci: captura dos veces al día, publicar sin atorarse y aviso si falla"
 ```
 
