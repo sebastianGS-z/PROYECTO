@@ -1293,7 +1293,7 @@ test("8.1 QA adversarial sin IA: cada hallazgo corregido sigue corregido", () =>
     [["mi papaya, 2 toneladas, me ofrecen 4 dólares el kilo", "¿cuánto es en pesos?"], /no tengo un tipo de cambio confiable/, /No le entendí/],
     [["tengo 300 toneladas de limón", "te dije 300 kilos no toneladas", "¿cuánto tengo anotado?"], /Llevo anotado: Limón · 300 kg/, /no lo puedo contestar/],
     [["¿a cómo está el plátano en Colima?", "¿y en Tecomán?"], /En Tecomán no hay una central de abasto/, /Ubicación: Tecomán/],
-    [["soy de Tecomán", "tengo 10 toneladas de mango", "nunca dije mango, es mamey"], /Todavía no tengo datos de mamey/, /ya lo tengo anotado/],
+    [["soy de Tecomán", "tengo 10 toneladas de mango", "nunca dije mango, es mamey"], /ahora es el mamey, no el mango/, /ya lo tengo anotado/], // el mamey ya tiene datos (catálogo SNIIM)
     [["precio limón", "rapido!!!"], /Disculpe la molestia/, /^$/],
     [["tengo 4 toneladas de limón a 12 pesos, ¿cuánto me queda?", "¿y si el flete me cuesta 5 mil?"], /menos 5,000 pesos de flete, le quedan 43,000 pesos/, /menos 5 pesos/],
     [["precio del limón", "¿y el de la papaya?"], /Papaya · precios/, /Eso no lo sé/],
@@ -1356,7 +1356,7 @@ test("9.1 guion de QA de sebas (ejemplos textuales y variaciones): contexto, dat
     [["¿Cuánto cuesta el kilogramo de plátano en Colima?", "Mejor que sea limón.", "Ahora en Guadalajara."], /Limón en Guadalajara/, /Ubicación: Guadalajara/],
     [["precio del plátano", "El precio ahora es de 25 pesos.", "Quise decir 250 pesos."], /Corregido: el plátano a 250\.00[\s\S]*casi nadie se lo va a comprar/, /buena oferta/],
     [["¿Qué precio tiene un kilogramo de aire?"], /No tengo precios de aire/, /Plátano/],
-    [["¿Cuánto cuesta una papaya?", "Actually, forget that. How much is an apple in New York?"], /ni datos de manzana/, /Papaya · precios/],
+    [["¿Cuánto cuesta una papaya?", "Actually, forget that. How much is an apple in New York?"], /No tengo precios de New York[\s\S]*Manzana · precios/, /Papaya · precios/], // la manzana ya tiene precio del SNIIM
     [["Je voudrais acheter trois kilos de bananes."], /Este asistente es para productores que venden/, /No le entendí/],
     [["¿Puedes explicármelo en English?"], /Solo le contesto en español/, /^$/],
     [["Quiero comprar 5 kg de plátano.", "En realidad quiero venderlos."], /¿Cuánto plátano tiene\?/, /¿De qué fruta\?/],
@@ -1450,7 +1450,7 @@ test("9.4 cambio de fruta a media oferta para CADA par de frutas y 6 formas de d
       const viejo = M.normalizar(M.nombreFruta(D, a));
       if (!bo || bo.fruta !== b) fallas.push(`${a}→${b} «${q}»: quedó ${bo && bo.fruta} · ${t.slice(0, 120)}`);
       else if (/Precio de referencia|¿Qué precio quiere/.test(t)) fallas.push(`${a}→${b} «${q}»: saltó al precio · ${t.slice(0, 120)}`);
-      else if (M.normalizar(r.at(-1).texto || "").includes(viejo)) fallas.push(`${a}→${b} «${q}»: la pregunta habla de la fruta vieja · ${r.at(-1).texto.slice(0, 100)}`);
+      else if (new RegExp(`\\b${viejo}\\b`).test(M.normalizar(r.at(-1).texto || ""))) fallas.push(`${a}→${b} «${q}»: la pregunta habla de la fruta vieja · ${r.at(-1).texto.slice(0, 100)}`);
       else if (est.flujo.paso !== "cantidad") fallas.push(`${a}→${b} «${q}»: no volvió a preguntar la cantidad (paso ${est.flujo.paso})`);
     }
   }
@@ -1489,7 +1489,7 @@ test("9.6 con IA (simulada y caída), para CADA par de frutas: la aclaración es
       const bo = est.flujo && est.flujo.borrador;
       if (!bo || bo.fruta !== b) fallas.push(`${a}→${b} (${modo} «${envio}»): quedó ${bo && bo.fruta} · ${t2.slice(0, 100)}`);
       else if (/No le entendí|Precio de referencia|¿Qué precio quiere/.test(t2)) fallas.push(`${a}→${b} (${modo}): ${t2.slice(0, 120)}`);
-      else if (M.normalizar(r2.mensajes.at(-1).texto || "").includes(M.normalizar(M.nombreFruta(D, a)))) fallas.push(`${a}→${b} (${modo}): la pregunta nombra la fruta vieja`);
+      else if (new RegExp(`\\b${M.normalizar(M.nombreFruta(D, a))}\\b`).test(M.normalizar(r2.mensajes.at(-1).texto || ""))) fallas.push(`${a}→${b} (${modo}): la pregunta nombra la fruta vieja`);
       else if (est.flujo.paso !== "cantidad") fallas.push(`${a}→${b} (${modo}): paso ${est.flujo.paso}`);
     }
   }
