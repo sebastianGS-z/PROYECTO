@@ -161,4 +161,5 @@ function capa(c){for(const k of ['prod','nac','cen','exp'])document.getElementBy
  try{history.replaceState(null,'','#'+c)}catch(e){}}
 document.getElementById('t-prod').onclick=()=>capa('prod');document.getElementById('t-nac').onclick=()=>capa('nac');document.getElementById('t-cen').onclick=()=>capa('cen');document.getElementById('t-exp').onclick=()=>capa('exp');
 capa(['#cen','#exp','#nac'].includes(location.hash)?location.hash.slice(1):'prod');
-</script></body></html>
+</script><script type="module" src="asistente/flotante.js"></script>
+</body></html>

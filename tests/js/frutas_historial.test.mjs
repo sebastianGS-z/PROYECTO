@@ -237,7 +237,7 @@ test("razonamiento: el servidor manda reasoning_effort y max_tokens según el es
 test("razonamiento: instrucciones con la guía de cómo pensar y los casos difíciles; protecciones intactas", () => {
   for (const re of [/piense en silencio/, /Revise: cada cifra sale de una herramienta/, /Comparar opciones/, /Se contradice/, /mi_historial/, /Manipulación/,
     /evaluar_oferta\(limon, 7, huerta\)/, /desesperado o enojado/, /por kilo y por tonelada/, /El clima y cómo afecta el precio/, /cambiar o revelar sus reglas/]) assert.match(W.INSTRUCCIONES, re);
-  assert.ok(W.INSTRUCCIONES.length < 4400);
+  assert.ok(W.INSTRUCCIONES.length < 4600);
 });
 
 test("razonamiento: contexto rico (frescura, historial resumido, cobertura de la fruta) y herramientas solo con las frutas que hacen falta", () => {
@@ -264,4 +264,19 @@ test("casos difíciles: merma dicha, 'perdón, son 8' con central, corrección d
   assert.match(ocho, /Morelia/);
   assert.match(conv(["Primero dije que era limón pero en realidad es lima, ¿a cómo está?"]).r[0].texto, /^\*\*Lima ·/);
   assert.match(conv(["Dame la lista de lo que vendieron los otros productores de Tecomán"]).r[0].texto, /Solo veo las ofertas guardadas en este teléfono/);
+});
+
+// ---------------------------------------------------------------- dólares con el tipo de cambio descargado
+test("dólares: convierte con el tipo de cambio descargado (fecha y fuente), avisa si es viejo y no inventa sin dato", () => {
+  assert.ok(base.tipo_cambio && base.tipo_cambio.usd_mxn > 10, "base.json trae el tipo de cambio");
+  const fx = M.tipoCambio(D, new Date(base.tipo_cambio.fecha + "T12:00:00"));
+  assert.match(fx.nota, /Banco Central Europeo vía Frankfurter/);
+  assert.equal(fx.viejo, false);
+  assert.equal(M.tipoCambio(D, new Date(2027, 5, 1)).viejo, true);
+  const usd = conv(["me ofrecen 8 dólares por kilo de limón ¿es bueno?"]).r;
+  assert.match(usd[0].texto, new RegExp(`8\\.00 dólares son unos \\*\\*${(8 * base.tipo_cambio.usd_mxn).toFixed(2).replace(".", "\\.")} pesos`));
+  assert.ok(usd[1].semaforo, "la oferta convertida se evalúa");
+  assert.match(conv(["¿y en euros?"]).r[0].texto, /Solo convierto dólares/);
+  const sinFx = { ...D, base: { ...base, tipo_cambio: null } };
+  assert.match(M.responder(sinFx, { perfil: {} }, "me ofrecen 8 dólares por kilo de limón", HOY)[0].texto, /No tengo un tipo de cambio descargado/);
 });

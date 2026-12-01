@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
 try:
@@ -85,7 +86,7 @@ def _existentes(bronze: Path, fuente: str) -> set[str]:
 
 
 def capturar(anios: list[int], codigos: list[str] | None = None, tipos: list[str] | None = None, solo_fx: bool = False,
-             settings=None, extractor: ComtradeExtractor | None = None, fx: TipoCambioExtractor | None = None) -> dict:
+             settings=None, extractor: ComtradeExtractor | None = None, fx: TipoCambioExtractor | None = None, refrescar: bool = False) -> dict:
     settings = settings or get_settings()
     run_id = new_run_id()
     writer = BronzeWriter(settings.bronze_dir)
@@ -93,7 +94,8 @@ def capturar(anios: list[int], codigos: list[str] | None = None, tipos: list[str
     fx = fx or TipoCambioExtractor(settings)
     hechos_fx = _existentes(settings.bronze_dir, "tipo_cambio")
     for anio in anios:
-        if f"usd-mxn-{anio}" in hechos_fx:
+        # El año en curso se vuelve a pedir con --refrescar (la captura diaria lo usa para tener el tipo de cambio de ayer).
+        if f"usd-mxn-{anio}" in hechos_fx and not (refrescar and anio == datetime.now(UTC).year):
             continue
         try:
             cap = fx.anual(anio)
@@ -142,10 +144,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--codigos", nargs="*")
     ap.add_argument("--tipos", nargs="*", choices=list(CONSULTAS))
     ap.add_argument("--solo-tipo-cambio", action="store_true")
+    ap.add_argument("--refrescar", action="store_true", help="vuelve a capturar el tipo de cambio del año en curso")
     a = ap.parse_args(argv)
     settings = get_settings()
     setup_logging(new_run_id(), settings)
-    r = capturar(a.anios, a.codigos, a.tipos, a.solo_tipo_cambio, settings)
+    r = capturar(a.anios, a.codigos, a.tipos, a.solo_tipo_cambio, settings, refrescar=a.refrescar)
     ok = sum(1 for c in r["comtrade"] if c.get("estado") in {"ok", "sin_resultados"})
     print(json.dumps({"comtrade_ok": ok, "comtrade_fallidas": sum(1 for c in r["comtrade"] if c.get("estado") == "fallida"),
                       "detenido_por_cuota": r.get("detenido_por_cuota", False), "tipo_cambio": r["tipo_cambio"]}, ensure_ascii=False, indent=2))

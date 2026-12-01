@@ -37,6 +37,9 @@ export function herramientas(D, frutas = null) {
       parameters: { type: "object", properties: {} } } },
     { type: "function", function: { name: "mi_historial", description: "Resumen del historial de ventas del productor guardado en este teléfono: cuántas ofertas, por fruta, toneladas, precios pedidos frente a la referencia de hoy, tratos registrados, mejor precio y fechas. Son ofertas anotadas: solo las que tienen trato cuentan como venta.",
       parameters: { type: "object", properties: { fruta: { ...fruta, description: "Clave de la fruta, opcional" }, periodo: { type: "string", enum: ["todo", "semana", "mes", "ano"], description: "Periodo, opcional" } } } } },
+    { type: "function", function: { name: "consulta_proyecto", description: "Datos de cualquier sección del observatorio: pagina (lo que la persona está viendo y qué muestra esa página), paginas (todas las secciones), produccion (por fruta y estado, con municipios de Colima, SIAP), pronosticos (qué tanto han acertado), hallazgos (del reporte), frescura (fecha de cada fuente), clima (Manzanillo, NOAA), centrales y alertas.",
+      parameters: { type: "object", properties: { seccion: { type: "string", enum: ["pagina", "paginas", "produccion", "pronosticos", "hallazgos", "frescura", "clima", "centrales", "alertas"] },
+        fruta: { ...fruta, description: "Clave de la fruta, opcional" }, estado: { type: "string", description: "Estado de la República, opcional" } }, required: ["seccion"] } } },
     { type: "function", function: { name: "empezar_venta", description: "Úsela cuando el productor quiera vender u ofrecer su cosecha, o registrar algo de una venta: abre el registro guiado de la oferta, que pregunta lo que falte. Pase la frase del productor tal cual, sin agregarle nada.",
       parameters: { type: "object", properties: { frase: { type: "string" } }, required: ["frase"] } } },
   ];
@@ -53,6 +56,7 @@ const DESCRIPCION_CORTA = {
   calcular_venta: "Cuentas de una venta: bruto, flete, merma, otros costos y lo que le queda.",
   evaluar_oferta: "Dice si un precio ofrecido es bajo, normal o bueno. Úsela siempre que le ofrezcan un precio.",
   mis_ofertas: "Ofertas guardadas en este teléfono.",
+  consulta_proyecto: "Datos de cualquier sección: pagina (lo que está viendo), paginas, produccion, pronosticos, hallazgos, frescura, clima, centrales, alertas.",
   mi_historial: "Su historial: cuántas ofertas, por fruta, toneladas, precios pedidos contra la referencia, tratos y mejor precio.",
   empezar_venta: "Abre el registro guiado de una venta (pregunta lo que falte).",
 };
@@ -73,6 +77,8 @@ export function herramientasPara(D, texto, { sinVenta = false, est = {} } = {}) 
   if (/\b(ofrec|ofrece|pagan|paga|acepto|aceptar|conviene|coyote|me dan|propuesta|miseria|alcanza)/.test(n)) quiere.add("evaluar_oferta");
   if (/\b(mis ofertas|mi oferta|ofertas guardadas)\b/.test(n)) quiere.add("mis_ofertas");
   if (M.esPreguntaHistorial(texto) || /\b(historial|veces|he vendido|mis ventas|mejor precio)\b/.test(n)) quiere.add("mi_historial");
+  // Preguntas sobre la página o sobre otra sección del observatorio (producción, mapa, reporte, clima, frescura…).
+  if (D.pagina || /\b(pagina|grafica|mapa|seccion|estado|estados|municipio|municipios|produce|produccion|clima|lluvia|calor|reporte|hallazgo|acert|actualiz|fuente|datos|central|centrales|alerta|color|oscuro|significa)\b/.test(n)) quiere.add("consulta_proyecto");
   if (!sinVenta && /\b(vender|vendo|tengo|ofertar|cosecha|registrar)\b/.test(n)) quiere.add("empezar_venta");
   return herramientas(D, frutasParaPregunta(D, texto, est)).filter((t) => quiere.has(t.function.name)).map((t) => ({ ...t, function: { ...t.function, description: DESCRIPCION_CORTA[t.function.name] || t.function.description } }));
 }
@@ -161,9 +167,53 @@ export function ejecutar(D, est, nombre, args = {}, ahora = new Date()) {
           mejor_trato: x.mejor_trato && { precio: x.mejor_trato.precio, fecha: x.mejor_trato.fecha.slice(0, 10) }, cobrado: x.cobrado || undefined, referencia_hoy: x.referencia_hoy })) },
         mostrar: r.total ? [{ texto: "Sus ofertas:", voz: "", tarjetas: m.tarjetas }] : [] };
     }
+    case "consulta_proyecto": return { datos: consultaProyecto(D, est, args) };
     case "mis_ofertas": return { datos: { ofertas: (est.ofertas || []).map((o) => ({ resumen: M.resumenOferta(D, o), estado: M.NOMBRE_ESTADO[o.estado] })) } };
     case "empezar_venta": return { traspaso: M.responder(D, est, String(args.frase || "quiero vender"), ahora) };
     default: return { datos: { error: `herramienta desconocida: ${nombre}` } };
+  }
+}
+
+// ---------------------------------------------------------------- todo el observatorio
+const sinAcentos = (t) => M.normalizar(String(t || ""));
+// Una sección del observatorio en pocos datos (lo que no está en el resumen publicado, se dice).
+export function consultaProyecto(D, est, { seccion, fruta, estado } = {}) {
+  const P = D.proyecto || {};
+  const f = fruta && D.frutas[fruta] ? fruta : fruta ? (M.frutasNombradas(D.base, sinAcentos(fruta))[0] || null) : null;
+  const edo = estado ? sinAcentos(estado) : null;
+  const delEstado = (e) => !edo || sinAcentos(e).includes(edo) || edo.includes(sinAcentos(e));
+  switch (seccion) {
+    case "pagina": {
+      const pg = D.pagina || null;
+      if (!pg) return { aviso: "La persona no está viendo otra página (abrió el asistente solo).", paginas: Object.keys(P.paginas || {}) };
+      return { pagina: pg.pagina, titulo: pg.titulo, que_muestra: ((P.paginas || {})[pg.pagina] || {}).muestra || "Sin descripción publicada.", selecciones: pg.selecciones, activos: pg.activos, se_ve: (pg.visible || "").slice(0, 500) };
+    }
+    case "paginas": return { paginas: Object.entries(P.paginas || {}).map(([archivo, x]) => ({ archivo, titulo: x.titulo, muestra: x.muestra })), aviso: "Para mandar a la persona a una página, use un enlace como [Mapa](mapa.html)." };
+    case "produccion": {
+      const prod = P.produccion || {};
+      if (f) {
+        const x = prod[f];
+        if (!x) return { error: `sin datos de producción de ${M.nombreFruta(D, f)} en el SIAP` };
+        return { fruta: f, anio: x.anio, total_nacional_t: x.total_t, estados: (x.estados || []).filter((e) => delEstado(e.estado)), municipios_colima: edo && !"colima".includes(edo) ? undefined : x.colima };
+      }
+      if (edo) return { estado, frutas: Object.entries(prod).map(([k, x]) => ({ fruta: k, ...((x.estados || []).find((e) => delEstado(e.estado)) || {}) })).filter((x) => x.vol_t).sort((a, b) => b.vol_t - a.vol_t).slice(0, 15), aviso: "Solo los 8 estados que más producen de cada fruta." };
+      return { error: "diga la fruta o el estado" };
+    }
+    case "pronosticos": {
+      const a = P.aciertos || {};
+      const nom = f ? sinAcentos(M.nombreFruta(D, f)) : null;
+      return { metodo: a.metodo, advertencia: a.advertencia, series: (a.series || []).filter((x) => !nom || sinAcentos(x.variante).startsWith(nom)).slice(0, 8) };
+    }
+    case "hallazgos": {
+      const nom = f ? sinAcentos(M.nombreFruta(D, f)) : null;
+      const h = Array.isArray(P.hallazgos) ? P.hallazgos : [];
+      return { ultimo_mes_cerrado: P.ultimo_mes_cerrado, hallazgos: h.filter((x) => !nom || sinAcentos(typeof x === "string" ? x : JSON.stringify(x)).includes(nom)).slice(0, 6) };
+    }
+    case "frescura": return { ...(P.frescura || {}), hoy: M.frescura(D).texto, tipo_de_cambio: (M.tipoCambio(D) || {}).nota || null };
+    case "clima": return P.clima && P.clima.ultimo_dato ? P.clima : { error: "sin datos de clima publicados" };
+    case "centrales": return { centrales: (P.centrales || D.base.centrales || []).filter((c) => delEstado(c.estado)).slice(0, 25).map((c) => ({ nombre: c.nombre, ciudad: c.ciudad, estado: c.estado, con_precio_sniim: c.sniim !== false })) };
+    case "alertas": return { alertas: (D.base.alertas || []).slice(0, 6).map((a) => a.titulo) };
+    default: return { error: `sección desconocida: ${seccion}` };
   }
 }
 
@@ -191,6 +241,7 @@ export function contexto(D, est, ahora = new Date(), texto = "") {
     (otras.length ? `De esta pregunta: ${otras.map(cobertura).join("; ")}. ` : "") +
     `Hay ${D.base.frutas.length - principales(D).length} frutas más con precio de hoy o producción (naranja, piña, fresa, manzana, maracuyá…). ${hist}. ` +
     `Próximos días: ${proximosDias(ahora)}.` +
+    (D.pagina ? ` Página que está viendo: ${D.pagina.titulo || D.pagina.pagina} (${D.pagina.pagina})${(D.pagina.selecciones || []).length ? `; tiene elegido: ${D.pagina.selecciones.map((x) => `${x.control}: ${x.valor}`).join(", ")}` : ""}${(D.pagina.activos || []).length ? `; activo: ${D.pagina.activos.join(", ")}` : ""}${D.pagina.clima ? `; capa de clima: ${[D.pagina.clima.estado, D.pagina.clima.variable, D.pagina.clima.dia].filter((x) => x != null && x !== "").join(", ") || "todo el país"}` : ""}. Si pregunta por "esta página", "esta gráfica" o "el mapa", es esa (consulta_proyecto pagina).` : "") +
     (est.flujo && est.flujo.tipo === "oferta" && est.flujo.borrador ? ` Oferta que está registrando ahora (datos que él ya dio; úselos si pregunta por ella y no invente otros; si él corrige un dato, vale lo último que dijo): ${M.resumenOferta(D, est.flujo.borrador)}.` : "");
 }
 

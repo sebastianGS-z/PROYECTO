@@ -649,6 +649,22 @@ function preguntarFruta(D, motivo) {
   return { texto: `¿De qué fruta? ${motivo || ""}`.trim(), botones: D.base.frutas.map((f) => ({ texto: f.nombre, enviar: f.nombre })) };
 }
 
+// ---------------------------------------------------------------- tipo de cambio (solo dólar, con fecha y fuente)
+// El tipo de cambio sale de lo que el observatorio descargó (referencia diaria del Banco Central Europeo, vía Frankfurter).
+// Nunca se inventa: sin dato, no se convierte. Si tiene más de 5 días hábiles, se avisa.
+export function tipoCambio(D, ahora = new Date()) {
+  const t = (D.base || {}).tipo_cambio;
+  if (!t || !(t.usd_mxn > 0) || !t.fecha) return null;
+  const dias = diasHabiles(t.fecha, ahora);
+  return { ...t, dias, viejo: dias != null && dias > 5,
+    nota: `tipo de cambio de referencia del ${fechaLarga(t.fecha)}: ${f2(t.usd_mxn)} pesos por dólar, del Banco Central Europeo vía Frankfurter${dias != null && dias > 5 ? `; ojo, tiene ${dias} días hábiles de atraso` : ""}` };
+}
+const esDolar = (m) => /^d[oó]lar/.test(String(m || ""));
+function sinTipoCambio(moneda) {
+  return esDolar(moneda) ? "No tengo un tipo de cambio descargado para convertir dólares, y no quiero darle una cifra inventada. Los precios del SNIIM están en pesos mexicanos."
+    : `Solo convierto dólares (con el tipo de cambio que descarga el observatorio); no tengo tipo de cambio de ${moneda}. Los precios del SNIIM están en pesos mexicanos.`;
+}
+
 // ---------------------------------------------------------------- respuestas calculadas
 // Fruta con producción pero sin precio de mayoreo: lo que paga el campo según el SIAP (estado del productor o el país).
 export function soloProduccion(D, est, fruta) {
@@ -1443,7 +1459,14 @@ function flujoOfertaBase(D, est, texto, ex, ahora) {
     if ((ex.kg || ex.piezas) && /^(y|y si son|si son|y con|y si fueran|y para)\b/.test(n)) return [cuentaOferta(D, est, { ...b, kg: ex.kg, piezas: ex.piezas }), sigamos];
     if (/\b(en kilos|cuantos kilos|en toneladas|cuantas toneladas)\b/.test(n) && b.kg) { const t = `Son ${f0(b.kg)} kilos (${String(Math.round(b.kg / 10) / 100)} toneladas).`; return [{ texto: t, voz: t }, sigamos]; }
     if (/\blibras?\b/.test(n) && b.kg) { const t = `${f0(b.kg)} kilos son unas ${f0(b.kg * 2.20462)} libras.`; return [{ texto: t, voz: t }, sigamos]; }
-    if (ex.moneda || /\b(dolares?|euros?|yenes?)\b/.test(n)) { const t = "No le convierto a otra moneda: no tengo un tipo de cambio confiable. Todo va en pesos mexicanos."; return [{ texto: t, voz: t }, sigamos]; }
+    if (ex.moneda || /\b(dolares?|euros?|yenes?)\b/.test(n)) {
+      const fx = tipoCambio(D);
+      const m = ex.moneda || (/\beuros?\b/.test(n) ? "euros" : /\byen/.test(n) ? "yenes" : "dólares");
+      if (!fx || !esDolar(m)) { const t = sinTipoCambio(m); return [{ texto: t, voz: t }, sigamos]; }
+      const t = b.precio ? `Su precio de ${f2(b.precio)} pesos el kilo son unos ${f2(b.precio / fx.usd_mxn)} dólares (${fx.nota}). La oferta se anota en pesos.`
+        : `Con el ${fx.nota}, un dólar son ${f2(fx.usd_mxn)} pesos. La oferta se anota en pesos.`;
+      return [{ texto: t, voz: t.replace(/ \(.*\)/, "") }, sigamos];
+    }
     if (ex.fruta && !intencion(texto) && n.replace(/^(ok|bueno|y|pues|en espanol)\s+/g, "").split(" ").length <= 6) return [precioHoy(D, est, ex.fruta), sigamos];
     const enTema = /\b(precio|central|centrales|comprador|compradores|vender|venta|fruta|flete|huerta|kilo|kilos|tonelada|toneladas|oferta|pagan|mercado|cosecha|merma|empaque|negocio|pinta|temporada)\b/.test(n);
     if (!enTema) { const t = "Eso no lo puedo contestar: solo le ayudo con la venta de fruta."; return [{ texto: t, voz: t }, sigamos]; }
@@ -1457,7 +1480,13 @@ function flujoOfertaBase(D, est, texto, ex, ahora) {
   }
   if (paso === "kg_por_caja" && ex.kg && !ex.kg_por_caja && !ex.cajas) { ex.kg_por_caja = ex.kg; ex.kg = undefined; } // "20 kilos" = cada caja
   if (ex.lugarExtranjero && !ex.municipio) return [{ texto: "Solo puedo anotar huertas en México.", voz: "Solo puedo anotar huertas en México." }, pedir(D, est, paso)];
-  if (ex.moneda && ex.precioMoneda !== undefined) return [{ texto: `El precio va en pesos mexicanos: no convierto ${ex.moneda} porque no tengo un tipo de cambio confiable. ¿Cuánto es en pesos?`, voz: "El precio va en pesos mexicanos. ¿Cuánto es en pesos?" }, pedir(D, est, paso)];
+  if (ex.moneda && ex.precioMoneda !== undefined) {
+    const fx = tipoCambio(D);
+    if (!fx || !esDolar(ex.moneda)) return [{ texto: `El precio va en pesos mexicanos: ${sinTipoCambio(ex.moneda)} ¿Cuánto es en pesos?`, voz: "El precio va en pesos mexicanos. ¿Cuánto es en pesos?" }, pedir(D, est, paso)];
+    const mxn = Math.round(ex.precioMoneda * fx.usd_mxn * 100) / 100;
+    const t = `${f2(ex.precioMoneda)} dólares son unos ${f2(mxn)} pesos (${fx.nota}). La oferta va en pesos: si así le parece, escriba «a ${f2(mxn)}».`;
+    return [{ texto: t, voz: `${hablarPesos(ex.precioMoneda).replace(/pesos?/, "dólares")} son unos ${hablarPesos(mxn)}. La oferta va en pesos.` }, pedir(D, est, paso)];
+  }
   // "Mi compadre Juan la recoge", "no, la recoge Pedro": quién recoge (y entonces es en huerta)
   const rec = String(texto).match(/\b([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)\s+(?:la|lo|las|los)\s+recoge\b|\b(?:la|lo|las|los)\s+recoge\s+(?:mi\s+\w+\s+)?([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)/);
   if (rec) {
@@ -1936,8 +1965,13 @@ function seguirCuenta(D, est, texto, ex, n0) {
     return [{ texto: t, voz: t }];
   }
   if (ex.moneda || /\b(dolares?|euros?|yenes?)\b/.test(n)) {
-    const t = "No le convierto a otra moneda: no tengo un tipo de cambio confiable y no quiero darle una cifra inventada. Las cuentas y los precios del SNIIM están en pesos mexicanos.";
-    return [{ texto: t, voz: t }];
+    const fx = tipoCambio(D);
+    const m = ex.moneda || (/\beuros?\b/.test(n) ? "euros" : /\byen/.test(n) ? "yenes" : "dólares");
+    if (!fx || !esDolar(m)) { const t = sinTipoCambio(m); return [{ texto: t, voz: t }]; }
+    const bruto = (c.kg || c.piezas || 0) * (c.precio || 0);
+    const queda = bruto - (c.flete || 0);
+    const t = bruto ? `${f0(queda)} pesos son unos ${f0(queda / fx.usd_mxn)} dólares (${fx.nota}).` : `Con el ${fx.nota}, un dólar son ${f2(fx.usd_mxn)} pesos.`;
+    return [{ texto: t, voz: t.replace(/ \(.*\)/, "") }];
   }
   if (/\biva\b/.test(n)) {
     const bruto = (c.kg || c.piezas || 0) * (nueva.precio || 0);
@@ -2102,9 +2136,30 @@ function respaldoSinIA(D, est, texto, ex, n, ahora) {
   if (ex.moneda && !est.flujo) {
     est.ultimaMoneda = ex.moneda;
     if (ex.fruta) recordarFruta(est, ex.fruta);
-    const t = `No le convierto ${ex.moneda}: no tengo un tipo de cambio confiable y no quiero darle una cifra inventada. Los precios del SNIIM están en pesos mexicanos; si le ofrecen en ${ex.moneda}, pídale al comprador el precio en pesos.`;
+    const fx = tipoCambio(D, ahora);
     const f = ex.fruta || est.fruta;
-    return [{ texto: t, voz: t }, ...(f && intencion(texto) !== "vender" ? [precioHoy(D, est, f)] : [])];
+    if (!fx || !esDolar(ex.moneda)) {
+      const t = `${sinTipoCambio(ex.moneda)} Si le ofrecen en ${ex.moneda}, pídale al comprador el precio en pesos.`;
+      return [{ texto: t, voz: t }, ...(f && intencion(texto) !== "vender" ? [precioHoy(D, est, f)] : [])];
+    }
+    if (ex.precioMoneda !== undefined) est.ultimoPrecioMoneda = ex.precioMoneda;
+    const usd = ex.precioMoneda !== undefined ? ex.precioMoneda : /\b(en pesos|a pesos|cuanto es en pesos|en moneda nacional)\b/.test(n) ? est.ultimoPrecioMoneda : undefined;
+    // "Me ofrecen 8 dólares por kilo": a pesos, y se evalúa como cualquier oferta. "¿El plátano en dólares?": el precio de hoy en dólares.
+    if (usd !== undefined) {
+      const mxn = Math.round(usd * fx.usd_mxn * 100) / 100;
+      const t = `${f2(usd)} dólares son unos **${f2(mxn)} pesos** (${fx.nota}).`;
+      const ev = f && ex.ofrecido !== undefined || (f && /\b(ofrec|pagan|paga|me dan|bueno|conviene|acepto)\b/.test(n)) ? evaluarPropuesta(D, est, { fruta: f, entrega: /\b(central|destino|puesto)\b/.test(n) ? "destino" : "huerta", municipio: (est.perfil || {}).municipio }, mxn) : null;
+      return [{ texto: t, voz: `${f2(usd)} dólares son unos ${hablarPesos(mxn)}.` }, ...(ev ? [ev] : [])];
+    }
+    if (f) {
+      const s = sugerirPrecio(D, est, { fruta: f });
+      if (s && !s.unidad.includes("pieza")) {
+        const t = `Hoy en ${corto(s.central)}: ${f2(s.precio_central)} pesos el kilo ${delFruta(D, f)}, unos **${f2(s.precio_central / fx.usd_mxn)} dólares** (${fx.nota}). Es precio de mayoreo en México, no de exportación.`;
+        return [{ texto: t, voz: `Hoy en ${corto(s.central)}, ${hablarPesos(s.precio_central)} el kilo, unos ${f2(s.precio_central / fx.usd_mxn)} dólares.` }];
+      }
+    }
+    const t = `Con el ${fx.nota}, un dólar son ${f2(fx.usd_mxn)} pesos. Dígame la fruta o la cifra y se la convierto.`;
+    return [{ texto: t, voz: `Un dólar son ${hablarPesos(fx.usd_mxn)}.` }];
   }
   if (ex.lugarExtranjero && intencion(texto) !== "exportar") {
     const lugar = ex.lugarExtranjero.replace(/\b\w/g, (c) => c.toUpperCase());
@@ -2418,6 +2473,20 @@ export function misOfertas(D, est) {
   return { texto: `Tiene ${os.length} oferta${os.length > 1 ? "s" : ""}:`, voz: `Tiene ${os.length === 1 ? "una oferta" : `${os.length} ofertas`}. Se ${os.length === 1 ? "la" : "las"} muestro en la pantalla.`, tarjetas: { tipo: "ofertas", lista: os.map((o) => o.id) } };
 }
 
+// ---------------------------------------------------------------- la página que está viendo (asistente sobrepuesto)
+export function explicarPagina(D) {
+  const pg = D.pagina || {};
+  const info = ((D.proyecto || {}).paginas || {})[pg.pagina];
+  const sel = (pg.selecciones || []).map((x) => `${x.control ? `${x.control}: ` : ""}${x.valor}`).join(", ");
+  const act = (pg.activos || []).join(", ");
+  let t = info ? `**${info.titulo}.** ${info.muestra}` : `Está en «${pg.titulo || pg.pagina}».`;
+  if (sel || act) t += `\nAhora tiene elegido: ${[act, sel].filter(Boolean).join(" · ")}.`;
+  if (pg.clima) t += `\nCapa de clima: ${[pg.clima.estado, pg.clima.variable, pg.clima.dia].filter((x) => x != null && x !== "").join(", ") || "todo el país"}.`;
+  if (pg.pagina === "mapa.html") t += "\nEn el mapa, el color más oscuro es más producción (toneladas del SIAP del año elegido); toque un estado o municipio para ver sus cifras.";
+  t += "\nPregúnteme lo que quiera de esta página o de otra parte del observatorio.";
+  return { texto: t, voz: info ? `${info.titulo}. ${info.muestra.split(". ")[0]}.` : t };
+}
+
 // ---------------------------------------------------------------- historial del productor (solo lo guardado en este teléfono)
 const CON_TRATO = ["acordada", "entregada", "cobrada", "cerrada"];
 const ACTIVAS = ["borrador", "lista", "contactando", "negociando"];
@@ -2686,6 +2755,8 @@ function responderBase(D, est, texto, ahora = new Date()) {
   if (it === "gracias") return [{ texto: "Con gusto. Aquí estoy cuando lo necesite.", botones: menu(D, est) }];
   if (it === "borrar") return [{ texto: "¿Seguro que quiere borrar todo lo guardado en este teléfono (perfil, ofertas y conversaciones)? No se puede deshacer.",
     botones: [{ texto: "Sí, borrar todo", accion: { tipo: "borrar" } }, { texto: "No", enviar: "menu" }] }];
+  // "¿Qué es esta página?", "¿qué significa esta gráfica?" (con el asistente abierto sobre otra página): qué muestra y qué tiene elegido.
+  if (D.pagina && /\b(esta pagina|esta grafica|este mapa|esta tabla|esta seccion|que es esto|que significa|que muestra|que estoy viendo|que veo|como se lee|como leo|mas oscuro|mas claro|ese color|estos colores)\b/.test(n)) return [explicarPagina(D)];
   if (it === "mis_ofertas") return [misOfertas(D, est)];
   if (it === "historial") return [historialVentas(D, est, texto, ahora)];
   if (it === "vender" && !ex.fruta && n.match(OTRAS_FRUTAS)) return [sinDatos(D, est, n.match(OTRAS_FRUTAS)[1])];

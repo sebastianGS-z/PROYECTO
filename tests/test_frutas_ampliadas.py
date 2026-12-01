@@ -76,3 +76,15 @@ def test_publicado_tiene_las_56_frutas():
         assert f["hoy"] or f.get("produccion"), k  # ninguna fruta vacía
     limon = next(f for f in base["frutas"] if f["clave"] == "limon")
     assert "lima" not in limon["sinonimos"]  # la lima es otra fruta
+
+
+def test_diario_de_frutas_nuevas_con_cinco_dias_o_mas():
+    dias = pd.date_range("2026-11-16", periods=8, freq="D").strftime("%Y-%m-%d")
+    hist = pd.DataFrame([{"fecha": d, "mercado_id": "140", "mercado": "Gdl", "producto": "Uva Globo", "variante": "Uva Globo - Primera", "origen": "Sonora",
+                          "presentacion": "Kilogramo", "precio_frecuente_mxn_kg": 40.0 + i} for i, d in enumerate(dias)])
+    s = amp.diario(hist, "uva")
+    assert s["140"]["dias"] == 8 and s["140"]["serie"][-1] == ["2026-11-23", 47.0] and s["140"]["cambio_7d_pct"] == 17.5
+    assert amp.diario(hist.head(4), "uva") == {}  # menos de 5 días: no hay tendencia
+    f = amp.fruta_json("uva", ACTUALES, SIAP, EDOS, MUNS, "2026-11", {}, historia=hist)
+    assert f["cobertura"]["historia_precio"] is True
+    assert "va subiendo" in f["respuestas"][1]["respuesta"]

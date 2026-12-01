@@ -199,7 +199,21 @@ def _q(i: int, f: str, respuesta: str, confianza: str = "no aplica", pct: int | 
             "fuente": fuente, "actualizado": actualizado, "veredicto": veredicto or respuesta.split(". ")[0].rstrip(".") + "."}
 
 
-def respuestas(clave: str, hoy: list[dict[str, Any]], prod: dict[str, Any], confianza: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+def _tendencia_txt(serie: dict[str, Any] | None) -> str:
+    """Lo que dice la serie diaria (si ya hay 5 días o más): el cambio de la última semana en la central con más días."""
+    if not serie:
+        return ""
+    mid, s = max(serie.items(), key=lambda kv: kv[1]["dias"])
+    c = s.get("cambio_7d_pct")
+    if c is None:
+        return ""
+    rumbo = "va subiendo" if c >= 3 else "va bajando" if c <= -3 else "se mantiene estable"
+    return (f" Lo que sí se ve en los últimos {s['dias']} días publicados ({s['variante']}): {rumbo} ({c:+.0f} % frente a hace una semana). "
+            "No es un pronóstico: si va bajando y su fruta no aguanta, conviene vender pronto.")
+
+
+def respuestas(clave: str, hoy: list[dict[str, Any]], prod: dict[str, Any], confianza: dict[str, Any] | None = None,
+               serie: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     """Las 17 respuestas del productor, honestas: lo que hay (precio de hoy, SIAP) y lo que no (historia, pronóstico)."""
     d = AMPLIADAS[clave]
     art = d["articulo"]
@@ -210,7 +224,7 @@ def respuestas(clave: str, hoy: list[dict[str, Any]], prod: dict[str, Any], conf
     rural = prod.get("serie", [])
     out = [
         _q(0, art, f"No hay pronóstico: {sin_hist}; de esta fruta tengo {hoy_txt}.", motivo="sin serie histórica de precios", accion="Use el precio de hoy y compare centrales."),
-        _q(1, art, f"No hay pronóstico para decir si conviene esperar: {sin_hist}.", motivo="sin serie histórica de precios",
+        _q(1, art, f"No hay pronóstico para decir si conviene esperar: {sin_hist}.{_tendencia_txt(serie)}", motivo="sin serie histórica de precios",
            accion="Si su fruta no aguanta, venda; si aguanta, pregunte el precio de hoy unos días seguidos y compare."),
         _q(2, art, f"No hay pronóstico de {nom}, así que no hay aciertos que medir.", motivo="sin pronóstico"),
         _q(3, art, f"No puedo decir si está caro o barato frente a otros años: {sin_hist}.", motivo="sin serie histórica de precios",
@@ -289,16 +303,42 @@ def respuestas(clave: str, hoy: list[dict[str, Any]], prod: dict[str, Any], conf
     return out
 
 
+def diario(historia: pd.DataFrame, clave: str, dias: int = 30) -> dict[str, Any]:
+    """Serie de los últimos ``dias`` días por central (catálogo SNIIM día por día), en el mismo formato que la tendencia de
+    las 10 frutas principales: así "¿va subiendo?" funciona igual. Solo días publicados; sin rellenar huecos."""
+    from src.inteligencia.tendencia import cambio_pct
+
+    if historia is None or historia.empty or not AMPLIADAS[clave]["sniim"]:
+        return {}
+    h = historia[historia["producto"].map(lambda x: es_producto(clave, x))].copy()
+    if h.empty:
+        return {}
+    h["fecha"] = pd.to_datetime(h["fecha"], errors="coerce")
+    fin = h["fecha"].max()
+    h = h[h["fecha"] > fin - pd.Timedelta(days=dias)]
+    out: dict[str, Any] = {}
+    for mercado, g in h.groupby(h["mercado_id"].astype(str)):
+        var = g.groupby("variante")["fecha"].nunique().sort_values(ascending=False)
+        v = var.index[0]
+        serie = g[g["variante"].eq(v)].groupby("fecha")["precio_frecuente_mxn_kg"].median().sort_index()
+        if len(serie) < 5 or (fin - serie.index[-1]).days > 7:
+            continue
+        puntos = [[f.strftime("%Y-%m-%d"), round(float(p), 2)] for f, p in serie.items()]
+        out[str(mercado)] = {"variante": str(v), "dias": len(puntos), "serie": puntos, "cambio_7d_pct": cambio_pct(puntos, 7), "cambio_30d_pct": cambio_pct(puntos, 21)}
+    return out
+
+
 def fruta_json(clave: str, actuales: pd.DataFrame, siap: pd.DataFrame, estados: dict[str, str], municipios: dict[str, str], corte: str | None,
-               demanda: dict[str, Any], confianza: dict[str, Any] | None = None) -> dict[str, Any]:
+               demanda: dict[str, Any], confianza: dict[str, Any] | None = None, historia: pd.DataFrame | None = None) -> dict[str, Any]:
     d = AMPLIADAS[clave]
     hoy = precios_hoy(actuales, clave)
+    serie = diario(historia, clave)
     prod = produccion(siap, clave, estados, municipios)
     return {"clave": clave, "nombre": d["nombre"], "corte": corte, "ampliada": True,
             # Qué datos hay de esta fruta: el asistente lo dice claro en vez de inventar.
-            "cobertura": {"precio_hoy": bool(hoy), "historia_precio": False, "pronostico": False, "produccion": bool(prod), "exportacion": False},
-            "hoy": hoy, "diario": {}, "senales": [], "pronostico": [], "centrales": [], "temporada": [],
-            "respuestas": respuestas(clave, hoy, prod, confianza),
+            "cobertura": {"precio_hoy": bool(hoy), "historia_precio": bool(serie), "pronostico": False, "produccion": bool(prod), "exportacion": False},
+            "hoy": hoy, "diario": serie, "senales": [], "pronostico": [], "centrales": [], "temporada": [],
+            "respuestas": respuestas(clave, hoy, prod, confianza, serie),
             "exportacion": {"nombre": d["nombre"], "hs": None, "disponible": False, "nota": "Sin datos de UN Comtrade capturados para esta fruta."},
             "demanda": demanda, "margen": [], "produccion": prod,
             "rural_estados": {e["estado"]: {"anio": prod["anio"], "precio_kg": e["precio_kg"], "vol_t": e["vol_t"]} for e in prod.get("estados", [])}}

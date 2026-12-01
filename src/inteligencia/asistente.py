@@ -317,6 +317,24 @@ def produccion_nacional(siap: pd.DataFrame, municipios: list[dict[str, Any]]) ->
             "frutas": frutas}
 
 
+def tipo_cambio_reciente(base: Path) -> dict[str, Any] | None:
+    """Último tipo de cambio USD→MXN capturado en Bronce (referencia diaria del Banco Central Europeo, vía Frankfurter),
+    con su fecha y su fuente. Sin captura, None: el asistente no convierte con un tipo inventado."""
+    mejor: tuple[str, float, str] | None = None
+    for meta in (base / "data/bronce/tipo_cambio").rglob("*.meta.json") if (base / "data/bronce/tipo_cambio").is_dir() else []:
+        md = json.loads(meta.read_text(encoding="utf-8")).get("metadatos_captura", {})
+        if md.get("estado_captura") != "ok":
+            continue
+        datos = json.loads(meta.with_name(meta.name.removesuffix(".meta.json")).read_text(encoding="utf-8"))
+        for fecha, v in (datos.get("rates") or {}).items():
+            if "MXN" in v and (mejor is None or fecha > mejor[0]):
+                mejor = (fecha, float(v["MXN"]), str(md.get("fuente_url", "")))
+    if not mejor:
+        return None
+    return {"fecha": mejor[0], "usd_mxn": round(mejor[1], 4), "fuente": "Banco Central Europeo (tipo de referencia diario), vía Frankfurter",
+            "url": mejor[2].split("?")[0]}
+
+
 def ejecutar(base: Path = BASE_DIR) -> dict[str, Any]:
     out = base / SALIDA
     out.mkdir(parents=True, exist_ok=True)
@@ -362,6 +380,7 @@ def ejecutar(base: Path = BASE_DIR) -> dict[str, Any]:
     archivos = (indice or {}).get("archivos", {})
     total = sum(a["empresas"] for a in archivos.values())
     b["directorio"] = {"empresas": total, "fecha_descarga": (indice or {}).get("fecha_descarga"), "fuente": fuente}
+    b["tipo_cambio"] = tipo_cambio_reciente(base)
     escribir(out / "base.json", b)
     for k in FRUTAS:
         fj = fruta_json(base, k, cal, sen, pron, plazas, preg, export, aciertos, (indice or {}).get("por_estado", {}), margen, tend)
@@ -370,15 +389,19 @@ def ejecutar(base: Path = BASE_DIR) -> dict[str, Any]:
         escribir(out / f"fruta_{k}.json", fj)
     # Las demás frutas con datos reales (precio del día en el catálogo SNIIM o producción SIAP): ver frutas_ampliadas.
     actuales = _leer(base, "data/publico/precios_sniim_actuales.csv")
+    historia = _leer(base, "data/publico/sniim_catalogo_frutas_diario.csv")
     siap_todo = amp.siap_nacional(base)
     edos, muns = amp.nombres_siap(base)
     confianza = (preg.get("respuestas", {}).get("limon") or [{}] * 17)[16]
     ampliadas = amp.con_datos(actuales, siap_todo)
     for k in ampliadas:
-        escribir(out / f"fruta_{k}.json", amp.fruta_json(k, actuales, siap_todo, edos, muns, preg.get("corte"), (indice or {}).get("por_estado", {}), confianza))
+        escribir(out / f"fruta_{k}.json", amp.fruta_json(k, actuales, siap_todo, edos, muns, preg.get("corte"), (indice or {}).get("por_estado", {}), confianza, historia))
     b["frutas"] += [{"clave": k, "nombre": amp.AMPLIADAS[k]["nombre"], "articulo": amp.AMPLIADAS[k]["articulo"], "sinonimos": amp.AMPLIADAS[k]["sinonimos"],
                      "ingles": amp.AMPLIADAS[k]["ingles"], "ampliada": True} for k in ampliadas]
     escribir(out / "base.json", b)
+    # Resumen de todo el observatorio para el asistente sobrepuesto en cada página.
+    from src.inteligencia.proyecto_asistente import construir
+    escribir(out / "proyecto.json", construir(base, b))
     if indice:
         escribir(out / "compradores.json", indice)
     return {"frutas": len(FRUTAS), "frutas_ampliadas": ampliadas, "centrales": len(b["centrales"]), "municipios": len(b["municipios"]), "estados_directorio": len(archivos),
