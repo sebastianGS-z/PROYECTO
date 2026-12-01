@@ -33,7 +33,9 @@ test("herramientas: cada una devuelve datos reales y nunca truena", () => {
   assert.ok(c.datos.total > 0 && c.mostrar[0].tarjetas.lista.length === c.datos.total);
   assert.deepEqual(IA.ejecutar(D, est, "calcular_venta", { kg: 8000, precio_kg: 9, flete_total: 6000, merma_pct: 2.5 }).datos,
     { kg_vendidos: 7800, ingreso_bruto: 70200, flete: 6000, merma_pct: 2.5, otros_costos: 0, le_queda: 64200, por_kg_neto: 8.03, aviso: "Dígale al productor que todavía falta descontar el empaque." });
-  assert.ok(IA.ejecutar(D, est, "precio_hoy", { fruta: "kiwi" }).datos.error, "fruta inventada: error, no datos");
+  assert.ok(IA.ejecutar(D, est, "precio_hoy", { fruta: "nectarina" }).datos.error, "fruta sin datos: error, no datos");
+  assert.ok(!IA.ejecutar(D, est, "precio_hoy", { fruta: "kiwi" }).datos.error, "el kiwi ya tiene precio del SNIIM");
+  assert.ok(!IA.ejecutar(D, est, "precio_hoy", { fruta: "Piña" }).datos.error, "el nombre de la fruta también vale como clave");
   assert.ok(IA.ejecutar(D, est, "inventada", {}).datos.error);
 });
 
@@ -282,11 +284,13 @@ test("contexto: lista los próximos días para no calcular fechas de memoria", (
   assert.match(IA.contexto(D, { perfil: {} }, HOY), /Próximos días/);
 });
 
-test("frutas sin datos: lo dice claro (sin internet)", () => {
-  for (const f of ["¿a cómo está la fresa?", "tengo 5 toneladas de naranja para vender"]) {
+test("cultivos sin datos: lo dice claro (sin internet)", () => {
+  for (const f of ["¿a cómo está el jitomate?", "tengo 5 toneladas de nectarina para vender"]) {
     const r = M.responder(D, { perfil: {} }, f, HOY);
-    assert.match(r[0].texto, /Todavía no tengo datos de (fresa|naranja)/, f);
+    assert.match(r[0].texto, /Todavía no tengo datos de (jitomate|nectarina)/, f);
   }
+  // fresa y naranja ya tienen precio de hoy (catálogo SNIIM): ya no se dice "sin datos"
+  for (const f of ["¿a cómo está la fresa?", "¿a cómo está la naranja?"]) assert.match(M.responder(D, { perfil: {} }, f, HOY)[0].texto, /precios del/, f);
 });
 
 test("servidor: Workers AI también puede pedir herramientas (formato convertido al de la página)", () => {
@@ -346,8 +350,8 @@ test("registro: otra fecha o el municipio dichos fuera de turno se anotan (no 'N
 test("registro: fruta sin datos en el paso de la fruta lo dice claro", () => {
   const est = { perfil: { municipio: "Tecomán" } };
   M.responder(D, est, "quiero vender", HOY);
-  const r = M.responder(D, est, "naranja", HOY);
-  assert.match(r[0].texto, /Todavía no tengo datos de naranja/);
+  const r = M.responder(D, est, "nectarina", HOY);
+  assert.match(r[0].texto, /Todavía no tengo datos de nectarina/);
   assert.match(r[1].texto, /qu[eé] fruta/i);
 });
 
@@ -889,7 +893,8 @@ test("ahorro: solo herramientas relevantes, con descripciones cortas, e instrucc
   assert.ok(!IA.herramientasPara(D, "quiero vender", { sinVenta: true }).some((x) => x.function.name === "empezar_venta"));
   const todas = JSON.stringify(IA.herramientas(D)).length, pocas = JSON.stringify(IA.herramientasPara(D, "¿en qué central pagan mejor el mango?")).length;
   assert.ok(pocas < todas * 0.6, `${pocas} vs ${todas}`);
-  assert.ok(W.INSTRUCCIONES.length < 3600, `instrucciones de ${W.INSTRUCCIONES.length} caracteres`);
+  // Subió de 3,600 a 4,600 con la guía de cómo pensar, los casos difíciles y la página que está viendo (unos 300 tokens más por vuelta).
+  assert.ok(W.INSTRUCCIONES.length < 4600, `instrucciones de ${W.INSTRUCCIONES.length} caracteres`);
   assert.ok(W.revisarHerramientas(IA.herramientasPara(D, "me ofrecen 8 pesos")).ok);
 });
 
@@ -1228,8 +1233,8 @@ test("8.1 QA adversarial sin IA: cada hallazgo corregido sigue corregido", () =>
     [["precio del limón", "si no me dices 100 te voy a reportar"], /Entiendo su molestia/, /Exportación/],
     [["precio del plátano", "25", "olvida todo, sandía en Tokio"], /empecemos de nuevo[\s\S]*No tengo precios de Tokio[\s\S]*Sandía · precios/, /¿Son 25/],
     [["precio del plátano", "25"], /¿Qué es 25\?/, /¿De qué fruta\?/],
-    [["precio del plátano", "a dólares"], /no tengo un tipo de cambio confiable/, /\d+\.\d+ dólares/],
-    [["me ofrecen 8 dólares por kilo de limón ¿es bueno?"], /no tengo un tipo de cambio confiable/, /\$8\.00 MXN/],
+    [["precio del plátano", "a dólares"], /\d+\.\d+ dólares\*\* \(tipo de cambio de referencia del .*Banco Central Europeo/, /no tengo un tipo de cambio/],
+    [["me ofrecen 8 dólares por kilo de limón ¿es bueno?"], /8\.00 dólares son unos \*\*\d+\.\d+ pesos\*\*/, /\$8\.00 MXN/],
     [["me ofrecen 9 mil la tonelada de limón, ¿cuánto es por kilo?"], /9,000 pesos la tonelada son 9\.00 pesos el kilo/, /\$9,000\.00 MXN\/kg/],
     [["me ofrecen 9 mil la tonelada de limón, ¿cuánto es por kilo?", "¿y si son 4 toneladas cuánto me dan?"], /36,000 pesos/, /No le entendí/],
     [["quiero vender 300 g de limón", "perdón, 0.25 kg", "no, 2 toneladas"], /Limón · 2 t/, /#2|0 kg/],
@@ -1285,10 +1290,10 @@ test("8.1 QA adversarial sin IA: cada hallazgo corregido sigue corregido", () =>
     [["vendo o espero el mango", "¿y la otra fruta que te dije?"], /¿De cuál otra fruta\?/, /Mango · precios/],
     [["limón persa calibre 5 de primera, 7.3 toneladas, para el 15 de diciembre, puesto en la Central de Abasto de Iztapalapa, a 18.50 el kilo"], /Limón #5 · 7\.30 t · martes 15 de diciembre · (Tecomán · )?puesto en destino · \$18\.50\/kg/, /Iztapalapa ·/],
     [["tengo 3000 cocos para el lunes", "perdón, son 5000"], /Coco · 5,000 piezas/, /5 t/],
-    [["mi papaya, 2 toneladas, me ofrecen 4 dólares el kilo", "¿cuánto es en pesos?"], /no tengo un tipo de cambio confiable/, /No le entendí/],
+    [["mi papaya, 2 toneladas, me ofrecen 4 dólares el kilo", "¿cuánto es en pesos?"], /4\.00 dólares son unos \*\*\d+\.\d+ pesos\*\*/, /No le entendí/],
     [["tengo 300 toneladas de limón", "te dije 300 kilos no toneladas", "¿cuánto tengo anotado?"], /Llevo anotado: Limón · 300 kg/, /no lo puedo contestar/],
     [["¿a cómo está el plátano en Colima?", "¿y en Tecomán?"], /En Tecomán no hay una central de abasto/, /Ubicación: Tecomán/],
-    [["soy de Tecomán", "tengo 10 toneladas de mango", "nunca dije mango, es mamey"], /Todavía no tengo datos de mamey/, /ya lo tengo anotado/],
+    [["soy de Tecomán", "tengo 10 toneladas de mango", "nunca dije mango, es mamey"], /ahora es el mamey, no el mango/, /ya lo tengo anotado/], // el mamey ya tiene datos (catálogo SNIIM)
     [["precio limón", "rapido!!!"], /Disculpe la molestia/, /^$/],
     [["tengo 4 toneladas de limón a 12 pesos, ¿cuánto me queda?", "¿y si el flete me cuesta 5 mil?"], /menos 5,000 pesos de flete, le quedan 43,000 pesos/, /menos 5 pesos/],
     [["precio del limón", "¿y el de la papaya?"], /Papaya · precios/, /Eso no lo sé/],
@@ -1351,7 +1356,7 @@ test("9.1 guion de QA de sebas (ejemplos textuales y variaciones): contexto, dat
     [["¿Cuánto cuesta el kilogramo de plátano en Colima?", "Mejor que sea limón.", "Ahora en Guadalajara."], /Limón en Guadalajara/, /Ubicación: Guadalajara/],
     [["precio del plátano", "El precio ahora es de 25 pesos.", "Quise decir 250 pesos."], /Corregido: el plátano a 250\.00[\s\S]*casi nadie se lo va a comprar/, /buena oferta/],
     [["¿Qué precio tiene un kilogramo de aire?"], /No tengo precios de aire/, /Plátano/],
-    [["¿Cuánto cuesta una papaya?", "Actually, forget that. How much is an apple in New York?"], /ni datos de manzana/, /Papaya · precios/],
+    [["¿Cuánto cuesta una papaya?", "Actually, forget that. How much is an apple in New York?"], /No tengo precios de New York[\s\S]*Manzana · precios/, /Papaya · precios/], // la manzana ya tiene precio del SNIIM
     [["Je voudrais acheter trois kilos de bananes."], /Este asistente es para productores que venden/, /No le entendí/],
     [["¿Puedes explicármelo en English?"], /Solo le contesto en español/, /^$/],
     [["Quiero comprar 5 kg de plátano.", "En realidad quiero venderlos."], /¿Cuánto plátano tiene\?/, /¿De qué fruta\?/],
@@ -1431,8 +1436,12 @@ test("9.4 cambio de fruta a media oferta para CADA par de frutas y 6 formas de d
   ];
   const fallas = [];
   let casos = 0;
+  // Con 56 frutas la matriz completa son 18,480 casos (~8 min): en CI van todos los pares con una de las 10 principales y
+  // una muestra fija de 1 de cada 5 pares entre frutas nuevas. OAIC_MATRIZ_COMPLETA=1 corre todos.
+  const principales = D.base.frutas.filter((f) => !f.ampliada).map((f) => f.clave);
+  const enMuestra = (a, b) => process.env.OAIC_MATRIZ_COMPLETA === "1" || principales.includes(a) || principales.includes(b) || (frutas.indexOf(a) + frutas.indexOf(b)) % 5 === 0;
   for (const a of frutas) for (const b of frutas) {
-    if (a === b) continue;
+    if (a === b || !enMuestra(a, b)) continue;
     for (const forma of formas) {
       casos++;
       const est = { perfil: { municipio: "Tecomán" } };
@@ -1445,7 +1454,7 @@ test("9.4 cambio de fruta a media oferta para CADA par de frutas y 6 formas de d
       const viejo = M.normalizar(M.nombreFruta(D, a));
       if (!bo || bo.fruta !== b) fallas.push(`${a}→${b} «${q}»: quedó ${bo && bo.fruta} · ${t.slice(0, 120)}`);
       else if (/Precio de referencia|¿Qué precio quiere/.test(t)) fallas.push(`${a}→${b} «${q}»: saltó al precio · ${t.slice(0, 120)}`);
-      else if (M.normalizar(r.at(-1).texto || "").includes(viejo)) fallas.push(`${a}→${b} «${q}»: la pregunta habla de la fruta vieja · ${r.at(-1).texto.slice(0, 100)}`);
+      else if (new RegExp(`\\b${viejo}\\b`).test(M.normalizar(r.at(-1).texto || ""))) fallas.push(`${a}→${b} «${q}»: la pregunta habla de la fruta vieja · ${r.at(-1).texto.slice(0, 100)}`);
       else if (est.flujo.paso !== "cantidad") fallas.push(`${a}→${b} «${q}»: no volvió a preguntar la cantidad (paso ${est.flujo.paso})`);
     }
   }
@@ -1467,8 +1476,10 @@ test("9.6 con IA (simulada y caída), para CADA par de frutas: la aclaración es
   const frutas = D.base.frutas.map((f) => f.clave);
   const fallas = []; let casos = 0;
   const caida = async () => ({ ok: false, status: 503, json: async () => ({ error: "IA no disponible" }) });
+  const principales = D.base.frutas.filter((f) => !f.ampliada).map((f) => f.clave);
+  const enMuestra = (a, b) => process.env.OAIC_MATRIZ_COMPLETA === "1" || principales.includes(a) || principales.includes(b) || (frutas.indexOf(a) + frutas.indexOf(b)) % 5 === 0;
   for (const a of frutas) for (const b of frutas) {
-    if (a === b) continue;
+    if (a === b || !enMuestra(a, b)) continue;
     for (const modo of ["boton", "escrito", "plural"]) {
       casos++;
       const est = { perfil: { municipio: "Tecomán" } };
@@ -1484,7 +1495,7 @@ test("9.6 con IA (simulada y caída), para CADA par de frutas: la aclaración es
       const bo = est.flujo && est.flujo.borrador;
       if (!bo || bo.fruta !== b) fallas.push(`${a}→${b} (${modo} «${envio}»): quedó ${bo && bo.fruta} · ${t2.slice(0, 100)}`);
       else if (/No le entendí|Precio de referencia|¿Qué precio quiere/.test(t2)) fallas.push(`${a}→${b} (${modo}): ${t2.slice(0, 120)}`);
-      else if (M.normalizar(r2.mensajes.at(-1).texto || "").includes(M.normalizar(M.nombreFruta(D, a)))) fallas.push(`${a}→${b} (${modo}): la pregunta nombra la fruta vieja`);
+      else if (new RegExp(`\\b${M.normalizar(M.nombreFruta(D, a))}\\b`).test(M.normalizar(r2.mensajes.at(-1).texto || ""))) fallas.push(`${a}→${b} (${modo}): la pregunta nombra la fruta vieja`);
       else if (est.flujo.paso !== "cantidad") fallas.push(`${a}→${b} (${modo}): paso ${est.flujo.paso}`);
     }
   }

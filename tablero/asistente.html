@@ -9,6 +9,7 @@
 :root{--ink:#17231f;--muted:#5f6d67;--line:#dde5df;--paper:#f4f7f3;--surface:#fff;--forest:#143d31;--forest2:#1d5543;--lime:#d9ed8c;--gold:#c08a32;--red:#a85242;--ok:#2e7d4f;--me:#e6f2d0}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+.incrustado nav.oaic-nav{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
 header.top{background:var(--forest);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
@@ -93,6 +94,7 @@ details.exp{margin-top:8px;font-size:14px;color:var(--muted)}details.exp summary
 </header>
 <div id="menu" role="menu">
   <button data-m="ofertas">Mis ofertas</button>
+  <button data-m="historial">Mi historial</button>
   <button data-m="exportar">Guardar respaldo (archivo)</button>
   <label>Recuperar respaldo<input type="file" id="importar" accept="application/json" hidden></label>
   <button data-m="voz">Voz: elegir y probar</button>
@@ -139,19 +141,38 @@ import * as IA from "./asistente/ia.js";
 import * as DI from "./asistente/dictado.js";
 import { IA_URL } from "./asistente/config.js";
 
+// El asistente ya no es una ventana aparte: vive sobrepuesto en todas las páginas (asistente/flotante.js) y esta página se
+// carga dentro de ese marco con ?incrustado=1. Abierta sola (enlaces viejos, favoritos), lleva a la portada con el
+// asistente abierto; una pregunta en ?q= se conserva.
+const INCRUSTADO = /[?&]incrustado=1/.test(location.search) || window.top !== window;
+if (!INCRUSTADO) {
+  const q0 = new URLSearchParams(location.search).get("q");
+  try { if (q0) sessionStorage.setItem("oaicPregunta", q0.slice(0, 500)); sessionStorage.setItem("oaicAsistenteAbierto", "1"); } catch { /* sin almacenamiento */ }
+  location.replace("inicio.html#asistente");
+}
+if (INCRUSTADO) document.documentElement.classList.add("incrustado");
+// Lo que la persona está viendo en la página de atrás (la escribe flotante.js); sin marco, nada.
+function contextoPagina() {
+  try { return window.parent !== window && typeof window.parent.oaicContexto === "function" ? window.parent.oaicContexto() : null; } catch { return null; }
+}
+
 const RUTA = "../data/publico/asistente/";
 const $ = (s) => document.querySelector(s);
 const chat = $("#chat");
 let D, est, historial;
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const md = (s) => esc(s).replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\{\{([vra])\|([^}]*)\}\}/g, '<span class="n $1">$2</span>');
+const md = (s) => esc(s).replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+  .replace(/\[([^\]]+)\]\(([a-z]+\.html(?:#[\w-]+)?)\)/g, '<a href="$2" target="_top">$1</a>').replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\{\{([vra])\|([^}]*)\}\}/g, '<span class="n $1">$2</span>');
 
 async function cargar() {
   const base = await (await fetch(RUTA + "base.json")).json();
   const frutas = Object.fromEntries(await Promise.all(base.frutas.map(async (f) => [f.clave, await (await fetch(`${RUTA}fruta_${f.clave}.json`)).json()])));
   const indice = await (await fetch(RUTA + "compradores.json")).json();
-  return { base, frutas, compradores: { fuente: indice.fuente, empresas: indice.empresas || [], indice } };
+  // Resumen de todo el observatorio (páginas, producción, pronósticos, frescura, clima…) para contestar de cualquier sección.
+  let proyecto = null;
+  try { proyecto = await (await fetch(RUTA + "proyecto.json")).json(); } catch { /* sin resumen: contesta con lo demás */ }
+  return { base, frutas, proyecto, compradores: { fuente: indice.fuente, empresas: indice.empresas || [], indice } };
 }
 
 // El directorio nacional va por estado: se cargan el estado del productor, los vecinos (≤ 700 km) y los de las
@@ -259,6 +280,14 @@ function tarjetaOferta(o) {
   if (o.estado === "acordada") b("Registrar entrega", { tipo: "entrega", oferta: o.id });
   if (o.estado === "entregada") b("Registrar cobro", { tipo: "cobro", oferta: o.id });
   if (!["cerrada", "cancelada", "entregada", "cobrada"].includes(o.estado)) b("Cancelar", { tipo: "cancelar", oferta: o.id });
+  if (o.fruta) b("Repetir", { tipo: "repetir", oferta: o.id });
+  // Quitar de este teléfono (solo las que ya terminaron); se pide confirmación porque no se puede deshacer.
+  if (["cancelada", "cerrada", "cobrada"].includes(o.estado)) {
+    const k = document.createElement("button");
+    k.textContent = "Quitar";
+    k.onclick = () => { if (confirm(`¿Quitar de este teléfono la oferta de ${M.resumenOferta(D, o)}? No se puede deshacer.`)) hacer({ tipo: "quitar", oferta: o.id }); };
+    acc.appendChild(k);
+  }
   div.appendChild(acc);
   return div;
 }
@@ -445,6 +474,7 @@ async function enviar(texto) {
   pintar({ texto }, "yo");
   historial.push({ q: "yo", m: { texto } });
   await asegurarCompradores();
+  D.pagina = contextoPagina(); // en qué página está y qué tiene elegido (fruta, estado, año, pestaña)
   // La IA razona la respuesta con los datos del observatorio; sin internet o si falla, contesta el motor de reglas.
   const pensando = IA_URL && !IA.usarMotor(est, texto, D) ? burbujaPensando() : null;
   const r = await IA.conversar({ D, est, texto, url: IA_URL, ahora: new Date() });
@@ -520,6 +550,7 @@ $("#menu").onclick = (e) => {
   if (!k) return;
   $("#menu").classList.remove("on");
   if (k === "ofertas") enviar("mis ofertas");
+  if (k === "historial") enviar("mi historial de ventas");
   if (k === "exportar") exportarRespaldo();
   if (k === "borrar") enviar("borrar mis datos");
   if (k === "voz") { pintarAjustesVoz(); $("#dlgVoz").showModal(); }
@@ -634,7 +665,18 @@ else {
   $("#aviso").textContent = `${fr.texto} Sus datos se guardan solo en este teléfono. Compradores: DENUE (INEGI), sin verificar.`;
   if (fr.viejo) $("#aviso").classList.add("viejo");
   if (!Mem.persistente()) $("#aviso").textContent = "Este navegador no permite guardar datos: la conversación se perderá al cerrar. Use \"Guardar respaldo\".";
-  const q = new URLSearchParams(location.search).get("q");
+  // Dentro del panel sobrepuesto: avisa que ya cargó y atiende las preguntas que manda la página ("Preguntar al asistente").
+  if (window.parent !== window) {
+    window.addEventListener("message", (e) => {
+      if (e.origin !== location.origin || !e.data || e.data.oaic !== "preguntar") return;
+      enviar(String(e.data.q || "").slice(0, 500));
+    });
+    window.parent.postMessage({ oaic: "listo" }, location.origin);
+    // Escape cierra el panel aunque el foco esté aquí dentro (si no hay un diálogo abierto).
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) window.parent.postMessage({ oaic: "cerrar" }, location.origin); });
+  }
+  let q = new URLSearchParams(location.search).get("q");
+  try { if (!q && sessionStorage.getItem("oaicPregunta")) { q = sessionStorage.getItem("oaicPregunta"); sessionStorage.removeItem("oaicPregunta"); } } catch { /* sin almacenamiento */ }
   if (q) enviar(q);
   else if (!historial.length) decir(M.responder(D, est, "hola", new Date()), false); // sin voz hasta que el productor toque algo
   else {

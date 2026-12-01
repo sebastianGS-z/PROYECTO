@@ -13,7 +13,7 @@ summary{font-weight:700;cursor:pointer;padding:10px 0;display:flex;gap:10px;alig
 .calc{background:#fff;border:2px solid var(--gold);border-radius:14px;padding:14px 16px;margin:6px 0 18px}.calc label{font-weight:700}
 .calc input{font:inherit;font-size:20px;width:8em;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin:0 6px}#veredicto{margin-top:10px;font-size:15px}
 .leyenda{font-size:13px;color:var(--muted)}h2{font-size:18px;margin:22px 0 8px}ul.no li{margin-bottom:8px}.muted{color:var(--muted);font-size:13px}
-</style></head><body>
+</style></head><body><nav class="oaic-nav" aria-label="Secciones" style="background:#143d31;padding:8px 16px;display:flex;gap:6px;overflow-x:auto"><a href="inicio.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Inicio</a><a href="cliente.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Para compradores</a><a href="mapa.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Mapa</a><a href="preguntas.html" aria-current=page style="color:#d9ed8c;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Preguntas del productor</a><a href="inteligencia.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Reporte</a><a href="admin.html#documentacion" style="color:#9fb7a9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap;margin-left:auto;font-weight:500">Documentación técnica</a></nav>
 <header><div class="in"><a href="index.html">← Panel</a> · <a href="mapa.html">Mapa</a> · <a href="inteligencia.html">Reporte de inteligencia</a> · <a href="cliente.html">Vista de cliente</a>
 <h1>Preguntas que se hace un productor de Colima</h1><div>Respuestas calculadas con datos oficiales · último mes cerrado 2026-10 · se actualiza cada día</div></div></header>
 <main>
@@ -41,4 +41,5 @@ const desdeHash=location.hash.slice(1);if(REF[desdeHash]){actual=desdeHash;docum
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{actual=b.dataset.p;
 document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
 document.querySelectorAll('section.prod').forEach(s=>s.hidden=s.dataset.p!==actual);veredicto();}));
-</script></body></html>
+</script><script type="module" src="asistente/flotante.js"></script>
+</body></html>

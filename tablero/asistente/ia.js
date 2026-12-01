@@ -9,10 +9,13 @@ export const MAX_HISTORIAL = 6; // mensajes de conversación que se le recuerdan
 const MAX_RESULTADO = 3000; // caracteres de cada resultado de herramienta que se le mandan a la IA
 
 const frutasEnum = (D) => D.base.frutas.map((f) => f.clave);
+// Las 10 frutas con historia, pronóstico y exportación (las demás solo tienen precio de hoy o producción).
+export const principales = (D) => D.base.frutas.filter((f) => !f.ampliada).map((f) => f.clave);
 
-// Herramientas en formato de "function calling" (el de OpenAI, que usan Groq y el servidor).
-export function herramientas(D) {
-  const fruta = { type: "string", enum: frutasEnum(D), description: "Clave de la fruta" };
+// Herramientas en formato de "function calling" (el de OpenAI, que usan Groq y el servidor). ``frutas`` limita la lista
+// de claves válidas a las que la pregunta puede necesitar: con las 56 en cada herramienta se iban cientos de tokens.
+export function herramientas(D, frutas = null) {
+  const fruta = { type: "string", enum: frutas && frutas.length ? frutas : frutasEnum(D), description: "Clave de la fruta" };
   return [
     { type: "function", function: { name: "precio_hoy", description: "Precios de mayoreo de hoy (SNIIM) de una fruta en las centrales: la más cercana al productor y donde mejor pagan, con semáforo de si es buen precio.",
       parameters: { type: "object", properties: { fruta }, required: ["fruta"] } } },
@@ -32,6 +35,11 @@ export function herramientas(D) {
         entrega: { type: "string", enum: ["huerta", "destino"], description: "huerta si lo recogen en la huerta; destino si él lo lleva a la central" } }, required: ["fruta", "precio_kg"] } } },
     { type: "function", function: { name: "mis_ofertas", description: "Las ofertas de venta que el productor tiene guardadas en este teléfono y su estado.",
       parameters: { type: "object", properties: {} } } },
+    { type: "function", function: { name: "mi_historial", description: "Resumen del historial de ventas del productor guardado en este teléfono: cuántas ofertas, por fruta, toneladas, precios pedidos frente a la referencia de hoy, tratos registrados, mejor precio y fechas. Son ofertas anotadas: solo las que tienen trato cuentan como venta.",
+      parameters: { type: "object", properties: { fruta: { ...fruta, description: "Clave de la fruta, opcional" }, periodo: { type: "string", enum: ["todo", "semana", "mes", "ano"], description: "Periodo, opcional" } } } } },
+    { type: "function", function: { name: "consulta_proyecto", description: "Datos de cualquier sección del observatorio: pagina (lo que la persona está viendo y qué muestra esa página), paginas (todas las secciones), produccion (por fruta y estado, con municipios de Colima, SIAP), pronosticos (qué tanto han acertado), hallazgos (del reporte), frescura (fecha de cada fuente), clima (Manzanillo, NOAA), centrales y alertas.",
+      parameters: { type: "object", properties: { seccion: { type: "string", enum: ["pagina", "paginas", "produccion", "pronosticos", "hallazgos", "frescura", "clima", "centrales", "alertas"] },
+        fruta: { ...fruta, description: "Clave de la fruta, opcional" }, estado: { type: "string", description: "Estado de la República, opcional" } }, required: ["seccion"] } } },
     { type: "function", function: { name: "empezar_venta", description: "Úsela cuando el productor quiera vender u ofrecer su cosecha, o registrar algo de una venta: abre el registro guiado de la oferta, que pregunta lo que falte. Pase la frase del productor tal cual, sin agregarle nada.",
       parameters: { type: "object", properties: { frase: { type: "string" } }, required: ["frase"] } } },
   ];
@@ -48,9 +56,18 @@ const DESCRIPCION_CORTA = {
   calcular_venta: "Cuentas de una venta: bruto, flete, merma, otros costos y lo que le queda.",
   evaluar_oferta: "Dice si un precio ofrecido es bajo, normal o bueno. Úsela siempre que le ofrezcan un precio.",
   mis_ofertas: "Ofertas guardadas en este teléfono.",
+  consulta_proyecto: "Datos de cualquier sección: pagina (lo que está viendo), paginas, produccion, pronosticos, hallazgos, frescura, clima, centrales, alertas.",
+  mi_historial: "Su historial: cuántas ofertas, por fruta, toneladas, precios pedidos contra la referencia, tratos y mejor precio.",
   empezar_venta: "Abre el registro guiado de una venta (pregunta lo que falte).",
 };
-export function herramientasPara(D, texto, { sinVenta = false } = {}) {
+// Frutas que esta pregunta puede necesitar: las que nombra, la de la plática, la de la oferta en curso, sus cultivos y las 10
+// principales. Así la IA puede corregir una fruta mal dicha sin cargar las 56 claves en cada herramienta.
+export function frutasParaPregunta(D, texto, est = {}) {
+  const b = est.flujo && est.flujo.borrador;
+  const lista = [...frutasDeTexto(D, texto), est.fruta, est.frutaAnterior, b && b.fruta, ...((est.perfil || {}).cultivos || []), ...principales(D)];
+  return [...new Set(lista.filter((f) => f && D.frutas[f]))];
+}
+export function herramientasPara(D, texto, { sinVenta = false, est = {} } = {}) {
   const n = M.normalizar(texto);
   const quiere = new Set(["precio_hoy", "consulta_mercado"]);
   if (/\b(central|centrales|donde|mercado|plaza|mejor pagan|paga mas|pagan mas|guadalajara|morelia|ciudad|lejos|cerca)\b/.test(n)) quiere.add("comparar_centrales");
@@ -59,8 +76,11 @@ export function herramientasPara(D, texto, { sinVenta = false } = {}) {
   if (/\b(cuanto|queda|flete|total|gano|ganaria|cuentas?|toneladas?|kilos?|merma)\b|\d/.test(n)) quiere.add("calcular_venta");
   if (/\b(ofrec|ofrece|pagan|paga|acepto|aceptar|conviene|coyote|me dan|propuesta|miseria|alcanza)/.test(n)) quiere.add("evaluar_oferta");
   if (/\b(mis ofertas|mi oferta|ofertas guardadas)\b/.test(n)) quiere.add("mis_ofertas");
+  if (M.esPreguntaHistorial(texto) || /\b(historial|veces|he vendido|mis ventas|mejor precio)\b/.test(n)) quiere.add("mi_historial");
+  // Preguntas sobre la página o sobre otra sección del observatorio (producción, mapa, reporte, clima, frescura…).
+  if (D.pagina || /\b(pagina|grafica|mapa|seccion|estado|estados|municipio|municipios|produce|produccion|clima|lluvia|calor|reporte|hallazgo|acert|actualiz|fuente|datos|central|centrales|alerta|color|oscuro|significa)\b/.test(n)) quiere.add("consulta_proyecto");
   if (!sinVenta && /\b(vender|vendo|tengo|ofertar|cosecha|registrar)\b/.test(n)) quiere.add("empezar_venta");
-  return herramientas(D).filter((t) => quiere.has(t.function.name)).map((t) => ({ ...t, function: { ...t.function, description: DESCRIPCION_CORTA[t.function.name] || t.function.description } }));
+  return herramientas(D, frutasParaPregunta(D, texto, est)).filter((t) => quiere.has(t.function.name)).map((t) => ({ ...t, function: { ...t.function, description: DESCRIPCION_CORTA[t.function.name] || t.function.description } }));
 }
 
 // Caché en el teléfono: la misma pregunta, el mismo día y con los mismos datos, no vuelve a gastar saldo de la IA.
@@ -82,8 +102,9 @@ const resumenMensaje = (m) => ({ respuesta: plano(m.texto), ...(m.semaforo ? { s
 // Ejecuta una herramienta. Devuelve { datos } para la IA y, si aplica, { mostrar } (mensajes con tarjetas) o
 // { traspaso } (mensajes del motor que terminan la vuelta, por ejemplo el registro guiado de una venta).
 export function ejecutar(D, est, nombre, args = {}, ahora = new Date()) {
-  const fruta = args.fruta && D.frutas[args.fruta] ? args.fruta : null;
-  const faltaFruta = { datos: { error: "fruta no reconocida", frutas_validas: frutasEnum(D) } };
+  // Clave exacta o, si el modelo mandó el nombre ("piña", "Melón"), la fruta que ese nombre reconoce.
+  const fruta = args.fruta && D.frutas[args.fruta] ? args.fruta : args.fruta ? (M.frutasNombradas(D.base, M.normalizar(String(args.fruta))).find((f) => D.frutas[f]) || null) : null;
+  const faltaFruta = { datos: { error: "fruta no reconocida", frutas_validas: frutasEnum(D).join(", ") } };
   if (fruta) est.fruta = fruta;
   switch (nombre) {
     case "precio_hoy": return fruta ? { datos: resumenMensaje(M.precioHoy(D, est, fruta)) } : faltaFruta;
@@ -131,22 +152,112 @@ export function ejecutar(D, est, nombre, args = {}, ahora = new Date()) {
       if (!r.semaforo) return { datos: { error: "no hay referencia de precio de hoy para comparar" } };
       return { datos: { veredicto: r.semaforo.titulo, nivel: r.semaforo.color || r.semaforo.nivel, explicacion: plano(r.texto), precio_ofrecido: precio } };
     }
+    case "mi_historial": {
+      const ahora2 = ahora;
+      const periodo = { semana: "esta semana", mes: "este mes", ano: "este año" }[args.periodo] || "";
+      const frase = `mi historial ${periodo} ${fruta ? M.nombreFruta(D, fruta) : ""}`.trim();
+      const m = M.historialVentas(D, est, frase, ahora2);
+      const r = m.historial;
+      if (!r) return { datos: { ofertas: 0, respuesta: plano(m.texto) }, mostrar: [] };
+      // A la IA solo va el resumen (sin ids ni teléfonos de nadie); las tarjetas se muestran en la pantalla.
+      return { datos: { aviso: "Son ofertas ANOTADAS en este teléfono; solo las que tienen trato cuentan como venta. No hay datos de otros productores.",
+        total_ofertas: r.total, con_trato: r.con_trato, en_curso: r.activas, canceladas: r.canceladas, desde: r.primera && r.primera.slice(0, 10), hasta: r.ultima && r.ultima.slice(0, 10),
+        filtro: r.filtro, por_fruta: r.frutas.map((x) => ({ fruta: x.fruta, ofertas: x.ofertas, con_trato: x.con_trato, kg_ofrecidos: x.kg_ofrecidos, piezas_ofrecidas: x.piezas_ofrecidas || undefined,
+          kg_vendidos: x.kg_vendidos, precio_pedido_min: x.precio_pedido_min, precio_pedido_max: x.precio_pedido_max, precio_pedido_promedio: x.precio_pedido_prom && Math.round(x.precio_pedido_prom * 100) / 100,
+          mejor_trato: x.mejor_trato && { precio: x.mejor_trato.precio, fecha: x.mejor_trato.fecha.slice(0, 10) }, cobrado: x.cobrado || undefined, referencia_hoy: x.referencia_hoy })) },
+        mostrar: r.total ? [{ texto: "Sus ofertas:", voz: "", tarjetas: m.tarjetas }] : [] };
+    }
+    case "consulta_proyecto": return { datos: consultaProyecto(D, est, args) };
     case "mis_ofertas": return { datos: { ofertas: (est.ofertas || []).map((o) => ({ resumen: M.resumenOferta(D, o), estado: M.NOMBRE_ESTADO[o.estado] })) } };
     case "empezar_venta": return { traspaso: M.responder(D, est, String(args.frase || "quiero vender"), ahora) };
     default: return { datos: { error: `herramienta desconocida: ${nombre}` } };
   }
 }
 
-// Lo que la IA debe saber del productor y del día (va como primer mensaje de usuario, no como instrucción).
-export function contexto(D, est, ahora = new Date()) {
+// ---------------------------------------------------------------- todo el observatorio
+const sinAcentos = (t) => M.normalizar(String(t || ""));
+// Una sección del observatorio en pocos datos (lo que no está en el resumen publicado, se dice).
+export function consultaProyecto(D, est, { seccion, fruta, estado } = {}) {
+  const P = D.proyecto || {};
+  const f = fruta && D.frutas[fruta] ? fruta : fruta ? (M.frutasNombradas(D.base, sinAcentos(fruta))[0] || null) : null;
+  const edo = estado ? sinAcentos(estado) : null;
+  const delEstado = (e) => !edo || sinAcentos(e).includes(edo) || edo.includes(sinAcentos(e));
+  switch (seccion) {
+    case "pagina": {
+      const pg = D.pagina || null;
+      if (!pg) return { aviso: "La persona no está viendo otra página (abrió el asistente solo).", paginas: Object.keys(P.paginas || {}) };
+      return { pagina: pg.pagina, titulo: pg.titulo, que_muestra: ((P.paginas || {})[pg.pagina] || {}).muestra || "Sin descripción publicada.", selecciones: pg.selecciones, activos: pg.activos, se_ve: (pg.visible || "").slice(0, 500) };
+    }
+    case "paginas": return { paginas: Object.entries(P.paginas || {}).map(([archivo, x]) => ({ archivo, titulo: x.titulo, muestra: x.muestra })), aviso: "Para mandar a la persona a una página, use un enlace como [Mapa](mapa.html)." };
+    case "produccion": {
+      const prod = P.produccion || {};
+      if (f) {
+        const x = prod[f];
+        if (!x) return { error: `sin datos de producción de ${M.nombreFruta(D, f)} en el SIAP` };
+        return { fruta: f, anio: x.anio, total_nacional_t: x.total_t, estados: (x.estados || []).filter((e) => delEstado(e.estado)), municipios_colima: edo && !"colima".includes(edo) ? undefined : x.colima };
+      }
+      if (edo) return { estado, frutas: Object.entries(prod).map(([k, x]) => ({ fruta: k, ...((x.estados || []).find((e) => delEstado(e.estado)) || {}) })).filter((x) => x.vol_t).sort((a, b) => b.vol_t - a.vol_t).slice(0, 15), aviso: "Solo los 8 estados que más producen de cada fruta." };
+      return { error: "diga la fruta o el estado" };
+    }
+    case "pronosticos": {
+      const a = P.aciertos || {};
+      const nom = f ? sinAcentos(M.nombreFruta(D, f)) : null;
+      return { metodo: a.metodo, advertencia: a.advertencia, series: (a.series || []).filter((x) => !nom || sinAcentos(x.variante).startsWith(nom)).slice(0, 8) };
+    }
+    case "hallazgos": {
+      const nom = f ? sinAcentos(M.nombreFruta(D, f)) : null;
+      const h = Array.isArray(P.hallazgos) ? P.hallazgos : [];
+      return { ultimo_mes_cerrado: P.ultimo_mes_cerrado, hallazgos: h.filter((x) => !nom || sinAcentos(typeof x === "string" ? x : JSON.stringify(x)).includes(nom)).slice(0, 6) };
+    }
+    case "frescura": return { ...(P.frescura || {}), hoy: M.frescura(D).texto, tipo_de_cambio: (M.tipoCambio(D) || {}).nota || null };
+    case "clima": return P.clima && P.clima.ultimo_dato ? P.clima : { error: "sin datos de clima publicados" };
+    case "centrales": return { centrales: (P.centrales || D.base.centrales || []).filter((c) => delEstado(c.estado)).slice(0, 25).map((c) => ({ nombre: c.nombre, ciudad: c.ciudad, estado: c.estado, con_precio_sniim: c.sniim !== false })) };
+    case "alertas": return { alertas: (D.base.alertas || []).slice(0, 6).map((a) => a.titulo) };
+    default: return { error: `sección desconocida: ${seccion}` };
+  }
+}
+
+// Lo que la IA debe saber del productor y del día (va como primer mensaje de usuario, no como instrucción): perfil, oferta en
+// curso, su historial resumido, la fecha de los precios y qué datos hay de cada fruta que puede salir en la pregunta.
+export function contexto(D, est, ahora = new Date(), texto = "") {
   const p = est.perfil || {};
   const u = M.ubicacionProductor(D, est) || {};
-  return `[Contexto] Hoy es ${M.fechaLarga(`${ahora.getFullYear()}-${String(ahora.getMonth() + 1).padStart(2, "0")}-${String(ahora.getDate()).padStart(2, "0")}`)}. ` +
+  const fr = M.frescura(D, ahora);
+  const otras = frutasParaPregunta(D, texto, est).filter((f) => !principales(D).includes(f));
+  const cobertura = (f) => { const F = D.frutas[f] || {}; return `${f} (${(F.hoy || []).length ? "solo precio de hoy y producción" : "solo producción, sin precio de mayoreo"})`; };
+  const os = est.ofertas || [];
+  let hist = `Historial en este teléfono: ${os.length} ofertas`;
+  if (os.length) {
+    const porFruta = {};
+    for (const o of os) porFruta[o.fruta || "?"] = (porFruta[o.fruta || "?"] || 0) + 1;
+    const conTrato = os.filter((o) => ["acordada", "entregada", "cobrada", "cerrada"].includes(o.estado)).length;
+    const ult = os[os.length - 1];
+    hist += ` (${Object.entries(porFruta).map(([f, k]) => `${f} ${k}`).join(", ")}), ${conTrato} con trato; la última: ${M.resumenOferta(D, ult)} (${M.NOMBRE_ESTADO[ult.estado] || ult.estado})`;
+  }
+  return `[Contexto] Hoy es ${M.fechaLarga(`${ahora.getFullYear()}-${String(ahora.getMonth() + 1).padStart(2, "0")}-${String(ahora.getDate()).padStart(2, "0")}`)}. ${fr.texto} ` +
     `Productor${p.nombre ? ` ${p.nombre}` : ""} en ${u.nombre || p.municipio || "Colima"}, ${u.estado || p.estado || "Colima"}` +
     `${p.cultivos && p.cultivos.length ? `; cultiva ${p.cultivos.join(", ")}` : ""}${est.fruta ? `; última fruta de la que habló: ${est.fruta}` : ""}. ` +
-    `Frutas con datos: ${D.base.frutas.map((f) => `${f.clave} (${f.nombre})`).join(", ")}. Ofertas guardadas: ${(est.ofertas || []).length}. ` +
+    `Frutas con historia, pronóstico y exportación: ${principales(D).join(", ")}. ` +
+    (otras.length ? `De esta pregunta: ${otras.map(cobertura).join("; ")}. ` : "") +
+    `Hay ${D.base.frutas.length - principales(D).length} frutas más con precio de hoy o producción (naranja, piña, fresa, manzana, maracuyá…). ${hist}. ` +
     `Próximos días: ${proximosDias(ahora)}.` +
+    (D.pagina ? ` Página que está viendo: ${D.pagina.titulo || D.pagina.pagina} (${D.pagina.pagina})${(D.pagina.selecciones || []).length ? `; tiene elegido: ${D.pagina.selecciones.map((x) => `${x.control}: ${x.valor}`).join(", ")}` : ""}${(D.pagina.activos || []).length ? `; activo: ${D.pagina.activos.join(", ")}` : ""}${D.pagina.clima ? `; capa de clima: ${[D.pagina.clima.estado, D.pagina.clima.variable, D.pagina.clima.dia].filter((x) => x != null && x !== "").join(", ") || "todo el país"}` : ""}. Si pregunta por "esta página", "esta gráfica" o "el mapa", es esa (consulta_proyecto pagina).` : "") +
     (est.flujo && est.flujo.tipo === "oferta" && est.flujo.borrador ? ` Oferta que está registrando ahora (datos que él ya dio; úselos si pregunta por ella y no invente otros; si él corrige un dato, vale lo último que dijo): ${M.resumenOferta(D, est.flujo.borrador)}.` : "");
+}
+
+// ¿Pregunta difícil? Entonces la IA razona más (gpt-oss con esfuerzo "medium"); si no, "low", que es más rápido y gasta
+// menos tokens del tope gratuito. Difícil: varias preguntas, comparar, vender o esperar, una oferta con cifras, cuentas,
+// historial, contradicciones, desesperación o un mensaje largo.
+export const ESFUERZO_FIJO = "low";
+export function esfuerzoPara(D, est, texto) {
+  const n = M.normalizar(texto);
+  const preguntas = (String(texto).match(/\?/g) || []).length;
+  const frutas = frutasDeTexto(D, texto).length;
+  const pal = n.split(" ").length;
+  const dificil = preguntas >= 2 || frutas >= 2 || pal > 22 ||
+    /\b(conviene|convendria|comparar|compara|o espero|esperar|aguanto|vale la pena|que me recomiendas|que hago|por que|y si|mejor .* o |cual (me )?(conviene|paga)|flete|me queda|ganancia|perder|arriesg|riesgo|historial|cuantas veces|he vendido|mejor precio|pero (antes|ayer|dije)|no (era|eran|son|es) |me equivoque|desesperad|no me alcanza|miseria|coyote|me ofrecen|me ofrece)\b/.test(n) ||
+    (/\d/.test(n) && /\b(ofrec|pagan|paga|dan|toneladas?|kilos?|cajas?)\b/.test(n));
+  return dificil ? "medium" : "low";
 }
 
 // "mañana: domingo 29 de noviembre; …": las fechas salen de aquí, no de la cuenta del modelo.
@@ -333,6 +444,9 @@ export function usarMotor(est, texto, D) {
   const it = M.intencion(texto);
   const n = M.normalizar(texto);
   if (["borrar", "perfil", "saludo", "gracias", "ayuda", "mis_ofertas"].includes(it)) return true;
+  // Su historial ("¿cuántas veces he vendido?", "mi mejor precio") lo arma el motor con lo guardado en el teléfono: exacto,
+  // sin gastar saldo y sin que nada salga del teléfono. Solo si además pregunta otra cosa ("…y a cómo está hoy?") va a la IA.
+  if (it === "historial" && !/\b(precio de hoy|a como esta|a cuanto esta|hoy|conviene|espero|esperar|compradores|quien)\b/.test(n)) return true;
   if (/\bborr(a|ar|e)\b.*\bofertas?\b/.test(n) || /\b(otros productores|de otros)\b/.test(n)) return true;
   // Frases que el motor contesta mejor y sin gastar saldo: reputación de empresas, suplantación, "todos los teléfonos",
   // el rancho sin municipio, "háblele al comprador" y las correcciones de una oferta.
@@ -442,8 +556,12 @@ export async function conversar({ D, est, texto, url, fetchFn = fetch, ahora = n
 
 async function conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs, sinVenta = false }) {
   est.ia = (est.ia || []).slice(-MAX_HISTORIAL);
-  const mensajes = [{ role: "user", content: contexto(D, est, ahora) }, { role: "assistant", content: "Entendido." }, ...est.ia, { role: "user", content: texto }];
-  const tools = herramientasPara(D, texto, { sinVenta });
+  const mensajes = [{ role: "user", content: contexto(D, est, ahora, texto) }, { role: "assistant", content: "Entendido." }, ...est.ia, { role: "user", content: texto }];
+  const tools = herramientasPara(D, texto, { sinVenta, est });
+  // Esfuerzo "low" en todo: con la IA real (20 preguntas difíciles, 1 dic), "medium" no acertó más (6.5 de 9 contra 9 de 9),
+  // tardó el doble y agotó antes el tope gratuito. esfuerzoPara() se queda para volver a medirlo si cambia el modelo.
+  const esfuerzo = ESFUERZO_FIJO || esfuerzoPara(D, est, texto);
+  if (esfuerzo === "medium") tiempoMs = Math.max(tiempoMs, 30000); // razonar más tarda más
   const mostrar = [];
   // Va en todas las rondas: si Groq se agota a media conversación, el respaldo igual tiene los datos de la pregunta.
   const respaldo = datosRespaldo(D, est, texto);
@@ -459,7 +577,7 @@ async function conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs, sinVe
       let r;
       try {
         r = await fetchFn(url, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl && ctl.signal,
-          body: JSON.stringify({ messages: mensajes, tools: ronda < MAX_RONDAS && !yaNoConsultar ? tools : [], respaldo }) });
+          body: JSON.stringify({ messages: mensajes, tools: ronda < MAX_RONDAS && !yaNoConsultar ? tools : [], respaldo, esfuerzo }) });
       } finally { if (t) clearTimeout(t); }
       if (!r.ok) throw new Error(`servidor ${r.status}`);
       const j = await r.json();

@@ -104,6 +104,24 @@ def capturar(fecha: date, mercados: list[str] | None = None) -> dict:
             "fallidas": sum(c.get("estado") == "fallida" for c in manifest.consultas)}
 
 
+DIAS_HISTORIA = 400
+CAMPOS_HISTORIA = ["fecha", "mercado_id", "mercado", "producto", "variante", "origen", "presentacion", "precio_frecuente_mxn_kg"]
+
+
+def escribir_historia(rows: list[dict], ruta: Path) -> int:
+    """Fruta con precio por kilo, un renglón por fecha, central, variante y origen; solo lo que el SNIIM publicó."""
+    fruta = [r for r in rows if r["categoria"] == "fruta" and r["precio_frecuente_mxn_kg"] is not None and r["fecha"]]
+    if fruta:
+        fin = max(date.fromisoformat(r["fecha"]) for r in fruta)
+        fruta = [r for r in fruta if (fin - date.fromisoformat(r["fecha"])).days <= DIAS_HISTORIA]
+    fruta.sort(key=lambda r: (r["fecha"], r["mercado_id"], r["variante"], r["origen"]))
+    with ruta.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=CAMPOS_HISTORIA, extrasaction="ignore")
+        w.writeheader()
+        w.writerows({**r, "precio_frecuente_mxn_kg": round(r["precio_frecuente_mxn_kg"], 2)} for r in fruta)
+    return len(fruta)
+
+
 def procesar() -> dict:
     root = BASE_DIR / "data/bronce/sniim"
     rows: list[dict] = []
@@ -152,6 +170,16 @@ def procesar() -> dict:
     rows.sort(key=lambda r: (r["producto"], r["variante"], r["mercado"], r["origen"]))
     public = BASE_DIR / "data/publico"
     public.mkdir(parents=True, exist_ok=True)
+    # Historia diaria de la fruta (todas las capturas del catálogo en Bronce, últimos DIAS_HISTORIA días): de aquí sale la
+    # tendencia de las frutas que no tienen captura diaria propia (naranja, piña, fresa…).
+    escribir_historia(rows, public / "sniim_catalogo_frutas_diario.csv")
+    # "Actuales" = el último día publicado de cada central (antes se juntaban todos los días de Bronce y, con más de una
+    # fecha, se mezclaban precios de días distintos).
+    ultimo = {}
+    for r in rows:
+        if r["fecha"] and r["fecha"] > ultimo.get(r["mercado_id"], ""):
+            ultimo[r["mercado_id"]] = r["fecha"]
+    rows = [r for r in rows if r["fecha"] and r["fecha"] == ultimo.get(r["mercado_id"])]
     csv_path = public / "precios_sniim_actuales.csv"
     fields = list(rows[0]) if rows else ["fecha", "mercado_id", "mercado", "producto", "calidad", "categoria", "variante", "origen", "presentacion", "unidad_precio", "precio_min", "precio_max", "precio_frecuente_presentacion", "peso_presentacion_kg", "precio_frecuente_mxn_kg", "regla_conversion", "source_file", "source_sha256", "source_record_index"]
     with csv_path.open("w", encoding="utf-8-sig", newline="") as f:

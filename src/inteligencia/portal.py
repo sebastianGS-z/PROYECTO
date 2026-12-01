@@ -30,7 +30,8 @@ from src.inteligencia.catalogo import FRUTAS  # noqa: E402
 PRODUCTOS = {k: v["nombre"] for k, v in FRUTAS.items()}
 # Menú público: solo lo que usan productores y compradores. Lo técnico (evidencia de las entregas E1–E4 y operación)
 # queda en "Documentación técnica", al pie de cada página y en la sección de la portada.
-NAV = [("inicio.html", "Inicio"), ("asistente.html", "Asistente de venta"), ("cliente.html", "Para compradores"), ("mapa.html", "Mapa"),
+# El asistente ya no va en el menú: está sobrepuesto en todas las páginas (botón "Asistente", tablero/asistente/flotante.js).
+NAV = [("inicio.html", "Inicio"), ("cliente.html", "Para compradores"), ("mapa.html", "Mapa"),
        ("preguntas.html", "Preguntas del productor"), ("inteligencia.html", "Reporte")]
 TECNICA = [("index.html", "Panel técnico de pronósticos", "Serie completa, modelos, errores fuera de muestra (E4)"),
            ("laboratorio.html", "Laboratorio estadístico", "Series, experimento y análisis multivariado (E1–E3)"),
@@ -449,12 +450,34 @@ def inyectar_barra(ruta: Path) -> bool:
     return True
 
 
+FLOTANTE = '<script type="module" src="asistente/flotante.js"></script>'
+# Páginas con el asistente sobrepuesto (todas las del tablero menos la propia del asistente, que se carga dentro del marco).
+CON_ASISTENTE = ("inicio.html", "admin.html", "cliente.html", "laboratorio.html", "preguntas.html", "inteligencia.html", "index.html", "mapa.html")
+
+
+def inyectar_flotante(ruta: Path) -> bool:
+    """Agrega (una sola vez) el botón del asistente antes de </body>. No toca nada más de la página."""
+    if not ruta.is_file():
+        return False
+    t = ruta.read_text(encoding="utf-8")
+    if FLOTANTE in t:
+        return False
+    i = t.rfind("</body>")
+    if i < 0:
+        return False
+    ruta.write_text(t[:i] + FLOTANTE + "\n" + t[i:], encoding="utf-8")
+    return True
+
+
 def ejecutar(base: Path = BASE_DIR) -> dict[str, str]:
     (base / "tablero/inicio.html").write_text(inicio(base), encoding="utf-8")
     (base / "tablero/admin.html").write_text(admin(base), encoding="utf-8")
     # Misma barra en todas las vistas que genera otro módulo (mapa.html la pone su propio generador; index.html trae su menú).
-    for vista in ("cliente.html", "laboratorio.html", "asistente.html", "preguntas.html", "inteligencia.html"):
+    for vista in ("cliente.html", "laboratorio.html", "preguntas.html", "inteligencia.html"):
         inyectar_barra(base / "tablero" / vista)
+    # El asistente sobrepuesto en todas las páginas (la captura diaria corre portal después de mapa, así que mapa.html también).
+    for vista in CON_ASISTENTE:
+        inyectar_flotante(base / "tablero" / vista)
     return {"inicio": "tablero/inicio.html", "admin": "tablero/admin.html"}
 
 

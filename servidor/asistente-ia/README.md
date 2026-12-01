@@ -17,6 +17,12 @@ teléfono del productor ──► este servidor (Cloudflare) ──► Groq · g
   y pone un tope de 20 preguntas por minuto por dirección (las vueltas de herramientas de una misma pregunta tienen
   un tope aparte de 100 por minuto).
 - La clave de Groq vive **solo** como secreto de Cloudflare. Nunca va en el repositorio ni en la página.
+- **Cuánto razona**: la página manda `esfuerzo: "low"` en todo. El servidor también acepta `"medium"`
+  (`reasoning_effort: "medium"`, hasta 1,600 tokens y 25 s de espera), pero con 20 preguntas difíciles contra la IA real
+  (1 dic) no acertó más, tardó el doble y agotó antes el tope gratuito. Para volver a medirlo:
+  `ESFUERZO_FIJO` en `tablero/asistente/ia.js`.
+- **Historial**: la herramienta `mi_historial` resume las ofertas guardadas en el teléfono (cuántas, por fruta, tratos,
+  mejor precio). El resumen se arma en el teléfono; al servidor solo llegan cifras agregadas, sin ids ni teléfonos.
 
 ## Costo
 
