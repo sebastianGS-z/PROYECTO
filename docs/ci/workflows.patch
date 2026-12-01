@@ -1,6 +1,6 @@
 diff -ru a/.github/workflows/captura_diaria.yml b/.github/workflows/captura_diaria.yml
---- a/.github/workflows/captura_diaria.yml	2026-12-01 08:37:16.978582951 -0600
-+++ b/.github/workflows/captura_diaria.yml	2026-12-01 08:37:36.547231286 -0600
+--- a/.github/workflows/captura_diaria.yml	2026-12-01 13:14:05.271901358 -0600
++++ b/.github/workflows/captura_diaria.yml	2026-12-01 13:14:05.276002472 -0600
 @@ -1,11 +1,13 @@
  name: Captura diaria TDL
  
@@ -19,15 +19,7 @@ diff -ru a/.github/workflows/captura_diaria.yml b/.github/workflows/captura_diar
    workflow_dispatch:
      inputs:
        fecha:
-@@ -21,6 +23,7 @@
- # Permisos mínimos: solo escribir contenido para publicar los datos con GITHUB_TOKEN.
- permissions:
-   contents: write
-+  issues: write   # solo para abrir o comentar el aviso cuando la captura falla
- 
- jobs:
-   captura:
-@@ -62,6 +65,9 @@
+@@ -63,6 +65,9 @@
  
        - name: Pipeline E1 + integración geoespacial E2
          run: python main.py e2
@@ -37,7 +29,7 @@ diff -ru a/.github/workflows/captura_diaria.yml b/.github/workflows/captura_diar
  
        - name: Regenerar mapa de producción municipal SIAP
          run: python main.py siap
-@@ -113,12 +119,15 @@
+@@ -114,12 +119,15 @@
          run: |
            git config user.name "github-actions[bot]"
            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -55,28 +47,9 @@ diff -ru a/.github/workflows/captura_diaria.yml b/.github/workflows/captura_diar
              git push origin "HEAD:${GITHUB_REF_NAME}"
            fi
  
-@@ -146,3 +155,18 @@
-           if [ "${{ steps.validar.outcome }}" != "success" ]; then
-             echo "::error::La validación de la Capa Bronce falló"; exit 1
-           fi
-+
-+      - name: Avisar con un issue si la captura falló
-+        if: failure()
-+        env:
-+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-+        run: |
-+          gh label create captura-fallida --color B60205 --description "La captura diaria falló" --force
-+          abierto=$(gh issue list --state open --label captura-fallida --json number --jq '.[0].number // empty')
-+          if [ -n "$abierto" ]; then
-+            gh issue comment "$abierto" --body "Volvió a fallar el $(date -u +%F): $URL"
-+          else
-+            gh issue create --label captura-fallida --title "Falló la captura diaria del $(date -u +%F)" \
-+              --body "La corrida $URL no publicó datos. Mientras no se corrija, el sitio muestra precios con atraso. Revise el resumen de la corrida y los logs."
-+          fi
 diff -ru a/.github/workflows/captura_historica.yml b/.github/workflows/captura_historica.yml
---- a/.github/workflows/captura_historica.yml	2026-12-01 08:37:16.978624843 -0600
-+++ b/.github/workflows/captura_historica.yml	2026-12-01 08:37:36.547365488 -0600
+--- a/.github/workflows/captura_historica.yml	2026-12-01 13:14:05.272058131 -0600
++++ b/.github/workflows/captura_historica.yml	2026-12-01 13:14:05.275943485 -0600
 @@ -74,10 +74,10 @@
          run: |
            git config user.name "github-actions[bot]"
@@ -91,31 +64,13 @@ diff -ru a/.github/workflows/captura_historica.yml b/.github/workflows/captura_h
            fi
  
 diff -ru a/.github/workflows/validacion.yml b/.github/workflows/validacion.yml
---- a/.github/workflows/validacion.yml	2026-12-01 08:37:16.978682365 -0600
-+++ b/.github/workflows/validacion.yml	2026-12-01 08:52:20.086838434 -0600
-@@ -37,12 +37,17 @@
-     timeout-minutes: 30
-     steps:
-       - uses: actions/checkout@v4
-+        with:
-+          fetch-depth: 2   # en un PR, HEAD es el commit de unión y HEAD^1 la punta de main
-       - uses: actions/setup-python@v5
-         with:
-           python-version: "3.12"
-           cache: pip
-       - name: Instalar dependencias con versiones exactas
-         run: python -m pip install -r requirements-lock.txt
-+      - name: Los datos y páginas generadas solo los publica la captura diaria
-+        if: github.event_name == 'pull_request'
-+        run: python scripts/verificar_generados.py --base HEAD^1
-       - name: Linter (ruff, configuración en pyproject.toml)
-         run: ruff check --output-format=github .
-       - name: Vulnerabilidades de dependencias (pip-audit)
-@@ -50,7 +55,7 @@
+--- a/.github/workflows/validacion.yml	2026-12-01 13:14:05.272000186 -0600
++++ b/.github/workflows/validacion.yml	2026-12-01 13:14:05.275887124 -0600
+@@ -55,7 +55,7 @@
        - name: Pruebas unitarias sin red con cobertura mínima de 60 %
          run: python -m pytest -q --cov --cov-report=term --cov-report=xml
        - name: Pruebas del asistente de venta (Node, sin dependencias)
--        run: node --test tests/js/motor.test.mjs tests/js/voz.test.mjs
+-        run: node --test tests/js/motor.test.mjs tests/js/voz.test.mjs tests/js/ia.test.mjs
 +        run: node --test tests/js/motor.test.mjs tests/js/voz.test.mjs tests/js/ia.test.mjs tests/js/frutas_historial.test.mjs tests/js/proyecto.test.mjs
        - name: "Puerta de datos: regenerar Plata y Oro desde Bronce versionado"
          run: python main.py capas
