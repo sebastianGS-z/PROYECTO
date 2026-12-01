@@ -1,65 +1,65 @@
 # Preguntas del productor que el observatorio responde
 
-> Generado por `python main.py preguntas` (último mes cerrado 2026-10). Versión interactiva con calculadora: [`tablero/preguntas.html`](../../tablero/preguntas.html).
+> Generado por `python main.py preguntas` (último mes cerrado 2026-11). Versión interactiva con calculadora: [`tablero/preguntas.html`](../../tablero/preguntas.html).
 > Cada respuesta declara su nivel de confianza (alta, media o baja) y por qué.
 
 ## Limón
 
 ### 1. ¿A cuánto se va a pagar el limón el próximo mes?
 
-En Guadalajara · Mercado de Abasto (Limón c/semilla # 5 - Primera) se espera alrededor de **18.94 MXN/kg** para 2026-11. 4 de cada 5 veces el precio cae entre 11.24 y 26.63 MXN/kg; 19 de cada 20, entre 9.28 y 28.60. En lo que va de 2026-11 (11 cotizaciones) el precio observado es **20.64 MXN/kg** (+9 % frente al pronóstico). Va en línea con el pronóstico.
+En Guadalajara · Mercado de Abasto (Limón c/semilla # 5 - Primera) se espera alrededor de **22.66 MXN/kg** para 2026-12. 4 de cada 5 veces el precio cae entre 14.97 y 30.36 MXN/kg; 19 de cada 20, entre 13.00 y 32.32.
 
-- **Confianza:** media — error típico 16 % en 6 meses no vistos; el rango de 80 % acertó en 92 % de esos meses; 76 meses de historia
+- **Confianza:** media — error típico 15 % en 6 meses no vistos; el rango de 80 % acertó en 92 % de esos meses; 77 meses de historia
 - **Qué hacer:** Planee con el rango, no con el número exacto; si su costo de producción está cerca del mínimo del rango, asegure parte del volumen con un acuerdo de precio.
-- **Fuente:** SNIIM · modelo combinacion · **Datos a:** 2026-10
+- **Fuente:** SNIIM · modelo combinacion · **Datos a:** 2026-11
 
 ### 2. ¿Me conviene vender ahora o esperar un mes?
 
-Último precio observado (2026-10) en Guadalajara · Mercado de Abasto: 23.65 MXN/kg. Para 2026-11 el pronóstico es 18.94 (-20 %). Aplicando los 24 errores reales del modelo, en **17 %** de los escenarios el precio queda por encima del actual: es más probable que baje.
+Último precio observado (2026-11) en Guadalajara · Mercado de Abasto: 20.72 MXN/kg. Para 2026-12 el pronóstico es 22.66 (+9 %). Aplicando los 24 errores reales del modelo, en **67 %** de los escenarios el precio queda por encima del actual: es más probable que suba.
 
-- **Confianza:** media — error típico 16 % en 6 meses no vistos; el rango de 80 % acertó en 92 % de esos meses; 76 meses de historia; probabilidad estimada con 24 errores históricos
+- **Confianza:** media — error típico 15 % en 6 meses no vistos; el rango de 80 % acertó en 92 % de esos meses; 77 meses de historia; probabilidad estimada con 24 errores históricos
 - **Qué hacer:** Esperar solo tiene sentido si la fruta aguanta en el árbol sin perder calidad y si la probabilidad es claramente mayor a 50 %; si es cercana a 50 %, vender por partes reduce el riesgo.
-- **Fuente:** SNIIM · pronóstico y validación fuera de muestra · **Datos a:** 2026-10
+- **Fuente:** SNIIM · pronóstico y validación fuera de muestra · **Datos a:** 2026-11
 
 ### 3. ¿Qué tanto ha acertado antes el pronóstico?
 
-En 24 meses evaluados (2024-11 a 2026-10), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **88 %** de los meses, el modelo acertó si subía o bajaba en **87 %** y el error promedio fue de 15.1 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
+En 24 meses evaluados (2024-12 a 2026-11), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **88 %** de los meses, el modelo acertó si subía o bajaba en **87 %** y el error promedio fue de 14.4 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
 
 - **Confianza:** alta — 24 meses de validación fuera de muestra
 - **Qué hacer:** Si el acierto del rango está por arriba de 80 %, el rango es confiable para planear; la dirección le dice si conviene esperar.
-- **Fuente:** Historial de aciertos OAIC · **Datos a:** 2026-10
+- **Fuente:** Historial de aciertos OAIC · **Datos a:** 2026-11
 
 ### 4. ¿El precio de hoy está caro o barato comparado con otros años?
 
-En Guadalajara · Mercado de Abasto el último precio (2026-10) fue 23.65 MXN/kg: más alto que el **50 %** de los últimos 117 meses. Lectura: precio en rango normal.
+En Guadalajara · Mercado de Abasto el último precio (2026-11) fue 20.72 MXN/kg: más alto que el **36 %** de los últimos 118 meses. Lectura: precio en rango normal.
 
-- **Confianza:** alta — comparación directa con 117 meses observados
+- **Confianza:** alta — comparación directa con 118 meses observados
 - **Qué hacer:** Por encima del percentil 75 es buen momento para vender; por debajo del 25, evalúe esperar o almacenar.
-- **Fuente:** SNIIM · historia mensual de origen Colima · **Datos a:** 2026-10
+- **Fuente:** SNIIM · historia mensual de origen Colima · **Datos a:** 2026-11
 
 ### 5. ¿En qué meses suele pagarse mejor?
 
-En Guadalajara, frente a su tendencia, los meses que más pagaron en promedio fueron marzo (+36 %), abril (+26 %), septiembre (+12 %); los que menos, diciembre (-22 %), noviembre (-22 %), junio (-15 %).
+En Guadalajara, frente a su tendencia, los meses que más pagaron en promedio fueron marzo (+36 %), abril (+26 %), septiembre (+12 %); los que menos, noviembre (-23 %), diciembre (-22 %), junio (-14 %).
 
-- **Confianza:** alta — prueba de Kruskal-Wallis entre meses: p < 0.001 con 117 observaciones
+- **Confianza:** alta — prueba de Kruskal-Wallis entre meses: p < 0.001 con 118 observaciones
 - **Qué hacer:** Úselo como pista para planear, no para decidir sola la fecha de corte; combine con el pronóstico del próximo mes.
-- **Fuente:** SNIIM · índice estacional OAIC · **Datos a:** 2026-10
+- **Fuente:** SNIIM · índice estacional OAIC · **Datos a:** 2026-11
 
 ### 6. ¿A qué central de abasto me conviene mandar mi fruta?
 
-Ninguna de las 8 centrales comparadas pagó significativamente más que Guadalajara · Mercado de Abasto: **Guadalajara · Mercado de Abasto es la mejor opción comprobada** con estos datos. Pagaron significativamente **menos**: San Luis Potosí · Centro de Abasto -10.72; Guadalajara · Mercado Felipe Ángeles -10.49; Aguascalientes · Centro Comercial Agropecuario -9.51; Torreón · Central de Abasto de La Laguna -8.01; Monterrey · Mercado de Abasto Estrella -3.86 MXN/kg. En 3 comparaciones la diferencia no se distingue del azar (Cd. Obregón · Central de Abasto; Gómez Palacio · Centro de Distribución y Abasto; Hermosillo · Mercado de Abasto Francisco I. Madero).
+Ninguna de las 8 centrales comparadas pagó significativamente más que Guadalajara · Mercado de Abasto: **Guadalajara · Mercado de Abasto es la mejor opción comprobada** con estos datos. Pagaron significativamente **menos**: San Luis Potosí · Centro de Abasto -10.34; Guadalajara · Mercado Felipe Ángeles -10.21; Aguascalientes · Centro Comercial Agropecuario -8.96; Torreón · Central de Abasto de La Laguna -7.64; Monterrey · Mercado de Abasto Estrella -3.82 MXN/kg. En 3 comparaciones la diferencia no se distingue del azar (Cd. Obregón · Central de Abasto; Gómez Palacio · Centro de Distribución y Abasto; Hermosillo · Mercado de Abasto Francisco I. Madero).
 
 - **Confianza:** media — 5 centrales pagan menos con diferencia comprobada (Wilcoxon / prueba de signos)
 - **Qué hacer:** Mantenga Guadalajara como destino principal; otra central solo conviene con un comprador que pague por arriba de lo publicado.
-- **Fuente:** SNIIM · meses pareados contra Guadalajara · Mercado de Abasto (Wilcoxon / prueba de signos) · **Datos a:** 2025-11 a 2026-10
+- **Fuente:** SNIIM · meses pareados contra Guadalajara · Mercado de Abasto (Wilcoxon / prueba de signos) · **Datos a:** 2025-11 a 2026-11
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-11-25 (producto de origen Colima; MXN/kg, mediana por central): más altas en Veracruz 22.50; Sonora 22.00; Zacatecas 22.00; Jalisco 21.67; la más baja, Chihuahua 15.00. Cotizó en 14 centrales.
+Cotizaciones del 2026-11-30 (producto de origen Colima; MXN/kg, mediana por central): más altas en Zacatecas 25.00; Tabasco 24.00; Veracruz 22.50; Jalisco 21.67; la más baja, San Luis Potosí 15.59. Cotizó en 14 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-11-25
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-11-30
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -97,9 +97,9 @@ Mediana del ingreso bruto por hectárea en Colima, 2021–2025, en pesos de hoy,
 
 En Guadalajara · Mercado de Abasto el precio cambió en promedio **21 %** de un mes al siguiente. La peor caída fue de -55 % (2023-12); en 20 % de los meses cayó más de 15 % y en 29 % subió más de 15 %.
 
-- **Confianza:** alta — 116 cambios mensuales observados (índice: meses / 60)
+- **Confianza:** alta — 117 cambios mensuales observados (índice: meses / 60)
 - **Qué hacer:** No comprometa toda la cosecha a un solo precio o fecha: escalone ventas o acuerde parte del volumen a precio fijo.
-- **Fuente:** SNIIM · variación mensual · **Datos a:** 2026-10
+- **Fuente:** SNIIM · variación mensual · **Datos a:** 2026-11
 
 ### 13. ¿De qué otros estados llega fruta a competir en Guadalajara?
 
@@ -135,69 +135,69 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-11-27
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-01
 
 ## Papaya
 
 ### 1. ¿A cuánto se va a pagar la papaya el próximo mes?
 
-En Guadalajara · Mercado de Abasto (Papaya Maradol - Primera) se espera alrededor de **20.92 MXN/kg** para 2026-11. 4 de cada 5 veces el precio cae entre 16.94 y 24.89 MXN/kg; 19 de cada 20, entre 12.00 y 29.83. En lo que va de 2026-11 (11 cotizaciones) el precio observado es **21.23 MXN/kg** (+1 % frente al pronóstico). Va en línea con el pronóstico.
+En Guadalajara · Mercado de Abasto (Papaya Maradol - Primera) **el mejor estimado para 2026-12 es el precio actual**: el del último mes cerrado (2026-11) fue 21.17 MXN/kg; para hoy, vea el precio del día. En 12 meses de prueba, el modelo estadístico se equivocó en promedio 1.79 MXN/kg y repetir el precio del mes anterior, 1.30; como no le ganó, no se publica un pronóstico distinto. 4 de cada 5 veces el precio del mes siguiente quedó entre 15.71 y 26.62 MXN/kg.
 
-- **Confianza:** alta — error típico 12 % en 6 meses no vistos; el rango de 80 % acertó en 100 % de esos meses; 76 meses de historia
-- **Qué hacer:** Planee con el rango, no con el número exacto; si su costo de producción está cerca del mínimo del rango, asegure parte del volumen con un acuerdo de precio.
-- **Fuente:** SNIIM · modelo holt_winters_aditivo · **Datos a:** 2026-10
+- **Confianza:** media — sin pronóstico mejor que el precio actual (el modelo no superó al ingenuo)
+- **Qué hacer:** Negocie con el precio de hoy por central (pregunta 6) y revise la tendencia de los últimos días.
+- **Fuente:** SNIIM · comparación contra el precio del mes anterior · **Datos a:** 2026-11
 
 ### 2. ¿Me conviene vender ahora o esperar un mes?
 
-Último precio observado (2026-10) en Guadalajara · Mercado de Abasto: 18.27 MXN/kg. Para 2026-11 el pronóstico es 20.92 (+14 %). Aplicando los 24 errores reales del modelo, en **58 %** de los escenarios el precio queda por encima del actual: subir o bajar es casi igual de probable.
+Último precio observado (2026-11) en Guadalajara · Mercado de Abasto: 21.17 MXN/kg. Para esta serie **no hay un pronóstico mejor que el precio actual** (el modelo no le ganó a repetir el precio del mes anterior). Con los 24 cambios reales de un mes a otro, en **46 %** de los escenarios el precio queda por encima del actual: subir o bajar es casi igual de probable.
 
-- **Confianza:** alta — error típico 12 % en 6 meses no vistos; el rango de 80 % acertó en 100 % de esos meses; 76 meses de historia; probabilidad estimada con 24 errores históricos
-- **Qué hacer:** Esperar solo tiene sentido si la fruta aguanta en el árbol sin perder calidad y si la probabilidad es claramente mayor a 50 %; si es cercana a 50 %, vender por partes reduce el riesgo.
-- **Fuente:** SNIIM · pronóstico y validación fuera de muestra · **Datos a:** 2026-10
+- **Confianza:** media — sin pronóstico mejor que el precio actual; probabilidad con los cambios mensuales históricos
+- **Qué hacer:** Si la fruta ya está lista, vender por partes reduce el riesgo; esperar solo conviene si aguanta sin perder calidad.
+- **Fuente:** SNIIM · cambios mensuales fuera de muestra · **Datos a:** 2026-11
 
 ### 3. ¿Qué tanto ha acertado antes el pronóstico?
 
-En 24 meses evaluados (2024-11 a 2026-10), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **83 %** de los meses, el modelo acertó si subía o bajaba en **65 %** y el error promedio fue de 14.0 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
+En 24 meses evaluados (2024-12 a 2026-11), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **88 %** de los meses, el modelo acertó si subía o bajaba en **— %** (casi como lanzar una moneda: no use el pronóstico para decidir si esperar) y el error promedio fue de 13.6 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
 
 - **Confianza:** alta — 24 meses de validación fuera de muestra
 - **Qué hacer:** Si el acierto del rango está por arriba de 80 %, el rango es confiable para planear; la dirección le dice si conviene esperar.
-- **Fuente:** Historial de aciertos OAIC · **Datos a:** 2026-10
+- **Fuente:** Historial de aciertos OAIC · **Datos a:** 2026-11
 
 ### 4. ¿El precio de hoy está caro o barato comparado con otros años?
 
-En Guadalajara · Mercado de Abasto el último precio (2026-10) fue 18.27 MXN/kg: más alto que el **84 %** de los últimos 119 meses. Lectura: precio alto respecto a su historia: buen momento para vender, mal momento para comprar inventario.
+En Guadalajara · Mercado de Abasto el último precio (2026-11) fue 21.17 MXN/kg: más alto que el **96 %** de los últimos 120 meses. Lectura: precio alto respecto a su historia: buen momento para vender, mal momento para comprar inventario.
 
-- **Confianza:** alta — comparación directa con 119 meses observados
+- **Confianza:** alta — comparación directa con 120 meses observados
 - **Qué hacer:** Por encima del percentil 75 es buen momento para vender; por debajo del 25, evalúe esperar o almacenar.
-- **Fuente:** SNIIM · historia mensual de origen Colima · **Datos a:** 2026-10
+- **Fuente:** SNIIM · historia mensual de origen Colima · **Datos a:** 2026-11
 
 ### 5. ¿En qué meses suele pagarse mejor?
 
-En Guadalajara, frente a su tendencia, los meses que más pagaron en promedio fueron noviembre (+10 %), febrero (+8 %), octubre (+6 %); los que menos, julio (-10 %), junio (-9 %), marzo (-5 %).
+En Guadalajara, frente a su tendencia, los meses que más pagaron en promedio fueron noviembre (+11 %), febrero (+8 %), octubre (+6 %); los que menos, julio (-11 %), junio (-9 %), marzo (-5 %).
 
-- **Confianza:** alta — prueba de Kruskal-Wallis entre meses: p = 0.001 con 119 observaciones
+- **Confianza:** alta — prueba de Kruskal-Wallis entre meses: p < 0.001 con 120 observaciones
 - **Qué hacer:** Úselo como pista para planear, no para decidir sola la fecha de corte; combine con el pronóstico del próximo mes.
-- **Fuente:** SNIIM · índice estacional OAIC · **Datos a:** 2026-10
+- **Fuente:** SNIIM · índice estacional OAIC · **Datos a:** 2026-11
 
 ### 6. ¿A qué central de abasto me conviene mandar mi fruta?
 
-Pagaron **más** que Guadalajara · Mercado de Abasto, con diferencia comprobada: Querétaro · Mercado de Abasto +5.44 MXN/kg (12 meses, mayor en 100 % de ellos; flete extra máximo 5.44 MXN/kg); Zacatecas · Mercado de Abasto +3.89 MXN/kg (12 meses, mayor en 100 % de ellos; flete extra máximo 3.89 MXN/kg); San Luis Potosí · Centro de Abasto +3.31 MXN/kg (12 meses, mayor en 92 % de ellos; flete extra máximo 3.31 MXN/kg). Pagaron significativamente **menos**: Guadalajara · Mercado Felipe Ángeles -0.63 MXN/kg.
+Pagaron **más** que Guadalajara · Mercado de Abasto, con diferencia comprobada: Querétaro · Mercado de Abasto +5.66 MXN/kg (13 meses, mayor en 100 % de ellos; flete extra máximo 5.66 MXN/kg); Zacatecas · Mercado de Abasto +3.86 MXN/kg (13 meses, mayor en 100 % de ellos; flete extra máximo 3.86 MXN/kg); San Luis Potosí · Centro de Abasto +3.26 MXN/kg (13 meses, mayor en 92 % de ellos; flete extra máximo 3.26 MXN/kg). Pagaron significativamente **menos**: Guadalajara · Mercado Felipe Ángeles -0.52 MXN/kg.
 
-- **Confianza:** alta — p < 0.001 con 12 observaciones
+- **Confianza:** alta — p < 0.001 con 13 observaciones
 - **Qué hacer:** Pida a su transportista el costo por kilo a Querétaro y réstele el costo a Guadalajara: si la diferencia es menor que el "flete extra máximo", esa central le deja más. Sume mermas por más días de viaje y confirme comprador antes de enviar.
-- **Fuente:** SNIIM · meses pareados contra Guadalajara · Mercado de Abasto (Wilcoxon / prueba de signos) · **Datos a:** 2025-11 a 2026-10
+- **Fuente:** SNIIM · meses pareados contra Guadalajara · Mercado de Abasto (Wilcoxon / prueba de signos) · **Datos a:** 2025-11 a 2026-11
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-11-25 (producto de origen Colima; MXN/kg, mediana por central): más altas en Querétaro 25.00; Zacatecas 25.00; Jalisco 21.50; San Luis Potosí 21.00; la más baja, Jalisco 20.50. Cotizó en 5 centrales.
+Cotizaciones del 2026-11-30 (producto de origen Colima; MXN/kg, mediana por central): más altas en Querétaro 27.00; Zacatecas 25.00; Jalisco 21.50; San Luis Potosí 21.00; la más baja, Jalisco 20.50. Cotizó en 5 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-11-25
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-11-30
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -233,11 +233,11 @@ Mediana del ingreso bruto por hectárea en Colima, 2021–2025, en pesos de hoy,
 
 ### 12. ¿Qué tanto puede bajar el precio de un mes a otro?
 
-En Guadalajara · Mercado de Abasto el precio cambió en promedio **10 %** de un mes al siguiente. La peor caída fue de -32 % (2024-12); en 9 % de los meses cayó más de 15 % y en 15 % subió más de 15 %.
+En Guadalajara · Mercado de Abasto el precio cambió en promedio **10 %** de un mes al siguiente. La peor caída fue de -32 % (2024-12); en 9 % de los meses cayó más de 15 % y en 16 % subió más de 15 %.
 
-- **Confianza:** alta — 118 cambios mensuales observados (índice: meses / 60)
+- **Confianza:** alta — 119 cambios mensuales observados (índice: meses / 60)
 - **Qué hacer:** No comprometa toda la cosecha a un solo precio o fecha: escalone ventas o acuerde parte del volumen a precio fijo.
-- **Fuente:** SNIIM · variación mensual · **Datos a:** 2026-10
+- **Fuente:** SNIIM · variación mensual · **Datos a:** 2026-11
 
 ### 13. ¿De qué otros estados llega fruta a competir en Guadalajara?
 
@@ -273,37 +273,37 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-11-27
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-01
 
 ## Plátano
 
 ### 1. ¿A cuánto se va a pagar el plátano el próximo mes?
 
-En Guadalajara · Mercado de Abasto (Plátano Macho - Primera, origen todos los orígenes) se espera alrededor de **22.76 MXN/kg** para 2026-11. 4 de cada 5 veces el precio cae entre 20.79 y 24.73 MXN/kg; 19 de cada 20, entre 18.31 y 27.21. No hay 36 meses continuos de plátano de origen Colima en una central, así que es una **referencia del mercado** con fruta de todos los orígenes. En lo que va de 2026-11 (11 cotizaciones) el precio observado es **21.55 MXN/kg** (-5 % frente al pronóstico). Va en línea con el pronóstico.
+En Guadalajara · Mercado de Abasto (Plátano Macho - Primera) **el mejor estimado para 2026-12 es el precio actual**: el del último mes cerrado (2026-11) fue 21.50 MXN/kg; para hoy, vea el precio del día. En 12 meses de prueba, el modelo estadístico se equivocó en promedio 0.88 MXN/kg y repetir el precio del mes anterior, 0.87; como no le ganó, no se publica un pronóstico distinto. 4 de cada 5 veces el precio del mes siguiente quedó entre 19.89 y 23.11 MXN/kg.
 
-- **Confianza:** media — error típico 4 % en 6 meses no vistos; el rango de 80 % acertó en 92 % de esos meses; 76 meses de historia
-- **Qué hacer:** Planee con el rango, no con el número exacto; si su costo de producción está cerca del mínimo del rango, asegure parte del volumen con un acuerdo de precio.
-- **Fuente:** SNIIM · modelo combinacion · **Datos a:** 2026-10
+- **Confianza:** media — sin pronóstico mejor que el precio actual (el modelo no superó al ingenuo)
+- **Qué hacer:** Negocie con el precio de hoy por central (pregunta 6) y revise la tendencia de los últimos días.
+- **Fuente:** SNIIM · comparación contra el precio del mes anterior · **Datos a:** 2026-11
 
 ### 2. ¿Me conviene vender ahora o esperar un mes?
 
-Último precio observado (2026-10) en Guadalajara · Mercado de Abasto: 22.36 MXN/kg. Para 2026-11 el pronóstico es 22.76 (+2 %). Aplicando los 24 errores reales del modelo, en **54 %** de los escenarios el precio queda por encima del actual: subir o bajar es casi igual de probable.
+Último precio observado (2026-11) en Guadalajara · Mercado de Abasto: 21.50 MXN/kg. Para esta serie **no hay un pronóstico mejor que el precio actual** (el modelo no le ganó a repetir el precio del mes anterior). Con los 24 cambios reales de un mes a otro, en **42 %** de los escenarios el precio queda por encima del actual: subir o bajar es casi igual de probable.
 
-- **Confianza:** media — error típico 4 % en 6 meses no vistos; el rango de 80 % acertó en 92 % de esos meses; 76 meses de historia; probabilidad estimada con 24 errores históricos
-- **Qué hacer:** Esperar solo tiene sentido si la fruta aguanta en el árbol sin perder calidad y si la probabilidad es claramente mayor a 50 %; si es cercana a 50 %, vender por partes reduce el riesgo.
-- **Fuente:** SNIIM · pronóstico y validación fuera de muestra · **Datos a:** 2026-10
+- **Confianza:** media — sin pronóstico mejor que el precio actual; probabilidad con los cambios mensuales históricos
+- **Qué hacer:** Si la fruta ya está lista, vender por partes reduce el riesgo; esperar solo conviene si aguanta sin perder calidad.
+- **Fuente:** SNIIM · cambios mensuales fuera de muestra · **Datos a:** 2026-11
 
 ### 3. ¿Qué tanto ha acertado antes el pronóstico?
 
-En 24 meses evaluados (2024-11 a 2026-10), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **83 %** de los meses, el modelo acertó si subía o bajaba en **59 %** (casi como lanzar una moneda: no use el pronóstico para decidir si esperar) y el error promedio fue de 4.5 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
+En 24 meses evaluados (2024-12 a 2026-11), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **88 %** de los meses, el modelo acertó si subía o bajaba en **— %** (casi como lanzar una moneda: no use el pronóstico para decidir si esperar) y el error promedio fue de 4.5 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
 
 - **Confianza:** alta — 24 meses de validación fuera de muestra
 - **Qué hacer:** Si el acierto del rango está por arriba de 80 %, el rango es confiable para planear; la dirección le dice si conviene esperar.
-- **Fuente:** Historial de aciertos OAIC · **Datos a:** 2026-10
+- **Fuente:** Historial de aciertos OAIC · **Datos a:** 2026-11
 
 ### 4. ¿El precio de hoy está caro o barato comparado con otros años?
 
@@ -319,23 +319,23 @@ En Guadalajara, frente a su tendencia, los meses que más pagaron en promedio fu
 
 - **Confianza:** alta — prueba de Kruskal-Wallis entre meses: p < 0.001 con 60 observaciones
 - **Qué hacer:** Úselo como pista para planear, no para decidir sola la fecha de corte; combine con el pronóstico del próximo mes.
-- **Fuente:** SNIIM · índice estacional OAIC · **Datos a:** 2026-10
+- **Fuente:** SNIIM · índice estacional OAIC · **Datos a:** 2026-11
 
 ### 6. ¿A qué central de abasto me conviene mandar mi fruta?
 
-Pagaron **más** que Querétaro · Mercado de Abasto, con diferencia comprobada: Tijuana · Central de Abasto INDIA (Plátano Dominico) +21.15 MXN/kg (12 meses, mayor en 100 % de ellos; flete extra máximo 21.15 MXN/kg). Pagaron significativamente **menos**: Zacatecas · Mercado de Abasto (Plátano Chiapas) -5.73 MXN/kg. En 1 comparaciones la diferencia no se distingue del azar (Tijuana · Central de Abasto INDIA (Plátano Chiapas)).
+Pagaron **más** que Querétaro · Mercado de Abasto, con diferencia comprobada: Tijuana · Central de Abasto INDIA (Plátano Dominico) +21.20 MXN/kg (13 meses, mayor en 100 % de ellos; flete extra máximo 21.20 MXN/kg). Pagaron significativamente **menos**: Zacatecas · Mercado de Abasto (Plátano Chiapas) -5.87 MXN/kg. En 1 comparaciones la diferencia no se distingue del azar (Tijuana · Central de Abasto INDIA (Plátano Chiapas)).
 
-- **Confianza:** alta — p < 0.001 con 12 observaciones
+- **Confianza:** alta — p < 0.001 con 13 observaciones
 - **Qué hacer:** Pida a su transportista el costo por kilo a Tijuana y réstele el costo a Querétaro: si la diferencia es menor que el "flete extra máximo", esa central le deja más. Sume mermas por más días de viaje y confirme comprador antes de enviar.
-- **Fuente:** SNIIM · meses pareados contra Querétaro · Mercado de Abasto (Wilcoxon / prueba de signos) · **Datos a:** 2025-11 a 2026-10
+- **Fuente:** SNIIM · meses pareados contra Querétaro · Mercado de Abasto (Wilcoxon / prueba de signos) · **Datos a:** 2025-11 a 2026-11
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-11-25 (producto de origen Colima; MXN/kg, mediana por central): más altas en Baja California  43.00; Querétaro 21.88; Baja California Sur 21.67; Zacatecas 14.00; la más baja, San Luis Potosí 10.50. Cotizó en 5 centrales.
+Cotizaciones del 2026-11-30 (producto de origen Colima; MXN/kg, mediana por central): más altas en Baja California  43.00; Baja California Sur 22.22; Querétaro 21.88; Zacatecas 14.00; la más baja, San Luis Potosí 12.00. Cotizó en 5 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-11-25
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-11-30
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -411,21 +411,21 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-11-27
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-01
 
 ## Mango
 
 ### 1. ¿A cuánto se va a pagar el mango el próximo mes?
 
-Todavía no hay pronóstico para el mango: es fruta de temporada: el SNIIM la cotizó solo 99 de los últimos 120 meses, así que nunca hay 36 meses seguidos. Para la temporada, use la pregunta de precio de hoy y el calendario de meses. Según 11 años de cotizaciones, su temporada en las centrales es: **febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre**.
+Todavía no hay pronóstico para el mango: se exigen 36 meses continuos de una misma serie y aún no se reúnen.
 
-- **Confianza:** media — meses con cotización en 11 años
-- **Qué hacer:** Planee la venta para los meses de temporada; consulte el calendario de meses (pregunta 4) para ver cuáles pagan más.
-- **Fuente:** SNIIM · frecuencia de cotización por mes · **Datos a:** 2026-10
+- **Confianza:** no aplica — sin serie elegible
+- **Qué hacer:** Use el precio actual por central (pregunta 6) como referencia.
+- **Fuente:** Criterio de elegibilidad del observatorio · **Datos a:** —
 
 ### 2. ¿Me conviene vender ahora o esperar un mes?
 
@@ -445,11 +445,11 @@ No hay pronóstico evaluado para esta fruta.
 
 ### 4. ¿El precio de hoy está caro o barato comparado con otros años?
 
-En CDMX · Central de Abasto de Iztapalapa el último precio (2026-10) fue 24.81 MXN/kg: más alto que el **72 %** de los últimos 98 meses. Lectura: precio en rango normal. (Referencia de mercado: no hay cotizaciones de esta fruta con origen Colima; se usa la fruta de todos los orígenes en la central.)
+En CDMX · Central de Abasto de Iztapalapa el último precio (2026-11) fue 42.86 MXN/kg: más alto que el **91 %** de los últimos 99 meses. Lectura: precio alto respecto a su historia: buen momento para vender, mal momento para comprar inventario. (Referencia de mercado: no hay cotizaciones de esta fruta con origen Colima; se usa la fruta de todos los orígenes en la central.)
 
-- **Confianza:** alta — comparación directa con 98 meses observados
+- **Confianza:** alta — comparación directa con 99 meses observados
 - **Qué hacer:** Por encima del percentil 75 es buen momento para vender; por debajo del 25, evalúe esperar o almacenar.
-- **Fuente:** SNIIM · historia mensual de origen Colima · **Datos a:** 2026-10
+- **Fuente:** SNIIM · historia mensual de origen Colima · **Datos a:** 2026-11
 
 ### 5. ¿En qué meses suele pagarse mejor?
 
@@ -457,7 +457,7 @@ En Guadalajara, frente a su tendencia, los meses que más pagaron en promedio fu
 
 - **Confianza:** alta — prueba de Kruskal-Wallis entre meses: p < 0.001 con 65 observaciones
 - **Qué hacer:** Úselo como pista para planear, no para decidir sola la fecha de corte; combine con el pronóstico del próximo mes.
-- **Fuente:** SNIIM · índice estacional OAIC · **Datos a:** 2026-10
+- **Fuente:** SNIIM · índice estacional OAIC · **Datos a:** 2026-11
 
 ### 6. ¿A qué central de abasto me conviene mandar mi fruta?
 
@@ -469,11 +469,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-11-25 (todos los orígenes; MXN/kg, mediana por central): más altas en Quintana Roo 53.00; Michoacán 47.00; Veracruz 45.00; Coahuila 43.43; la más baja, Sonora 21.67. Cotizó en 12 centrales.
+Cotizaciones del 2026-11-30 (todos los orígenes; MXN/kg, mediana por central): más altas en Quintana Roo 67.00; Michoacán 47.00; Veracruz 45.00; Coahuila 43.43; la más baja, Sonora 21.67. Cotizó en 12 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-11-25
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-11-30
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -533,7 +533,7 @@ Cierre agrícola 2025: Manzanillo: 30,022 t a 5.38 MXN/kg; Tecomán: 20,666 t a 
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 725.1 millones a 54 países (código HS 080450). Principales compradores: USA (USD 571.3 millones, 27.37 MXN/kg, +53 % desde 2019); Canada (USD 101.1 millones, 38.75 MXN/kg, +47 % desde 2019); Spain (USD 13.8 millones, 101.09 MXN/kg, +85 % desde 2019); Germany (USD 10.6 millones, 72.55 MXN/kg, +572 % desde 2019). El valor promedio de exportación fue **30.08 MXN/kg** frente a 30.35 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **-1 %**. Mercados grandes donde México vende poco: China (importa USD 676 millones; México tiene 0.0 %); Netherlands (importa USD 309 millones; México tiene 0.6 %); United Kingdom (importa USD 285 millones; México tiene 1.7 %). Nota: HS 080450 agrupa guayaba, mango y mangostán.
+En 2024 México exportó USD 725.1 millones a 54 países (código HS 080450). Principales compradores: USA (USD 571.3 millones, 27.37 MXN/kg, +53 % desde 2019); Canada (USD 101.1 millones, 38.75 MXN/kg, +47 % desde 2019); Spain (USD 13.8 millones, 101.09 MXN/kg, +85 % desde 2019); Germany (USD 10.6 millones, 72.55 MXN/kg, +572 % desde 2019). El valor promedio de exportación fue **30.08 MXN/kg** frente a 29.94 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+0 %**. Mercados grandes donde México vende poco: China (importa USD 676 millones; México tiene 0.0 %); Netherlands (importa USD 309 millones; México tiene 0.6 %); United Kingdom (importa USD 285 millones; México tiene 1.7 %). Nota: HS 080450 agrupa guayaba, mango y mangostán.
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor); el código HS agrupa varias frutas
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -549,21 +549,21 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-11-27
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-01
 
 ## Coco
 
 ### 1. ¿A cuánto se va a pagar el coco el próximo mes?
 
-No hay pronóstico estadístico para el coco: el SNIIM lo cotiza por pieza, no por kilogramo, y el observatorio no convierte piezas a kilos sin un peso verificable. **Referencia de temporada:** en noviembre de los últimos 9 años, en Guadalajara · Mercado de Abasto, se pagó una mediana de **17.00 MXN/pieza** (entre 11.50 y 33.80); en 2024 fue 33.80.
+No hay pronóstico estadístico para el coco: el SNIIM lo cotiza por pieza, no por kilogramo, y el observatorio no convierte piezas a kilos sin un peso verificable. **Referencia de temporada:** en diciembre de los últimos 10 años, en Guadalajara · Mercado de Abasto, se pagó una mediana de **18.00 MXN/pieza** (entre 11.50 y 35.33); en 2025 fue 31.00.
 
-- **Confianza:** media — referencia del mismo mes en 9 años (no es un modelo de pronóstico)
+- **Confianza:** media — referencia del mismo mes en 10 años (no es un modelo de pronóstico)
 - **Qué hacer:** Úsela como orden de magnitud para negociar; confírmela con el precio de hoy (pregunta 6).
-- **Fuente:** SNIIM · mismo mes de años anteriores · **Datos a:** 2026-11
+- **Fuente:** SNIIM · mismo mes de años anteriores · **Datos a:** 2026-12
 
 ### 2. ¿Me conviene vender ahora o esperar un mes?
 
@@ -659,7 +659,7 @@ En los últimos 12 meses las cotizaciones de coco en Guadalajara se repartieron 
 
 - **Confianza:** media — mide presencia en cotizaciones publicadas, no toneladas vendidas
 - **Qué hacer:** Si otro estado domina, su fruta compite por precio: diferénciese por calidad o por calendario.
-- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-10-01
+- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-11-01
 
 ### 14. ¿Cuánto se produce en mi municipio y a cuánto se pagó?
 
@@ -687,11 +687,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-11-27
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-01
 
 ## Tamarindo
 
@@ -733,7 +733,7 @@ En Guadalajara, frente a su tendencia, los meses que más pagaron en promedio fu
 
 - **Confianza:** media — prueba de Kruskal-Wallis entre meses: tendencia no concluyente (p = 0.153) con 109 observaciones
 - **Qué hacer:** Úselo como pista para planear, no para decidir sola la fecha de corte; combine con el pronóstico del próximo mes.
-- **Fuente:** SNIIM · índice estacional OAIC · **Datos a:** 2026-10
+- **Fuente:** SNIIM · índice estacional OAIC · **Datos a:** 2026-11
 
 ### 6. ¿A qué central de abasto me conviene mandar mi fruta?
 
@@ -745,11 +745,11 @@ Ninguna de las 1 centrales comparadas pagó significativamente más que Guadalaj
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-11-25 (producto de origen Colima; MXN/kg, mediana por central): más altas en Jalisco 92.50; Zacatecas 70.00; Coahuila 67.00; Nuevo León 60.00; la más baja, San Luis Potosí 58.00. Cotizó en 5 centrales.
+Cotizaciones del 2026-11-30 (producto de origen Colima; MXN/kg, mediana por central): más altas en Jalisco 92.50; Zacatecas 70.00; Coahuila 67.00; Nuevo León 60.00; la más baja, San Luis Potosí 58.00. Cotizó en 5 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-11-25
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-11-30
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -793,11 +793,11 @@ En Guadalajara · Mercado de Abasto el precio cambió en promedio **7 %** de un 
 
 ### 13. ¿De qué otros estados llega fruta a competir en Guadalajara?
 
-En los últimos 12 meses las cotizaciones de tamarindo en Guadalajara se repartieron así por estado de origen: Jalisco 65 %, Colima 19 %, Baja California Sur 16 %.
+En los últimos 12 meses las cotizaciones de tamarindo en Guadalajara se repartieron así por estado de origen: Jalisco 70 %, Baja California Sur 17 %, Colima 13 %.
 
 - **Confianza:** media — mide presencia en cotizaciones publicadas, no toneladas vendidas
 - **Qué hacer:** Si otro estado domina, su fruta compite por precio: diferénciese por calidad o por calendario.
-- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-10-01
+- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-11-01
 
 ### 14. ¿Cuánto se produce en mi municipio y a cuánto se pagó?
 
@@ -825,53 +825,53 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-11-27
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-01
 
 ## Guayaba
 
 ### 1. ¿A cuánto se va a pagar la guayaba el próximo mes?
 
-En Guadalajara · Mercado de Abasto (Guayaba - Primera, origen todos los orígenes) se espera alrededor de **22.63 MXN/kg** para 2026-11. 4 de cada 5 veces el precio cae entre 16.88 y 28.38 MXN/kg; 19 de cada 20, entre 15.07 y 30.19. No hay 36 meses continuos de guayaba de origen Colima en una central, así que es una **referencia del mercado** con fruta de todos los orígenes.
+En Guadalajara · Mercado de Abasto (Guayaba - Primera) **el mejor estimado para 2026-12 es el precio actual**: el del último mes cerrado (2026-11) fue 22.86 MXN/kg; para hoy, vea el precio del día. En 12 meses de prueba, el modelo estadístico se equivocó en promedio 3.82 MXN/kg y repetir el precio del mes anterior, 1.80; como no le ganó, no se publica un pronóstico distinto. 4 de cada 5 veces el precio del mes siguiente quedó entre 18.47 y 27.25 MXN/kg.
 
-- **Confianza:** baja — error típico 21 % en 6 meses no vistos; el rango de 80 % acertó en 50 % de esos meses; 76 meses de historia
-- **Qué hacer:** Planee con el rango, no con el número exacto; si su costo de producción está cerca del mínimo del rango, asegure parte del volumen con un acuerdo de precio.
-- **Fuente:** SNIIM · modelo holt_winters_aditivo · **Datos a:** 2026-10
+- **Confianza:** media — sin pronóstico mejor que el precio actual (el modelo no superó al ingenuo)
+- **Qué hacer:** Negocie con el precio de hoy por central (pregunta 6) y revise la tendencia de los últimos días.
+- **Fuente:** SNIIM · comparación contra el precio del mes anterior · **Datos a:** 2026-11
 
 ### 2. ¿Me conviene vender ahora o esperar un mes?
 
-Último precio observado (2026-10) en Guadalajara · Mercado de Abasto: 21.59 MXN/kg. Para 2026-11 el pronóstico es 22.63 (+5 %). Aplicando los 24 errores reales del modelo, en **58 %** de los escenarios el precio queda por encima del actual: subir o bajar es casi igual de probable.
+Último precio observado (2026-11) en Guadalajara · Mercado de Abasto: 22.86 MXN/kg. Para esta serie **no hay un pronóstico mejor que el precio actual** (el modelo no le ganó a repetir el precio del mes anterior). Con los 24 cambios reales de un mes a otro, en **50 %** de los escenarios el precio queda por encima del actual: subir o bajar es casi igual de probable.
 
-- **Confianza:** baja — error típico 21 % en 6 meses no vistos; el rango de 80 % acertó en 50 % de esos meses; 76 meses de historia; probabilidad estimada con 24 errores históricos
-- **Qué hacer:** Esperar solo tiene sentido si la fruta aguanta en el árbol sin perder calidad y si la probabilidad es claramente mayor a 50 %; si es cercana a 50 %, vender por partes reduce el riesgo.
-- **Fuente:** SNIIM · pronóstico y validación fuera de muestra · **Datos a:** 2026-10
+- **Confianza:** media — sin pronóstico mejor que el precio actual; probabilidad con los cambios mensuales históricos
+- **Qué hacer:** Si la fruta ya está lista, vender por partes reduce el riesgo; esperar solo conviene si aguanta sin perder calidad.
+- **Fuente:** SNIIM · cambios mensuales fuera de muestra · **Datos a:** 2026-11
 
 ### 3. ¿Qué tanto ha acertado antes el pronóstico?
 
-En 24 meses evaluados (2024-11 a 2026-10), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **83 %** de los meses, el modelo acertó si subía o bajaba en **78 %** y el error promedio fue de 15.0 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
+En 24 meses evaluados (2024-12 a 2026-11), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **88 %** de los meses, el modelo acertó si subía o bajaba en **— %** (casi como lanzar una moneda: no use el pronóstico para decidir si esperar) y el error promedio fue de 11.5 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
 
 - **Confianza:** alta — 24 meses de validación fuera de muestra
 - **Qué hacer:** Si el acierto del rango está por arriba de 80 %, el rango es confiable para planear; la dirección le dice si conviene esperar.
-- **Fuente:** Historial de aciertos OAIC · **Datos a:** 2026-10
+- **Fuente:** Historial de aciertos OAIC · **Datos a:** 2026-11
 
 ### 4. ¿El precio de hoy está caro o barato comparado con otros años?
 
-En Guadalajara · Mercado de Abasto el último precio (2026-10) fue 21.59 MXN/kg: más alto que el **88 %** de los últimos 119 meses. Lectura: precio alto respecto a su historia: buen momento para vender, mal momento para comprar inventario. (Referencia de mercado: no hay cotizaciones de esta fruta con origen Colima; se usa la fruta de todos los orígenes en la central.)
+En Guadalajara · Mercado de Abasto el último precio (2026-11) fue 22.86 MXN/kg: más alto que el **92 %** de los últimos 120 meses. Lectura: precio alto respecto a su historia: buen momento para vender, mal momento para comprar inventario. (Referencia de mercado: no hay cotizaciones de esta fruta con origen Colima; se usa la fruta de todos los orígenes en la central.)
 
-- **Confianza:** alta — comparación directa con 119 meses observados
+- **Confianza:** alta — comparación directa con 120 meses observados
 - **Qué hacer:** Por encima del percentil 75 es buen momento para vender; por debajo del 25, evalúe esperar o almacenar.
-- **Fuente:** SNIIM · historia mensual de origen Colima · **Datos a:** 2026-10
+- **Fuente:** SNIIM · historia mensual de origen Colima · **Datos a:** 2026-11
 
 ### 5. ¿En qué meses suele pagarse mejor?
 
-En Guadalajara, frente a su tendencia, los meses que más pagaron en promedio fueron abril (+25 %), mayo (+24 %), junio (+13 %); los que menos, septiembre (-18 %), agosto (-14 %), octubre (-13 %). (Referencia de mercado: no hay cotizaciones de esta fruta con origen Colima; se usa la fruta de todos los orígenes en la central.)
+En Guadalajara, frente a su tendencia, los meses que más pagaron en promedio fueron abril (+25 %), mayo (+24 %), junio (+12 %); los que menos, septiembre (-18 %), agosto (-15 %), octubre (-13 %). (Referencia de mercado: no hay cotizaciones de esta fruta con origen Colima; se usa la fruta de todos los orígenes en la central.)
 
-- **Confianza:** alta — prueba de Kruskal-Wallis entre meses: p < 0.001 con 119 observaciones
+- **Confianza:** alta — prueba de Kruskal-Wallis entre meses: p < 0.001 con 120 observaciones
 - **Qué hacer:** Úselo como pista para planear, no para decidir sola la fecha de corte; combine con el pronóstico del próximo mes.
-- **Fuente:** SNIIM · índice estacional OAIC · **Datos a:** 2026-10
+- **Fuente:** SNIIM · índice estacional OAIC · **Datos a:** 2026-11
 
 ### 6. ¿A qué central de abasto me conviene mandar mi fruta?
 
@@ -883,11 +883,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-11-25 (todos los orígenes; MXN/kg, mediana por central): más altas en Quintana Roo 49.00; Guerrero 40.00; Chihuahua 40.00; Baja California Sur 36.36; la más baja, México 9.23. Cotizó en 28 centrales.
+Cotizaciones del 2026-11-30 (todos los orígenes; MXN/kg, mediana por central): más altas en Quintana Roo 45.00; Guerrero 40.00; Chihuahua 40.00; Baja California Sur 36.36; la más baja, México 8.46. Cotizó en 29 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-11-25
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-11-30
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -923,11 +923,11 @@ Guayaba no tiene superficie relevante en Colima para compararlo.
 
 ### 12. ¿Qué tanto puede bajar el precio de un mes a otro?
 
-En Guadalajara · Mercado de Abasto el precio cambió en promedio **12 %** de un mes al siguiente. La peor caída fue de -32 % (2024-08); en 14 % de los meses cayó más de 15 % y en 21 % subió más de 15 %. (Referencia de mercado: no hay cotizaciones de esta fruta con origen Colima; se usa la fruta de todos los orígenes en la central.)
+En Guadalajara · Mercado de Abasto el precio cambió en promedio **12 %** de un mes al siguiente. La peor caída fue de -32 % (2024-08); en 13 % de los meses cayó más de 15 % y en 21 % subió más de 15 %. (Referencia de mercado: no hay cotizaciones de esta fruta con origen Colima; se usa la fruta de todos los orígenes en la central.)
 
-- **Confianza:** alta — 118 cambios mensuales observados (índice: meses / 60)
+- **Confianza:** alta — 119 cambios mensuales observados (índice: meses / 60)
 - **Qué hacer:** No comprometa toda la cosecha a un solo precio o fecha: escalone ventas o acuerde parte del volumen a precio fijo.
-- **Fuente:** SNIIM · variación mensual · **Datos a:** 2026-10
+- **Fuente:** SNIIM · variación mensual · **Datos a:** 2026-11
 
 ### 13. ¿De qué otros estados llega fruta a competir en Guadalajara?
 
@@ -935,7 +935,7 @@ En los últimos 12 meses las cotizaciones de guayaba en Guadalajara se repartier
 
 - **Confianza:** media — mide presencia en cotizaciones publicadas, no toneladas vendidas
 - **Qué hacer:** Si otro estado domina, su fruta compite por precio: diferénciese por calidad o por calendario.
-- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-10-01
+- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-11-01
 
 ### 14. ¿Cuánto se produce en mi municipio y a cuánto se pagó?
 
@@ -947,7 +947,7 @@ Cierre agrícola 2025: Comala: 301 t a 5.47 MXN/kg; Ixtlahuacán: 75 t a 5.64 MX
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 725.1 millones a 54 países (código HS 080450). Principales compradores: USA (USD 571.3 millones, 27.37 MXN/kg, +53 % desde 2019); Canada (USD 101.1 millones, 38.75 MXN/kg, +47 % desde 2019); Spain (USD 13.8 millones, 101.09 MXN/kg, +85 % desde 2019); Germany (USD 10.6 millones, 72.55 MXN/kg, +572 % desde 2019). El valor promedio de exportación fue **30.08 MXN/kg** frente a 26.52 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+13 %**. Mercados grandes donde México vende poco: China (importa USD 676 millones; México tiene 0.0 %); Netherlands (importa USD 309 millones; México tiene 0.6 %); United Kingdom (importa USD 285 millones; México tiene 1.7 %). Nota: HS 080450 agrupa guayaba, mango y mangostán.
+En 2024 México exportó USD 725.1 millones a 54 países (código HS 080450). Principales compradores: USA (USD 571.3 millones, 27.37 MXN/kg, +53 % desde 2019); Canada (USD 101.1 millones, 38.75 MXN/kg, +47 % desde 2019); Spain (USD 13.8 millones, 101.09 MXN/kg, +85 % desde 2019); Germany (USD 10.6 millones, 72.55 MXN/kg, +572 % desde 2019). El valor promedio de exportación fue **30.08 MXN/kg** frente a 26.57 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+13 %**. Mercados grandes donde México vende poco: China (importa USD 676 millones; México tiene 0.0 %); Netherlands (importa USD 309 millones; México tiene 0.6 %); United Kingdom (importa USD 285 millones; México tiene 1.7 %). Nota: HS 080450 agrupa guayaba, mango y mangostán.
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor); el código HS agrupa varias frutas
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -963,53 +963,53 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-11-27
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-01
 
 ## Aguacate
 
 ### 1. ¿A cuánto se va a pagar el aguacate el próximo mes?
 
-En Guadalajara · Mercado de Abasto (Aguacate Hass - Primera, origen todos los orígenes) se espera alrededor de **27.96 MXN/kg** para 2026-11. 4 de cada 5 veces el precio cae entre 15.07 y 40.85 MXN/kg; 19 de cada 20, entre 12.71 y 43.22. No hay 36 meses continuos de aguacate de origen Colima en una central, así que es una **referencia del mercado** con fruta de todos los orígenes.
+En Guadalajara · Mercado de Abasto (Aguacate Hass - Primera, origen todos los orígenes) se espera alrededor de **27.25 MXN/kg** para 2026-12. 4 de cada 5 veces el precio cae entre 14.36 y 40.14 MXN/kg; 19 de cada 20, entre 12.00 y 42.51. No hay 36 meses continuos de aguacate de origen Colima en una central, así que es una **referencia del mercado** con fruta de todos los orígenes.
 
-- **Confianza:** media — error típico 13 % en 6 meses no vistos; el rango de 80 % acertó en 75 % de esos meses; 76 meses de historia
+- **Confianza:** media — error típico 12 % en 6 meses no vistos; el rango de 80 % acertó en 75 % de esos meses; 77 meses de historia
 - **Qué hacer:** Planee con el rango, no con el número exacto; si su costo de producción está cerca del mínimo del rango, asegure parte del volumen con un acuerdo de precio.
-- **Fuente:** SNIIM · modelo combinacion · **Datos a:** 2026-10
+- **Fuente:** SNIIM · modelo combinacion · **Datos a:** 2026-11
 
 ### 2. ¿Me conviene vender ahora o esperar un mes?
 
-Último precio observado (2026-10) en Guadalajara · Mercado de Abasto: 30.15 MXN/kg. Para 2026-11 el pronóstico es 27.96 (-7 %). Aplicando los 24 errores reales del modelo, en **25 %** de los escenarios el precio queda por encima del actual: es más probable que baje.
+Último precio observado (2026-11) en Guadalajara · Mercado de Abasto: 27.22 MXN/kg. Para 2026-12 el pronóstico es 27.25 (+0 %). Aplicando los 24 errores reales del modelo, en **38 %** de los escenarios el precio queda por encima del actual: subir o bajar es casi igual de probable.
 
-- **Confianza:** media — error típico 13 % en 6 meses no vistos; el rango de 80 % acertó en 75 % de esos meses; 76 meses de historia; probabilidad estimada con 24 errores históricos
+- **Confianza:** media — error típico 12 % en 6 meses no vistos; el rango de 80 % acertó en 75 % de esos meses; 77 meses de historia; probabilidad estimada con 24 errores históricos
 - **Qué hacer:** Esperar solo tiene sentido si la fruta aguanta en el árbol sin perder calidad y si la probabilidad es claramente mayor a 50 %; si es cercana a 50 %, vender por partes reduce el riesgo.
-- **Fuente:** SNIIM · pronóstico y validación fuera de muestra · **Datos a:** 2026-10
+- **Fuente:** SNIIM · pronóstico y validación fuera de muestra · **Datos a:** 2026-11
 
 ### 3. ¿Qué tanto ha acertado antes el pronóstico?
 
-En 24 meses evaluados (2024-11 a 2026-10), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **83 %** de los meses, el modelo acertó si subía o bajaba en **82 %** y el error promedio fue de 11.7 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
+En 24 meses evaluados (2024-12 a 2026-11), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **83 %** de los meses, el modelo acertó si subía o bajaba en **82 %** y el error promedio fue de 11.3 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
 
 - **Confianza:** alta — 24 meses de validación fuera de muestra
 - **Qué hacer:** Si el acierto del rango está por arriba de 80 %, el rango es confiable para planear; la dirección le dice si conviene esperar.
-- **Fuente:** Historial de aciertos OAIC · **Datos a:** 2026-10
+- **Fuente:** Historial de aciertos OAIC · **Datos a:** 2026-11
 
 ### 4. ¿El precio de hoy está caro o barato comparado con otros años?
 
-En Guadalajara · Mercado de Abasto el último precio (2026-10) fue 30.15 MXN/kg: más alto que el **0 %** de los últimos 119 meses. Lectura: precio bajo respecto a su historia: conviene revisar si se puede esperar o almacenar. (Referencia de mercado: no hay cotizaciones de esta fruta con origen Colima; se usa la fruta de todos los orígenes en la central.)
+En Guadalajara · Mercado de Abasto el último precio (2026-11) fue 27.22 MXN/kg: más alto que el **0 %** de los últimos 120 meses. Lectura: precio bajo respecto a su historia: conviene revisar si se puede esperar o almacenar. (Referencia de mercado: no hay cotizaciones de esta fruta con origen Colima; se usa la fruta de todos los orígenes en la central.)
 
-- **Confianza:** alta — comparación directa con 119 meses observados
+- **Confianza:** alta — comparación directa con 120 meses observados
 - **Qué hacer:** Por encima del percentil 75 es buen momento para vender; por debajo del 25, evalúe esperar o almacenar.
-- **Fuente:** SNIIM · historia mensual de origen Colima · **Datos a:** 2026-10
+- **Fuente:** SNIIM · historia mensual de origen Colima · **Datos a:** 2026-11
 
 ### 5. ¿En qué meses suele pagarse mejor?
 
-En Guadalajara, frente a su tendencia, los meses que más pagaron en promedio fueron junio (+28 %), julio (+25 %), agosto (+17 %); los que menos, diciembre (-21 %), febrero (-18 %), noviembre (-18 %). (Referencia de mercado: no hay cotizaciones de esta fruta con origen Colima; se usa la fruta de todos los orígenes en la central.)
+En Guadalajara, frente a su tendencia, los meses que más pagaron en promedio fueron junio (+28 %), julio (+25 %), agosto (+17 %); los que menos, diciembre (-21 %), noviembre (-19 %), febrero (-18 %). (Referencia de mercado: no hay cotizaciones de esta fruta con origen Colima; se usa la fruta de todos los orígenes en la central.)
 
-- **Confianza:** alta — prueba de Kruskal-Wallis entre meses: p < 0.001 con 119 observaciones
+- **Confianza:** alta — prueba de Kruskal-Wallis entre meses: p < 0.001 con 120 observaciones
 - **Qué hacer:** Úselo como pista para planear, no para decidir sola la fecha de corte; combine con el pronóstico del próximo mes.
-- **Fuente:** SNIIM · índice estacional OAIC · **Datos a:** 2026-10
+- **Fuente:** SNIIM · índice estacional OAIC · **Datos a:** 2026-11
 
 ### 6. ¿A qué central de abasto me conviene mandar mi fruta?
 
@@ -1021,11 +1021,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-11-25 (todos los orígenes; MXN/kg, mediana por central): más altas en Sinaloa 94.00; Sinaloa 93.00; Tamaulipas 90.00; Guerrero 75.00; la más baja, Campeche 17.12. Cotizó en 37 centrales.
+Cotizaciones del 2026-11-30 (todos los orígenes; MXN/kg, mediana por central): más altas en Sinaloa 96.00; Sinaloa 95.00; Tamaulipas 90.00; Guerrero 75.00; la más baja, Campeche 17.50. Cotizó en 38 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-11-25
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-11-30
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -1063,9 +1063,9 @@ Mediana del ingreso bruto por hectárea en Colima, 2021–2025, en pesos de hoy,
 
 En Guadalajara · Mercado de Abasto el precio cambió en promedio **11 %** de un mes al siguiente. La peor caída fue de -34 % (2023-11); en 12 % de los meses cayó más de 15 % y en 15 % subió más de 15 %. (Referencia de mercado: no hay cotizaciones de esta fruta con origen Colima; se usa la fruta de todos los orígenes en la central.)
 
-- **Confianza:** alta — 118 cambios mensuales observados (índice: meses / 60)
+- **Confianza:** alta — 119 cambios mensuales observados (índice: meses / 60)
 - **Qué hacer:** No comprometa toda la cosecha a un solo precio o fecha: escalone ventas o acuerde parte del volumen a precio fijo.
-- **Fuente:** SNIIM · variación mensual · **Datos a:** 2026-10
+- **Fuente:** SNIIM · variación mensual · **Datos a:** 2026-11
 
 ### 13. ¿De qué otros estados llega fruta a competir en Guadalajara?
 
@@ -1073,7 +1073,7 @@ En los últimos 12 meses las cotizaciones de aguacate en Guadalajara se repartie
 
 - **Confianza:** media — mide presencia en cotizaciones publicadas, no toneladas vendidas
 - **Qué hacer:** Si otro estado domina, su fruta compite por precio: diferénciese por calidad o por calendario.
-- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-10-01
+- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-11-01
 
 ### 14. ¿Cuánto se produce en mi municipio y a cuánto se pagó?
 
@@ -1085,7 +1085,7 @@ Cierre agrícola 2025: Comala: 3,405 t a 17.47 MXN/kg; Cuauhtémoc: 2,294 t a 17
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 4,024.2 millones a 56 países (código HS 080440). Principales compradores: USA (USD 3,494.3 millones, 60.03 MXN/kg, +38 % desde 2019); Canada (USD 284.7 millones, 50.20 MXN/kg, +27 % desde 2019); Japan (USD 107.8 millones, 55.56 MXN/kg, -50 % desde 2019); Honduras (USD 27.8 millones, 36.77 MXN/kg, +94 % desde 2019). El valor promedio de exportación fue **58.13 MXN/kg** frente a 39.75 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+46 %**. Mercados grandes donde México vende poco: Netherlands (importa USD 1,299 millones; México tiene 0.4 %); France (importa USD 696 millones; México tiene 0.7 %); Spain (importa USD 665 millones; México tiene 1.2 %).
+En 2024 México exportó USD 4,024.2 millones a 56 países (código HS 080440). Principales compradores: USA (USD 3,494.3 millones, 60.03 MXN/kg, +38 % desde 2019); Canada (USD 284.7 millones, 50.20 MXN/kg, +27 % desde 2019); Japan (USD 107.8 millones, 55.56 MXN/kg, -50 % desde 2019); Honduras (USD 27.8 millones, 36.77 MXN/kg, +94 % desde 2019). El valor promedio de exportación fue **58.13 MXN/kg** frente a 39.96 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+45 %**. Mercados grandes donde México vende poco: Netherlands (importa USD 1,299 millones; México tiene 0.4 %); France (importa USD 696 millones; México tiene 0.7 %); Spain (importa USD 665 millones; México tiene 1.2 %).
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor)
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -1101,53 +1101,53 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-11-27
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-01
 
 ## Sandía
 
 ### 1. ¿A cuánto se va a pagar la sandía el próximo mes?
 
-En Guadalajara · Mercado de Abasto (Sandía Sangría - Primera, origen todos los orígenes) se espera alrededor de **16.35 MXN/kg** para 2026-11. 4 de cada 5 veces el precio cae entre 13.42 y 19.27 MXN/kg; 19 de cada 20, entre 12.09 y 20.61. No hay 36 meses continuos de sandía de origen Colima en una central, así que es una **referencia del mercado** con fruta de todos los orígenes.
+En Guadalajara · Mercado de Abasto (Sandía Sangría - Primera) **el mejor estimado para 2026-12 es el precio actual**: el del último mes cerrado (2026-11) fue 16.00 MXN/kg; para hoy, vea el precio del día. En 12 meses de prueba, el modelo estadístico se equivocó en promedio 0.77 MXN/kg y repetir el precio del mes anterior, 0.70; como no le ganó, no se publica un pronóstico distinto. 4 de cada 5 veces el precio del mes siguiente quedó entre 13.79 y 18.21 MXN/kg.
 
-- **Confianza:** media — error típico 6 % en 6 meses no vistos; el rango de 80 % acertó en 100 % de esos meses; 76 meses de historia
-- **Qué hacer:** Planee con el rango, no con el número exacto; si su costo de producción está cerca del mínimo del rango, asegure parte del volumen con un acuerdo de precio.
-- **Fuente:** SNIIM · modelo combinacion · **Datos a:** 2026-10
+- **Confianza:** media — sin pronóstico mejor que el precio actual (el modelo no superó al ingenuo)
+- **Qué hacer:** Negocie con el precio de hoy por central (pregunta 6) y revise la tendencia de los últimos días.
+- **Fuente:** SNIIM · comparación contra el precio del mes anterior · **Datos a:** 2026-11
 
 ### 2. ¿Me conviene vender ahora o esperar un mes?
 
-Último precio observado (2026-10) en Guadalajara · Mercado de Abasto: 16.32 MXN/kg. Para 2026-11 el pronóstico es 16.35 (+0 %). Aplicando los 24 errores reales del modelo, en **54 %** de los escenarios el precio queda por encima del actual: subir o bajar es casi igual de probable.
+Último precio observado (2026-11) en Guadalajara · Mercado de Abasto: 16.00 MXN/kg. Para esta serie **no hay un pronóstico mejor que el precio actual** (el modelo no le ganó a repetir el precio del mes anterior). Con los 24 cambios reales de un mes a otro, en **50 %** de los escenarios el precio queda por encima del actual: subir o bajar es casi igual de probable.
 
-- **Confianza:** media — error típico 6 % en 6 meses no vistos; el rango de 80 % acertó en 100 % de esos meses; 76 meses de historia; probabilidad estimada con 24 errores históricos
-- **Qué hacer:** Esperar solo tiene sentido si la fruta aguanta en el árbol sin perder calidad y si la probabilidad es claramente mayor a 50 %; si es cercana a 50 %, vender por partes reduce el riesgo.
-- **Fuente:** SNIIM · pronóstico y validación fuera de muestra · **Datos a:** 2026-10
+- **Confianza:** media — sin pronóstico mejor que el precio actual; probabilidad con los cambios mensuales históricos
+- **Qué hacer:** Si la fruta ya está lista, vender por partes reduce el riesgo; esperar solo conviene si aguanta sin perder calidad.
+- **Fuente:** SNIIM · cambios mensuales fuera de muestra · **Datos a:** 2026-11
 
 ### 3. ¿Qué tanto ha acertado antes el pronóstico?
 
-En 24 meses evaluados (2024-11 a 2026-10), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **88 %** de los meses, el modelo acertó si subía o bajaba en **50 %** (casi como lanzar una moneda: no use el pronóstico para decidir si esperar) y el error promedio fue de 8.1 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
+En 24 meses evaluados (2024-12 a 2026-11), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **88 %** de los meses, el modelo acertó si subía o bajaba en **— %** (casi como lanzar una moneda: no use el pronóstico para decidir si esperar) y el error promedio fue de 7.8 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
 
 - **Confianza:** alta — 24 meses de validación fuera de muestra
 - **Qué hacer:** Si el acierto del rango está por arriba de 80 %, el rango es confiable para planear; la dirección le dice si conviene esperar.
-- **Fuente:** Historial de aciertos OAIC · **Datos a:** 2026-10
+- **Fuente:** Historial de aciertos OAIC · **Datos a:** 2026-11
 
 ### 4. ¿El precio de hoy está caro o barato comparado con otros años?
 
-En Guadalajara · Mercado de Abasto el último precio (2026-10) fue 16.32 MXN/kg: más alto que el **93 %** de los últimos 119 meses. Lectura: precio alto respecto a su historia: buen momento para vender, mal momento para comprar inventario. (Referencia de mercado: no hay cotizaciones de esta fruta con origen Colima; se usa la fruta de todos los orígenes en la central.)
+En Guadalajara · Mercado de Abasto el último precio (2026-11) fue 16.00 MXN/kg: más alto que el **91 %** de los últimos 120 meses. Lectura: precio alto respecto a su historia: buen momento para vender, mal momento para comprar inventario. (Referencia de mercado: no hay cotizaciones de esta fruta con origen Colima; se usa la fruta de todos los orígenes en la central.)
 
-- **Confianza:** alta — comparación directa con 119 meses observados
+- **Confianza:** alta — comparación directa con 120 meses observados
 - **Qué hacer:** Por encima del percentil 75 es buen momento para vender; por debajo del 25, evalúe esperar o almacenar.
-- **Fuente:** SNIIM · historia mensual de origen Colima · **Datos a:** 2026-10
+- **Fuente:** SNIIM · historia mensual de origen Colima · **Datos a:** 2026-11
 
 ### 5. ¿En qué meses suele pagarse mejor?
 
 En Guadalajara, frente a su tendencia, los meses que más pagaron en promedio fueron diciembre (+11 %), febrero (+5 %), enero (+4 %); los que menos, julio (-6 %), junio (-6 %), mayo (-5 %). (Referencia de mercado: no hay cotizaciones de esta fruta con origen Colima; se usa la fruta de todos los orígenes en la central.)
 
-- **Confianza:** alta — prueba de Kruskal-Wallis entre meses: p = 0.015 con 119 observaciones
+- **Confianza:** alta — prueba de Kruskal-Wallis entre meses: p = 0.011 con 120 observaciones
 - **Qué hacer:** Úselo como pista para planear, no para decidir sola la fecha de corte; combine con el pronóstico del próximo mes.
-- **Fuente:** SNIIM · índice estacional OAIC · **Datos a:** 2026-10
+- **Fuente:** SNIIM · índice estacional OAIC · **Datos a:** 2026-11
 
 ### 6. ¿A qué central de abasto me conviene mandar mi fruta?
 
@@ -1159,11 +1159,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-11-25 (todos los orígenes; MXN/kg, mediana por central): más altas en Guerrero 28.00; Durango 22.50; Campeche 22.00; Quintana Roo 22.00; la más baja, Sonora 9.00. Cotizó en 33 centrales.
+Cotizaciones del 2026-11-30 (todos los orígenes; MXN/kg, mediana por central): más altas en Guerrero 28.00; Quintana Roo 24.00; Durango 22.50; Campeche 22.00; la más baja, Sonora 9.00. Cotizó en 34 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-11-25
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-11-30
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -1201,9 +1201,9 @@ Mediana del ingreso bruto por hectárea en Colima, 2021–2025, en pesos de hoy,
 
 En Guadalajara · Mercado de Abasto el precio cambió en promedio **8 %** de un mes al siguiente. La peor caída fue de -25 % (2025-03); en 3 % de los meses cayó más de 15 % y en 12 % subió más de 15 %. (Referencia de mercado: no hay cotizaciones de esta fruta con origen Colima; se usa la fruta de todos los orígenes en la central.)
 
-- **Confianza:** alta — 118 cambios mensuales observados (índice: meses / 60)
+- **Confianza:** alta — 119 cambios mensuales observados (índice: meses / 60)
 - **Qué hacer:** No comprometa toda la cosecha a un solo precio o fecha: escalone ventas o acuerde parte del volumen a precio fijo.
-- **Fuente:** SNIIM · variación mensual · **Datos a:** 2026-10
+- **Fuente:** SNIIM · variación mensual · **Datos a:** 2026-11
 
 ### 13. ¿De qué otros estados llega fruta a competir en Guadalajara?
 
@@ -1211,7 +1211,7 @@ En los últimos 12 meses las cotizaciones de sandía en Guadalajara se repartier
 
 - **Confianza:** media — mide presencia en cotizaciones publicadas, no toneladas vendidas
 - **Qué hacer:** Si otro estado domina, su fruta compite por precio: diferénciese por calidad o por calendario.
-- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-10-01
+- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-11-01
 
 ### 14. ¿Cuánto se produce en mi municipio y a cuánto se pagó?
 
@@ -1239,21 +1239,21 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-11-27
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-01
 
 ## Guanábana
 
 ### 1. ¿A cuánto se va a pagar la guanábana el próximo mes?
 
-No hay pronóstico estadístico para la guanábana: es fruta de temporada: el SNIIM la cotizó solo 80 de los últimos 120 meses, así que nunca hay 36 meses seguidos. Para la temporada, use la pregunta de precio de hoy y el calendario de meses. **Referencia de temporada:** en noviembre de los últimos 7 años, en Guadalajara · Mercado de Abasto, se pagó una mediana de **21.00 MXN/kg** (entre 15.00 y 26.25); en 2022 fue 26.25.
+No hay pronóstico estadístico para la guanábana: es fruta de temporada: el SNIIM la cotizó solo 81 de los últimos 120 meses, así que nunca hay 36 meses seguidos. Para la temporada, use la pregunta de precio de hoy y el calendario de meses. **Referencia de temporada:** en diciembre de los últimos 6 años, en Guadalajara · Mercado de Abasto, se pagó una mediana de **20.50 MXN/kg** (entre 15.00 y 25.73); en 2022 fue 25.73.
 
-- **Confianza:** baja — referencia del mismo mes en 7 años (no es un modelo de pronóstico)
+- **Confianza:** baja — referencia del mismo mes en 6 años (no es un modelo de pronóstico)
 - **Qué hacer:** Úsela como orden de magnitud para negociar; confírmela con el precio de hoy (pregunta 6).
-- **Fuente:** SNIIM · mismo mes de años anteriores · **Datos a:** 2026-11
+- **Fuente:** SNIIM · mismo mes de años anteriores · **Datos a:** 2026-12
 
 ### 2. ¿Me conviene vender ahora o esperar un mes?
 
@@ -1285,7 +1285,7 @@ En Guadalajara, frente a su tendencia, los meses que más pagaron en promedio fu
 
 - **Confianza:** alta — prueba de Kruskal-Wallis entre meses: p = 0.012 con 79 observaciones
 - **Qué hacer:** Úselo como pista para planear, no para decidir sola la fecha de corte; combine con el pronóstico del próximo mes.
-- **Fuente:** SNIIM · índice estacional OAIC · **Datos a:** 2026-10
+- **Fuente:** SNIIM · índice estacional OAIC · **Datos a:** 2026-11
 
 ### 6. ¿A qué central de abasto me conviene mandar mi fruta?
 
@@ -1297,11 +1297,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-11-25 (todos los orígenes; MXN/kg, mediana por central): más altas en Michoacán 50.00; Nayarit 37.00; Nayarit 37.00; la más baja, Nayarit 37.00. Cotizó en 3 centrales.
+Cotizaciones del 2026-11-30 (todos los orígenes; MXN/kg, mediana por central): más altas en Michoacán 50.00; Nayarit 37.00; Nayarit 37.00; la más baja, Nayarit 37.00. Cotizó en 3 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-11-25
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-11-30
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -1377,11 +1377,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-11-27
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-01
 
 ## Lo que todavía no responde
 

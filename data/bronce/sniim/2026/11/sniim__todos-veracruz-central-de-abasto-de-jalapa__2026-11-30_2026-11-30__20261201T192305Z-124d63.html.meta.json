@@ -1,0 +1,39 @@
+{
+  "esquema": "tdl-bronce-meta/1",
+  "contenido_original": {
+    "archivo": "sniim__todos-veracruz-central-de-abasto-de-jalapa__2026-11-30_2026-11-30__20261201T192305Z-124d63.html",
+    "descripcion": "Bytes tal como los entregó la fuente; no se modifican."
+  },
+  "metadatos_captura": {
+    "fuente": "sniim",
+    "fuente_url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=30%2F11%2F2026&fechaFinal=30%2F11%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=301&Destino=Veracruz%3A+Central+de+Abasto+de+Jalapa&PreciosPorId=1&RegistrosPorPagina=500",
+    "fecha_captura": "2026-12-01T19:24:36Z",
+    "identificador_ejecucion": "20261201T192305Z-124d63",
+    "formato_original": "html",
+    "sha256": "3ee0b66cf6c4a4b25071c64ff246b22aacb370821a157593192593f4d883636f",
+    "bytes": 51409,
+    "http_status": 200,
+    "registros_detectados": 61,
+    "estado_captura": "ok",
+    "advertencias": [],
+    "colision_nombre": false,
+    "etiqueta": "Todos__Veracruz: Central de Abasto de Jalapa",
+    "producto": "Todos",
+    "producto_id": "-1",
+    "mercado": "Veracruz: Central de Abasto de Jalapa",
+    "mercado_id": "301",
+    "fecha_ref_inicio": "2026-11-30",
+    "fecha_ref_fin": "2026-11-30",
+    "parametros": {
+      "fechaInicio": "30/11/2026",
+      "fechaFinal": "30/11/2026",
+      "ProductoId": "-1",
+      "OrigenId": "-1",
+      "Origen": "Todos",
+      "DestinoId": "301",
+      "Destino": "Veracruz: Central de Abasto de Jalapa",
+      "PreciosPorId": "1",
+      "RegistrosPorPagina": "500"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "fuente": "UN Comtrade API pública",
   "anio": 2024,
-  "filas": 479,
+  "filas": 1075,
   "codigos_hs": {
     "080440": [
       "Aguacate",
@@ -37,6 +37,34 @@
     ]
   },
   "consultas": [
+    {
+      "codigo_hs": "080119",
+      "consulta": "destinos_mexico",
+      "filas": 4,
+      "truncamiento_posible": false,
+      "error": ""
+    },
+    {
+      "codigo_hs": "080119",
+      "consulta": "exportadores",
+      "filas": 97,
+      "truncamiento_posible": false,
+      "error": ""
+    },
+    {
+      "codigo_hs": "080390",
+      "consulta": "destinos_mexico",
+      "filas": 21,
+      "truncamiento_posible": false,
+      "error": ""
+    },
+    {
+      "codigo_hs": "080390",
+      "consulta": "exportadores",
+      "filas": 111,
+      "truncamiento_posible": false,
+      "error": ""
+    },
     {
       "codigo_hs": "080440",
       "consulta": "destinos_mexico",
@@ -78,15 +106,67 @@
       "filas": 111,
       "truncamiento_posible": false,
       "error": ""
+    },
+    {
+      "codigo_hs": "080711",
+      "consulta": "destinos_mexico",
+      "filas": 10,
+      "truncamiento_posible": false,
+      "error": ""
+    },
+    {
+      "codigo_hs": "080711",
+      "consulta": "exportadores",
+      "filas": 108,
+      "truncamiento_posible": false,
+      "error": ""
+    },
+    {
+      "codigo_hs": "080720",
+      "consulta": "destinos_mexico",
+      "filas": 12,
+      "truncamiento_posible": false,
+      "error": ""
+    },
+    {
+      "codigo_hs": "080720",
+      "consulta": "exportadores",
+      "filas": 89,
+      "truncamiento_posible": false,
+      "error": ""
+    },
+    {
+      "codigo_hs": "081340",
+      "consulta": "destinos_mexico",
+      "filas": 22,
+      "truncamiento_posible": false,
+      "error": ""
+    },
+    {
+      "codigo_hs": "081340",
+      "consulta": "exportadores",
+      "filas": 122,
+      "truncamiento_posible": false,
+      "error": ""
     }
   ],
   "capturas_bronce": [
-    "data/bronce/un_comtrade/2024/01/un_comtrade__destinos-mexico-080440-2024__2024-01-01_2024-12-31__20261126T235325Z-cbef7e.json",
+    "data/bronce/un_comtrade/2024/01/un_comtrade__destinos-mexico-080119-2024__2024-01-01_2024-12-31__20261127T194238Z-556656.json",
+    "data/bronce/un_comtrade/2024/01/un_comtrade__exportadores-080119-2024__2024-01-01_2024-12-31__20261127T194238Z-556656.json",
+    "data/bronce/un_comtrade/2024/01/un_comtrade__destinos-mexico-080390-2024__2024-01-01_2024-12-31__20261127T194238Z-556656.json",
+    "data/bronce/un_comtrade/2024/01/un_comtrade__exportadores-080390-2024__2024-01-01_2024-12-31__20261127T194238Z-556656.json",
+    "data/bronce/un_comtrade/2024/01/un_comtrade__destinos-mexico-080440-2024__2024-01-01_2024-12-31__20261127T194121Z-c9a9bd.json",
     "data/bronce/un_comtrade/2024/01/un_comtrade__exportadores-080440-2024__2024-01-01_2024-12-31__20261126T235325Z-cbef7e.json",
     "data/bronce/un_comtrade/2024/01/un_comtrade__destinos-mexico-080450-2024__2024-01-01_2024-12-31__20261126T235325Z-cbef7e.json",
     "data/bronce/un_comtrade/2024/01/un_comtrade__exportadores-080450-2024__2024-01-01_2024-12-31__20261126T235325Z-cbef7e.json",
-    "data/bronce/un_comtrade/2024/01/un_comtrade__destinos-mexico-080550-2024__2024-01-01_2024-12-31__20261126T235325Z-cbef7e.json",
-    "data/bronce/un_comtrade/2024/01/un_comtrade__exportadores-080550-2024__2024-01-01_2024-12-31__20261126T235325Z-cbef7e.json"
+    "data/bronce/un_comtrade/2024/01/un_comtrade__destinos-mexico-080550-2024__2024-01-01_2024-12-31__20261127T194238Z-556656.json",
+    "data/bronce/un_comtrade/2024/01/un_comtrade__exportadores-080550-2024__2024-01-01_2024-12-31__20261126T235325Z-cbef7e.json",
+    "data/bronce/un_comtrade/2024/01/un_comtrade__destinos-mexico-080711-2024__2024-01-01_2024-12-31__20261127T194238Z-556656.json",
+    "data/bronce/un_comtrade/2024/01/un_comtrade__exportadores-080711-2024__2024-01-01_2024-12-31__20261127T194238Z-556656.json",
+    "data/bronce/un_comtrade/2024/01/un_comtrade__destinos-mexico-080720-2024__2024-01-01_2024-12-31__20261127T194109Z-14998b.json",
+    "data/bronce/un_comtrade/2024/01/un_comtrade__exportadores-080720-2024__2024-01-01_2024-12-31__20261127T194238Z-556656.json",
+    "data/bronce/un_comtrade/2024/01/un_comtrade__destinos-mexico-081340-2024__2024-01-01_2024-12-31__20261127T194238Z-556656.json",
+    "data/bronce/un_comtrade/2024/01/un_comtrade__exportadores-081340-2024__2024-01-01_2024-12-31__20261127T194238Z-556656.json"
   ],
   "metodo": "USD/kg = valor comercial declarado / peso neto declarado cuando peso > 0",
   "limitaciones": [

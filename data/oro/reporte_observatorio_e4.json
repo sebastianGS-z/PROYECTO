@@ -1,11 +1,11 @@
 {
   "esquema": "oaic-e4-observatorio/1",
-  "generado_utc": "2026-11-27T23:59:40.336512+00:00",
+  "generado_utc": "2026-12-01T19:32:27.511057+00:00",
   "capa_oro": "data/oro/panel_mensual.csv",
   "origen_objetivo": "Colima",
   "horizonte_meses": 3,
-  "mes_actual_excluido_por_incompleto": "2026-11",
-  "ultimo_mes_cerrado_usado": "2026-10",
+  "mes_actual_excluido_por_incompleto": "2026-12",
+  "ultimo_mes_cerrado_usado": "2026-11",
   "regla_normalizacion": "SNIIM declara Kilogramo o peso en kg en la presentación; se normaliza cada cotización antes de agregar. Presentaciones sin peso explícito quedan fuera del pronóstico por kg.",
   "metodo": "36 meses contiguos mínimos; selección por MAE en seis meses walk-forward y evaluación independiente en los seis meses cerrados siguientes; reentrenamiento del modelo elegido con toda la serie",
   "validacion": {
@@ -46,7 +46,7 @@
       "mercado": "10",
       "nombre_mercado": "Aguascalientes · Centro Comercial Agropecuario",
       "tipo_serie": "origen_colima",
-      "meses": 12,
+      "meses": 13,
       "pronosticable": false,
       "motivo": "requiere_36_meses_contiguos_sin_imputacion"
     },
@@ -58,7 +58,7 @@
       "mercado": "101",
       "nombre_mercado": "Gómez Palacio · Centro de Distribución y Abasto",
       "tipo_serie": "origen_colima",
-      "meses": 12,
+      "meses": 13,
       "pronosticable": false,
       "motivo": "requiere_36_meses_contiguos_sin_imputacion"
     },
@@ -70,22 +70,25 @@
       "mercado": "140",
       "nombre_mercado": "Guadalajara · Mercado de Abasto",
       "tipo_serie": "origen_colima",
-      "meses": 76,
+      "meses": 77,
       "pronosticable": true,
       "modelo_elegido": "combinacion",
+      "modelo_candidato": "combinacion",
+      "supera_ingenuo": true,
+      "mejora_vs_ingenuo_pct": 29.9,
       "n_validaciones_seleccion": 12,
       "n_validaciones_holdout": 12,
       "periodo_seleccion": [
-        "2024-11",
-        "2025-10"
+        "2024-12",
+        "2025-11"
       ],
       "periodo_holdout": [
-        "2025-11",
-        "2026-10"
+        "2025-12",
+        "2026-11"
       ],
       "fecha_primer_dato": "2020-07",
-      "fecha_ultimo_dato": "2026-10",
-      "linaje_serie_sha256": "3a3494849f6baab4e22c4159041ac5fe8060d116b69860d5437c53e8e0f9dd09"
+      "fecha_ultimo_dato": "2026-11",
+      "linaje_serie_sha256": "8bc5846c4466eee76c732ba33becf54c0894b821b94cbb1fb2aba292032831d2"
     },
     {
       "cultivo": "limon",
@@ -95,7 +98,7 @@
       "mercado": "141",
       "nombre_mercado": "Guadalajara · Mercado Felipe Ángeles",
       "tipo_serie": "origen_colima",
-      "meses": 12,
+      "meses": 13,
       "pronosticable": false,
       "motivo": "requiere_36_meses_contiguos_sin_imputacion"
     },
@@ -107,7 +110,7 @@
       "mercado": "190",
       "nombre_mercado": "Monterrey · Mercado de Abasto Estrella",
       "tipo_serie": "origen_colima",
-      "meses": 12,
+      "meses": 13,
       "pronosticable": false,
       "motivo": "requiere_36_meses_contiguos_sin_imputacion"
     },
@@ -119,7 +122,7 @@
       "mercado": "240",
       "nombre_mercado": "San Luis Potosí · Centro de Abasto",
       "tipo_serie": "origen_colima",
-      "meses": 12,
+      "meses": 13,
       "pronosticable": false,
       "motivo": "requiere_36_meses_contiguos_sin_imputacion"
     },
@@ -131,7 +134,7 @@
       "mercado": "260",
       "nombre_mercado": "Hermosillo · Mercado de Abasto Francisco I. Madero",
       "tipo_serie": "origen_colima",
-      "meses": 12,
+      "meses": 13,
       "pronosticable": false,
       "motivo": "requiere_36_meses_contiguos_sin_imputacion"
     },
@@ -155,7 +158,7 @@
       "mercado": "50",
       "nombre_mercado": "Torreón · Central de Abasto de La Laguna",
       "tipo_serie": "origen_colima",
-      "meses": 12,
+      "meses": 13,
       "pronosticable": false,
       "motivo": "requiere_36_meses_contiguos_sin_imputacion"
     },
@@ -167,22 +170,25 @@
       "mercado": "140",
       "nombre_mercado": "Guadalajara · Mercado de Abasto",
       "tipo_serie": "origen_colima",
-      "meses": 76,
+      "meses": 77,
       "pronosticable": true,
-      "modelo_elegido": "holt_winters_aditivo",
+      "modelo_elegido": "ingenuo",
+      "modelo_candidato": "holt_winters_aditivo",
+      "supera_ingenuo": false,
+      "mejora_vs_ingenuo_pct": -38.0,
       "n_validaciones_seleccion": 12,
       "n_validaciones_holdout": 12,
       "periodo_seleccion": [
-        "2024-11",
-        "2025-10"
+        "2024-12",
+        "2025-11"
       ],
       "periodo_holdout": [
-        "2025-11",
-        "2026-10"
+        "2025-12",
+        "2026-11"
       ],
       "fecha_primer_dato": "2020-07",
-      "fecha_ultimo_dato": "2026-10",
-      "linaje_serie_sha256": "40fa8ba21a1cc85eaf0bde433cb9e03a79ccfcdeb0c26ccb2768ac28f7f06335"
+      "fecha_ultimo_dato": "2026-11",
+      "linaje_serie_sha256": "17ab94a78139a603261f0d9195dfaa17a9b946113903eb0b2994b66bc8c87835"
     },
     {
       "cultivo": "papaya",
@@ -192,7 +198,7 @@
       "mercado": "141",
       "nombre_mercado": "Guadalajara · Mercado Felipe Ángeles",
       "tipo_serie": "origen_colima",
-      "meses": 12,
+      "meses": 13,
       "pronosticable": false,
       "motivo": "requiere_36_meses_contiguos_sin_imputacion"
     },
@@ -204,7 +210,7 @@
       "mercado": "220",
       "nombre_mercado": "Querétaro · Mercado de Abasto",
       "tipo_serie": "origen_colima",
-      "meses": 12,
+      "meses": 13,
       "pronosticable": false,
       "motivo": "requiere_36_meses_contiguos_sin_imputacion"
     },
@@ -216,7 +222,7 @@
       "mercado": "240",
       "nombre_mercado": "San Luis Potosí · Centro de Abasto",
       "tipo_serie": "origen_colima",
-      "meses": 12,
+      "meses": 13,
       "pronosticable": false,
       "motivo": "requiere_36_meses_contiguos_sin_imputacion"
     },
@@ -228,7 +234,7 @@
       "mercado": "320",
       "nombre_mercado": "Zacatecas · Mercado de Abasto",
       "tipo_serie": "origen_colima",
-      "meses": 12,
+      "meses": 13,
       "pronosticable": false,
       "motivo": "requiere_36_meses_contiguos_sin_imputacion"
     },
@@ -240,7 +246,7 @@
       "mercado": "20",
       "nombre_mercado": "La Paz · Unión de Comerciantes",
       "tipo_serie": "origen_colima",
-      "meses": 12,
+      "meses": 13,
       "pronosticable": false,
       "motivo": "requiere_36_meses_contiguos_sin_imputacion"
     },
@@ -252,7 +258,7 @@
       "mercado": "320",
       "nombre_mercado": "Zacatecas · Mercado de Abasto",
       "tipo_serie": "origen_colima",
-      "meses": 12,
+      "meses": 13,
       "pronosticable": false,
       "motivo": "requiere_36_meses_contiguos_sin_imputacion"
     },
@@ -276,7 +282,7 @@
       "mercado": "220",
       "nombre_mercado": "Querétaro · Mercado de Abasto",
       "tipo_serie": "origen_colima",
-      "meses": 12,
+      "meses": 13,
       "pronosticable": false,
       "motivo": "requiere_36_meses_contiguos_sin_imputacion"
     },
@@ -288,7 +294,7 @@
       "mercado": "33",
       "nombre_mercado": "Tijuana · Central de Abasto INDIA",
       "tipo_serie": "origen_colima",
-      "meses": 12,
+      "meses": 13,
       "pronosticable": false,
       "motivo": "requiere_36_meses_contiguos_sin_imputacion"
     },
@@ -300,7 +306,7 @@
       "mercado": "220",
       "nombre_mercado": "Querétaro · Mercado de Abasto",
       "tipo_serie": "origen_colima",
-      "meses": 12,
+      "meses": 13,
       "pronosticable": false,
       "motivo": "requiere_36_meses_contiguos_sin_imputacion"
     },
@@ -324,7 +330,7 @@
       "mercado": "220",
       "nombre_mercado": "Querétaro · Mercado de Abasto",
       "tipo_serie": "origen_colima",
-      "meses": 12,
+      "meses": 13,
       "pronosticable": false,
       "motivo": "requiere_36_meses_contiguos_sin_imputacion"
     },
@@ -336,7 +342,7 @@
       "mercado": "240",
       "nombre_mercado": "San Luis Potosí · Centro de Abasto",
       "tipo_serie": "origen_colima",
-      "meses": 12,
+      "meses": 13,
       "pronosticable": false,
       "motivo": "requiere_36_meses_contiguos_sin_imputacion"
     },
@@ -375,6 +381,9 @@
       "meses": 67,
       "pronosticable": true,
       "modelo_elegido": "combinacion",
+      "modelo_candidato": "combinacion",
+      "supera_ingenuo": true,
+      "mejora_vs_ingenuo_pct": 1.1,
       "n_validaciones_seleccion": 12,
       "n_validaciones_holdout": 12,
       "periodo_seleccion": [
@@ -399,7 +408,10 @@
       "tipo_serie": "origen_colima",
       "meses": 36,
       "pronosticable": true,
-      "modelo_elegido": "suavizamiento_simple",
+      "modelo_elegido": "ingenuo",
+      "modelo_candidato": "suavizamiento_simple",
+      "supera_ingenuo": false,
+      "mejora_vs_ingenuo_pct": -0.7,
       "n_validaciones_seleccion": 6,
       "n_validaciones_holdout": 6,
       "periodo_seleccion": [
@@ -422,22 +434,25 @@
       "mercado": "140",
       "nombre_mercado": "Guadalajara · Mercado de Abasto",
       "tipo_serie": "referencia_mercado",
-      "meses": 76,
+      "meses": 77,
       "pronosticable": true,
-      "modelo_elegido": "combinacion",
+      "modelo_elegido": "ingenuo",
+      "modelo_candidato": "combinacion",
+      "supera_ingenuo": false,
+      "mejora_vs_ingenuo_pct": -1.3,
       "n_validaciones_seleccion": 12,
       "n_validaciones_holdout": 12,
       "periodo_seleccion": [
-        "2024-11",
-        "2025-10"
+        "2024-12",
+        "2025-11"
       ],
       "periodo_holdout": [
-        "2025-11",
-        "2026-10"
+        "2025-12",
+        "2026-11"
       ],
       "fecha_primer_dato": "2020-07",
-      "fecha_ultimo_dato": "2026-10",
-      "linaje_serie_sha256": "e5111aba6b94cc96604c365df87dbdf7ac7b275d752f24f2153fd6869325afbe"
+      "fecha_ultimo_dato": "2026-11",
+      "linaje_serie_sha256": "88056bab5bcfe758a7759768914cd1be97a3a65a1bb7fd63f8202ff6059d1d4d"
     },
     {
       "cultivo": "aguacate_hass",
@@ -447,22 +462,25 @@
       "mercado": "140",
       "nombre_mercado": "Guadalajara · Mercado de Abasto",
       "tipo_serie": "referencia_mercado",
-      "meses": 76,
+      "meses": 77,
       "pronosticable": true,
       "modelo_elegido": "combinacion",
+      "modelo_candidato": "combinacion",
+      "supera_ingenuo": true,
+      "mejora_vs_ingenuo_pct": 11.3,
       "n_validaciones_seleccion": 12,
       "n_validaciones_holdout": 12,
       "periodo_seleccion": [
-        "2024-11",
-        "2025-10"
+        "2024-12",
+        "2025-11"
       ],
       "periodo_holdout": [
-        "2025-11",
-        "2026-10"
+        "2025-12",
+        "2026-11"
       ],
       "fecha_primer_dato": "2020-07",
-      "fecha_ultimo_dato": "2026-10",
-      "linaje_serie_sha256": "5e24b0bfa48a60bd0fcdfe5521f4345b5360ef31f32501e5249aba6173cde5db"
+      "fecha_ultimo_dato": "2026-11",
+      "linaje_serie_sha256": "43184c9c2161520ec27023d34c05f17dd7a88adfd29933593f440c1e7f8c7408"
     },
     {
       "cultivo": "guayaba",
@@ -472,22 +490,25 @@
       "mercado": "140",
       "nombre_mercado": "Guadalajara · Mercado de Abasto",
       "tipo_serie": "referencia_mercado",
-      "meses": 76,
+      "meses": 77,
       "pronosticable": true,
-      "modelo_elegido": "holt_winters_aditivo",
+      "modelo_elegido": "ingenuo",
+      "modelo_candidato": "holt_winters_aditivo",
+      "supera_ingenuo": false,
+      "mejora_vs_ingenuo_pct": -112.4,
       "n_validaciones_seleccion": 12,
       "n_validaciones_holdout": 12,
       "periodo_seleccion": [
-        "2024-11",
-        "2025-10"
+        "2024-12",
+        "2025-11"
       ],
       "periodo_holdout": [
-        "2025-11",
-        "2026-10"
+        "2025-12",
+        "2026-11"
       ],
       "fecha_primer_dato": "2020-07",
-      "fecha_ultimo_dato": "2026-10",
-      "linaje_serie_sha256": "542f7d2be5bb943f5f477be8171c28b5dbdd69096e8a201f85c27c0a8f84e44c"
+      "fecha_ultimo_dato": "2026-11",
+      "linaje_serie_sha256": "aecb5e62e3685617d2b6708348ccf567822bfdbc8634c4929990725530c145e4"
     },
     {
       "cultivo": "sandia_sangria",
@@ -497,22 +518,25 @@
       "mercado": "140",
       "nombre_mercado": "Guadalajara · Mercado de Abasto",
       "tipo_serie": "referencia_mercado",
-      "meses": 76,
+      "meses": 77,
       "pronosticable": true,
-      "modelo_elegido": "combinacion",
+      "modelo_elegido": "ingenuo",
+      "modelo_candidato": "combinacion",
+      "supera_ingenuo": false,
+      "mejora_vs_ingenuo_pct": -9.8,
       "n_validaciones_seleccion": 12,
       "n_validaciones_holdout": 12,
       "periodo_seleccion": [
-        "2024-11",
-        "2025-10"
+        "2024-12",
+        "2025-11"
       ],
       "periodo_holdout": [
-        "2025-11",
-        "2026-10"
+        "2025-12",
+        "2026-11"
       ],
       "fecha_primer_dato": "2020-07",
-      "fecha_ultimo_dato": "2026-10",
-      "linaje_serie_sha256": "e523c90f5ca34bed219fe4567763e20e7d5b318ea6de66d6b36313ea6fbb1752"
+      "fecha_ultimo_dato": "2026-11",
+      "linaje_serie_sha256": "8a128f7e57cb691ae6713352ffb02d17a421561a2cbadbf228b11b67ca7648a2"
     },
     {
       "cultivo": "aguacate_hass",
