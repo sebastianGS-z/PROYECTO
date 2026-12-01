@@ -33,7 +33,9 @@ test("herramientas: cada una devuelve datos reales y nunca truena", () => {
   assert.ok(c.datos.total > 0 && c.mostrar[0].tarjetas.lista.length === c.datos.total);
   assert.deepEqual(IA.ejecutar(D, est, "calcular_venta", { kg: 8000, precio_kg: 9, flete_total: 6000, merma_pct: 2.5 }).datos,
     { kg_vendidos: 7800, ingreso_bruto: 70200, flete: 6000, merma_pct: 2.5, otros_costos: 0, le_queda: 64200, por_kg_neto: 8.03, aviso: "Dígale al productor que todavía falta descontar el empaque." });
-  assert.ok(IA.ejecutar(D, est, "precio_hoy", { fruta: "kiwi" }).datos.error, "fruta inventada: error, no datos");
+  assert.ok(IA.ejecutar(D, est, "precio_hoy", { fruta: "nectarina" }).datos.error, "fruta sin datos: error, no datos");
+  assert.ok(!IA.ejecutar(D, est, "precio_hoy", { fruta: "kiwi" }).datos.error, "el kiwi ya tiene precio del SNIIM");
+  assert.ok(!IA.ejecutar(D, est, "precio_hoy", { fruta: "Piña" }).datos.error, "el nombre de la fruta también vale como clave");
   assert.ok(IA.ejecutar(D, est, "inventada", {}).datos.error);
 });
 
@@ -282,11 +284,13 @@ test("contexto: lista los próximos días para no calcular fechas de memoria", (
   assert.match(IA.contexto(D, { perfil: {} }, HOY), /Próximos días/);
 });
 
-test("frutas sin datos: lo dice claro (sin internet)", () => {
-  for (const f of ["¿a cómo está la fresa?", "tengo 5 toneladas de naranja para vender"]) {
+test("cultivos sin datos: lo dice claro (sin internet)", () => {
+  for (const f of ["¿a cómo está el jitomate?", "tengo 5 toneladas de nectarina para vender"]) {
     const r = M.responder(D, { perfil: {} }, f, HOY);
-    assert.match(r[0].texto, /Todavía no tengo datos de (fresa|naranja)/, f);
+    assert.match(r[0].texto, /Todavía no tengo datos de (jitomate|nectarina)/, f);
   }
+  // fresa y naranja ya tienen precio de hoy (catálogo SNIIM): ya no se dice "sin datos"
+  for (const f of ["¿a cómo está la fresa?", "¿a cómo está la naranja?"]) assert.match(M.responder(D, { perfil: {} }, f, HOY)[0].texto, /precios del/, f);
 });
 
 test("servidor: Workers AI también puede pedir herramientas (formato convertido al de la página)", () => {
@@ -346,8 +350,8 @@ test("registro: otra fecha o el municipio dichos fuera de turno se anotan (no 'N
 test("registro: fruta sin datos en el paso de la fruta lo dice claro", () => {
   const est = { perfil: { municipio: "Tecomán" } };
   M.responder(D, est, "quiero vender", HOY);
-  const r = M.responder(D, est, "naranja", HOY);
-  assert.match(r[0].texto, /Todavía no tengo datos de naranja/);
+  const r = M.responder(D, est, "nectarina", HOY);
+  assert.match(r[0].texto, /Todavía no tengo datos de nectarina/);
   assert.match(r[1].texto, /qu[eé] fruta/i);
 });
 
@@ -889,7 +893,8 @@ test("ahorro: solo herramientas relevantes, con descripciones cortas, e instrucc
   assert.ok(!IA.herramientasPara(D, "quiero vender", { sinVenta: true }).some((x) => x.function.name === "empezar_venta"));
   const todas = JSON.stringify(IA.herramientas(D)).length, pocas = JSON.stringify(IA.herramientasPara(D, "¿en qué central pagan mejor el mango?")).length;
   assert.ok(pocas < todas * 0.6, `${pocas} vs ${todas}`);
-  assert.ok(W.INSTRUCCIONES.length < 3600, `instrucciones de ${W.INSTRUCCIONES.length} caracteres`);
+  // Subió de 3,600 a 4,400 con la guía de cómo pensar y los casos difíciles (unos 250 tokens más por vuelta).
+  assert.ok(W.INSTRUCCIONES.length < 4400, `instrucciones de ${W.INSTRUCCIONES.length} caracteres`);
   assert.ok(W.revisarHerramientas(IA.herramientasPara(D, "me ofrecen 8 pesos")).ok);
 });
 

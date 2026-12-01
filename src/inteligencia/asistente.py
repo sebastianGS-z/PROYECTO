@@ -31,6 +31,7 @@ from typing import Any
 import pandas as pd
 
 from config.settings import BASE_DIR
+from src.inteligencia import frutas_ampliadas as amp
 from src.inteligencia.catalogo import FRUTAS, fruta_de
 from src.inteligencia.paises_es import NOMBRES as PAISES_ES
 from src.inteligencia.paises_es import SINONIMOS as SINONIMOS_PAIS
@@ -54,7 +55,7 @@ CATEGORIAS = {
 }
 GRANDES = ("51 a 100", "101 a 250", "251 y más")
 SINONIMOS = {
-    "limon": ["limon", "limón", "limones", "lima", "limon mexicano", "limon colima", "limon con semilla"],
+    "limon": ["limon", "limón", "limones", "limon mexicano", "limon colima", "limon con semilla"],
     "papaya": ["papaya", "papayas", "maradol"],
     "platano": ["platano", "plátano", "platanos", "banana", "banano", "guineo", "macho", "dominico"],
     "mango": ["mango", "mangos", "ataulfo", "manila", "tommy", "haden"],
@@ -367,9 +368,20 @@ def ejecutar(base: Path = BASE_DIR) -> dict[str, Any]:
         pf = prod["frutas"].get(k) or {}
         fj["rural_estados"] = {e["estado"]: {"anio": prod["anio"], "precio_kg": e["precio_kg"], "vol_t": e["vol_t"]} for e in pf.get("estados", [])}
         escribir(out / f"fruta_{k}.json", fj)
+    # Las demás frutas con datos reales (precio del día en el catálogo SNIIM o producción SIAP): ver frutas_ampliadas.
+    actuales = _leer(base, "data/publico/precios_sniim_actuales.csv")
+    siap_todo = amp.siap_nacional(base)
+    edos, muns = amp.nombres_siap(base)
+    confianza = (preg.get("respuestas", {}).get("limon") or [{}] * 17)[16]
+    ampliadas = amp.con_datos(actuales, siap_todo)
+    for k in ampliadas:
+        escribir(out / f"fruta_{k}.json", amp.fruta_json(k, actuales, siap_todo, edos, muns, preg.get("corte"), (indice or {}).get("por_estado", {}), confianza))
+    b["frutas"] += [{"clave": k, "nombre": amp.AMPLIADAS[k]["nombre"], "articulo": amp.AMPLIADAS[k]["articulo"], "sinonimos": amp.AMPLIADAS[k]["sinonimos"],
+                     "ingles": amp.AMPLIADAS[k]["ingles"], "ampliada": True} for k in ampliadas]
+    escribir(out / "base.json", b)
     if indice:
         escribir(out / "compradores.json", indice)
-    return {"frutas": len(FRUTAS), "centrales": len(b["centrales"]), "municipios": len(b["municipios"]), "estados_directorio": len(archivos),
+    return {"frutas": len(FRUTAS), "frutas_ampliadas": ampliadas, "centrales": len(b["centrales"]), "municipios": len(b["municipios"]), "estados_directorio": len(archivos),
             "compradores": total, "con_telefono": sum(a.get("con_telefono", 0) for a in archivos.values()),
             "produccion_anio": prod["anio"], "kb": {p.name: round(p.stat().st_size / 1024) for p in sorted(out.glob("*.json"))}}
 

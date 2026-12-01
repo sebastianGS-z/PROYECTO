@@ -93,6 +93,7 @@ details.exp{margin-top:8px;font-size:14px;color:var(--muted)}details.exp summary
 </header>
 <div id="menu" role="menu">
   <button data-m="ofertas">Mis ofertas</button>
+  <button data-m="historial">Mi historial</button>
   <button data-m="exportar">Guardar respaldo (archivo)</button>
   <label>Recuperar respaldo<input type="file" id="importar" accept="application/json" hidden></label>
   <button data-m="voz">Voz: elegir y probar</button>
@@ -259,6 +260,14 @@ function tarjetaOferta(o) {
   if (o.estado === "acordada") b("Registrar entrega", { tipo: "entrega", oferta: o.id });
   if (o.estado === "entregada") b("Registrar cobro", { tipo: "cobro", oferta: o.id });
   if (!["cerrada", "cancelada", "entregada", "cobrada"].includes(o.estado)) b("Cancelar", { tipo: "cancelar", oferta: o.id });
+  if (o.fruta) b("Repetir", { tipo: "repetir", oferta: o.id });
+  // Quitar de este teléfono (solo las que ya terminaron); se pide confirmación porque no se puede deshacer.
+  if (["cancelada", "cerrada", "cobrada"].includes(o.estado)) {
+    const k = document.createElement("button");
+    k.textContent = "Quitar";
+    k.onclick = () => { if (confirm(`¿Quitar de este teléfono la oferta de ${M.resumenOferta(D, o)}? No se puede deshacer.`)) hacer({ tipo: "quitar", oferta: o.id }); };
+    acc.appendChild(k);
+  }
   div.appendChild(acc);
   return div;
 }
@@ -520,6 +529,7 @@ $("#menu").onclick = (e) => {
   if (!k) return;
   $("#menu").classList.remove("on");
   if (k === "ofertas") enviar("mis ofertas");
+  if (k === "historial") enviar("mi historial de ventas");
   if (k === "exportar") exportarRespaldo();
   if (k === "borrar") enviar("borrar mis datos");
   if (k === "voz") { pintarAjustesVoz(); $("#dlgVoz").showModal(); }

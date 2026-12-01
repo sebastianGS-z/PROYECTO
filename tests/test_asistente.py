@@ -114,7 +114,8 @@ def test_paquete_publicado_es_coherente_con_el_observatorio():
 
     d = BASE_DIR / asi.SALIDA
     base = json.loads((d / "base.json").read_text(encoding="utf-8"))
-    assert len(base["frutas"]) == 10 and len(base["municipios"]) >= 2400  # todo el país (INEGI: ~2,475 municipios)
+    # las 10 del catálogo y las demás con datos reales (frutas_ampliadas); todo el país (INEGI: ~2,475 municipios)
+    assert sum(1 for f in base["frutas"] if not f.get("ampliada")) == 10 and len(base["frutas"]) >= 50 and len(base["municipios"]) >= 2400
     assert sum(1 for m in base["municipios"] if m["estado"] == "Colima") == 10 and len(base["estados"]) == 32
     assert all(m["lat"] is not None and 14 < m["lat"] < 33 and -118 < m["lon"] < -86 for m in base["municipios"])
     tecoman = next(m for m in base["municipios"] if m["nombre"] == "Tecomán" and m["estado"] == "Colima")
