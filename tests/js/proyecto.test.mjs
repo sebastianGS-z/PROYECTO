@@ -77,3 +77,42 @@ test("capa de clima del mapa (variables del hilo del mapa): va en el contexto y 
   assert.match(IA.contexto(D, { perfil: {} }, HOY, "¿llueve mucho?"), /capa de clima: Colima, lluvia, 2026-11-30/);
   assert.match(M.responder(D, { perfil: {} }, "¿qué estoy viendo?", HOY)[0].texto, /Capa de clima: Colima, lluvia, 2026-11-30/);
 });
+
+test("diferencias entre centrales: no se presentan como precio, y la herramienta las etiqueta", () => {
+  const datos = [IA.ejecutar(D0, { perfil: { municipio: "Tecomán" } }, "comparar_centrales", { fruta: "limon" }).datos];
+  assert.match(datos[0].aviso_cifras, /DIFERENCIAS/);
+  const difs = IA.diferenciasDeDatos(datos);
+  assert.ok(difs.length > 0);
+  const d = difs[0];
+  const permitidas = [...difs, 1, 2, 3, 13, 60, 82];
+  const malo = `El precio en Monterrey es ${d.toFixed(2)} pesos el kilo. Le conviene Guadalajara.`;
+  const v1 = IA.verificarCifras(malo, null, permitidas, difs);
+  assert.equal(v1.quitadas, 1);
+  assert.ok(!v1.texto.includes(d.toFixed(2)));
+  const bueno = `Monterrey paga ${d.toFixed(2)} pesos menos por kilo que Guadalajara. Le conviene Guadalajara.`;
+  assert.equal(IA.verificarCifras(bueno, null, permitidas, difs).quitadas, 0);
+  assert.match(W.INSTRUCCIONES, /es diferencia, no precio/);
+});
+
+test("mostrar_en_mapa: formato estable del mapa, cifras del SIAP y botón; en el mapa no presume que ya se ve", () => {
+  const v = M.vistaMapa(D0, { pestana: "produccion_municipal", estado: "Michoacán", fruta: "limon", anio: 2025 });
+  assert.equal(v.url, "mapa.html#produccion/estado=16/cultivo=limon/anio=2025");
+  assert.equal(M.vistaMapa(D0, { pestana: "produccion_estados", fruta: "aguacate" }).url, "mapa.html#mexico/cultivo=aguacate");
+  assert.equal(M.vistaMapa(D0, { pestana: "clima", estado: "Chihuahua", variable: "tmin", dia: 1 }).url, "mapa.html#clima/estado=08/variable=tmin/dia=1");
+  assert.equal(M.vistaMapa(D0, { pestana: "centrales", fruta: "papaya" }).url, "mapa.html#centrales/fruta=papaya");
+  assert.equal(M.vistaMapa(D0, { pestana: "exportacion", fruta: "limon" }).url, "mapa.html#exportacion/fruta=limon");
+  const fuera = M.responder(D0, { perfil: {} }, "¿cuánto limón produce Michoacán?", HOY)[0];
+  assert.match(fuera.texto, /^Michoacán produjo \*\*[\d,]+ toneladas\*\* de limón en \d{4} \(SIAP\)/);
+  assert.match(fuera.texto, /Ver en el mapa/);
+  assert.equal(fuera.botones[0].accion.tipo, "mapa");
+  assert.equal(fuera.botones[0].accion.url, "mapa.html#produccion/estado=16/cultivo=limon");
+  const enMapa = M.responder({ ...D0, pagina: MAPA }, { perfil: {} }, "¿cuánta papaya se produce en Veracruz?", HOY)[0];
+  assert.match(enMapa.texto, /^Veracruz produjo/);
+  assert.match(enMapa.texto, /Muevo el mapa a producción por municipio de Veracruz, papaya/);
+  assert.ok(!/Le acomodé|ya se ve/.test(enMapa.texto));
+  const ia = IA.ejecutar({ ...D0, pagina: MAPA }, {}, "mostrar_en_mapa", { pestana: "produccion_municipal", estado: "Michoacán", fruta: "limon" }, HOY);
+  assert.equal(ia.datos.mapa.enlace, "mapa.html#produccion/estado=16/cultivo=limon");
+  assert.equal(ia.mostrar[0].mapa.estado, "16");
+  assert.ok(W.HERRAMIENTAS_PERMITIDAS.includes("mostrar_en_mapa"));
+  assert.ok(IA.herramientasPara(D0, "¿dónde se produce más mango?").some((t) => t.function.name === "mostrar_en_mapa"));
+});

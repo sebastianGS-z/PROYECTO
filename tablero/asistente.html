@@ -304,6 +304,10 @@ function tarjetas(t) {
 }
 
 function decir(mensajes, conVoz = true) {
+  // Si está en el mapa y la respuesta trae una vista, el mapa se mueve solo.
+  const pg = contextoPagina();
+  const vista = (mensajes.find((m) => m && m.mapa) || {}).mapa;
+  if (vista && pg && pg.pagina === "mapa.html") window.parent.postMessage({ oaic: "mapa", vista }, location.origin);
   for (const m of mensajes) { pintar(m, "bot"); historial.push({ q: "bot", m: { ...m, tarjetas: m.tarjetas && m.tarjetas.tipo === "ofertas" ? m.tarjetas : m.tarjetas && { ...m.tarjetas } } }); }
   guardar();
   if (conVoz && vozActiva && mensajes.length) hablar(M.vozMensajes(mensajes)); // solo lo esencial: el resto se queda en pantalla
@@ -520,7 +524,16 @@ function burbujaPensando() {
   return d;
 }
 
+// "Ver en el mapa": en el mapa, lo mueve ahí mismo; en otra página, abre el mapa ya ajustado con el asistente abierto.
+function irAlMapa(v) {
+  const pg = contextoPagina();
+  if (pg && pg.pagina === "mapa.html") { window.parent.postMessage({ oaic: "mapa", vista: v }, location.origin); return; }
+  try { sessionStorage.setItem("oaicMapaPendiente", JSON.stringify(v)); sessionStorage.setItem("oaicAsistenteAbierto", "1"); } catch { /* sin almacenamiento */ }
+  (window.top || window).location.href = v.url || "mapa.html";
+}
+
 async function hacer(a) {
+  if (a.tipo === "mapa") return irAlMapa(a);
   if (a.tipo === "compradores") {
     const o = est.ofertas.find((x) => x.id === a.oferta);
     est.oferta_activa = o.id;
@@ -668,8 +681,13 @@ else {
   // Dentro del panel sobrepuesto: avisa que ya cargó y atiende las preguntas que manda la página ("Preguntar al asistente").
   if (window.parent !== window) {
     window.addEventListener("message", (e) => {
-      if (e.origin !== location.origin || !e.data || e.data.oaic !== "preguntar") return;
-      enviar(String(e.data.q || "").slice(0, 500));
+      if (e.origin !== location.origin || !e.data) return;
+      if (e.data.oaic === "preguntar") enviar(String(e.data.q || "").slice(0, 500));
+      // Lo que el mapa no pudo mostrar se dice (sin voz, sin guardar en la memoria de la IA).
+      if (e.data.oaic === "mapa_resultado") {
+        const av = (e.data.avisos || []).map((x) => String(x).slice(0, 160)).filter(Boolean);
+        if (!e.data.ok || av.length) decir([{ texto: `🗺️ ${!e.data.ok ? "No pude mover el mapa. " : "Ojo con el mapa: "}${av.join(" ")}`.trim() }], false);
+      }
     });
     window.parent.postMessage({ oaic: "listo" }, location.origin);
     // Escape cierra el panel aunque el foco esté aquí dentro (si no hay un diálogo abierto).

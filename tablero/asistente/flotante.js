@@ -32,6 +32,51 @@ export function leerContexto(doc = document, loc = location) {
   };
 }
 
+// ---------------------------------------------------------------- mover el mapa (solo en mapa.html)
+// Con window.mapaIr({pestana, estado, cultivo, anio}) si el mapa la expone; si no, con lo que ya tiene el mapa: capa(),
+// abrirEstado(clave) y sus listas de cultivo y año (eventos de cambio). Nada de esto cambia la lógica del mapa.
+const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const sinAcento = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+export async function moverMapa(win, v) {
+  if (!v) return { ok: false, avisos: ["sin vista"] };
+  const doc = win.document;
+  try {
+    // API estable del mapa: {ok, avisos, hash}.
+    if (typeof win.mapaIr === "function") {
+      const r = await win.mapaIr({ pestana: v.pestana, estado: v.estado, cultivo: v.cultivo, anio: v.anio, variable: v.variable, dia: v.dia, fruta: v.fruta });
+      return { ok: !!(r && r.ok), avisos: (r && r.avisos) || [] };
+    }
+    // Mapa anterior (sin mapaIr): sus funciones y listas.
+    const viejo = { produccion: "prod", mexico: "nac", centrales: "cen", exportacion: "exp", clima: "clima" }[v.pestana] || v.pestana;
+    if (viejo === "prod" && v.estado && typeof win.abrirEstado === "function") win.abrirEstado(v.estado);
+    else if (typeof win.capa === "function") win.capa(viejo);
+    else return { ok: false, avisos: ["Este mapa no se puede mover desde el asistente."] };
+    for (let i = 0; i < 20 && !doc.getElementById("s-cul"); i++) await espera(150); // el panel se pinta después
+    const avisos = [];
+    const nombre = v.cultivo_nombre || v.cultivo;
+    const sel = doc.getElementById(viejo === "exp" ? "s-ef" : viejo === "cen" ? "s-pc" : "s-cul");
+    if (sel && nombre) {
+      const op = [...sel.options].find((o) => sinAcento(o.textContent).startsWith(sinAcento(nombre)) || sinAcento(o.value) === sinAcento(v.cultivo));
+      if (op && sel.value !== op.value) { sel.value = op.value; sel.dispatchEvent(new win.Event("change", { bubbles: true })); await espera(300); }
+      else if (!op) avisos.push(`El mapa no tiene ${nombre} en esta vista; se queda lo que estaba.`);
+    }
+    const rango = doc.getElementById("s-anio");
+    if (rango && v.anio) {
+      let hallado = false;
+      for (let i = Number(rango.min); i <= Number(rango.max); i++) {
+        const r = doc.getElementById("s-anio");
+        if (!r) break;
+        r.value = String(i); r.dispatchEvent(new win.Event("input", { bubbles: true })); r.dispatchEvent(new win.Event("change", { bubbles: true }));
+        await espera(60);
+        const rr = doc.getElementById("s-anio");
+        if (rr && String(rr.getAttribute("aria-valuetext")) === String(v.anio)) { hallado = true; break; }
+      }
+      if (!hallado) avisos.push(`El mapa no tiene el año ${v.anio}.`);
+    }
+    return { ok: true, avisos };
+  } catch (e) { return { ok: false, avisos: [`No pude mover el mapa (${String(e && e.message || e).slice(0, 80)}).`] }; }
+}
+
 // ---------------------------------------------------------------- botón y panel
 const CSS_FLOTANTE = `
 #oaic-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483000;border:0;border-radius:999px;padding:12px 16px;
@@ -117,12 +162,20 @@ export function montar(win = window) {
   win.addEventListener("message", (e) => {
     if (e.origin !== win.location.origin || !e.data || typeof e.data !== "object") return;
     if (e.data.oaic === "cerrar") cerrar();
+    if (e.data.oaic === "mapa" && e.data.vista) {
+      // El resultado vuelve al asistente: si el mapa no pudo mostrar algo, lo dice (no se presume que ya se ve).
+      moverMapa(win, e.data.vista).then((r) => { try { e.source.postMessage({ oaic: "mapa_resultado", ...r }, win.location.origin); } catch { /* el marco ya no está */ } });
+    }
     if (e.data.oaic === "listo" && panel) panel.querySelector("iframe").dataset.listo = "1";
     if (e.data.oaic === "ir" && /^[a-z]+\.html(#[\w-]*)?$/.test(String(e.data.pagina || ""))) win.location.href = e.data.pagina;
   });
   let abierto = false;
   try { abierto = win.sessionStorage.getItem(ABIERTO) === "1"; } catch { /* sin almacenamiento */ }
   if (abierto || /^#asistente\b/.test(win.location.hash)) abrir();
+  // Llegó desde "Ver en el mapa" en otra página: aplica la fruta y el año (la pestaña y el estado ya vienen en el #).
+  let pendiente = null;
+  try { pendiente = JSON.parse(win.sessionStorage.getItem("oaicMapaPendiente") || "null"); win.sessionStorage.removeItem("oaicMapaPendiente"); } catch { /* sin almacenamiento */ }
+  if (pendiente && /mapa\.html$/.test(win.location.pathname)) win.setTimeout(() => moverMapa(win, pendiente).then((r) => { win.oaicMapaUltimo = r; }), 600);
   win.oaicAsistente = { abrir, cerrar };
 }
 

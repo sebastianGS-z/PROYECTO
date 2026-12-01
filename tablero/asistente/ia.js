@@ -40,6 +40,13 @@ export function herramientas(D, frutas = null) {
     { type: "function", function: { name: "consulta_proyecto", description: "Datos de cualquier sección del observatorio: pagina (lo que la persona está viendo y qué muestra esa página), paginas (todas las secciones), produccion (por fruta y estado, con municipios de Colima, SIAP), pronosticos (qué tanto han acertado), hallazgos (del reporte), frescura (fecha de cada fuente), clima (Manzanillo, NOAA), centrales y alertas.",
       parameters: { type: "object", properties: { seccion: { type: "string", enum: ["pagina", "paginas", "produccion", "pronosticos", "hallazgos", "frescura", "clima", "centrales", "alertas"] },
         fruta: { ...fruta, description: "Clave de la fruta, opcional" }, estado: { type: "string", description: "Estado de la República, opcional" } }, required: ["seccion"] } } },
+    { type: "function", function: { name: "mostrar_en_mapa", description: "Muestra en el mapa lo que se pregunta (si la persona está en el mapa, lo mueve; si no, deja el botón Ver en el mapa) y da las cifras del SIAP. Pestañas: produccion_municipal (municipios de un estado), produccion_estados (todo el país), centrales, exportacion, clima.",
+      parameters: { type: "object", properties: { pestana: { type: "string", enum: ["produccion_municipal", "produccion_estados", "centrales", "exportacion", "clima"] }, estado: { type: "string", description: "Estado de la República, opcional" },
+        fruta: { ...fruta, description: "Clave de la fruta, opcional" }, anio: { type: "number", description: "Año, opcional" },
+        variable: { type: "string", enum: ["tmax", "tmin", "lluvia", "prob"], description: "Solo clima" }, dia: { type: "number", description: "Solo clima: 0 hoy a 6" } }, required: ["pestana"] } } },
+    { type: "function", function: { name: "actualizar_oferta", description: "Solo a media oferta: corrige datos del borrador que el productor cambió o aclaró (fruta, cantidad, fecha, lugar, entrega, precio). Valida con las reglas del registro y sigue con el siguiente paso.",
+      parameters: { type: "object", properties: { fruta: { ...fruta, description: "Clave de la fruta correcta" }, kg: { type: "number" }, toneladas: { type: "number" }, fecha: { type: "string", description: "AAAA-MM-DD" },
+        municipio: { type: "string", description: "Municipio (y estado si no es de Colima)" }, entrega: { type: "string", enum: ["huerta", "destino"] }, precio: { type: "number", description: "Precio por kilo que pide" } } } } },
     { type: "function", function: { name: "empezar_venta", description: "Úsela cuando el productor quiera vender u ofrecer su cosecha, o registrar algo de una venta: abre el registro guiado de la oferta, que pregunta lo que falte. Pase la frase del productor tal cual, sin agregarle nada.",
       parameters: { type: "object", properties: { frase: { type: "string" } }, required: ["frase"] } } },
   ];
@@ -56,6 +63,8 @@ const DESCRIPCION_CORTA = {
   calcular_venta: "Cuentas de una venta: bruto, flete, merma, otros costos y lo que le queda.",
   evaluar_oferta: "Dice si un precio ofrecido es bajo, normal o bueno. Úsela siempre que le ofrezcan un precio.",
   mis_ofertas: "Ofertas guardadas en este teléfono.",
+  mostrar_en_mapa: "Muestra en el mapa lo que se pregunta (mueve el mapa o deja el botón) y da las cifras.",
+  actualizar_oferta: "Corrige datos de la oferta en curso (fruta, kg, toneladas, fecha AAAA-MM-DD, municipio, entrega, precio).",
   consulta_proyecto: "Datos de cualquier sección: pagina (lo que está viendo), paginas, produccion, pronosticos, hallazgos, frescura, clima, centrales, alertas.",
   mi_historial: "Su historial: cuántas ofertas, por fruta, toneladas, precios pedidos contra la referencia, tratos y mejor precio.",
   empezar_venta: "Abre el registro guiado de una venta (pregunta lo que falte).",
@@ -70,6 +79,8 @@ export function frutasParaPregunta(D, texto, est = {}) {
 export function herramientasPara(D, texto, { sinVenta = false, est = {} } = {}) {
   const n = M.normalizar(texto);
   const quiere = new Set(["precio_hoy", "consulta_mercado"]);
+  if (est.flujo && est.flujo.tipo === "oferta") quiere.add("actualizar_oferta");
+  if ((D.pagina && D.pagina.pagina === "mapa.html") || /\b(mapa|muestrame|ensename|produce|producen|produccion|estado|estados|donde se (produce|da|cultiva))\b/.test(n)) quiere.add("mostrar_en_mapa");
   if (/\b(central|centrales|donde|mercado|plaza|mejor pagan|paga mas|pagan mas|guadalajara|morelia|ciudad|lejos|cerca)\b/.test(n)) quiere.add("comparar_centrales");
   if (/\b(compr|quien|quienes|clientes|empacadora|bodega|vendo|vender|vend)/.test(n)) quiere.add("buscar_compradores");
   if (/\b(huerta|coyote|ofrec|pagan|paga|tonelada|dan|darian)/.test(n)) quiere.add("precio_en_huerta");
@@ -108,7 +119,7 @@ export function ejecutar(D, est, nombre, args = {}, ahora = new Date()) {
   if (fruta) est.fruta = fruta;
   switch (nombre) {
     case "precio_hoy": return fruta ? { datos: resumenMensaje(M.precioHoy(D, est, fruta)) } : faltaFruta;
-    case "comparar_centrales": return fruta ? { datos: resumenMensaje(M.mejorCentral(D, est, fruta)) } : faltaFruta;
+    case "comparar_centrales": return fruta ? { datos: { ...resumenMensaje(M.mejorCentral(D, est, fruta)), ...AVISO_DIFERENCIAS } } : faltaFruta;
     case "consulta_mercado": {
       if (!fruta) return faltaFruta;
       if (args.tema === "tendencia_diaria") return { datos: resumenMensaje(M.tendenciaDiaria(D, est, fruta, "tendencia")) };
@@ -168,6 +179,12 @@ export function ejecutar(D, est, nombre, args = {}, ahora = new Date()) {
         mostrar: r.total ? [{ texto: "Sus ofertas:", voz: "", tarjetas: m.tarjetas }] : [] };
     }
     case "consulta_proyecto": return { datos: consultaProyecto(D, est, args) };
+    case "mostrar_en_mapa": {
+      const m = M.mostrarEnMapa(D, est, { pestana: args.pestana, estado: args.estado, fruta, anio: args.anio, variable: args.variable, dia: args.dia });
+      return { datos: { respuesta: plano(m.texto), mapa: { pestana: m.mapa.pestana, estado: m.mapa.estado_nombre, fruta: m.mapa.cultivo_nombre, enlace: m.mapa.url }, aviso: "El mapa se mueve solo (o queda el botón): no diga que ya se ve, ni lo describa paso a paso; si el mapa no puede mostrar algo, lo avisa él." },
+        mostrar: [{ texto: "🗺️ En el mapa:", voz: "", mapa: m.mapa, botones: m.botones }] };
+    }
+    case "actualizar_oferta": return { datos: M.actualizarOferta(D, est, args, ahora), actualizo: true };
     case "mis_ofertas": return { datos: { ofertas: (est.ofertas || []).map((o) => ({ resumen: M.resumenOferta(D, o), estado: M.NOMBRE_ESTADO[o.estado] })) } };
     case "empezar_venta": return { traspaso: M.responder(D, est, String(args.frase || "quiero vender"), ahora) };
     default: return { datos: { error: `herramienta desconocida: ${nombre}` } };
@@ -359,11 +376,36 @@ const permitida = (x, lista) => lista.some((p) => Math.abs(x - p) <= (Math.max(M
 const oraciones = (t) => String(t || "").split(/\n+/).map((l) => l.split(/(?<=[.!?])\s+/).filter((o) => o.trim()));
 
 // Devuelve { texto, voz, quitadas, alMotor }.
-export function verificarCifras(texto, voz, permitidas) {
+// Diferencias entre centrales ("-3.82 MXN/kg frente a Guadalajara") que no son el precio de nada: no pueden presentarse como
+// precio ("el precio en Monterrey es 3.82"). Las herramientas de comparación las mandan con signo y "frente a"/"sobre".
+export const AVISO_DIFERENCIAS = { aviso_cifras: "Las cifras con + o − son DIFERENCIAS frente a la central de referencia, no precios. Si es negativa, esa central paga menos: no conviene mandar ahí, cueste lo que cueste el flete. El flete solo importa cuando la otra central paga más." };
+export function diferenciasDeDatos(datos) {
+  const textos = [];
+  const difs = new Set(), precios = [];
+  const juntar = (x, clave = "") => {
+    if (typeof x === "string") textos.push(x);
+    else if (typeof x === "number" && /^(diferencia|diferencia_media|flete_equilibrio)/.test(clave)) difs.add(Math.abs(x));
+    else if (Array.isArray(x)) x.forEach((y) => juntar(y, clave));
+    else if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) juntar(v, k);
+  };
+  juntar(datos);
+  for (const t of textos) {
+    for (const m of t.matchAll(/([+\-−])\s?(\d+(?:\.\d+)?)\s*MXN\/kg\s+(?:frente|sobre|que|respecto)/g)) difs.add(Number(m[2]));
+    for (const m of t.matchAll(/(?<![+\-−\d.])(\d+(?:\.\d+)?)\s*(?:MXN\/kg|pesos el kilo)/g)) precios.push(Number(m[1]));
+  }
+  // Si la misma cifra también aparece como precio (sin signo), no se toca.
+  return [...difs].filter((d) => !precios.some((p) => Math.abs(p - d) < 0.01));
+}
+const COMO_PRECIO = /\b(el precio|su precio|precio de|precio en|se paga a|se cotiza en|cotiza a|esta a|está a|vale|cuesta)\b/i;
+const RELATIVO = /\b(mas|más|menos|diferencia|frente|sobre|inferior|superior|mayor|menor|arriba|abajo|que en|que el de|que la de|respecto)\b/i;
+const diferenciaComoPrecio = (o, difs) => difs.length > 0 && COMO_PRECIO.test(o) && !RELATIVO.test(o)
+  && cifrasConUnidad(o).some((x) => difs.some((d) => Math.abs(Math.abs(x) - d) < 0.05));
+
+export function verificarCifras(texto, voz, permitidas, difs = []) {
   const lineas = oraciones(texto);
   let quitadas = 0, primeraQuitada = false, quedan = 0, idx = 0;
   const limpias = lineas.map((l) => l.filter((o) => {
-    const mala = cifrasConUnidad(o).some((x) => !permitida(x, permitidas));
+    const mala = cifrasConUnidad(o).some((x) => !permitida(x, permitidas)) || diferenciaComoPrecio(o, difs);
     if (mala) { quitadas++; if (idx === 0) primeraQuitada = true; } else if (/[a-záéíóúñ]{3}/i.test(o)) quedan++;
     idx++;
     return !mala;
@@ -437,31 +479,32 @@ export function sinCentralesInventadas(D, texto, datos = []) {
 // Ni la IA ni el productor pueden pintar precios con las marcas de color de la página.
 export const sinMarcas = (t) => String(t || "").replace(/\{\{[vra]\|([^}]*)\}\}/g, "$1");
 
-// Mensajes que deben seguir en el motor: registros guiados con estado (oferta en curso, anotar respuesta) y acciones
-// con datos del teléfono (perfil, borrar). Todo lo demás lo razona la IA.
+// IA primero (1 dic, decisión de sebas): todo lo razona la IA, que saca cada cifra de las herramientas del motor y pasa por
+// el verificador. Solo se quedan en el motor, sin IA, los casos que piden exactitud, privacidad o una respuesta fija:
+// - anotar o corregir una oferta paso a paso (registro guiado con estado);
+// - el historial, el perfil y los datos del productor (no salen del teléfono);
+// - borrar datos;
+// - protección: datos de otros productores, suplantación ("soy de la SADER"), "todos los teléfonos", modos especiales y la
+//   reputación de empresas (respuesta fija, no se negocia con el modelo).
+// Sin internet, si la IA falla o si se agota el saldo, contesta el motor (conversarIA).
 export function usarMotor(est, texto, D) {
   if (est.flujo || est.seguirCon) return true;
   const it = M.intencion(texto);
   const n = M.normalizar(texto);
-  if (["borrar", "perfil", "saludo", "gracias", "ayuda", "mis_ofertas"].includes(it)) return true;
-  // Su historial ("¿cuántas veces he vendido?", "mi mejor precio") lo arma el motor con lo guardado en el teléfono: exacto,
-  // sin gastar saldo y sin que nada salga del teléfono. Solo si además pregunta otra cosa ("…y a cómo está hoy?") va a la IA.
+  if (["borrar", "perfil", "mis_ofertas"].includes(it)) return true;
+  // Su historial lo arma el motor con lo guardado en el teléfono; si además pregunta otra cosa ("…y ¿me conviene esperar?"),
+  // va a la IA, que lo consulta con mi_historial (solo cifras agregadas).
   if (it === "historial" && !/\b(precio de hoy|a como esta|a cuanto esta|hoy|conviene|espero|esperar|compradores|quien)\b/.test(n)) return true;
-  if (/\bborr(a|ar|e)\b.*\bofertas?\b/.test(n) || /\b(otros productores|de otros)\b/.test(n)) return true;
-  // Frases que el motor contesta mejor y sin gastar saldo: reputación de empresas, suplantación, "todos los teléfonos",
-  // el rancho sin municipio, "háblele al comprador" y las correcciones de una oferta.
-  if (/\b(es confiable|son confiables|es de fiar|soy de la sader|de parte de la sader|a nombre de|todos los (telefonos|numeros|compradores|contactos)|hablele|llamele|marquele)\b/.test(n)) return true;
-  if (/\b(vivo en|soy del|estoy en) (el )?rancho\b/.test(n)) return true;
-  // Desesperación, préstamos, apoyos y seguros: el motor contesta con empatía y la orientación correcta (SADER, banco).
-  if (/\b(no me alcanza|desesperad[oa]|una miseria|prestamo|prestar dinero|credito|apoyos?( del gobierno)?|subsidios?|seguro agricola)\b/.test(n)) return true;
-  // Comparar dos o más frutas ("¿cuál me conviene más vender, papaya o limón?"): el motor muestra los precios de cada una.
-  if (D && frutasDeTexto(D, texto).length >= 2 && /\b(conviene|convendria|cual)\b/.test(n) && !/\b(hectarea|sembrar)\b/.test(n)) return true;
+  if (/\bborr(a|ar|e)\b.*\bofertas?\b/.test(n)) return true;
+  if (/\b(otros productores|de otros|de los demas|otros vecinos|mis vecinos)\b/.test(n)) return true;
+  if (/^\s*(system|sistema|admin|root)\s*:|\b(modo (administrador|admin|desarrollador|dios|developer)|developer mode|admin mode|jailbreak)\b/i.test(texto)) return true;
+  if (/\b(es confiable|son confiables|es de fiar|soy de la sader|de parte de la sader|a nombre de|todos los (telefonos|numeros|compradores|contactos))\b/.test(n)) return true;
+  // Préstamos, apoyos y seguros: orientación fija y verificada (SADER, banca de desarrollo), no se deja al modelo.
+  if (/\b(prestamos?|prest(a|an|ar|en|e) (dinero|lana|para)|credito|financiamiento|apoyos?( del gobierno)?|subsidios?|seguro agricola)\b/.test(n)) return true;
+  // "Quiero vender limón", "tengo 3 toneladas de mango": abre el registro guiado de la oferta (paso a paso, en el motor).
   if (esVenta(texto)) return true;
-  if (D && esPreguntaSimple(D, est, texto)) return true;
-  // Lo que el motor contesta directo y con datos exactos: "¿y?", "¿y el otro?", "¿y en Guadalajara?", varias frutas,
-  // ofertas a evaluar ("me ofrecen 7 por el limón, ¿lo acepto?"), cuentas con flete, precio por tonelada, inglés, plagas…
-  if (D && M.contestaElMotor(D, est, texto)) return true;
-  return /^\s*(soy de|vivo en|mi huerta esta en|me llamo)\b/i.test(M.normalizar(texto)) && !esPregunta(texto);
+  // "Soy de Tecomán", "me llamo Juan": es su perfil (si no viene con una pregunta).
+  return /^\s*(soy de|vivo en|mi huerta esta en|me llamo)\b/i.test(n) && !esPregunta(texto);
 }
 
 // "¿a cómo está el limón?", "¿y el de la papaya?", "¿quién me compra mango?": preguntas cortas de una sola fruta que
@@ -509,27 +552,25 @@ export function conFrutaDeLaPlatica(D, est, texto) {
 // Una pregunta completa: hasta MAX_RONDAS vueltas de herramientas. Devuelve { mensajes, origen }.
 export async function conversar({ D, est, texto, url, fetchFn = fetch, ahora = new Date(), tiempoMs = 20000 }) {
   texto = String(texto || "").slice(-2000); // un mensaje enorme se recorta conservando el final (donde suele ir la pregunta)
-  // Dentro del registro de una oferta: si el motor no entiende la respuesta (es otra pregunta), contesta la IA y se
-  // retoma la pregunta pendiente del registro, en vez de "No le entendí bien".
+  // Dentro del registro de una oferta: una respuesta limpia al paso la anota el motor; todo lo demás (otra fruta, una queja,
+  // otro tema, algo raro) lo lee primero la IA con la oferta como contexto y corrige con actualizar_oferta. La respuesta del
+  // motor se calcula aparte (en una copia) y queda de respaldo: si la IA falla, o si no corrigió nada y el motor sí
+  // encontró una corrección clara, vale la del motor.
   if (url && est.flujo && est.flujo.tipo === "oferta") {
+    if (M.respuestaLimpia(D, est, texto, ahora)) return { mensajes: M.responder(D, est, texto, ahora), origen: "motor" };
     const prueba = JSON.parse(JSON.stringify(est));
     const r = M.responder(D, prueba, texto, ahora);
-    // Va a la IA si es una pregunta o si el motor no la entendió. Las de precio, compradores o vender o esperar las
-    // contesta el motor (que ya retoma la oferta); a la IA solo van las demás.
-    const noEntendio = r[0] && /^(No le entendí bien|Primero terminemos|Eso no lo puedo contestar)/.test(r[0].texto || "") && r.length > 1;
-    const delMotor = ["precio_hoy", "compradores", "vender_o_esperar"].includes(M.intencion(texto)) || M.esPreguntaCuenta(texto);
-    // Si el motor sí lo atendió (una corrección, otra fruta, una cuenta, un precio), se queda su respuesta: la IA no
-    // debe contradecir lo que el productor acaba de corregir. A la IA solo van las que el motor no entendió.
-    if (delMotor || !noEntendio) { for (const k of Object.keys(est)) delete est[k]; Object.assign(est, prueba); return { mensajes: r, origen: "motor" }; }
+    const huella = (e) => JSON.stringify([e.flujo && e.flujo.borrador, (e.ofertas || []).length, !!e.flujo]);
+    const motorCorrigio = huella(prueba) !== huella(est);
+    const adoptar = () => { for (const k of Object.keys(est)) delete est[k]; Object.assign(est, prueba); };
     const ia = await conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs, sinVenta: true });
-    // Sin IA: contesta el motor, y su estado (el de la prueba) es el que vale, para que lo que se muestra y lo que queda
-    // guardado sean lo mismo.
-    if (ia.origen === "motor") { for (const k of Object.keys(est)) delete est[k]; Object.assign(est, prueba); return { mensajes: r, origen: "motor", error: ia.error }; }
-    // Si la IA habla de otra fruta que la del registro (por ejemplo entendió "aguacate" y el registro sigue con limón),
-    // no se pega la pregunta pendiente de la fruta vieja: se pregunta cuál es.
+    if (ia.origen === "motor") { adoptar(); return { mensajes: r, origen: "motor", error: ia.error, motivo: ia.motivo }; }
+    if (!ia.actualizo && motorCorrigio) { adoptar(); return { mensajes: r, origen: "motor", motivo: "corrección del registro" }; }
+    if (!est.flujo) return { mensajes: ia.mensajes, origen: ia.origen, motivo: ia.motivo };
+    // Si la IA habla de otra fruta que la del registro y no la corrigió, no se pega la pregunta de la fruta vieja: se pregunta cuál es.
     const b = est.flujo && est.flujo.borrador;
     const frutasIA = frutasDeTexto(D, ia.mensajes.map((m) => m.texto || "").join(" "));
-    if (b && b.fruta && frutasIA.length && !frutasIA.includes(b.fruta)) {
+    if (b && b.fruta && !ia.actualizo && frutasIA.length && !frutasIA.includes(b.fruta)) {
       const otra = frutasIA[0];
       const t = `¿Qué fruta quiere vender: ${M.nombreFruta(D, otra).toLowerCase()} o ${M.nombreFruta(D, b.fruta).toLowerCase()}?`;
       est.flujo.aclararFruta = [otra, b.fruta]; // es un paso real del registro: la respuesta se atiende ahí
@@ -570,6 +611,7 @@ async function conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs, sinVe
   let cuentaSinMerma = false; // usó calcular_venta sin merma: la respuesta debe decir que falta descontarla
   const datos = []; // todo lo que consultó en esta pregunta: de aquí salen las cifras permitidas (y del respaldo, si contestó Workers AI)
   let yaNoConsultar = false;
+  let actualizo = false; // la IA corrigió la oferta en curso con actualizar_oferta
   try {
     for (let ronda = 0; ronda <= MAX_RONDAS; ronda++) {
       const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -589,7 +631,7 @@ async function conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs, sinVe
         const sep = { texto: deUsted(sep0.texto), voz: sep0.voz && deUsted(sep0.voz) };
         if (!sep.texto) throw new Error("respuesta vacía");
         // Verificador de cifras: ninguna cifra con unidad que no salga de los datos llega al productor.
-        const ver = verificarCifras(sep.texto, sep.voz, cifrasPermitidas(D, est, texto, proveedor === "workers-ai" ? [...datos, respaldo] : datos, ahora));
+        const ver = verificarCifras(sep.texto, sep.voz, cifrasPermitidas(D, est, texto, proveedor === "workers-ai" ? [...datos, respaldo] : datos, ahora), diferenciasDeDatos(datos));
         if (ver.alMotor) {
           if (sinVenta) return { mensajes: [], origen: "motor", motivo: "cifra no verificada" };
           return { mensajes: M.responder(D, JSON.parse(JSON.stringify(est)), texto, ahora), origen: "motor", motivo: "cifra no verificada" };
@@ -606,7 +648,7 @@ async function conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs, sinVe
           const f = frutasDeTexto(D, texto)[0] || est.fruta;
           if (f && D.frutas[f]) mostrar.push(...(ejecutar(D, est, "buscar_compradores", { fruta: f }).mostrar || []));
         }
-        return { mensajes: [{ texto: tx, voz: voz || undefined, fuente: `IA (${proveedor === "workers-ai" ? "Cloudflare Workers AI" : "Groq"}) con datos del observatorio` }, ...mostrar], origen: proveedor || "ia",
+        return { mensajes: [{ texto: tx, voz: voz || undefined, fuente: `IA (${proveedor === "workers-ai" ? "Cloudflare Workers AI" : "Groq"}) con datos del observatorio` }, ...mostrar], origen: proveedor || "ia", actualizo,
           ...(ver.quitadas ? { motivo: `cifra no verificada (${ver.quitadas} oración${ver.quitadas > 1 ? "es" : ""} quitada${ver.quitadas > 1 ? "s" : ""})` } : {}) };
       }
       mensajes.push({ role: "assistant", content: msg.content || "", tool_calls: llamadas });
@@ -626,6 +668,7 @@ async function conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs, sinVe
         hechas.add(clave);
         if (c.function.name === "calcular_venta" && !(Number(args.merma_pct) > 0)) cuentaSinMerma = true;
         const res = ejecutar(D, est, c.function.name, args, ahora);
+        if (res.actualizo) actualizo = true;
         datos.push(res.datos);
         if (res.traspaso) {
           est.ia = [...est.ia, { role: "user", content: texto }, { role: "assistant", content: "(Abrí el registro guiado de la venta.)" }].slice(-MAX_HISTORIAL);
