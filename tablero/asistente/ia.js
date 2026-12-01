@@ -248,6 +248,7 @@ export function contexto(D, est, ahora = new Date(), texto = "") {
 // ¿Pregunta difícil? Entonces la IA razona más (gpt-oss con esfuerzo "medium"); si no, "low", que es más rápido y gasta
 // menos tokens del tope gratuito. Difícil: varias preguntas, comparar, vender o esperar, una oferta con cifras, cuentas,
 // historial, contradicciones, desesperación o un mensaje largo.
+export const ESFUERZO_FIJO = "low";
 export function esfuerzoPara(D, est, texto) {
   const n = M.normalizar(texto);
   const preguntas = (String(texto).match(/\?/g) || []).length;
@@ -557,7 +558,9 @@ async function conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs, sinVe
   est.ia = (est.ia || []).slice(-MAX_HISTORIAL);
   const mensajes = [{ role: "user", content: contexto(D, est, ahora, texto) }, { role: "assistant", content: "Entendido." }, ...est.ia, { role: "user", content: texto }];
   const tools = herramientasPara(D, texto, { sinVenta, est });
-  const esfuerzo = esfuerzoPara(D, est, texto);
+  // Esfuerzo "low" en todo: con la IA real (20 preguntas difíciles, 1 dic), "medium" no acertó más (6.5 de 9 contra 9 de 9),
+  // tardó el doble y agotó antes el tope gratuito. esfuerzoPara() se queda para volver a medirlo si cambia el modelo.
+  const esfuerzo = ESFUERZO_FIJO || esfuerzoPara(D, est, texto);
   if (esfuerzo === "medium") tiempoMs = Math.max(tiempoMs, 30000); // razonar más tarda más
   const mostrar = [];
   // Va en todas las rondas: si Groq se agota a media conversación, el respaldo igual tiene los datos de la pregunta.

@@ -280,3 +280,11 @@ test("dólares: convierte con el tipo de cambio descargado (fecha y fuente), avi
   const sinFx = { ...D, base: { ...base, tipo_cambio: null } };
   assert.match(M.responder(sinFx, { perfil: {} }, "me ofrecen 8 dólares por kilo de limón", HOY)[0].texto, /No tengo un tipo de cambio descargado/);
 });
+
+test("esfuerzo: la página manda siempre 'low' (medium no acertó más con la IA real)", async () => {
+  assert.equal(IA.ESFUERZO_FIJO, "low");
+  const cuerpos = [];
+  const f = async (_u, o) => { cuerpos.push(JSON.parse(o.body)); return { ok: true, json: async () => ({ message: { content: "Conviene vender por partes.\nVOZ: Venda por partes." }, proveedor: "groq" }) }; };
+  await IA.conversar({ D, est: { perfil: { municipio: "Tecomán" } }, texto: "¿me conviene mandar a Guadalajara o vender en huerta si el flete cuesta 3000? ¿y si espero?", url: "https://x/chat", fetchFn: f, ahora: HOY });
+  assert.ok(cuerpos.length && cuerpos.every((c) => c.esfuerzo === "low"));
+});
