@@ -280,32 +280,34 @@ def pagina(base: Path = BASE_DIR) -> str:
     return _pagina("Colima · AGROCOL", "", "colima.html", f"<style>{CSS_LOCAL}</style>" + hero + f"<main>{cuerpo}</main>", sin_header=True)
 
 
-FRUTAS_COLIMA = "data/publico/asistente/frutas_colima.json"
+FRUTAS_ESTADOS = "data/publico/asistente/frutas_estados.json"
 
 
-def frutas_colima(base: Path) -> list[dict[str, Any]]:
-    """Frutas con producción en Colima (SIAP) que el asistente conoce, de la que más se produce a la que menos.
+def frutas_por_estado(base: Path) -> dict[str, list[dict[str, Any]]]:
+    """Por estado, las frutas con producción (SIAP) que el asistente conoce, de la que más se produce a la que menos.
 
-    Todas entran al software (también el limón); dónde opera el equipo en campo es otra decisión."""
-    out = []
+    Alimenta la venta directa en todo México (tablero/directo.html). Todas las frutas entran al software, también el
+    limón; dónde opera el equipo en campo es otra decisión."""
+    out: dict[str, list[dict[str, Any]]] = {}
     for f in sorted((base / "data/publico/asistente").glob("fruta_*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
-        r = (d.get("rural_estados") or {}).get("Colima")
-        if r and r.get("vol_t"):
-            out.append({"clave": f.stem.removeprefix("fruta_"), "nombre": d.get("nombre") or f.stem, "vol_t": r["vol_t"],
-                        "precio_rural_kg": r.get("precio_kg"), "anio": r.get("anio")})
-    return sorted(out, key=lambda x: -x["vol_t"])
+        for estado, r in (d.get("rural_estados") or {}).items():
+            if r and r.get("vol_t"):
+                out.setdefault(estado, []).append({"clave": f.stem.removeprefix("fruta_"), "nombre": d.get("nombre") or f.stem,
+                                                   "vol_t": r["vol_t"], "precio_rural_kg": r.get("precio_kg"), "anio": r.get("anio")})
+    return {e: sorted(v, key=lambda x: -x["vol_t"]) for e, v in sorted(out.items())}
 
 
 def ejecutar(base: Path = BASE_DIR, denue: Path | None = None) -> dict[str, str]:
-    (base / FRUTAS_COLIMA).parent.mkdir(parents=True, exist_ok=True)
-    (base / FRUTAS_COLIMA).write_text(json.dumps({"fuente": "SIAP, producción de Colima (último año cerrado)",
-                                                  "frutas": frutas_colima(base)}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (base / FRUTAS_ESTADOS).parent.mkdir(parents=True, exist_ok=True)
+    (base / FRUTAS_ESTADOS).write_text(json.dumps({"fuente": "SIAP, producción agrícola por estado (último año cerrado)",
+                                                   "estados": frutas_por_estado(base)}, ensure_ascii=False, separators=(",", ":")),
+                                       encoding="utf-8")
     if denue:
         (base / RESUMEN_DENUE).parent.mkdir(parents=True, exist_ok=True)
         (base / RESUMEN_DENUE).write_text(json.dumps(resumir_denue(denue), ensure_ascii=False, indent=1), encoding="utf-8")
     (base / "tablero/colima.html").write_text(pagina(base), encoding="utf-8")
-    return {"colima": "tablero/colima.html", "compradores_locales": RESUMEN_DENUE, "frutas": FRUTAS_COLIMA}
+    return {"colima": "tablero/colima.html", "compradores_locales": RESUMEN_DENUE, "frutas": FRUTAS_ESTADOS}
 
 
 def main(argv: list[str] | None = None) -> int:
