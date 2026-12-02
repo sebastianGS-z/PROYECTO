@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153d31">
+<meta name="description" content="Venta directa en Colima: el productor ve cuánto recibiría con precio a la vista y el comprador pide fruta de Colima por WhatsApp.">
+<title>OAIC · Vender directo en Colima</title>
+<style>
+:root{color-scheme:light;--ink:#17251f;--muted:#5f6d67;--line:#dde5df;--paper:#f4f7f3;--surface:#fff;--forest:#153d31;--forest2:#285b46;--lime:#d9ed8c;--gold:#a56d1a;--red:#a24d3b;--ok:#2e7d4f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--forest);color:#eff5f0;padding:20px 16px 22px}header .in,main{max-width:900px;margin:0 auto}
+.kicker{margin:0;color:var(--lime);font-size:13px;font-weight:700;letter-spacing:.02em}h1{margin:6px 0 6px;font-size:clamp(24px,4.5vw,34px);line-height:1.15}
+.lead{margin:0;max-width:640px;color:#d6e3db}main{padding:16px 16px 56px}
+.reglas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}.reglas div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.reglas b{display:block;font-size:15px}.reglas span{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.tabs button{font:inherit;font-weight:700;border:2px solid var(--forest);background:#fff;color:var(--forest);border-radius:999px;padding:9px 18px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--forest);color:#fff}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 14px}.card h2{margin:0 0 4px;font-size:20px}.card>p{margin:0 0 12px;color:var(--muted)}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.form label{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.form input,.form select{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.form small{display:block;font-weight:500;margin-top:4px}.full{grid-column:1/-1}
+.resultado{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.grande{display:flex;gap:12px;flex-wrap:wrap}.grande div{flex:1 1 180px;border-radius:12px;padding:12px 14px;background:#f7faf6;border:1px solid var(--line)}
+.grande span{display:block;color:var(--muted);font-size:13px}.grande strong{display:block;font-size:26px;letter-spacing:-.02em}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}td{padding:7px 4px;border-bottom:1px solid var(--line)}td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:800;border-bottom:0}
+.lectura{margin:14px 0 0;padding:12px 14px;border-radius:10px;font-weight:700}.lectura.si{background:#e3f2e3;color:#1f5a2c}.lectura.poco{background:#f8eed6;color:#6b4a00}.lectura.no{background:#f6e0da;color:#7d2b1b}
+.btn{display:inline-block;margin-top:14px;background:#1f8a4c;color:#fff;border:0;border-radius:11px;padding:12px 18px;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+.btn[aria-disabled=true]{background:#9aa8a1;pointer-events:none}.nota{color:var(--muted);font-size:13px;margin:10px 0 0}
+.error{color:var(--red);font-weight:700}
+@media(max-width:700px){.reglas{grid-template-columns:1fr}.form{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.form{grid-template-columns:1fr}}
+</style>
+</head>
+<body><nav class="oaic-nav" aria-label="Secciones" style="background:#143d31;padding:8px 16px;display:flex;gap:6px;overflow-x:auto"><a href="inicio.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Inicio</a><a href="directo.html" aria-current=page style="color:#d9ed8c;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Vender directo</a><a href="cliente.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Para compradores</a><a href="mapa.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Mapa</a><a href="preguntas.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Preguntas del productor</a><a href="inteligencia.html" style="color:#e7eee9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap">Reporte</a><a href="admin.html#documentacion" style="color:#9fb7a9;text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap;margin-left:auto;font-weight:500">Documentación técnica</a></nav>
+<header><div class="in">
+  <p class="kicker">Piloto en Colima · fruta de Colima para compradores de Colima</p>
+  <h1>Vender directo, con el precio a la vista</h1>
+  <p class="lead">Conseguimos al comprador, le compramos al productor y le pagamos el mismo día. Usted ve cada peso: lo que paga el comprador, el flete, la merma y nuestra comisión.</p>
+</div></header>
+<main>
+  <div class="reglas">
+    <div><b>Comisión del 10 %</b><span>Sobre la venta, escrita en su comprobante.</span></div>
+    <div><b>Pago el mismo día</b><span>Solo compramos lo que ya está vendido.</span></div>
+    <div><b>Sin exclusividad</b><span>Usted puede venderle a quien quiera.</span></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-productor" aria-selected="true" aria-controls="productor">Soy productor</button>
+    <button role="tab" id="t-comprador" aria-selected="false" aria-controls="comprador">Quiero comprar</button>
+  </div>
+
+  <section id="productor" class="card" role="tabpanel" aria-labelledby="t-productor">
+    <h2>¿Cuánto recibiría por su fruta?</h2>
+    <p>Llene lo que sepa. El precio del comprador viene de la central de Colima (SNIIM) y se puede cambiar por el de un trato real.</p>
+    <div class="form">
+      <label>Fruta<select id="p-fruta"></select></label>
+      <label>Municipio de la huerta<select id="p-municipio"></select></label>
+      <label>Kilos que tiene listos<input id="p-kg" type="number" inputmode="decimal" min="1" step="1" value="1000"></label>
+      <label>Precio que paga el comprador (MXN/kg)<input id="p-precio" type="number" inputmode="decimal" min="0" step="0.01"><small id="p-precio-ref"></small></label>
+      <label>Flete del viaje (MXN)<input id="p-flete" type="number" inputmode="decimal" min="0" step="50" value="1500"><small>Camioneta rentada dentro de Colima (ejemplo).</small></label>
+      <label>Merma o rechazo esperado (%)<input id="p-merma" type="number" inputmode="decimal" min="0" max="99" step="0.5" value="5"></label>
+    </div>
+    <div class="resultado" id="p-resultado" aria-live="polite"></div>
+  </section>
+
+  <section id="comprador" class="card" role="tabpanel" aria-labelledby="t-comprador" hidden>
+    <h2>Pida fruta de Colima directo del productor</h2>
+    <p>Restaurantes, fondas, fruterías, juguerías, hoteles y comedores de Colima. Le confirmamos precio y fecha por WhatsApp.</p>
+    <div class="form">
+      <label>Fruta<select id="c-fruta"></select></label>
+      <label>Calidad<select id="c-calidad"><option>Primera</option><option>Segunda</option><option>Me da igual, la más barata</option></select></label>
+      <label>Kilos<input id="c-kg" type="number" inputmode="decimal" min="1" step="1" value="100"></label>
+      <label>Fecha de entrega<input id="c-fecha" type="date"></label>
+      <label>Municipio de entrega<select id="c-municipio"></select></label>
+      <label>Tipo de negocio<select id="c-negocio"><option>Restaurante o fonda</option><option>Frutería o juguería</option><option>Hotel</option><option>Comedor o cafetería</option><option>Tienda o abarrotes</option><option>Otro</option></select></label>
+      <label>Precio que puede pagar (MXN/kg, opcional)<input id="c-precio" type="number" inputmode="decimal" min="0" step="0.5"></label>
+      <label>¿Necesita factura?<select id="c-factura"><option>No</option><option>Sí</option></select></label>
+    </div>
+    <a class="btn" id="c-enviar" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    <p class="nota" id="c-nota">Esta página no guarda sus datos: el pedido viaja solo en el mensaje de WhatsApp que usted envía.</p>
+  </section>
+
+  <p class="nota">Precio rural: SIAP, precio medio que recibió el productor de Colima en el último año cerrado. Precio de comprador sugerido: SNIIM, precio frecuente de mayoreo en los centros de distribución de Colima (precio de referencia, no cotización). El limón queda fuera del piloto por ahora.</p>
+</main>
+<script type="module">
+import { liquidar, precioMinimoComprador, lectura, enlaceWhatsApp, MEJORA_OBJETIVO } from "./asistente/liquidacion.js";
+import { WHATSAPP_EQUIPO } from "./asistente/config.js";
+
+// Frutas que se producen en Colima (SIAP) y entran al piloto. El limón queda fuera por seguridad.
+const FRUTAS = ["papaya", "platano", "mango", "sandia", "pina", "tamarindo", "melon", "aguacate", "coco", "guanabana", "guayaba"];
+const MUNICIPIOS = ["Armería", "Colima", "Comala", "Coquimatlán", "Cuauhtémoc", "Ixtlahuacán", "Manzanillo", "Minatitlán", "Tecomán", "Villa de Álvarez"];
+const CENTRAL_COLIMA = "80";
+const $ = (id) => document.getElementById(id);
+const dinero = (x) => x.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const datos = {};
+
+async function cargar(clave) {
+  if (!(clave in datos)) {
+    datos[clave] = fetch(`../data/publico/asistente/fruta_${clave}.json`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  }
+  return datos[clave];
+}
+
+// Precio de referencia: central de Colima en MXN/kg; si no hay, ninguno (el usuario lo captura).
+function referencia(d) {
+  const hoy = (d?.hoy || []).filter((h) => h.central === CENTRAL_COLIMA && h.unidad === "MXN/kg");
+  if (!hoy.length) return null;
+  // Si hay varias variantes (p. ej. plátano macho y manzano), se toma la más barata de primera: mejor quedarse corto que prometer de más.
+  const candidatas = hoy.filter((h) => /primera/i.test(h.variante));
+  const primera = (candidatas.length ? candidatas : hoy).reduce((a, b) => (b.precio < a.precio ? b : a));
+  return { precio: primera.precio, variante: primera.variante, fecha: primera.fecha };
+}
+
+function opciones(sel, lista, etiqueta = (x) => x) {
+  sel.innerHTML = lista.map((x) => `<option value="${x}">${etiqueta(x)}</option>`).join("");
+}
+
+const NOMBRES = { papaya: "Papaya", platano: "Plátano", mango: "Mango", sandia: "Sandía", pina: "Piña", tamarindo: "Tamarindo", melon: "Melón", aguacate: "Aguacate", coco: "Coco", guanabana: "Guanábana", guayaba: "Guayaba" };
+opciones($("p-fruta"), FRUTAS, (k) => NOMBRES[k]);
+opciones($("c-fruta"), FRUTAS, (k) => NOMBRES[k]);
+opciones($("p-municipio"), MUNICIPIOS);
+opciones($("c-municipio"), MUNICIPIOS);
+$("p-municipio").value = "Tecomán";
+$("c-municipio").value = "Colima";
+
+let actual = null;
+async function cambiarFruta() {
+  const d = await cargar($("p-fruta").value);
+  const ref = referencia(d);
+  actual = { d, ref, rural: d?.rural_estados?.Colima || null };
+  $("p-precio").value = ref ? ref.precio : "";
+  $("p-precio-ref").textContent = ref ? `Central de Colima, ${ref.variante}, ${ref.fecha} (SNIIM).` : "Sin precio por kg en la central de Colima: capture el del comprador.";
+  calcular();
+}
+
+function calcular() {
+  const out = $("p-resultado");
+  const rural = actual?.rural?.precio_kg ?? null;
+  const fruta = NOMBRES[$("p-fruta").value];
+  let l;
+  try {
+    l = liquidar($("p-precio").value, $("p-kg").value, { flete: $("p-flete").value || 0, merma: ($("p-merma").value || 0) / 100, rural });
+  } catch (e) {
+    out.innerHTML = `<p class="error">${e.message}.</p>`;
+    return;
+  }
+  const clase = l.pago <= 0 || l.conviene === false && !(l.mejora > 0) ? "no" : l.conviene ? "si" : "poco";
+  const opts = { flete: Number($("p-flete").value || 0), merma: ($("p-merma").value || 0) / 100 };
+  const meta = rural ? rural * (1 + MEJORA_OBJETIVO) : null;
+  const minimo = meta ? precioMinimoComprador(meta, l.kg, opts) : null;
+  out.innerHTML = `
+    <div class="grande">
+      <div><span>Usted recibiría</span><strong>$${dinero(l.pago)}</strong><span>${dinero(l.pagoKg)} MXN por kg entregado</span></div>
+      <div><span>Precio rural en Colima (SIAP ${actual?.rural?.anio ?? "—"})</span><strong>${rural ? "$" + dinero(rural) : "—"}</strong><span>${l.mejora === null ? "sin referencia" : (l.mejora >= 0 ? "+" : "") + Math.round(l.mejora) + " % frente a esa referencia"}</span></div>
+    </div>
+    <table>
+      <tr><td>${dinero(l.kg)} kg entregados, ${dinero(l.mermaPct)} % de merma</td><td class="num">${dinero(l.vendibles)} kg vendibles</td></tr>
+      <tr><td>Venta al comprador (${dinero(l.precio)} MXN/kg)</td><td class="num">$${dinero(l.venta)}</td></tr>
+      <tr><td>Comisión del proyecto (${Math.round(l.comisionPct)} %)</td><td class="num">−$${dinero(l.comision)}</td></tr>
+      <tr><td>Flete</td><td class="num">−$${dinero(l.flete)}</td></tr>
+      <tr class="total"><td>Pago al productor, el mismo día</td><td class="num">$${dinero(l.pago)}</td></tr>
+    </table>
+    <p class="lectura ${clase}">${lectura(l)}</p>
+    ${minimo ? `<p class="nota">Para recibir el precio rural más ${MEJORA_OBJETIVO * 100} % (${dinero(meta)} MXN/kg), el comprador tiene que pagar al menos <b>${dinero(minimo)} MXN/kg</b>.</p>` : ""}
+    ${boton(`Hola, quiero ofrecer mi fruta para venta directa.\nFruta: ${fruta}\nKilos listos: ${dinero(l.kg)}\nMunicipio: ${$("p-municipio").value}\nCálculo de la página: ${dinero(l.pagoKg)} MXN/kg con precio de comprador de ${dinero(l.precio)} MXN/kg.`, "Ofrecer mi fruta al equipo por WhatsApp")}`;
+}
+
+function boton(texto, etiqueta) {
+  const url = enlaceWhatsApp(WHATSAPP_EQUIPO, texto);
+  return url ? `<a class="btn" href="${url}" target="_blank" rel="noopener">${etiqueta}</a>`
+    : `<a class="btn" aria-disabled="true">${etiqueta}</a><p class="nota">Pronto: el número de WhatsApp del equipo todavía no está publicado.</p>`;
+}
+
+function pedido() {
+  const precio = $("c-precio").value ? `${$("c-precio").value} MXN/kg` : "a cotizar";
+  const texto = `Hola, quiero hacer un pedido de fruta de Colima.\nFruta: ${NOMBRES[$("c-fruta").value]} (${$("c-calidad").value})\nKilos: ${$("c-kg").value}\nEntrega: ${$("c-fecha").value || "por acordar"} en ${$("c-municipio").value}\nNegocio: ${$("c-negocio").value}\nPrecio: ${precio}\nFactura: ${$("c-factura").value}`;
+  const url = enlaceWhatsApp(WHATSAPP_EQUIPO, texto);
+  const a = $("c-enviar");
+  if (url) { a.href = url; a.removeAttribute("aria-disabled"); }
+  else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); $("c-nota").textContent = "Pronto: el número de WhatsApp del equipo todavía no está publicado. Esta página no guarda sus datos."; }
+}
+
+for (const b of document.querySelectorAll('[role="tab"]')) {
+  b.addEventListener("click", () => {
+    for (const o of document.querySelectorAll('[role="tab"]')) {
+      const sel = o === b;
+      o.setAttribute("aria-selected", String(sel));
+      $(o.getAttribute("aria-controls")).hidden = !sel;
+    }
+  });
+}
+$("p-fruta").addEventListener("change", cambiarFruta);
+for (const id of ["p-kg", "p-precio", "p-flete", "p-merma", "p-municipio"]) $(id).addEventListener("input", calcular);
+for (const el of document.querySelectorAll("#comprador input, #comprador select")) el.addEventListener("input", pedido);
+const manana = new Date(Date.now() + 86400000);
+$("c-fecha").value = manana.toISOString().slice(0, 10);
+if (new URLSearchParams(location.search).get("vista") === "comprador") $("t-comprador").click();
+pedido();
+cambiarFruta();
+</script>
+<script type="module" src="asistente/flotante.js"></script>
+</body>
+</html>
