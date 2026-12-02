@@ -11,6 +11,8 @@ Escribe archivos geográficos ligeros en ``data/publico/geo/`` y la página ``ta
 * **Producción en México** (coropleta por estado): cuánto produce cada estado por cultivo y año (SIAP 2016 en adelante,
   límites del Marco Geoestadístico del INEGI), con su lugar en el país y el precio al productor en semáforo; opcionalmente,
   círculos por municipio para las frutas del catálogo. Las islas se dibujan aparte en gris: no son zonas productoras.
+* **Clima** (``tablero/clima.js``): pronóstico de 7 días de Open-Meteo consultado desde el navegador, por estado o por
+  municipio de un estado, con avisos de helada, calor extremo y lluvia fuerte.
 * **Centrales de abasto**: cada central con cotizaciones, ruta en línea recta desde Tecomán y color según cuánto
   pagó por el producto de Colima frente a la plaza de referencia en meses pareados (con su nivel de confianza).
 
@@ -312,10 +314,11 @@ table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}td,th{
 @media(max-width:820px){.layout{grid-template-columns:1fr;grid-template-rows:auto 60vh}aside{border-right:0;border-bottom:1px solid var(--line);max-height:none}#map{grid-row:2}.tabs{margin-left:0}}
 </style></head><body>
 <header><a href="inicio.html">← Inicio</a><h1>Mapa del observatorio</h1>
-<div class="tabs" role="group" aria-label="Capa"><button id="t-prod" aria-pressed="true">Producción por estado</button><button id="t-nac" aria-pressed="false">Producción en México</button><button id="t-cen" aria-pressed="false">Centrales de abasto</button><button id="t-exp" aria-pressed="false">Exportación</button></div></header>
+<div class="tabs" role="group" aria-label="Capa"><button id="t-prod" aria-pressed="true">Producción por estado</button><button id="t-nac" aria-pressed="false">Producción en México</button><button id="t-cen" aria-pressed="false">Centrales de abasto</button><button id="t-exp" aria-pressed="false">Exportación</button><button id="t-cli" aria-pressed="false">Clima</button></div></header>
 <div class="layout"><aside id="panel"></aside><div id="map" role="region" aria-label="Mapa interactivo"></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="clima.js"></script>
 <script>
 const MUN=__MUN__, PROD=__PROD__, CEN=__CEN__, EXP=__EXP__, SIN_COMP=__SINCOMP__, NOMBRES=__NOMBRES__, SIAP_FRUTA=__SIAPFRUTA__, ESTADOS=__ESTADOS__;
 const oscuro=matchMedia('(prefers-color-scheme: dark)').matches;
@@ -336,7 +339,8 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const panel=document.getElementById('panel');let capaProd=null,capaCen=null,leyenda=null;
 const escala=['#f1f7e8','#cfe6b4','#a3d07f','#6fb350','#3f8f33','#1d6b24','#0b4a17'];
 function colorPor(v,max){if(!v)return oscuro?'#24302a':'#eef1ee';const i=Math.min(escala.length-1,Math.floor(Math.sqrt(v/max)*(escala.length-0.001)));return escala[i];}
-function setLeyenda(html){if(leyenda)leyenda.remove();leyenda=L.control({position:'bottomright'});leyenda.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=html;return d};leyenda.addTo(map);}
+// Cada vista termina con setLeyenda: ahí se deja el hash al día (lo leen el asistente y los enlaces).
+function setLeyenda(html){if(typeof fijarHash==='function')fijarHash();if(leyenda)leyenda.remove();leyenda=L.control({position:'bottomleft'});leyenda.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=html;return d};leyenda.addTo(map);}
 // ---------------- Producción por estado: municipios de cualquier estado (Colima viene incluido; los demás se descargan) ----------------
 // Las islas de un municipio (p. ej. Socorro y Clarión, que el INEGI asigna a Tecomán) se dibujan aparte en gris: no producen.
 const GRIS_ISLA=oscuro?'#8d9893':'#b9c2bd';
@@ -370,7 +374,7 @@ async function vistaProd(encuadrar){
  const spark=`<svg viewBox="0 0 300 70" width="100%" role="img" aria-label="Producción por año">${serie.map(([a,t],i)=>{const h=t/maxS*52,x=8+i*(284/Math.max(1,serie.length)),w=284/Math.max(1,serie.length)-4;return `<rect x="${x}" y="${60-h}" width="${w}" height="${h}" rx="2" fill="${a===anio?'#1d6b24':'#a3d07f'}"><title>${a}: ${fmt(t)} t</title></rect>`}).join('')}<text x="8" y="69" font-size="8" fill="currentColor">${anios[0]||''}</text><text x="292" y="69" font-size="8" text-anchor="end" fill="currentColor">${anios.at(-1)||''}</text></svg>`;
  const LIM=25,filas=verTodos?rank:rank.slice(0,LIM);
  const sinProd=E.geo.features.filter(f=>!f.properties.isla).length-rank.length;
- panel.innerHTML=`<label for="s-edo">Estado</label><select id="s-edo">${Object.entries(ESTADOS).map(([k,v])=>`<option value="${k}" ${k===cve?'selected':''}>${esc(v)}</option>`).join('')}</select>
+ panel.innerHTML=`<label for="s-edo">Estado</label><select id="s-edo">${Object.entries(ESTADOS).sort().map(([k,v])=>`<option value="${k}" ${k===cve?'selected':''}>${esc(v)}</option>`).join('')}</select>
  <label for="s-cul">Cultivo</label><select id="s-cul">${P.cultivos.filter(c=>P.datos[c]).map(c=>`<option ${c===cultivo?'selected':''}>${esc(c)}</option>`).join('')}</select>
  <label for="s-anio">Año: <b>${anio}</b></label><input id="s-anio" type="range" min="0" max="${Math.max(0,anios.length-1)}" value="${anios.indexOf(anio)}" aria-valuetext="${anio}">
  <div class="kpi"><div><span>Producción en ${esc(nomEdo)}</span><b>${fmt(total)} t</b></div><div><span>Precio medio rural</span><b>${fmt(precioProm,2)} MXN/kg</b></div></div>
@@ -395,7 +399,6 @@ async function vistaProd(encuadrar){
    l.bindPopup(`<h4>${esc(p.nomgeo)} · ${esc(cultivo)} ${anio}</h4>${x?`Producción: <b>${fmt(x.volumen_t)} t</b> (${fmt(x.volumen_t/total*100,1)} % del estado)<br>Superficie cosechada: ${fmt(x.cosechada_ha)} ha<br>Rendimiento: ${fmt(x.rendimiento_t_ha,1)} t/ha<br>Precio medio rural: <b style="color:${colorPrecio(x.precio_rural_mxn_kg,precioProm)}">${fmt(x.precio_rural_mxn_kg,2)} MXN/kg</b> (promedio del estado ${fmt(precioProm,2)})<br>Valor: $${fmt(x.valor_mxn)}`:'SIAP no reporta este cultivo en el municipio'}`);
    l.on('mouseover',()=>l.setStyle({weight:3}));l.on('mouseout',()=>l.setStyle(estilo(f)));}}).addTo(map);
  if(encuadrar){if(cve==='06')encuadre(COLIMA);else{const b=L.latLngBounds([]);capaProd.eachLayer(l=>{if(!l.feature.properties.isla)b.extend(l.getBounds())});if(b.isValid())encuadre(b);}}
- try{history.replaceState(null,'','#prod/'+cve)}catch(e){}
  setLeyenda(`<b>${esc(cultivo)} ${anio}</b> · toneladas por municipio<br>menos ${escala.map(c=>`<i style="background:${c};margin-right:1px"></i>`).join('')} más<br><i style="background:transparent;border:1px solid #8a9690"></i>sin producción reportada<br><i style="background:${GRIS_ISLA};border:1px dashed #5f6d67"></i>isla (no productora)<br><span class="muted">máximo ${fmt(max)} t</span>`);
 }
 // ---------------- Producción en todo México: cuánto produce cada estado (SIAP; se descarga al abrir la pestaña) ----------------
@@ -513,15 +516,69 @@ async function vistaExp(){
   capaExp.eachLayer(l=>{if(String(l.feature.id).padStart(3,'0')===k){map.fitBounds(l.getBounds(),{maxZoom:4});l.openPopup();}});};
  setLeyenda(`<b>${esc(e.nombre||'')} ${e.anio||''}</b> · compras a México<br>${escala.map((c,i)=>`<i style="background:${c}"></i>${i===0?'menos':i===escala.length-1?'más':''}`).join('<br>')}<br><i style="background:#93c5fd;border:2px dashed #2563eb"></i>oportunidad`);
 }
-function capa(c){for(const k of ['prod','nac','cen','exp'])document.getElementById('t-'+k).setAttribute('aria-pressed',c===k);
- for(const l of [capaProd,capaCen,capaExp,capaNac])if(l)l.remove();capaProd=capaCen=capaExp=capaNac=null;map.invalidateSize();
+function capa(c){for(const k of ['prod','nac','cen','exp','cli'])document.getElementById('t-'+k).setAttribute('aria-pressed',c===k);
+ for(const l of [capaProd,capaCen,capaExp,capaNac])if(l)l.remove();capaProd=capaCen=capaExp=capaNac=null;if(typeof quitarClima==='function')quitarClima();map.invalidateSize();
  if(c==='prod'){vistaProd(true);}
  else if(c==='nac'){encuadre(L.latLngBounds([14.5,-117.5],[32.8,-86.5]),4);vistaNac();}
  else if(c==='cen'){vistaCen();encuadre(L.latLngBounds([16.5,-112],[30.5,-90]),4);}
+ else if(c==='cli'){if(typeof vistaClima==='function')vistaClima(true);else panel.innerHTML='<p>No se pudo cargar la vista del clima.</p>';}
  else{encuadreActual=null;vistaExp();map.setView([25,-30],2);}
- if(c!=='prod')try{history.replaceState(null,'','#'+c)}catch(e){}}
-document.getElementById('t-prod').onclick=()=>capa('prod');document.getElementById('t-nac').onclick=()=>capa('nac');document.getElementById('t-cen').onclick=()=>capa('cen');document.getElementById('t-exp').onclick=()=>capa('exp');
-{const h=location.hash.slice(1),m=h.match(/^prod\/(\d{2})$/);if(m&&ESTADOS[m[1]])edoSel=m[1];capa(['cen','exp','nac'].includes(h)?h:'prod');}
+ if(c!=='prod'&&c!=='cli')fijarHash();}
+document.getElementById('t-prod').onclick=()=>capa('prod');document.getElementById('t-nac').onclick=()=>capa('nac');document.getElementById('t-cen').onclick=()=>capa('cen');document.getElementById('t-exp').onclick=()=>capa('exp');document.getElementById('t-cli').onclick=()=>capa('cli');
+// ---------------- Abrir el mapa en una vista desde fuera (asistente, enlaces) ----------------
+// Hash estable:  #produccion/estado=16/cultivo=limon/anio=2025   #mexico/cultivo=maiz-grano/anio=2024
+//                #clima/estado=08/variable=tmin/dia=1             #centrales/fruta=papaya   #exportacion/fruta=limon
+// También desde JavaScript: await mapaIr({pestana:'produccion', estado:'Michoacán', cultivo:'limón', anio:2025}).
+// Estado: clave INEGI ("16") o nombre; cultivo: nombre del SIAP o clave del catálogo, con o sin acentos. Lo que no
+// existe no se inventa: se deja lo que había y se explica en «avisos».
+const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim();
+const slug=s=>norm(s).replace(/ /g,'-');
+const PESTANAS={produccion:'prod',prod:'prod',estado:'prod',municipios:'prod',mexico:'nac',nac:'nac',nacional:'nac',pais:'nac',clima:'cli',cli:'cli',
+ centrales:'cen',cen:'cen',exportacion:'exp',exp:'exp'};
+const NOMBRE_PESTANA={prod:'produccion',nac:'mexico',cen:'centrales',exp:'exportacion',cli:'clima'};
+const ALIAS_ESTADO={cdmx:'09',df:'09','distrito federal':'09',edomex:'15',mexico:'15','estado de mexico':'15','coahuila de zaragoza':'05',
+ 'michoacan de ocampo':'16','veracruz de ignacio de la llave':'30',bc:'02',bcs:'03',qroo:'23',slp:'24'};
+function claveEstado(e){if(e==null||e==='')return null;const s=String(e).trim();
+ if(/^\d{1,2}$/.test(s)){const k=s.padStart(2,'0');return ESTADOS[k]?k:null;}
+ const n=norm(s);for(const [k,v] of Object.entries(ESTADOS))if(norm(v)===n)return k;return ALIAS_ESTADO[n]||null;}
+function elegirDe(lista,pedido,nombreDe=x=>x){if(pedido==null||pedido==='')return null;const n=norm(pedido),porClave=norm(SIAP_FRUTA[n.replace(/ /g,'')]||'');
+ return lista.find(x=>norm(nombreDe(x))===n)||lista.find(x=>porClave&&norm(nombreDe(x))===porClave)||lista.find(x=>norm(nombreDe(x)).startsWith(n+' '))||null;}
+function fijarHash(){const t=['prod','nac','cen','exp','cli'].find(k=>activa(k));let h=NOMBRE_PESTANA[t];
+ if(t==='prod')h+=`/estado=${edoSel}/cultivo=${slug(cultivo)}`+(anio?`/anio=${anio}`:'');
+ else if(t==='nac')h+=`/cultivo=${slug(culNac)}`+(anioNac?`/anio=${anioNac}`:'');
+ else if(t==='cen')h+=`/fruta=${slug(prodCen)}`;
+ else if(t==='exp')h+=`/fruta=${frutaExp}`;
+ else if(t==='cli'&&typeof climaVar!=='undefined')h+=(climaEdo?`/estado=${climaEdo}`:'')+`/variable=${climaVar}/dia=${climaDia}`;
+ try{history.replaceState(null,'','#'+h)}catch(e){}}
+function leerHash(h){h=decodeURIComponent(String(h||'').replace(/^#/,''));const o={};if(!h)return o;const [p,...resto]=h.split('/');o.pestana=p;
+ for(const x of resto){const i=x.indexOf('=');if(i>0)o[x.slice(0,i)]=x.slice(i+1);else if(/^\d{2}$/.test(x))o.estado=x;}return o;}
+async function mapaIr(o={}){
+ const t=PESTANAS[norm(o.pestana||o.capa||'produccion').replace(/ /g,'')];const avisos=[];
+ if(!t)return {ok:false,avisos:[`No conozco la pestaña "${o.pestana}".`]};
+ const ed=claveEstado(o.estado);if(o.estado!=null&&o.estado!==''&&!ed)avisos.push(`No reconocí el estado "${o.estado}".`);
+ try{
+  if(t==='prod'){if(ed){edoSel=ed;verTodos=false;}const E=await cargarEstado(edoSel);
+   if(o.cultivo){const c=elegirDe(E.prod.cultivos,o.cultivo);if(c)cultivo=c;else avisos.push(`El mapa de ${ESTADOS[edoSel]} no trae "${o.cultivo}" (solo sus cultivos principales y las frutas del catálogo).`);}
+   if(!E.prod.datos[cultivo])cultivo=E.prod.cultivos.includes('Limón')?'Limón':E.prod.cultivos[0];
+   if(o.anio!=null&&o.anio!==''){const a=String(o.anio);if((E.prod.datos[cultivo]||{})[a])anio=a;else{anio=null;avisos.push(`No hay ${cultivo.toLowerCase()} de ${ESTADOS[edoSel]} en ${a}; se muestra el año más reciente.`);}}}
+  else if(t==='nac'){if(!EDO||!PE)[EDO,PE]=await Promise.all(['estados_mexico.json','produccion_estatal.json'].map(n=>fetch('../data/publico/geo/'+n).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})));
+   if(o.cultivo){const c=elegirDe(PE.cultivos,o.cultivo);if(c)culNac=c;else avisos.push(`El mapa nacional no trae "${o.cultivo}".`);}
+   if(o.anio!=null&&o.anio!==''){const a=String(o.anio);if((PE.datos[culNac]||{})[a])anioNac=a;else{anioNac=null;avisos.push(`No hay datos de ${a}; se muestra el año más reciente.`);}}}
+  else if(t==='cli'){if(typeof vistaClima!=='function')return {ok:false,avisos:['No se pudo cargar la vista del clima.']};
+   climaEdo=ed||'';if(o.variable&&VARS_CLIMA[o.variable])climaVar=o.variable;else if(o.variable)avisos.push(`Variable de clima desconocida: "${o.variable}" (tmax, tmin, lluvia o prob).`);
+   if(o.dia!=null&&o.dia!=='')climaDia=Math.max(0,Math.min(6,parseInt(o.dia,10)||0));}
+  else if(t==='cen'){const f=o.fruta||o.cultivo;if(f){const c=elegirDe(productosCen,f);if(c)prodCen=c;else avisos.push(`No hay comparación de centrales para "${f}".`);}}
+  else if(t==='exp'){const f=o.fruta||o.cultivo;if(f){const c=elegirDe(frutasExp,f,k=>EXP[k].nombre)||(frutasExp.includes(norm(f).replace(/ /g,''))?norm(f).replace(/ /g,''):null);
+   if(c)frutaExp=c;else avisos.push(`No hay datos de exportación de "${f}".`);}}
+ }catch(e){avisos.push('No se pudieron cargar los datos de esa vista.');}
+ capa(t);
+ return {ok:true,pestana:NOMBRE_PESTANA[t],estado:t==='prod'?edoSel:t==='cli'?(climaEdo||null):null,
+  cultivo:t==='prod'?cultivo:t==='nac'?culNac:t==='cen'?prodCen:t==='exp'?frutaExp:null,anio:t==='prod'?anio:t==='nac'?anioNac:null,avisos,hash:location.hash};}
+// Qué muestra el mapa ahora (para el asistente).
+function mapaVista(){return leerHash(location.hash);}
+window.mapaIr=mapaIr;window.mapaVista=mapaVista;
+addEventListener('hashchange',()=>{mapaIr(leerHash(location.hash))});
+mapaIr(leerHash(location.hash));
 </script></body></html>
 """
 
