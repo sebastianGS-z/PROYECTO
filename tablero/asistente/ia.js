@@ -536,7 +536,7 @@ export function usarMotor(est, texto, D) {
   if (est.flujo || est.seguirCon) return true;
   const it = M.intencion(texto);
   const n = M.normalizar(texto);
-  if (["borrar", "perfil", "mis_ofertas"].includes(it)) return true;
+  if (["borrar", "perfil", "mis_ofertas", "comprar_directo"].includes(it)) return true;
   // Su historial lo arma el motor con lo guardado en el teléfono; si además pregunta otra cosa ("…y ¿me conviene esperar?"),
   // va a la IA, que lo consulta con mi_historial (solo cifras agregadas).
   if (it === "historial" && !/\b(precio de hoy|a como esta|a cuanto esta|hoy|conviene|espero|esperar|compradores|quien)\b/.test(n)) return true;

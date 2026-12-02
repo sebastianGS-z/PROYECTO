@@ -139,7 +139,7 @@ import * as V from "./asistente/voz.js";
 import * as VN from "./asistente/voz-natural.js";
 import * as IA from "./asistente/ia.js";
 import * as DI from "./asistente/dictado.js";
-import { IA_URL } from "./asistente/config.js";
+import { IA_URL, WHATSAPP_EQUIPO } from "./asistente/config.js";
 
 // El asistente ya no es una ventana aparte: vive sobrepuesto en todas las páginas (asistente/flotante.js) y esta página se
 // carga dentro de ese marco con ?incrustado=1. Abierta sola (enlaces viejos, favoritos), lleva a la portada con el
@@ -722,6 +722,7 @@ else {
 
 (async () => {
   try { D = await cargar(); } catch (e) { $("#cargando").textContent = "No pude cargar los datos del observatorio. Revise su conexión e intente de nuevo."; return; }
+  D.whatsapp_equipo = WHATSAPP_EQUIPO; // venta directa: número del equipo (config.local.js, fuera del repo público)
   est = await Mem.leer("estado", {});
   await asegurarCompradores();
   const quiereVoz = await Mem.leer("voz", true);
