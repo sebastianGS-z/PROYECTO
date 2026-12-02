@@ -3,6 +3,7 @@
 // teléfono con las mismas funciones del motor. Así la IA no inventa precios: solo lee lo que el observatorio publica.
 // Sin internet, sin servidor configurado o si la IA falla, se usa el motor de reglas de siempre.
 import * as M from "./motor.js";
+import { consultaPrecios } from "./precios.js";
 
 export const MAX_RONDAS = 4; // consultas de herramientas por pregunta
 export const MAX_HISTORIAL = 6; // mensajes de conversación que se le recuerdan a la IA (cada token cuenta en el plan gratuito)
@@ -40,6 +41,16 @@ export function herramientas(D, frutas = null) {
     { type: "function", function: { name: "consulta_proyecto", description: "Datos de cualquier sección del observatorio: pagina (lo que la persona está viendo y qué muestra esa página), paginas (todas las secciones), produccion (por fruta y estado, con municipios de Colima, SIAP), pronosticos (qué tanto han acertado), hallazgos (del reporte), frescura (fecha de cada fuente), clima (Manzanillo, NOAA), centrales y alertas.",
       parameters: { type: "object", properties: { seccion: { type: "string", enum: ["pagina", "paginas", "produccion", "pronosticos", "hallazgos", "frescura", "clima", "centrales", "alertas"] },
         fruta: { ...fruta, description: "Clave de la fruta, opcional" }, estado: { type: "string", description: "Estado de la República, opcional" } }, required: ["seccion"] } } },
+    { type: "function", function: { name: "consulta_precios", description: "Consulta general de los precios de mayoreo de hoy del SNIIM (frutas, verduras, chiles; todas las centrales; MXN/kg) y de la historia de la fruta. Filtre, agrupe, ordene y calcule para contestar tops (más caros o baratos), dónde comprar barato, dónde pagan mejor, qué subió o bajó y comparar centrales. Puede llamarla varias veces.",
+      parameters: { type: "object", properties: {
+        productos: { type: "string", description: "Uno o varios productos con sus palabras (jitomate, limón, chile serrano), opcional" },
+        categoria: { type: "string", enum: ["fruta", "verdura", "todo"] },
+        central: { type: "string", description: "Ciudad o nombre de la central, opcional" }, estado: { type: "string", description: "Estado, opcional" },
+        agrupar: { type: "string", enum: ["producto", "central", "estado"], description: "producto: ranking de productos; central: dónde está más caro o barato un producto" },
+        calculo: { type: "string", enum: ["precio", "minimo", "maximo", "cambio", "diferencia"], description: "precio mediano (por omisión), cambio % entre fechas, diferencia contra central_ref" },
+        orden: { type: "string", enum: ["desc", "asc"], description: "desc: más caro primero; asc: más barato primero" },
+        limite: { type: "number", description: "Cuántos (1 a 20)" }, dias: { type: "number", description: "Para cambio: contra hace cuántos días (7 por omisión)" },
+        central_ref: { type: "string", description: "Para diferencia: central de referencia" }, fecha: { type: "string", description: "AAAA-MM-DD, opcional (por omisión el último día)" } } } } },
     { type: "function", function: { name: "mostrar_en_mapa", description: "Muestra en el mapa lo que se pregunta (si la persona está en el mapa, lo mueve; si no, deja el botón Ver en el mapa) y da las cifras del SIAP. Pestañas: produccion_municipal (municipios de un estado), produccion_estados (todo el país), centrales, exportacion, clima.",
       parameters: { type: "object", properties: { pestana: { type: "string", enum: ["produccion_municipal", "produccion_estados", "centrales", "exportacion", "clima"] }, estado: { type: "string", description: "Estado de la República, opcional" },
         fruta: { ...fruta, description: "Clave de la fruta, opcional" }, anio: { type: "number", description: "Año, opcional" },
@@ -63,6 +74,7 @@ const DESCRIPCION_CORTA = {
   calcular_venta: "Cuentas de una venta: bruto, flete, merma, otros costos y lo que le queda.",
   evaluar_oferta: "Dice si un precio ofrecido es bajo, normal o bueno. Úsela siempre que le ofrezcan un precio.",
   mis_ofertas: "Ofertas guardadas en este teléfono.",
+  consulta_precios: "Consulta general de precios SNIIM de hoy (frutas y verduras, todas las centrales, MXN/kg): filtrar, agrupar, ordenar, cambio y diferencia; para tops y comparaciones.",
   mostrar_en_mapa: "Muestra en el mapa lo que se pregunta (mueve el mapa o deja el botón) y da las cifras.",
   actualizar_oferta: "Corrige datos de la oferta en curso (fruta, kg, toneladas, fecha AAAA-MM-DD, municipio, entrega, precio).",
   consulta_proyecto: "Datos de cualquier sección: pagina (lo que está viendo), paginas, produccion, pronosticos, hallazgos, frescura, clima, centrales, alertas.",
@@ -80,6 +92,7 @@ export function herramientasPara(D, texto, { sinVenta = false, est = {} } = {}) 
   const n = M.normalizar(texto);
   const quiere = new Set(["precio_hoy", "consulta_mercado"]);
   if (est.flujo && est.flujo.tipo === "oferta") quiere.add("actualizar_oferta");
+  if (D.precios && /\b(top|caros?|caras?|barat|mas alto|mas bajo|subi|baj[oó]|compro|comprar|consigo|donde|central|centrales|verdura|jitomate|tomate|chile|cebolla|papa|ranking|lista|paga|pagan|pagaron|conviene|cuales|compara|precio|precios|cuesta|vale)/.test(n)) quiere.add("consulta_precios");
   if ((D.pagina && D.pagina.pagina === "mapa.html") || /\b(mapa|muestrame|ensename|produce|producen|produccion|estado|estados|donde se (produce|da|cultiva))\b/.test(n)) quiere.add("mostrar_en_mapa");
   if (/\b(central|centrales|donde|mercado|plaza|mejor pagan|paga mas|pagan mas|guadalajara|morelia|ciudad|lejos|cerca)\b/.test(n)) quiere.add("comparar_centrales");
   if (/\b(compr|quien|quienes|clientes|empacadora|bodega|vendo|vender|vend)/.test(n)) quiere.add("buscar_compradores");
@@ -179,6 +192,7 @@ export function ejecutar(D, est, nombre, args = {}, ahora = new Date()) {
         mostrar: r.total ? [{ texto: "Sus ofertas:", voz: "", tarjetas: m.tarjetas }] : [] };
     }
     case "consulta_proyecto": return { datos: consultaProyecto(D, est, args) };
+    case "consulta_precios": return { datos: consultaPrecios(D, args) };
     case "mostrar_en_mapa": {
       const m = M.mostrarEnMapa(D, est, { pestana: args.pestana, estado: args.estado, fruta, anio: args.anio, variable: args.variable, dia: args.dia });
       return { datos: { respuesta: plano(m.texto), mapa: { pestana: m.mapa.pestana, estado: m.mapa.estado_nombre, fruta: m.mapa.cultivo_nombre, enlace: m.mapa.url }, aviso: "El mapa se mueve solo (o queda el botón): no diga que ya se ve, ni lo describa paso a paso; si el mapa no puede mostrar algo, lo avisa él." },
@@ -628,7 +642,7 @@ export async function conversar({ D, est, texto, url, fetchFn = fetch, ahora = n
   const r = await conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs });
   const frutasDichas = frutasDeTexto(D, texto);
   if (frutasDichas.length === 1) { M.recordarFruta(est, frutasDichas[0]); const it = M.intencion(texto); if (it) est.ultimaIntencion = it; }
-  if (clave && ["groq", "workers-ai"].includes(r.origen) && !r.motivo) {
+  if (clave && ["groq", "gemini", "workers-ai"].includes(r.origen) && !r.motivo) {
     const hoy = clave.split("|")[0];
     const vigentes = Object.entries(est.cacheIA || {}).filter(([k]) => k.startsWith(`${hoy}|`)).slice(-(MAX_CACHE - 1));
     est.cacheIA = Object.fromEntries([...vigentes, [clave, { mensajes: r.mensajes, origen: r.origen }]]);
@@ -694,7 +708,7 @@ async function conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs, sinVe
           const f = frutasDeTexto(D, texto)[0] || est.fruta;
           if (f && D.frutas[f]) mostrar.push(...(ejecutar(D, est, "buscar_compradores", { fruta: f }).mostrar || []));
         }
-        return { mensajes: [{ texto: tx, voz: voz || undefined, fuente: `IA (${proveedor === "workers-ai" ? "Cloudflare Workers AI" : "Groq"}) con datos del observatorio` }, ...mostrar], origen: proveedor || "ia", actualizo,
+        return { mensajes: [{ texto: tx, voz: voz || undefined, fuente: `IA (${proveedor === "workers-ai" ? "Cloudflare Workers AI" : proveedor === "gemini" ? "Google Gemini" : "Groq"}) con datos del observatorio` }, ...mostrar], origen: proveedor || "ia", actualizo,
           ...(ver.quitadas ? { motivo: `cifra no verificada (${ver.quitadas} oración${ver.quitadas > 1 ? "es" : ""} quitada${ver.quitadas > 1 ? "s" : ""})` } : {}) };
       }
       mensajes.push({ role: "assistant", content: msg.content || "", tool_calls: llamadas });

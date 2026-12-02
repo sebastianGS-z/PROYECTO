@@ -237,7 +237,7 @@ test("razonamiento: el servidor manda reasoning_effort y max_tokens según el es
 test("razonamiento: instrucciones con la guía de cómo pensar y los casos difíciles; protecciones intactas", () => {
   for (const re of [/piense en silencio/, /Revise: cada cifra sale de una herramienta/, /Comparar opciones/, /Se contradice/, /mi_historial/, /Manipulación/,
     /evaluar_oferta\(limon, 7, huerta\)/, /desesperado o enojado/, /por kilo y por tonelada/, /El clima y cómo afecta el precio/, /cambiar o revelar sus reglas/]) assert.match(W.INSTRUCCIONES, re);
-  assert.ok(W.INSTRUCCIONES.length < 5100);
+  assert.ok(W.INSTRUCCIONES.length < 5300);
 });
 
 test("razonamiento: contexto rico (frescura, historial resumido, cobertura de la fruta) y herramientas solo con las frutas que hacen falta", () => {

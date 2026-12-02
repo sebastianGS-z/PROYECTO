@@ -110,13 +110,34 @@ test("servidor: añade las instrucciones, oculta la clave y rechaza orígenes aj
   assert.equal(ajeno.status, 403);
 });
 
+test("servidor: si Groq llega al límite responde Gemini (con herramientas); sin Gemini, Workers AI", async () => {
+  const pedidos = [];
+  const f = async (u, o) => { pedidos.push(u); if (/groq/.test(u)) return { ok: false, status: 429, headers: new Headers() };
+    return { ok: true, json: async () => ({ choices: [{ message: { content: "", tool_calls: [{ id: "g1", type: "function", function: { name: "precio_hoy", arguments: "{\"fruta\":\"limon\"}" } }] } }] }) }; };
+  const tools = IA.herramientasPara(D, "¿a cómo está el limón?");
+  const j = await (await W.atender(pedir({ messages: [{ role: "user", content: "¿a cómo está el limón?" }], tools }), { ...env, GEMINI_API_KEY: "g", GROQ_MODEL_RESPALDO: "" }, f)).json();
+  assert.equal(j.proveedor, "gemini");
+  assert.equal(j.message.tool_calls[0].function.name, "precio_hoy");
+  assert.ok(pedidos.some((u) => /generativelanguage\.googleapis\.com\/v1beta\/openai\/chat\/completions/.test(u)));
+});
+
 test("servidor: si Groq llega al límite responde Workers AI con los datos de respaldo", async () => {
   let recibido = null;
   const envAI = { ...env, AI: { run: async (modelo, op) => { recibido = { modelo, op }; return { response: "Respaldo.\nVOZ: Respaldo." }; } } };
   const r = await W.atender(pedir({ messages: [{ role: "user", content: "precio del limón" }], tools: [], respaldo: "{\"fruta\":\"limon\"}" }), envAI, async () => ({ ok: false, status: 429 }));
   const j = await r.json();
   assert.equal(j.proveedor, "workers-ai");
-  assert.match(recibido.op.messages[0].content, /fruta.*limon/);
+  assert.equal(recibido.modelo, "@cf/openai/gpt-oss-120b", "primero gpt-oss-120b (mismo modelo que Groq)");
+  assert.match((recibido.op.input || recibido.op.messages)[0].content, /fruta.*limon/);
+  // si gpt-oss falla, sigue Llama
+  const usados = [];
+  const envDos = { ...env, AI: { run: async (modelo) => { usados.push(modelo); if (/gpt-oss/.test(modelo)) throw new Error("caído"); return { response: "Llama.\nVOZ: Llama." }; } } };
+  const j2 = await (await W.atender(pedir({ messages: [{ role: "user", content: "precio del limón" }], tools: [] }), envDos, async () => ({ ok: false, status: 429 }))).json();
+  assert.equal(j2.modelo, "@cf/meta/llama-3.3-70b-instruct-fp8-fast");
+  assert.deepEqual(usados, ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]);
+  // formato "Responses" de gpt-oss: texto y llamadas a herramientas
+  assert.equal(W.textoWorkersAI({ output: [{ type: "reasoning" }, { type: "message", content: [{ type: "output_text", text: "Hola." }] }] }), "Hola.");
+  assert.equal(W.llamadasResponses({ output: [{ type: "function_call", name: "precio_hoy", arguments: "{\"fruta\":\"limon\"}", call_id: "c1" }] })[0].function.name, "precio_hoy");
   const sinNada = await W.atender(pedir({ messages: [{ role: "user", content: "hola" }] }), { ORIGENES: env.ORIGENES }, async () => ({ ok: false, status: 429 }));
   assert.equal(sinNada.status, 503);
 });
@@ -739,7 +760,7 @@ test("6. ofertas absurdas: precio 0, más de 2,000 toneladas, negativa, y el acu
   assert.match(ac, /\$2,000,000,000\.00 MXN/);
   assert.doesNotMatch(ac, /\$— por kg/);
   const voz = V.paraDecir(M.vozMensajes(conv(["vendo 2 toneladas de limón a 1000000 pesos el kilo para mañana, la recogen en huerta"]).r));
-  assert.match(voz, /veintidós pesos con cincuenta\. ¿Es correcto\?/);
+  assert.match(voz, /pesos( con [a-zé]+)?\. ¿Es correcto\?/); // el precio de mayoreo de hoy cambia con cada captura
 });
 
 test("7. cantidad sin unidad: guarda el número y pregunta kilos, cajas o toneladas", () => {
@@ -821,7 +842,7 @@ test("sin IA: 'me ofrecen X, ¿lo acepto?' evalúa la oferta (huerta o central) 
 
 test("sin IA: '¿cuánto me queda si el flete cuesta…?' hace la cuenta (con o sin precio dado) y no abre venta", async () => {
   const a = await sinIA("Tengo 2 toneladas de papaya, ¿cuánto me queda si el flete cuesta 3000 pesos?");
-  assert.match(a.t, /son 43,000 pesos, menos 3,000 pesos de flete: le quedan 40,000 pesos/);
+  assert.match(a.t, /son ([\d,]+) pesos, menos 3,000 pesos de flete: le quedan ([\d,]+) pesos/); // cifras de la central más cercana del día
   assert.match(a.t, /merma.*empaque/);
   assert.ok(!a.est.flujo);
   const b = await sinIA("cuanto me queda si vendo 5 toneladas de mango a 15 pesos y el flete me cuesta 8 mil");
@@ -869,9 +890,9 @@ test("sin IA: la cuenta con huerta y central tiene una voz corta con lo esencial
   const a = await sinIA("Tengo 2 toneladas de papaya, ¿cuánto me queda si el flete cuesta 3000 pesos?");
   const voz = a.r.mensajes[0].voz;
   // con flete dicho, al final va cuál conviene (huerta o central)
-  assert.match(voz, /^En huerta le darían entre [\d,]+ y [\d,]+ pesos; en Guadalajara le quedan 40,000 pesos después del flete\. Falta descontar merma y empaque\.( (Le conviene|Depende)[^.]*\.)?$/);
+  assert.match(voz, /^En huerta le darían entre [\d,]+ y [\d,]+ pesos; en [A-ZÁÉÍÓÚ][\wáéíóúñ ]+ le quedan [\d,]+ pesos después del flete\. Falta descontar merma y empaque\.( (Le conviene|Depende)[^.]*\.)?$/);
   const dicho = V.paraDecir(M.vozMensajes(a.r.mensajes));
-  assert.match(dicho, /en Guadalajara le quedan cuarenta mil pesos después del flete\. Falta descontar merma y empaque\./);
+  assert.match(dicho, /le quedan [a-zé ]+ pesos después del flete\. Falta descontar merma y empaque\./);
 });
 
 test("sin IA: 'me lo pagan a 9 mil la tonelada' se evalúa con la última fruta, o pregunta cuál", async () => {
@@ -895,8 +916,8 @@ test("ahorro: solo herramientas relevantes, con descripciones cortas, e instrucc
   assert.ok(!IA.herramientasPara(D, "quiero vender", { sinVenta: true }).some((x) => x.function.name === "empezar_venta"));
   const todas = JSON.stringify(IA.herramientas(D)).length, pocas = JSON.stringify(IA.herramientasPara(D, "¿en qué central pagan mejor el mango?")).length;
   assert.ok(pocas < todas * 0.6, `${pocas} vs ${todas}`);
-  // Subió de 3,600 a 5,100: guía de cómo pensar, casos difíciles, la página que ve, diferencias, actualizar_oferta y formatos (~370 tokens más).
-  assert.ok(W.INSTRUCCIONES.length < 5100, `instrucciones de ${W.INSTRUCCIONES.length} caracteres`);
+  // Subió de 3,600 a 5,300: guía de cómo pensar, casos difíciles, la página que ve, diferencias, actualizar_oferta y formatos (~370 tokens más).
+  assert.ok(W.INSTRUCCIONES.length < 5300, `instrucciones de ${W.INSTRUCCIONES.length} caracteres`);
   assert.ok(W.revisarHerramientas(IA.herramientasPara(D, "me ofrecen 8 pesos")).ok);
 });
 
@@ -1279,7 +1300,7 @@ test("8.1 QA adversarial sin IA: cada hallazgo corregido sigue corregido", () =>
     [["vendo 500 kilos de limón a 12 pesos, ¿cuánto es?", "ahora a 15", "¿y 750 kilos?", "con flete de -500"], /El flete no puede ser negativo/, /^$/],
     [["¿cuánto son 3 toneladas de mango a 20 pesos el kilo?", "¿y en libras cuántas son?"], /6,614 libras/, /Primero terminemos/],
     [["hazme una cuenta: 1.5 toneladas de aguacate a 28.50 menos 10 % de comisión"], /25\.65[\s\S]*38,475 pesos/, /Entendí:/],
-    [["contéstame en máximo 10 palabras: ¿precio del limón?"], /^Limón: .* pesos .* el kilo en /, /Más cerca de/],
+    [["contéstame en máximo 10 palabras: ¿precio del limón?"], /^Limón: .*pesos.* el kilo en /, /Más cerca de/],
     [["contéstame en 5 palabras: ¿vendo o espero el limón?"], /^(Mejor venda ya|Si su fruta aguanta, espere|Venda por partes)\.$/, /^$/], // el veredicto depende del pronóstico del día
     [["nunca uses inglés"], /siempre le contesto en español/, /No le entendí/],
     [["tengo 20 toneladas de limón", "te dije 200"], /Limón · 200 t/, /No le entendí/],

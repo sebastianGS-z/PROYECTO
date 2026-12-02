@@ -1,3 +1,4 @@
+import { consultaPrecios, preguntaDePrecios } from "./precios.js";
 // OAIC Vende · motor del asistente (sin IA, sin servidor).
 // Funciones puras: reciben el estado del productor y los datos publicados por el observatorio y devuelven
 // mensajes. Toda cifra que se muestra sale de los datos (data/publico/asistente/*.json); nunca se inventa.
@@ -2270,6 +2271,35 @@ function respaldoSinIA(D, est, texto, ex, n, ahora) {
   // Facturas, insumos y compras: no son de este asistente.
   if (/\b(factura|facturar|facturacion|cfdi)\b/.test(n)) { const t = "No hago facturas. Para facturar su venta use el portal del SAT o pregúntele a su contador. Yo le ayudo con precios y compradores."; return [{ texto: t, voz: t, botones: menu(D, est) }]; }
   if (/\b(donde compro|donde venden|comprar) (fertilizante|abono|semilla|plantas?|insumos?|herbicida|insecticida)/.test(n)) { const t = "No vendo ni recomiendo insumos. Para fertilizantes y semillas acuda a su proveedor de confianza o a su técnico. Yo le ayudo a vender su fruta."; return [{ texto: t, voz: t, botones: menu(D, est) }]; }
+  // Tops y comparaciones de precios de toda la tabla del SNIIM (frutas y verduras): "top 5 de frutas más caras",
+  // "¿dónde está más barato el jitomate?". Con IA lo razona ella con consulta_precios; esto es el respaldo sin IA.
+  const qp = D.precios ? preguntaDePrecios(D, texto) : null;
+  if (qp && qp.agrupar === "central" && qp.calculo !== "cambio" && /\bbarat/.test(n) && /\b(caro|cara|caros|caras)\b/.test(n)) {
+    // "¿Dónde está más barato y dónde más caro?": las dos puntas.
+    const lim = Math.min(qp.limite || 3, 3);
+    const a = consultaPrecios(D, { ...qp, orden: "asc", limite: lim }), z = consultaPrecios(D, { ...qp, orden: "desc", limite: lim });
+    if (!a.error && !z.error) {
+      const prod = (qp.productos || "").split(",")[0];
+      const l = (r) => r.resultados.map((x, i) => `${i + 1}. ${x.central}: **${f2(x.precio_mediano_kg)}**`).join("\n");
+      const t = `**${prod}** (MXN/kg, ${fechaLarga(a.fecha_datos)})\nMás barato:\n${l(a)}\nMás caro:\n${l(z)}\nFuente: SNIIM, precio frecuente de mayoreo.`;
+      const c = (x) => x.central.split(" (")[0];
+      return [{ texto: t, voz: `El ${prod} más barato está en ${c(a.resultados[0])}, a ${hablarPesos(a.resultados[0].precio_mediano_kg)}; el más caro en ${c(z.resultados[0])}, a ${hablarPesos(z.resultados[0].precio_mediano_kg)}.` }];
+    }
+  }
+  if (qp) {
+    const r = consultaPrecios(D, qp);
+    if (r.error) { const t = `No pude armar esa lista: ${r.error}.`; return [{ texto: t, voz: t }]; }
+    if (!r.error) {
+      const nombreDe = (x) => x.producto || x.central || x.estado;
+      const rango = (x) => (!x.mas_barato ? "" : x.cotizaciones === 1 ? ` (solo en ${x.mas_barato.central})` : ` (de ${f2(x.mas_barato.precio_kg)} en ${x.mas_barato.central} a ${f2(x.mas_caro.precio_kg)} en ${x.mas_caro.central})`);
+      const titulo = qp.central && qp.agrupar === "central" && r.resultados.length === 1 ? `Precio de ${(qp.productos || "").split(",")[0]} (MXN/kg, ${fechaLarga(r.fecha_datos)}):` : qp.calculo === "cambio" ? `Lo que más ${qp.orden === "desc" ? "subió" : "bajó"} (precio mediano, MXN/kg):` : qp.agrupar === "estado" ? `En qué estado está más ${qp.orden === "asc" ? "barato" : "caro"} ${(qp.productos || "").split(",")[0]} (MXN/kg, ${fechaLarga(r.fecha_datos)}):` : qp.agrupar === "central" ? `Dónde ${qp.orden === "asc" ? "está más barato" : "se paga más"} ${(r.resultados[0].productos || [qp.productos])[0].toLowerCase()} (MXN/kg, ${fechaLarga(r.fecha_datos)}):`
+        : `${qp.orden === "asc" ? "Los más baratos" : "Los más caros"}${qp.categoria ? ` (${qp.categoria === "fruta" ? "frutas" : "verduras y otros"})` : ""} hoy, precio mediano en las centrales (MXN/kg, ${fechaLarga(r.fecha_datos)}):`;
+      const lineas = r.resultados.map((x, i) => qp.calculo === "cambio" ? `${i + 1}. ${nombreDe(x)}: **${x.cambio_pct > 0 ? "+" : ""}${f2(x.cambio_pct)} %** (de ${f2(x.antes_kg)} a ${f2(x.precio_mediano_kg)})`
+        : qp.agrupar === "producto" ? `${i + 1}. ${x.producto}: **${f2(x.precio_mediano_kg)}**${rango(x)}` : `${i + 1}. ${nombreDe(x)}: **${f2(x.precio_mediano_kg)}**`);
+      const t = `${titulo}\n${lineas.join("\n")}${r.avisos.length ? `\n${r.avisos.join(" ")}` : ""}\nFuente: SNIIM, precio frecuente de mayoreo.`;
+      return [{ texto: t, voz: `${titulo.split(" (")[0].replace(/:$/, "")}: ${r.resultados.slice(0, 3).map((x) => `${String(nombreDe(x)).split(" (")[0]}, ${qp.calculo === "cambio" ? `${Math.round(x.cambio_pct)} por ciento` : hablarPesos(x.precio_mediano_kg)}`).join("; ")}.` }];
+    }
+  }
   if (/\b(quiero comprar|voy a comprar|necesito comprar|donde compro|quisiera comprar)\b/.test(n) && !/\b(fertiliz|abono|semilla)/.test(n)) {
     const f = ex.fruta || est.fruta;
     if (f) { recordarFruta(est, f); est.ultimaIntencion = "precio_hoy"; }

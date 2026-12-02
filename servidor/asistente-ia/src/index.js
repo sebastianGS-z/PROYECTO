@@ -23,6 +23,7 @@ Reglas:
 - Quiere vender o registrar una venta: empezar_venta. Si hay "Oferta que está registrando ahora", use esos datos.
 - Pronósticos o "conviene esperar" solo si los consultó (consulta_mercado vender_o_esperar o pronostico). El pronóstico es del próximo mes, no de la semana: dígalo así.
 - No recomiende una central a más de 500 km solo porque paga más: sugiera la cercana y diga que hay que comparar el flete. Una cifra con + o − de comparar_centrales es diferencia, no precio ("paga X menos que Guadalajara"); si es negativa, no conviene mandar ahí aunque el flete sea barato.
+- Tops, rankings, dónde comprar barato, dónde pagan mejor, qué subió, verduras o comparar centrales: consulta_precios (las veces que haga falta), con su fecha.
 - Fechas: use "Próximos días". Si una herramienta trae "aviso", inclúyalo.
 
 Casos difíciles:
@@ -46,7 +47,7 @@ Termine SIEMPRE con una línea "VOZ:" de una o dos oraciones de usted, para leer
 // vueltas de herramientas de una misma pregunta (cada pregunta puede hacer hasta 5 llamadas).
 const LIMITES = { mensajes: 40, caracteres: 40000, herramientas: 16, porMinuto: 20, llamadasPorMinuto: 100, llamadasPorDia: 300, bytesHerramienta: 4096 };
 // Solo las herramientas del asistente: así nadie usa el servidor (y el saldo de Groq) como IA de propósito general.
-export const HERRAMIENTAS_PERMITIDAS = ["precio_hoy", "consulta_mercado", "comparar_centrales", "buscar_compradores", "precio_en_huerta", "calcular_venta", "evaluar_oferta", "mis_ofertas", "mi_historial", "consulta_proyecto", "mostrar_en_mapa", "actualizar_oferta", "empezar_venta"];
+export const HERRAMIENTAS_PERMITIDAS = ["precio_hoy", "consulta_mercado", "comparar_centrales", "buscar_compradores", "precio_en_huerta", "calcular_venta", "evaluar_oferta", "mis_ofertas", "mi_historial", "consulta_proyecto", "consulta_precios", "mostrar_en_mapa", "actualizar_oferta", "empezar_venta"];
 
 // Cuánto razona gpt-oss antes de contestar. La página pide "medium" en preguntas difíciles (varias preguntas, comparar,
 // vender o esperar, una oferta con cifras, contradicciones) y "low" en las simples. Medium gasta más tokens (el plan
@@ -126,6 +127,53 @@ async function groq(env, messages, tools, fetchFn, esfuerzo = "low") {
   throw Object.assign(new Error(motivos.join("; ")), { respaldo: true });
 }
 
+// ---------------------------------------------------------------- Gemini (Google AI Studio, gratis sin tarjeta)
+// Primer respaldo después de Groq: API compatible con OpenAI (mismas herramientas y mensajes). Clave en el secreto
+// GEMINI_API_KEY; modelos en GEMINI_MODELOS (lista; si uno no existe o se agota, sigue el siguiente).
+export const MODELOS_GEMINI = "gemini-2.5-flash,gemini-2.0-flash";
+export function modelosGemini(env) {
+  return [...new Set(String(env.GEMINI_MODELOS || MODELOS_GEMINI).split(",").map((x) => x.trim()).filter(Boolean))];
+}
+// Cualquier proveedor con API compatible con OpenAI (por ahora Gemini): mismas herramientas y mensajes.
+async function compatibleModelo(nombre, url, clave, modelo, messages, tools, fetchFn, extra = {}, encabezados = {}) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const r = await fetchFn(url, { method: "POST", signal: ctl.signal,
+      headers: { Authorization: `Bearer ${clave}`, "Content-Type": "application/json", ...encabezados },
+      body: JSON.stringify({ model: modelo, messages: [{ role: "system", content: INSTRUCCIONES }, ...messages], ...(tools.length ? { tools, tool_choice: "auto" } : {}),
+        temperature: 0.3, max_tokens: 1500, ...extra }) });
+    if (!r.ok) {
+      const cuerpo = typeof r.text === "function" ? String(await r.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 400) : "";
+      throw new Error(`${nombre} ${r.status}${cuerpo ? ` (${cuerpo})` : ""}`);
+    }
+    let datos;
+    if (typeof r.text === "function") {
+      const crudo = await r.text();
+      try { datos = JSON.parse(crudo); } catch { throw new Error(`${nombre}: respuesta que no es JSON (status ${r.status}, ${(r.headers && r.headers.get && r.headers.get("content-type")) || "?"}: ${String(crudo).slice(0, 80)})`); }
+    } else datos = await r.json();
+    const m = (datos.choices || [])[0];
+    if (!m || !m.message) throw new Error(`${nombre} sin respuesta`);
+    const content = String(m.message.content || "").replace(/<think>[\s\S]*?<\/think>\s*/g, "").trim();
+    const tool_calls = (m.message.tool_calls || []).map((c, i) => ({ id: c.id || `gm_${Date.now()}_${i}`, type: "function",
+      function: { name: String((c.function || {}).name || ""), arguments: typeof (c.function || {}).arguments === "string" ? c.function.arguments : JSON.stringify((c.function || {}).arguments || {}) } }));
+    if (!content && !tool_calls.length) throw new Error(`${nombre} respuesta vacía`);
+    return { content, tool_calls };
+  } catch (e) {
+    if (e.name === "AbortError") throw new Error(`${nombre} tardó demasiado`);
+    throw e;
+  } finally { clearTimeout(t); }
+}
+async function gemini(env, messages, tools, fetchFn) {
+  if (!env.GEMINI_API_KEY) throw new Error("sin clave de Gemini");
+  const motivos = [];
+  for (const modelo of modelosGemini(env)) {
+    try { return { ...(await compatibleModelo("Gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", env.GEMINI_API_KEY, modelo, messages, tools, fetchFn, { reasoning_effort: "low" })), modelo }; }
+    catch (e) { motivos.push(`${modelo}: ${e.message}`); }
+  }
+  throw new Error(motivos.join("; "));
+}
+
 // Qué tope de Groq se agotó (para el motivo del respaldo).
 export function topeGroq(r) {
   const h = (k) => (r.headers && r.headers.get(k)) || "";
@@ -195,23 +243,63 @@ export function llamadasWorkersAI(r) {
   }).filter((c) => c.function.name);
 }
 
-async function workersAI(env, messages, respaldo, tools = []) {
-  if (!env.AI) throw new Error("sin Workers AI");
-  const modelo = env.CF_MODEL || "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+// Respaldo en Workers AI, en cadena: primero gpt-oss-120b (el mismo modelo que en Groq, mucho mejor que Llama para
+// razonar y usar herramientas) y, si falla, Llama 3.3 70B. CF_MODELOS: lista separada por comas.
+export const MODELOS_CF = "@cf/openai/gpt-oss-120b,@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+export function modelosCF(env) {
+  return [...new Set(String(env.CF_MODELOS || env.CF_MODEL_LISTA || MODELOS_CF).split(",").map((x) => x.trim()).filter(Boolean))];
+}
+// Texto de una respuesta de Workers AI: formato chat (response / choices) o el de "Responses" de gpt-oss (output[]).
+export function textoWorkersAI(r) {
+  if (!r) return "";
+  if (typeof r === "string") return r;
+  if (r.response) return typeof r.response === "string" ? r.response : JSON.stringify(r.response);
+  const ch = r.choices && r.choices[0] && r.choices[0].message;
+  if (ch && ch.content) return ch.content;
+  if (Array.isArray(r.output)) {
+    const partes = [];
+    for (const o of r.output) if (o && o.type === "message") for (const c of o.content || []) if (c && (c.type === "output_text" || c.text)) partes.push(c.text || "");
+    if (partes.length) return partes.join("\n");
+  }
+  if (typeof r.output_text === "string") return r.output_text;
+  return "";
+}
+// Llamadas a herramientas en formato "Responses" (gpt-oss): output[] con type "function_call".
+export function llamadasResponses(r) {
+  return ((r && r.output) || []).filter((o) => o && o.type === "function_call" && o.name).map((o, i) => ({ id: o.call_id || o.id || `cf_${Date.now()}_${i}`, type: "function",
+    function: { name: String(o.name), arguments: typeof o.arguments === "string" ? o.arguments : JSON.stringify(o.arguments || {}) } }));
+}
+
+async function workersAIModelo(env, modelo, messages, respaldo, tools) {
+  const gptOss = /gpt-oss/.test(modelo);
   if (tools.length) {
     try {
       const planas = tools.map((t) => ({ name: t.function.name, description: t.function.description, parameters: t.function.parameters }));
-      const r = await env.AI.run(modelo, { messages: aplanar(messages, respaldo, true), tools: planas, max_tokens: 700, temperature: 0.3 });
-      const llamadas = llamadasWorkersAI(r);
-      const content = typeof r === "string" ? r : r.response || "";
+      const r = gptOss
+        ? await env.AI.run(modelo, { input: aplanar(messages, respaldo, true), tools: planas.map((t) => ({ type: "function", ...t })), reasoning: { effort: "low" }, max_output_tokens: 1000 })
+        : await env.AI.run(modelo, { messages: aplanar(messages, respaldo, true), tools: planas, max_tokens: 700, temperature: 0.3 });
+      const llamadas = gptOss ? [...llamadasResponses(r), ...llamadasWorkersAI(r)] : llamadasWorkersAI(r);
       if (llamadas.length) return { content: "", tool_calls: llamadas };
+      const content = textoWorkersAI(r);
       if (content) return { content, tool_calls: [] };
     } catch { /* este modelo no aceptó herramientas: se contesta sin ellas */ }
   }
-  const r = await env.AI.run(modelo, { messages: aplanar(messages, respaldo), max_tokens: 700, temperature: 0.3 });
-  const content = typeof r === "string" ? r : r.response || (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content) || "";
-  if (!content) throw new Error("Workers AI sin respuesta");
+  const r = gptOss
+    ? await env.AI.run(modelo, { input: aplanar(messages, respaldo), reasoning: { effort: "low" }, max_output_tokens: 1000 })
+    : await env.AI.run(modelo, { messages: aplanar(messages, respaldo), max_tokens: 700, temperature: 0.3 });
+  const content = textoWorkersAI(r);
+  if (!content) throw new Error(`${modelo} sin respuesta`);
   return { content, tool_calls: [] };
+}
+
+async function workersAI(env, messages, respaldo, tools = [], soloModelo = null) {
+  if (!env.AI) throw new Error("sin Workers AI");
+  const motivos = [];
+  for (const modelo of soloModelo ? [soloModelo] : modelosCF(env)) {
+    try { return { ...(await workersAIModelo(env, modelo, messages, respaldo, tools)), modelo }; }
+    catch (e) { motivos.push(`${modelo}: ${e.message}`); }
+  }
+  throw new Error(motivos.join("; "));
 }
 
 // Monitoreo sin datos personales (ni IP ni texto): cuántas respuestas da cada proveedor y modelo, cuántas caen a 503
@@ -298,7 +386,7 @@ export async function atender(request, env, fetchFn = fetch) {
   if (request.method === "OPTIONS") return new Response(null, { status: c.ok ? 204 : 403, headers: c.headers });
   if (request.method === "GET" && url.pathname === "/salud") {
     const dia = new Date().toISOString().slice(0, 10);
-    return json({ ok: true, groq: !!env.GROQ_API_KEY, respaldo: !!env.AI, modelos: modelosGroq(env), hoy: { dia, ...(CONTEO[dia] || {}), nota: "muestra de esta instancia; el total está en los registros del Worker" } }, 200, c.headers);
+    return json({ ok: true, groq: !!env.GROQ_API_KEY, gemini: !!env.GEMINI_API_KEY, respaldo: !!env.AI, modelos: modelosGroq(env), modelos_gemini: modelosGemini(env), modelos_cf: modelosCF(env), hoy: { dia, ...(CONTEO[dia] || {}), nota: "muestra de esta instancia; el total está en los registros del Worker" } }, 200, c.headers);
   }
   if (request.method !== "POST" || !["/chat", "/voz"].includes(url.pathname)) return json({ error: "no encontrado" }, 404, c.headers);
   if (!c.ok) return json({ error: "origen no permitido" }, 403, {});
@@ -319,20 +407,38 @@ export async function atender(request, env, fetchFn = fetch) {
   const tools = revisadas.tools;
   const respaldo = typeof body.respaldo === "string" ? body.respaldo.slice(0, 6000) : "";
   try {
+    // Prueba del respaldo: con PRUEBA_RESPALDO="1" en el Worker y {"probar_respaldo": true} en la petición, se salta Groq.
+    if (env.PRUEBA_RESPALDO === "1" && body.probar_respaldo === true) throw Object.assign(new Error("prueba del respaldo"), { respaldo: true });
     const esfuerzo = esfuerzoDe(body.esfuerzo);
     const { modelo, ...message } = await groq(env, messages, tools, fetchFn, esfuerzo);
     contar("respuesta", { proveedor: "groq", modelo, esfuerzo });
     return json({ message, proveedor: "groq", modelo, esfuerzo }, 200, c.headers);
   } catch (e) {
     if (!e.respaldo) { contar("error_502"); return json({ error: String(e.message || e) }, 502, c.headers); }
+    // Respaldo con herramientas: Gemini (salvo que una prueba pida un modelo de Workers AI en particular).
+    const prueba = env.PRUEBA_RESPALDO === "1" ? body.modelo_respaldo : null;
+    const pideCF = prueba && modelosCF(env).includes(prueba);
+    let motivoGemini = "";
+    if (!pideCF) {
+      try {
+        const { modelo: modeloG, ...message } = await gemini(env, messages, tools, fetchFn);
+        contar("respuesta", { proveedor: "gemini", modelo: modeloG });
+        return json({ message, proveedor: "gemini", modelo: modeloG, motivo: String(e.message || e) }, 200, c.headers);
+      } catch (eg) {
+        motivoGemini = String(eg.message || eg);
+        if (env.PRUEBA_RESPALDO === "1" && body.modelo_respaldo === "gemini") return json({ error: `Gemini no disponible: ${motivoGemini}` }, 503, c.headers);
+      }
+    }
     try {
-      const message = await workersAI(env, messages, respaldo, tools);
-      contar("respuesta", { proveedor: "workers-ai", modelo: env.CF_MODEL || "llama-3.3-70b" });
-      return json({ message, proveedor: "workers-ai", motivo: String(e.message || e) }, 200, c.headers);
+      // En una prueba del respaldo se puede pedir un solo modelo de la lista (para comparar gpt-oss contra Llama).
+      const solo = env.PRUEBA_RESPALDO === "1" && modelosCF(env).includes(body.modelo_respaldo) ? body.modelo_respaldo : null;
+      const { modelo: modeloCF, ...message } = await workersAI(env, messages, respaldo, tools, solo);
+      contar("respuesta", { proveedor: "workers-ai", modelo: modeloCF });
+      return json({ message, proveedor: "workers-ai", modelo: modeloCF, motivo: `${String(e.message || e)}${motivoGemini ? `; ${motivoGemini}` : ""}` }, 200, c.headers);
     } catch (e2) {
       // Solo el tipo de tope (429, 404…), nunca el texto de la pregunta.
       contar("error_503", { causa: (String(e.message).match(/Groq \d{3}/g) || []).join(",").slice(0, 80) });
-      return json({ error: `IA no disponible: ${e.message}; ${e2.message}` }, 503, c.headers);
+      return json({ error: `IA no disponible: ${e.message}; ${motivoGemini ? `${motivoGemini}; ` : ""}${e2.message}` }, 503, c.headers);
     }
   }
 }

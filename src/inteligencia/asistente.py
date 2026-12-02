@@ -402,6 +402,9 @@ def ejecutar(base: Path = BASE_DIR) -> dict[str, Any]:
     # Resumen de todo el observatorio para el asistente sobrepuesto en cada página.
     from src.inteligencia.proyecto_asistente import construir
     escribir(out / "proyecto.json", construir(base, b))
+    # Tabla de precios del SNIIM (frutas y verduras de todas las centrales) para la consulta general de la IA.
+    from src.inteligencia.precios_asistente import construir as construir_precios
+    escribir(out / "precios.json", construir_precios(base, b.get("centrales", [])))
     if indice:
         escribir(out / "compradores.json", indice)
     return {"frutas": len(FRUTAS), "frutas_ampliadas": ampliadas, "centrales": len(b["centrales"]), "municipios": len(b["municipios"]), "estados_directorio": len(archivos),
