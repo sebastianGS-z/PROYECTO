@@ -458,7 +458,7 @@ def admin(base: Path = BASE_DIR) -> str:
 
 def barra(actual: str) -> str:
     """Barra de navegación del portal, igual en todas las páginas (se inyecta en las que no genera este módulo)."""
-    estilo = "text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap"
+    estilo = "text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center"
     enlaces = "".join(f'<a href="{h}"{" aria-current=page" if h == actual else ""} style="color:{"#d9ed8c" if h == actual else "#e7eee9"};{estilo}">{n}</a>' for h, n in NAV)
     tecnica = f'<a href="{NAV_TECNICA}" style="color:#9fb7a9;{estilo};margin-left:auto;font-weight:500">Documentación técnica</a>'
     marca = ('<a href="inicio.html" aria-label="AGROCOL, inicio" style="text-decoration:none;display:flex;align-items:center;gap:7px;margin-right:8px;white-space:nowrap">'
@@ -480,6 +480,42 @@ def inyectar_barra(ruta: Path) -> bool:
         return False
     j = t.index(">", i) + 1
     ruta.write_text(t[:j] + barra(ruta.name) + t[j:], encoding="utf-8")
+    return True
+
+
+SITIO = "https://sebastiangs-z.github.io/PROYECTO/tablero/"
+DESCRIPCION = "Precio de hoy de la fruta de Colima, lo que recibe el productor y venta directa con pago el mismo día. Datos oficiales SNIIM, SIAP e INEGI."
+
+
+def cabeza(ruta: Path) -> str:
+    """Ícono, manifiesto (se instala en el celular) y vista previa para WhatsApp y redes, igual en todas las páginas."""
+    t = ruta.read_text(encoding="utf-8")
+    i, j = t.find("<title>"), t.find("</title>")
+    titulo = html.unescape(t[i + 7:j]) if 0 <= i < j else "AGROCOL"
+    return ('<!--agrocol-cabeza--><link rel="icon" href="marca/icono.svg" type="image/svg+xml">'
+            '<link rel="apple-touch-icon" href="marca/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">'
+            '<meta name="theme-color" content="#143d31"><meta property="og:type" content="website"><meta property="og:locale" content="es_MX">'
+            f'<meta property="og:site_name" content="AGROCOL"><meta property="og:title" content="{html.escape(titulo)}">'
+            f'<meta property="og:description" content="{DESCRIPCION}"><meta property="og:url" content="{SITIO}{ruta.name}">'
+            f'<meta property="og:image" content="{SITIO}marca/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            '<meta name="twitter:card" content="summary_large_image"><!--/agrocol-cabeza-->')
+
+
+def inyectar_cabeza(ruta: Path) -> bool:
+    """Pone (o reemplaza) el bloque de ícono y vista previa antes de </head>; agrega descripción si falta. Idempotente."""
+    if not ruta.is_file():
+        return False
+    t = ruta.read_text(encoding="utf-8")
+    if "<!--agrocol-cabeza-->" in t:
+        i = t.index("<!--agrocol-cabeza-->")
+        t = t[:i] + t[t.index("<!--/agrocol-cabeza-->", i) + len("<!--/agrocol-cabeza-->"):]
+    k = t.find("</head>")
+    if k < 0:
+        return False
+    extra = "" if 'name="description"' in t else f'<meta name="description" content="{DESCRIPCION}">'
+    ruta.write_text(t[:k] + extra, encoding="utf-8")  # sin el bloque viejo, para leer el título
+    bloque = cabeza(ruta)
+    ruta.write_text(t[:k] + extra + bloque + t[k:], encoding="utf-8")
     return True
 
 
@@ -508,6 +544,9 @@ def ejecutar(base: Path = BASE_DIR) -> dict[str, str]:
     # Misma barra en todas las vistas que genera otro módulo (index.html trae su propio menú).
     for vista in ("directo.html", "cliente.html", "laboratorio.html", "preguntas.html", "inteligencia.html", "asistente.html", "mapa.html"):
         inyectar_barra(base / "tablero" / vista)
+    # Ícono, manifiesto y vista previa para compartir, en todas las páginas del tablero.
+    for vista in sorted((base / "tablero").glob("*.html")):
+        inyectar_cabeza(vista)
     # El asistente sobrepuesto en todas las páginas (la captura diaria corre portal después de mapa, así que mapa.html también).
     for vista in CON_ASISTENTE:
         inyectar_flotante(base / "tablero" / vista)

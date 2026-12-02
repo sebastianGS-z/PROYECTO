@@ -41,8 +41,14 @@ jobs:
           cat > _site/index.html <<'HTML'
           <!doctype html><html lang="es"><head><meta charset="utf-8">
           <meta http-equiv="refresh" content="0; url=tablero/inicio.html">
-          <title>OAIC · Observatorio de Agro-Inteligencia Colimense</title></head>
-          <body><a href="tablero/inicio.html">Abrir el observatorio</a></body></html>
+          <title>AGROCOL · Fruta de Colima con el precio a la vista</title>
+          <meta name="description" content="Precio de hoy de la fruta de Colima, lo que recibe el productor y venta directa con pago el mismo día.">
+          <link rel="icon" href="tablero/marca/icono.svg" type="image/svg+xml">
+          <meta property="og:title" content="AGROCOL · Fruta de Colima con el precio a la vista">
+          <meta property="og:description" content="Precio de hoy de la fruta de Colima, lo que recibe el productor y venta directa con pago el mismo día.">
+          <meta property="og:image" content="https://sebastiangs-z.github.io/PROYECTO/tablero/marca/og.jpg">
+          <meta name="twitter:card" content="summary_large_image"></head>
+          <body><a href="tablero/inicio.html">Abrir AGROCOL</a></body></html>
           HTML
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
