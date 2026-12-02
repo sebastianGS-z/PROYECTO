@@ -31,7 +31,7 @@ PRODUCTOS = {k: v["nombre"] for k, v in FRUTAS.items()}
 # Menú público: solo lo que usan productores y compradores. Lo técnico (evidencia de las entregas E1–E4 y operación)
 # queda en "Documentación técnica", al pie de cada página y en la sección de la portada.
 # El asistente ya no va en el menú: está sobrepuesto en todas las páginas (botón "Asistente", tablero/asistente/flotante.js).
-NAV = [("inicio.html", "Inicio"), ("colima.html", "Colima"), ("directo.html", "Vender directo"), ("cliente.html", "Para compradores"), ("mapa.html", "Mapa"),
+NAV = [("inicio.html", "Inicio"), ("colima.html", "Colima"), ("directo.html", "Vender directo"), ("cliente.html", "Comparar centrales"), ("mapa.html", "Mapa"),
        ("preguntas.html", "Preguntas del productor"), ("inteligencia.html", "Reporte")]
 TECNICA = [("index.html", "Panel técnico de pronósticos", "Serie completa, modelos, errores fuera de muestra (E4)"),
            ("laboratorio.html", "Laboratorio estadístico", "Series, experimento y análisis multivariado (E1–E3)"),

@@ -50,7 +50,7 @@ GIROS = {
     "supermercados": ("Supermercados", ("462111",)),
     "mayoristas": ("Mayoristas de frutas y verduras", ("431130",)),
 }
-PILOTO = "Papaya"  # el limón queda fuera por el cobro de cuotas en las huertas
+PILOTO = "Papaya"  # fruta con la que arranca el piloto en campo; el software acepta todas
 
 CSS_LOCAL = """
 .kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:14px}
@@ -275,15 +275,36 @@ def pagina(base: Path = BASE_DIR) -> str:
               '<h2 class="sec">Por qué empezamos con papaya</h2><div class="grid">'
               '<div class="card"><h3>Se produce todo el año</h3><p class="muted">Tecomán, Ixtlahuacán, Colima y Manzanillo cosechan papaya; hay oferta cerca de los compradores.</p></div>'
               '<div class="card"><h3>La compran los negocios locales</h3><p class="muted">Restaurantes, hoteles y juguerías la usan a diario y en cantidades chicas, justo lo que no atiende el mayoreo.</p></div>'
-              '<div class="card"><h3>Sin limón por ahora</h3><p class="muted">El limón es el cultivo más grande, pero el cobro de cuotas en sus huertas pone en riesgo al equipo. Se revisará después del piloto.</p></div></div>')
+              '<div class="card"><h3>Todas las frutas de Colima</h3><p class="muted">La calculadora y los pedidos aceptan todas las frutas que produce Colima, limón incluido. '
+              'La papaya es solo por dónde empieza el piloto en campo.</p></div></div>')
     return _pagina("Colima · AGROCOL", "", "colima.html", f"<style>{CSS_LOCAL}</style>" + hero + f"<main>{cuerpo}</main>", sin_header=True)
 
 
+FRUTAS_COLIMA = "data/publico/asistente/frutas_colima.json"
+
+
+def frutas_colima(base: Path) -> list[dict[str, Any]]:
+    """Frutas con producción en Colima (SIAP) que el asistente conoce, de la que más se produce a la que menos.
+
+    Todas entran al software (también el limón); dónde opera el equipo en campo es otra decisión."""
+    out = []
+    for f in sorted((base / "data/publico/asistente").glob("fruta_*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        r = (d.get("rural_estados") or {}).get("Colima")
+        if r and r.get("vol_t"):
+            out.append({"clave": f.stem.removeprefix("fruta_"), "nombre": d.get("nombre") or f.stem, "vol_t": r["vol_t"],
+                        "precio_rural_kg": r.get("precio_kg"), "anio": r.get("anio")})
+    return sorted(out, key=lambda x: -x["vol_t"])
+
+
 def ejecutar(base: Path = BASE_DIR, denue: Path | None = None) -> dict[str, str]:
+    (base / FRUTAS_COLIMA).parent.mkdir(parents=True, exist_ok=True)
+    (base / FRUTAS_COLIMA).write_text(json.dumps({"fuente": "SIAP, producción de Colima (último año cerrado)",
+                                                  "frutas": frutas_colima(base)}, ensure_ascii=False, indent=1), encoding="utf-8")
     if denue:
         (base / RESUMEN_DENUE).write_text(json.dumps(resumir_denue(denue), ensure_ascii=False, indent=1), encoding="utf-8")
     (base / "tablero/colima.html").write_text(pagina(base), encoding="utf-8")
-    return {"colima": "tablero/colima.html", "compradores_locales": RESUMEN_DENUE}
+    return {"colima": "tablero/colima.html", "compradores_locales": RESUMEN_DENUE, "frutas": FRUTAS_COLIMA}
 
 
 def main(argv: list[str] | None = None) -> int:

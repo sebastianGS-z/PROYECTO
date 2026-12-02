@@ -73,3 +73,12 @@ def test_pagina_completa_y_sin_datos_personales(tmp_path):
 def test_pagina_sin_denue_no_falla(tmp_path):
     t = colima.pagina(_base(tmp_path))
     assert "Falta el resumen del DENUE" in t
+
+
+def test_frutas_colima_incluye_todas_con_produccion_y_ordena_por_volumen(tmp_path):
+    d = tmp_path / "data/publico/asistente"
+    d.mkdir(parents=True)
+    (d / "fruta_limon.json").write_text(json.dumps({"nombre": "Limón", "rural_estados": {"Colima": {"anio": 2025, "precio_kg": 9.8, "vol_t": 300}}}), encoding="utf-8")
+    (d / "fruta_papaya.json").write_text(json.dumps({"nombre": "Papaya", "rural_estados": {"Colima": {"anio": 2025, "precio_kg": 7.5, "vol_t": 200}}}), encoding="utf-8")
+    (d / "fruta_kiwi.json").write_text(json.dumps({"nombre": "Kiwi", "rural_estados": {"Jalisco": {"vol_t": 5}}}), encoding="utf-8")
+    assert [f["clave"] for f in colima.frutas_colima(tmp_path)] == ["limon", "papaya"]
