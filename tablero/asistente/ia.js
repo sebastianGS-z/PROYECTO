@@ -3,7 +3,7 @@
 // teléfono con las mismas funciones del motor. Así la IA no inventa precios: solo lee lo que el observatorio publica.
 // Sin internet, sin servidor configurado o si la IA falla, se usa el motor de reglas de siempre.
 import * as M from "./motor.js";
-import { consultaPrecios } from "./precios.js";
+import { consultaPrecios, preguntaDePrecios } from "./precios.js";
 
 export const MAX_RONDAS = 4; // consultas de herramientas por pregunta
 export const MAX_HISTORIAL = 6; // mensajes de conversación que se le recuerdan a la IA (cada token cuenta en el plan gratuito)
@@ -693,6 +693,12 @@ async function conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs, sinVe
         if (ver.alMotor) {
           if (sinVenta) return { mensajes: [], origen: "motor", motivo: "cifra no verificada" };
           return { mensajes: M.responder(D, JSON.parse(JSON.stringify(est)), texto, ahora), origen: "motor", motivo: "cifra no verificada" };
+        }
+        // La IA dice que no tiene precios de algo que la tabla del SNIIM sí tiene: contesta el motor con los datos.
+        if (D.precios && /\bno (dispongo|tengo|cuento|hay|encuentro|encontr[eé])\b[^.]{0,40}\b(precio|precios|datos|informaci[oó]n|cotizaci)/i.test(ver.texto)) {
+          const qp = preguntaDePrecios(D, texto);
+          const rp = qp ? consultaPrecios(D, qp) : null;
+          if (rp && !rp.error && rp.resultados.length) return { mensajes: M.responder(D, JSON.parse(JSON.stringify(est)), texto, ahora), origen: "motor", motivo: "la IA no encontró datos que sí hay" };
         }
         // Si rechaza un tema, se lee el texto (la VOZ a veces contesta lo que el texto rechazó).
         const voz = /^(Lo siento|Solo puedo)/i.test(ver.texto) ? null : ver.voz;
