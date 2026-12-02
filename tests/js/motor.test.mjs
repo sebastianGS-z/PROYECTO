@@ -376,3 +376,54 @@ test("centrales activas sin precio SNIIM: se ubican, no se inventa precio y sirv
   const c = M.responder(D, {}, "quien compra papaya en Los Mochis", HOY)[0];
   assert.ok(c.tarjetas.lista.slice(0, 3).every((x) => x.municipio === "Ahome"), "primero los compradores de La Yarda");
 });
+
+// ------------------------------------------------------------ venta directa con el equipo (AGROCOL)
+function ofertaLista() {
+  const est = {};
+  M.responder(D, est, "soy de Tecomán", HOY);
+  M.responder(D, est, "tengo 2 toneladas de papaya para el lunes", HOY);
+  M.responder(D, est, "en huerta", HOY);
+  M.responder(D, est, "que propongan", HOY);
+  const r = M.responder(D, est, "si", HOY);
+  return { est, r, o: est.ofertas[0] };
+}
+
+test("al guardar una oferta aparece el botón para que el equipo la venda", () => {
+  const { r, o } = ofertaLista();
+  const b = r[0].botones.find((x) => x.texto === "Que el equipo me la venda");
+  assert.deepEqual(b.accion, { tipo: "vender_equipo", oferta: o.id });
+});
+
+test("sin WhatsApp del equipo no se abre ningún contacto y se manda a Vender directo", () => {
+  const { est, o } = ofertaLista();
+  const a = M.accion({ ...D, whatsapp_equipo: "" }, est, { tipo: "vender_equipo", oferta: o.id }, HOY);
+  assert.equal(a.abrir, undefined);
+  assert.match(a.mensajes[0].texto, /Vender directo/);
+  assert.equal(est.ofertas[0].estado, "lista");
+  assert.equal(M.accion(D, est, a.mensajes[0].botones[0].accion, HOY).abrir, "directo.html");
+});
+
+test("con WhatsApp del equipo se abre el mensaje con la oferta y pasa a contactando", () => {
+  const { est, o } = ofertaLista();
+  const a = M.accion({ ...D, whatsapp_equipo: "312 000 0000" }, est, { tipo: "vender_equipo", oferta: o.id }, HOY);
+  assert.match(a.abrir, /^https:\/\/wa\.me\/523120000000\?text=/);
+  assert.match(decodeURIComponent(a.abrir), /AGROCOL/);
+  assert.match(decodeURIComponent(a.abrir), /Papaya/);
+  assert.equal(est.ofertas[0].estado, "contactando");
+});
+
+test("un comprador que quiere surtirse va al formulario de pedido", () => {
+  for (const q of ["quiero comprar papaya para mi restaurante", "necesito comprar fruta", "busco proveedor de platano"]) {
+    assert.equal(M.intencion(q), "comprar_directo", q);
+  }
+  const r = M.responder(D, {}, "quiero comprar papaya", HOY);
+  const b = r[0].botones.find((x) => x.texto === "Hacer pedido");
+  assert.deepEqual(b.accion, { tipo: "pedido_directo", fruta: "papaya", estado: null });
+  const a = M.accion(D, {}, b.accion, HOY);
+  assert.equal(a.abrir, "directo.html?vista=comprador&fruta=papaya");
+  const sinFruta = M.responder(D, {}, "necesito comprar fruta", HOY);
+  assert.equal(M.accion(D, {}, sinFruta[0].botones[0].accion, HOY).abrir, "directo.html?vista=comprador");
+  // Si el asistente ya sabe su estado, el formulario abre en él.
+  const enJalisco = M.responder(D, { perfil: { estado: "Jalisco" } }, "quiero comprar mango", HOY);
+  assert.equal(M.accion(D, {}, enJalisco[0].botones[0].accion, HOY).abrir, "directo.html?vista=comprador&fruta=mango&estado=Jalisco");
+});

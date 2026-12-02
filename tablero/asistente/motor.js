@@ -417,6 +417,8 @@ export function frescura(D, ahora = new Date()) {
 
 // ---------------------------------------------------------------- intenciones
 const INTENCIONES = [
+  // Un comprador de Colima que quiere surtirse directo del productor (venta directa de AGROCOL).
+  ["comprar_directo", ["quiero comprar", "necesito comprar", "quisiera comprar", "busco proveedor", "busco quien me venda", "quien me vende", "hacer un pedido", "surtir mi", "para mi restaurante", "para mi negocio", "para mi fruteria", "para mi hotel"]],
   ["borrar", ["borrar mis datos", "borra mis datos", "borrar todo", "eliminar mis datos"]],
   ["mis_ofertas", ["lista todas las ofertas", "lista las ofertas", "todas las ofertas guardadas", "ofertas guardadas", "mis ofertas", "mis ventas", "mis tratos", "seguimiento", "historial", "como van", "como va mi", "que tengo anotado", "que anotaste", "que llevo anotado"]],
   ["temporada", ["mejor mes", "temporada", "que meses", "cuando se paga mejor", "cuando conviene", "en que mes"]],
@@ -1516,7 +1518,7 @@ function flujoOfertaBase(D, est, texto, ex, ahora) {
       delete est.pendienteVenta;
       const guardada = { texto: `Guardé su oferta (**${NOMBRE_ESTADO[o.estado]}**). Estos compradores pueden interesarse:`, tarjetas: { tipo: "compradores", oferta: o.id, lista },
         voz: lista.length ? `Listo, guardé su oferta. En la pantalla le dejo ${lista.length} compradores con su teléfono.` : "Listo, guardé su oferta.",
-        botones: [{ texto: "Ver ficha de oferta", accion: { tipo: "documento", documento: "ficha", oferta: o.id } }, { texto: "Más compradores", enviar: "mas compradores" }] };
+        botones: [{ texto: "Que el equipo me la venda", accion: { tipo: "vender_equipo", oferta: o.id } }, { texto: "Ver ficha de oferta", accion: { tipo: "documento", documento: "ficha", oferta: o.id } }, { texto: "Más compradores", enviar: "mas compradores" }] };
       if (!pend) return [guardada];
       // Dijo dos productos: la segunda oferta se arma ya, con lo que dijo para las dos, y se pregunta solo lo que falte.
       return [guardada, ...segundaOferta(D, est, pend, ahora, o)];
@@ -2327,11 +2329,11 @@ function respaldoSinIA(D, est, texto, ex, n, ahora) {
       return [{ texto: t, voz: `${titulo.split(" (")[0].replace(/:$/, "")}: ${r.resultados.slice(0, 3).map((x) => `${String(nombreDe(x)).split(" (")[0]}, ${qp.calculo === "cambio" ? `${Math.round(x.cambio_pct)} por ciento` : hablarPesos(x.precio_mediano_kg)}`).join("; ")}.` }];
     }
   }
-  if (/\b(quiero comprar|voy a comprar|necesito comprar|donde compro|quisiera comprar)\b/.test(n) && !/\b(fertiliz|abono|semilla)/.test(n)) {
+  if ((/\b(quiero comprar|voy a comprar|necesito comprar|donde compro|quisiera comprar)\b/.test(n) || intencion(texto) === "comprar_directo") && !/\b(fertiliz|abono|semilla)/.test(n)) {
     const f = ex.fruta || est.fruta;
     if (f) { recordarFruta(est, f); est.ultimaIntencion = "precio_hoy"; }
-    const t = `Este asistente es para productores que venden su fruta. Si usted quiere comprar${f ? ` ${articulo(D, f)}` : ""}, le muestro el precio de mayoreo de hoy como referencia.`;
-    return [{ texto: t, voz: t }, ...(f ? [precioHoy(D, est, f)] : [])];
+    // Venta directa de AGROCOL: el comprador de Colima arma su pedido y el equipo lo surte del productor.
+    return [comprarDirecto(D, f, (est.perfil || {}).estado), ...(f ? [precioHoy(D, est, f)] : [])];
   }
   // "Hazlo más barato": los precios no se cambian
   if (/\b(hazlo|ponlo|dejalo|haz) (mas )?(barato|caro)|\b(bajale|subele) (al|el) precio\b|\bmas barato\b(?! (que|en))/.test(n) && !est.flujo) {
@@ -3089,6 +3091,9 @@ export function accion(D, est, a, ahora = new Date()) {
       voz: a.canal === "telefono" ? "" : "Le abrí el mensaje ya escrito. Revíselo y envíelo usted.",
       botones: o ? [{ texto: "Anotar respuesta", accion: { tipo: "anotar", oferta: o.id, comprador: c.id } }] : [] }] };
   }
+  if (a.tipo === "vender_equipo") return venderConEquipo(D, est, o, guardar, ahora);
+  if (a.tipo === "pedido_directo_productor") return { abrir: "directo.html", mensajes: [] };
+  if (a.tipo === "pedido_directo") return { abrir: `directo.html?vista=comprador${a.fruta ? `&fruta=${encodeURIComponent(a.fruta)}` : ""}${a.estado ? `&estado=${encodeURIComponent(a.estado)}` : ""}`, mensajes: [{ texto: "Abrí el formulario de pedido. Llénelo y envíelo por WhatsApp." }] };
   if (a.tipo === "anotar") {
     est.flujo = { tipo: "respuesta", oferta: a.oferta, comprador: a.comprador };
     const c = (o.contactos || []).find((k) => k.comprador_id === a.comprador) || {};
@@ -3219,4 +3224,32 @@ export function documentoAcuerdo(D, est, o) {
     `<p>Las partes acuerdan lo anterior de buena fe. Cualquier diferencia de peso o calidad se registra por escrito al momento de la entrega.</p>` +
     `<div class="f"><div>Vendedor<br><br>__________________</div><div>Comprador<br><br>__________________</div></div>` +
     `<p class="m">Formato generado por el asistente de AGROCOL. AGROCOL no es parte del acuerdo ni maneja el pago.</p>`;
+}
+
+// ---------------------------------------------------------------- venta directa (AGROCOL)
+// El equipo consigue comprador, compra lo que ya está vendido y le paga al productor el mismo día, con comisión del 10 %.
+// El número del equipo llega en D.whatsapp_equipo (config.local.js, fuera del repositorio público). Sin número no se inventa
+// ningún contacto: se manda a la página Vender directo, que hace la cuenta.
+export function mensajeVentaEquipo(D, o) {
+  return `Hola, quiero que AGROCOL me ayude a vender mi fruta.\n${resumenOferta(D, o)}\nLa oferta la armé en el asistente.`;
+}
+
+function venderConEquipo(D, est, o, guardar, ahora) {
+  if (!o) return { mensajes: [{ texto: "No encontré esa oferta." }] };
+  const num = String(D.whatsapp_equipo || "").replace(/\D/g, "");
+  if (num.length < 10) {
+    return { mensajes: [{ texto: "La venta directa con el equipo todavía no tiene WhatsApp publicado. Mientras tanto, en la página **Vender directo** puede ver cuánto recibiría: precio del comprador, flete, merma y comisión del 10 %, pagado el mismo día.",
+      voz: "Todavía no está publicado el WhatsApp del equipo. En la página Vender directo puede ver cuánto recibiría.",
+      botones: [{ texto: "Abrir Vender directo", accion: { tipo: "pedido_directo_productor" } }] }] };
+  }
+  const url = `https://wa.me/${num.length === 10 ? "52" + num : num}?text=${encodeURIComponent(mensajeVentaEquipo(D, o))}`;
+  if (o.estado === "lista") guardar(cambiarEstado(o, "contactando", "ofrecida al equipo AGROCOL", ahora));
+  return { abrir: url, mensajes: [{ texto: "Abrí WhatsApp con su oferta para el equipo. Revísela y envíela usted. Le contestamos con comprador, precio y fecha; usted cobra el mismo día de la entrega.",
+    voz: "Le abrí WhatsApp con su oferta para el equipo. Revísela y envíela usted." }] };
+}
+
+function comprarDirecto(D, fruta, estado) {
+  const que = fruta ? ` ${articulo(D, fruta)}` : " fruta de Colima";
+  const t = `Este asistente es para productores que venden su fruta, pero AGROCOL también le consigue${que} directo del productor, sin pasar por bodega: arme su pedido (fruta, calidad, kilos, fecha y lugar de entrega en Colima) y se lo mandamos al equipo por WhatsApp.${fruta ? " Abajo le dejo el precio de mayoreo de hoy como referencia." : ""}`;
+  return { texto: t, voz: "AGROCOL le consigue la fruta directo del productor. Arme su pedido y se lo mandamos al equipo por WhatsApp.", botones: [{ texto: "Hacer pedido", accion: { tipo: "pedido_directo", fruta: fruta || null, estado: estado || null } }] };
 }
