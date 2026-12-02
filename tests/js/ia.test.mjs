@@ -116,7 +116,17 @@ test("servidor: si Groq llega al límite responde Workers AI con los datos de re
   const r = await W.atender(pedir({ messages: [{ role: "user", content: "precio del limón" }], tools: [], respaldo: "{\"fruta\":\"limon\"}" }), envAI, async () => ({ ok: false, status: 429 }));
   const j = await r.json();
   assert.equal(j.proveedor, "workers-ai");
-  assert.match(recibido.op.messages[0].content, /fruta.*limon/);
+  assert.equal(recibido.modelo, "@cf/openai/gpt-oss-120b", "primero gpt-oss-120b (mismo modelo que Groq)");
+  assert.match((recibido.op.input || recibido.op.messages)[0].content, /fruta.*limon/);
+  // si gpt-oss falla, sigue Llama
+  const usados = [];
+  const envDos = { ...env, AI: { run: async (modelo) => { usados.push(modelo); if (/gpt-oss/.test(modelo)) throw new Error("caído"); return { response: "Llama.\nVOZ: Llama." }; } } };
+  const j2 = await (await W.atender(pedir({ messages: [{ role: "user", content: "precio del limón" }], tools: [] }), envDos, async () => ({ ok: false, status: 429 }))).json();
+  assert.equal(j2.modelo, "@cf/meta/llama-3.3-70b-instruct-fp8-fast");
+  assert.deepEqual(usados, ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]);
+  // formato "Responses" de gpt-oss: texto y llamadas a herramientas
+  assert.equal(W.textoWorkersAI({ output: [{ type: "reasoning" }, { type: "message", content: [{ type: "output_text", text: "Hola." }] }] }), "Hola.");
+  assert.equal(W.llamadasResponses({ output: [{ type: "function_call", name: "precio_hoy", arguments: "{\"fruta\":\"limon\"}", call_id: "c1" }] })[0].function.name, "precio_hoy");
   const sinNada = await W.atender(pedir({ messages: [{ role: "user", content: "hola" }] }), { ORIGENES: env.ORIGENES }, async () => ({ ok: false, status: 429 }));
   assert.equal(sinNada.status, 503);
 });

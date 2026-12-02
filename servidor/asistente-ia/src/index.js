@@ -195,23 +195,63 @@ export function llamadasWorkersAI(r) {
   }).filter((c) => c.function.name);
 }
 
-async function workersAI(env, messages, respaldo, tools = []) {
-  if (!env.AI) throw new Error("sin Workers AI");
-  const modelo = env.CF_MODEL || "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+// Respaldo en Workers AI, en cadena: primero gpt-oss-120b (el mismo modelo que en Groq, mucho mejor que Llama para
+// razonar y usar herramientas) y, si falla, Llama 3.3 70B. CF_MODELOS: lista separada por comas.
+export const MODELOS_CF = "@cf/openai/gpt-oss-120b,@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+export function modelosCF(env) {
+  return [...new Set(String(env.CF_MODELOS || env.CF_MODEL_LISTA || MODELOS_CF).split(",").map((x) => x.trim()).filter(Boolean))];
+}
+// Texto de una respuesta de Workers AI: formato chat (response / choices) o el de "Responses" de gpt-oss (output[]).
+export function textoWorkersAI(r) {
+  if (!r) return "";
+  if (typeof r === "string") return r;
+  if (r.response) return typeof r.response === "string" ? r.response : JSON.stringify(r.response);
+  const ch = r.choices && r.choices[0] && r.choices[0].message;
+  if (ch && ch.content) return ch.content;
+  if (Array.isArray(r.output)) {
+    const partes = [];
+    for (const o of r.output) if (o && o.type === "message") for (const c of o.content || []) if (c && (c.type === "output_text" || c.text)) partes.push(c.text || "");
+    if (partes.length) return partes.join("\n");
+  }
+  if (typeof r.output_text === "string") return r.output_text;
+  return "";
+}
+// Llamadas a herramientas en formato "Responses" (gpt-oss): output[] con type "function_call".
+export function llamadasResponses(r) {
+  return ((r && r.output) || []).filter((o) => o && o.type === "function_call" && o.name).map((o, i) => ({ id: o.call_id || o.id || `cf_${Date.now()}_${i}`, type: "function",
+    function: { name: String(o.name), arguments: typeof o.arguments === "string" ? o.arguments : JSON.stringify(o.arguments || {}) } }));
+}
+
+async function workersAIModelo(env, modelo, messages, respaldo, tools) {
+  const gptOss = /gpt-oss/.test(modelo);
   if (tools.length) {
     try {
       const planas = tools.map((t) => ({ name: t.function.name, description: t.function.description, parameters: t.function.parameters }));
-      const r = await env.AI.run(modelo, { messages: aplanar(messages, respaldo, true), tools: planas, max_tokens: 700, temperature: 0.3 });
-      const llamadas = llamadasWorkersAI(r);
-      const content = typeof r === "string" ? r : r.response || "";
+      const r = gptOss
+        ? await env.AI.run(modelo, { input: aplanar(messages, respaldo, true), tools: planas.map((t) => ({ type: "function", ...t })), reasoning: { effort: "low" }, max_output_tokens: 1000 })
+        : await env.AI.run(modelo, { messages: aplanar(messages, respaldo, true), tools: planas, max_tokens: 700, temperature: 0.3 });
+      const llamadas = gptOss ? [...llamadasResponses(r), ...llamadasWorkersAI(r)] : llamadasWorkersAI(r);
       if (llamadas.length) return { content: "", tool_calls: llamadas };
+      const content = textoWorkersAI(r);
       if (content) return { content, tool_calls: [] };
     } catch { /* este modelo no aceptó herramientas: se contesta sin ellas */ }
   }
-  const r = await env.AI.run(modelo, { messages: aplanar(messages, respaldo), max_tokens: 700, temperature: 0.3 });
-  const content = typeof r === "string" ? r : r.response || (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content) || "";
-  if (!content) throw new Error("Workers AI sin respuesta");
+  const r = gptOss
+    ? await env.AI.run(modelo, { input: aplanar(messages, respaldo), reasoning: { effort: "low" }, max_output_tokens: 1000 })
+    : await env.AI.run(modelo, { messages: aplanar(messages, respaldo), max_tokens: 700, temperature: 0.3 });
+  const content = textoWorkersAI(r);
+  if (!content) throw new Error(`${modelo} sin respuesta`);
   return { content, tool_calls: [] };
+}
+
+async function workersAI(env, messages, respaldo, tools = [], soloModelo = null) {
+  if (!env.AI) throw new Error("sin Workers AI");
+  const motivos = [];
+  for (const modelo of soloModelo ? [soloModelo] : modelosCF(env)) {
+    try { return { ...(await workersAIModelo(env, modelo, messages, respaldo, tools)), modelo }; }
+    catch (e) { motivos.push(`${modelo}: ${e.message}`); }
+  }
+  throw new Error(motivos.join("; "));
 }
 
 // Monitoreo sin datos personales (ni IP ni texto): cuántas respuestas da cada proveedor y modelo, cuántas caen a 503
@@ -319,6 +359,8 @@ export async function atender(request, env, fetchFn = fetch) {
   const tools = revisadas.tools;
   const respaldo = typeof body.respaldo === "string" ? body.respaldo.slice(0, 6000) : "";
   try {
+    // Prueba del respaldo: con PRUEBA_RESPALDO="1" en el Worker y {"probar_respaldo": true} en la petición, se salta Groq.
+    if (env.PRUEBA_RESPALDO === "1" && body.probar_respaldo === true) throw Object.assign(new Error("prueba del respaldo"), { respaldo: true });
     const esfuerzo = esfuerzoDe(body.esfuerzo);
     const { modelo, ...message } = await groq(env, messages, tools, fetchFn, esfuerzo);
     contar("respuesta", { proveedor: "groq", modelo, esfuerzo });
@@ -326,9 +368,11 @@ export async function atender(request, env, fetchFn = fetch) {
   } catch (e) {
     if (!e.respaldo) { contar("error_502"); return json({ error: String(e.message || e) }, 502, c.headers); }
     try {
-      const message = await workersAI(env, messages, respaldo, tools);
-      contar("respuesta", { proveedor: "workers-ai", modelo: env.CF_MODEL || "llama-3.3-70b" });
-      return json({ message, proveedor: "workers-ai", motivo: String(e.message || e) }, 200, c.headers);
+      // En una prueba del respaldo se puede pedir un solo modelo de la lista (para comparar gpt-oss contra Llama).
+      const solo = env.PRUEBA_RESPALDO === "1" && modelosCF(env).includes(body.modelo_respaldo) ? body.modelo_respaldo : null;
+      const { modelo: modeloCF, ...message } = await workersAI(env, messages, respaldo, tools, solo);
+      contar("respuesta", { proveedor: "workers-ai", modelo: modeloCF });
+      return json({ message, proveedor: "workers-ai", modelo: modeloCF, motivo: String(e.message || e) }, 200, c.headers);
     } catch (e2) {
       // Solo el tipo de tope (429, 404…), nunca el texto de la pregunta.
       contar("error_503", { causa: (String(e.message).match(/Groq \d{3}/g) || []).join(",").slice(0, 80) });
