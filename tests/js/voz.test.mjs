@@ -102,7 +102,7 @@ test("voz: lo que escribe la IA se dice bien (negritas, cuentas, rangos, fechas,
   assert.deepEqual(d("Contacte a \"Empaque Del Pacífico S.A. de C.V.\" (56 km)."), ["Contacte a Empaque Del Pacífico, cincuenta y seis kilómetros."]);
   assert.deepEqual(d("Ingreso por ha (≈ $409 mil), con 53 t/ha."), ["Ingreso por hectárea, unos cuatrocientos nueve mil pesos, con cincuenta y tres toneladas por hectárea."]);
   assert.deepEqual(d("Merma de 2–5 %. Baja a 18.9 MXN/kg en 2026-12. Hay 21 compradores y 1 central."),
-    ["Merma de dos a cinco por ciento.", "Baja a dieciocho punto nueve pesos el kilo en diciembre de dos mil veintiséis.", "Hay veintiún compradores y una central."]);
+    ["Merma de dos a cinco por ciento.", "Baja a dieciocho pesos con noventa el kilo en diciembre de dos mil veintiséis.", "Hay veintiún compradores y una central."]);
   assert.deepEqual(d("Empaque Sa De Cv, en Coahuayana, Mich., aprox. 43 km"), ["Empaque, en Coahuayana, Michoacán, aproximadamente cuarenta y tres kilómetros."]);
 });
 
@@ -118,7 +118,7 @@ test("números en palabras", () => {
 });
 
 test("voz del navegador: une oraciones en bloques para no hacer huecos", () => {
-  assert.deepEqual(V.bloques(["Uno.", "Dos.", "x".repeat(230)]), ["Uno. Dos.", "x".repeat(230)]);
+  assert.deepEqual(V.bloques(["Uno.", "Dos.", "Tres.", "x".repeat(230)]), ["Uno.", "Dos. Tres.", "x".repeat(230)]); // la primera va sola: empieza a hablar enseguida
 });
 
 test("voz: cifras grandes redondeadas, 'pesos kg', 'peso' en plural y decimales que no son dinero", () => {
@@ -158,4 +158,51 @@ test("voz por la vía del motor: '$7 pesos', '67 000' con espacio angosto y sigl
   assert.equal(dicho("Le queda 67 000 pesos."), "Le queda sesenta y siete mil pesos.");
   assert.equal(dicho("Salen del SIAP y de las empresas registradas en el INEGI."), "Salen del servicio de estadística agrícola y de las empresas registradas en el INEGI.");
   assert.equal(V.siglasDichas("precios del SNIIM y compradores del DENUE"), "precios de la Secretaría de Economía y compradores del directorio de empresas del INEGI");
+});
+
+test("elige sola la mejor voz del aparato: Google en Android y Chrome, Natural de Microsoft en Edge; Piper de respaldo", () => {
+  const android = "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36";
+  const vAndroid = { name: "Español (México)", lang: "es-MX", localService: true, voiceURI: "es-mx-x-esc-local" };
+  assert.equal(V.calidad(vAndroid, android), "natural"); // motor de voz de Google
+  assert.equal(V.calidad(vAndroid, "Mozilla/5.0 (X11; Linux x86_64) Firefox/133.0"), "normal");
+  // Con voz natural en el aparato, la usa aunque Piper esté instalado (si el productor no eligió otra cosa).
+  assert.equal(V.motorVoz({}, true, true, voces[3]), "navegador");
+  assert.equal(V.motorVoz({}, true, true, vAndroid, android), "navegador");
+  // Aparato con voz robótica o normal (Firefox en Linux, espeak): Piper si está instalado.
+  assert.equal(V.motorVoz({}, true, true, voces[0]), "natural");
+  assert.equal(V.motorVoz({}, true, true, null), "natural");
+  assert.equal(V.motorVoz({}, false, true, voces[0]), "navegador");
+  // Lo que eligió el productor manda.
+  assert.equal(V.motorVoz({ motor: "natural" }, true, true, voces[3]), "natural");
+  assert.equal(V.motorVoz({ motor: "navegador" }, true, true, voces[0]), "navegador");
+  // En Edge, entre varias Natural gana la de México.
+  const edge = [{ name: "Microsoft Elvira Online (Natural) - Spanish (Spain)", lang: "es-ES", localService: false }, voces[1], voces[3]];
+  assert.equal(V.elegirVoz(edge).name, "Microsoft Dalia Online (Natural) - Spanish (Mexico)");
+});
+
+test("la primera oración va sola y corta para empezar a hablar enseguida", () => {
+  const p = V.primeraCorta(["Limón hoy en Guadalajara: 21 pesos con 67 el kilo, frente a 19 pesos la semana pasada en la misma central.", "Dos."]);
+  assert.equal(p[0], "Limón hoy en Guadalajara: 21 pesos con 67 el kilo,");
+  assert.deepEqual(V.primeraCorta(["Corta.", "Dos."]), ["Corta.", "Dos."]);
+});
+
+test("se calla si la persona habla: nivel sostenido sobre el fondo, no un golpe ni el eco", () => {
+  const d = V.detectorInterrupcion();
+  let t = 0, corta = false;
+  for (; t < 450; t += 50) corta ||= d(0.02, t); // calibración: eco y ruido de fondo
+  for (let i = 0; i < 2; i++, t += 50) corta ||= d(0.2, t); // un golpe de 100 ms
+  corta ||= d(0.02, (t += 50));
+  assert.equal(corta, false);
+  for (let i = 0; i < 8; i++, t += 50) corta ||= d(0.15, t); // habla 400 ms
+  assert.equal(corta, true);
+  const d2 = V.detectorInterrupcion();
+  let c2 = false;
+  for (let x = 0; x < 3000; x += 50) c2 ||= d2(0.03 + 0.01 * Math.sin(x), x); // solo el eco del asistente
+  assert.equal(c2, false);
+});
+
+test("cifras como persona: un decimal en pesos, 'veintiuno el kilo' y sin símbolos de la IA", () => {
+  assert.equal(V.paraDecir("La papaya está a 4.6 MXN/kg."), "La papaya está a cuatro pesos con sesenta el kilo.");
+  assert.equal(V.paraDecir("Limón: 21 el kilo."), "Limón: veintiuno el kilo.");
+  assert.equal(V.paraDecir("El precio mediano es ≈ 20.5 MXN por kg."), "El precio mediano es unos veinte pesos con cincuenta el kilo.");
 });

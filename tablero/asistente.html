@@ -327,23 +327,78 @@ let naturalLista = false; // hay al menos una instalada
 const vozNatural = () => V.vozNaturalElegida(naturales, prefVoz.natural);
 function actualizarNaturales(lista) { naturales = lista || []; naturalLista = !!vozNatural(); Mem.guardar("vozNatural", naturalLista); }
 
+let hablandoAhora = false;
 function hablar(texto, forzar = false) {
-  const motor = V.motorVoz(prefVoz, naturalLista, hayVoz);
+  // La mejor voz del aparato si es natural (Google en Android y Chrome, Natural de Microsoft en Edge); Piper si la del
+  // aparato suena robótica y está instalada; lo que el productor eligió, siempre.
+  const motor = V.motorVoz(prefVoz, naturalLista, hayVoz, hayVoz ? vozEspanol() : undefined);
   if (!motor || (!vozActiva && !forzar) || !texto) { if (conversacion) escuchar(); return; }
   callar();
   const mio = turno;
   const partes = V.frases(V.paraDecir(texto));
+  hablandoAhora = true;
+  vigilarInterrupcion(mio);
   if (motor === "natural") hablarNatural(partes, mio); else hablarNavegador(partes, mio);
 }
+// Terminó de hablar sola (no la interrumpieron): suelta el micrófono del vigía y, en conversación, vuelve a escuchar.
+function termino(mio) {
+  if (mio !== turno) return;
+  hablandoAhora = false;
+  pararVigia();
+  if (conversacion) escuchar();
+}
+
+// Se calla si la persona habla: mientras el asistente habla en una conversación por voz, el micrófono (con cancelación
+// de eco) mide el nivel; si la persona habla por encima del eco, se calla y la escucha.
+let vigia = null;
+let preguntoPorVoz = false; // la última pregunta llegó por el dictado propio (Firefox): también se le puede interrumpir hablando
+async function vigilarInterrupcion(mio) {
+  pararVigia();
+  if (!(conversacion || preguntoPorVoz) || !DI.puedeGrabar(window)) return;
+  try {
+    const flujo = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } });
+    if (mio !== turno || !hablandoAhora) { for (const t of flujo.getTracks()) t.stop(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC();
+    const an = ctx.createAnalyser();
+    an.fftSize = 1024;
+    ctx.createMediaStreamSource(flujo).connect(an);
+    const buf = new Float32Array(an.fftSize);
+    const detecta = V.detectorInterrupcion();
+    const t0 = performance.now();
+    const timer = setInterval(() => {
+      if (mio !== turno || !hablandoAhora) { pararVigia(); return; }
+      an.getFloatTimeDomainData(buf);
+      let s = 0; for (const x of buf) s += x * x;
+      if (detecta(Math.sqrt(s / buf.length), performance.now() - t0)) { pararVigia(); callar(); if (usarDictado || !rec) dictarPropio(); else escuchar(); }
+    }, 50);
+    vigia = { flujo, ctx, timer };
+  } catch { /* sin permiso del micrófono: se calla al tocar la pantalla */ }
+}
+function pararVigia() {
+  if (!vigia) return;
+  clearInterval(vigia.timer);
+  for (const t of vigia.flujo.getTracks()) t.stop();
+  vigia.ctx.close().catch(() => {});
+  vigia = null;
+}
+// Se calla si la persona toca la pantalla o escribe. Si toca fuera de un botón durante una conversación por voz, la escucha.
+addEventListener("pointerdown", (e) => {
+  if (!hablandoAhora || (e.target.closest && e.target.closest("#dlgVoz"))) return;
+  const enControl = e.target.closest && e.target.closest("button, a, input, select, textarea, label, [role=button]");
+  callar();
+  if (!enControl && conversacion) escuchar();
+}, { passive: true, capture: true });
+addEventListener("keydown", (e) => { if (hablandoAhora && !e.repeat && !/^(Shift|Control|Alt|Meta|Tab)$/.test(e.key)) callar(); }, { capture: true });
 
 // Voz del dispositivo (Web Speech API): una oración por vez, con la entonación de cada una completa.
 function hablarNavegador(partes, mio) {
-  if (!hayVoz) { if (conversacion) escuchar(); return; }
-  partes = V.bloques(partes); // menos cortes: la voz del navegador hace una pausa entre lecturas
+  if (!hayVoz) { termino(mio); return; }
+  partes = V.bloques(partes); // la primera oración sola (empieza enseguida); luego bloques: menos pausas entre lecturas
   const v = vozEspanol();
   const siguiente = (i) => {
     if (mio !== turno) return;
-    if (i >= partes.length) { if (conversacion) escuchar(); return; }
+    if (i >= partes.length) { termino(mio); return; }
     const u = new SpeechSynthesisUtterance(partes[i]);
     u.lang = v ? v.lang : "es-MX";
     try { if (v) u.voice = v; } catch { /* voz no válida: se usa la del sistema para ese idioma */ }
@@ -374,6 +429,7 @@ async function hablarNatural(partes, mio) {
   const voz = vozNatural();
   if (!c || !voz) { hablarNavegador(partes, mio); return; }
   const vel = V.velocidadReproduccion(prefVoz.velocidad);
+  partes = V.primeraCorta(partes); // la primera frase corta: se genera rápido y empieza a sonar enseguida
   const pedidos = [];
   const pedir = (i) => (i < partes.length ? (pedidos[i] ??= VN.sintetizar(partes[i], voz, vel)) : null);
   pedir(0); pedir(1);
@@ -402,10 +458,12 @@ async function hablarNatural(partes, mio) {
     ultima = src;
   }
   if (ultima) await new Promise((ok) => ultima.addEventListener("ended", ok, { once: true }));
-  if (mio === turno && conversacion) escuchar();
+  termino(mio);
 }
 const callar = () => {
   turno++;
+  hablandoAhora = false;
+  pararVigia();
   if (hayVoz) speechSynthesis.cancel();
   for (const s of sonando) { try { s.stop(); } catch { /* ya terminó */ } }
   sonando.clear();
@@ -465,7 +523,7 @@ function pintarAjustesVoz() {
       : "Si la voz se oye rápida o cortada, baje la velocidad.";
 }
 if (hayVoz) speechSynthesis.onvoiceschanged = () => { if ($("#dlgVoz").open) pintarAjustesVoz(); };
-$("#selVoz").onchange = (e) => { prefVoz.nombre = e.target.value; Mem.guardar("prefVoz", prefVoz); pintarAjustesVoz(); };
+$("#selVoz").onchange = (e) => { prefVoz.nombre = e.target.value; prefVoz.motor = "navegador"; Mem.guardar("prefVoz", prefVoz); pintarAjustesVoz(); };
 $("#velVoz").oninput = (e) => { prefVoz.velocidad = Number(e.target.value); $("#velTxt").textContent = `${Math.round(prefVoz.velocidad * 100)} %`; Mem.guardar("prefVoz", prefVoz); };
 const FRASE_PRUEBA = "Limón hoy: precio normal para esta época. En Guadalajara está en 21 pesos con 67 el kilo. ¿Quiere que le diga si le conviene esperar?";
 $("#probarVoz").onclick = () => { audioCtx(); hablar(FRASE_PRUEBA, true); };
@@ -555,7 +613,7 @@ async function hacer(a) {
   revisarRespaldo();
 }
 
-$("#f").onsubmit = (e) => { e.preventDefault(); const t = $("#t").value; $("#t").value = ""; enviar(t); };
+$("#f").onsubmit = (e) => { e.preventDefault(); preguntoPorVoz = false; const t = $("#t").value; $("#t").value = ""; enviar(t); };
 $("#cerrar").onclick = () => $("#dlg").close();
 $("#imprimir").onclick = () => window.print();
 $("#btnMenu").onclick = () => { const m = $("#menu"); m.classList.toggle("on"); $("#btnMenu").setAttribute("aria-expanded", m.classList.contains("on")); };
@@ -607,7 +665,7 @@ async function dictarPropio() {
     if (!audio) return;
     avisoMic("Entendiendo lo que dijo…");
     const t = await DI.transcribir(audio, urlVoz);
-    if (t) { vozActiva = hayVoz || naturalLista; $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = "🔊 Voz"; enviar(t); }
+    if (t) { preguntoPorVoz = true; vozActiva = hayVoz || naturalLista; $("#voz").setAttribute("aria-pressed", vozActiva); $("#voz").textContent = "🔊 Voz"; enviar(t); }
     else decir([{ texto: "No le entendí. Hable un poco más cerca del micrófono o escriba su pregunta." }], false);
   } catch (err) {
     grabacion = null;
