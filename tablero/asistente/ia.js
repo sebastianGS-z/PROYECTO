@@ -92,7 +92,7 @@ export function herramientasPara(D, texto, { sinVenta = false, est = {} } = {}) 
   const n = M.normalizar(texto);
   const quiere = new Set(["precio_hoy", "consulta_mercado"]);
   if (est.flujo && est.flujo.tipo === "oferta") quiere.add("actualizar_oferta");
-  if (D.precios && /\b(top|caros?|caras?|barat|mas alto|mas bajo|subi|baj[oó]|compro|comprar|consigo|donde|central|centrales|verdura|jitomate|tomate|chile|cebolla|papa|ranking|lista|cuales|compara|precio|precios|cuesta|vale)/.test(n)) quiere.add("consulta_precios");
+  if (D.precios && /\b(top|caros?|caras?|barat|mas alto|mas bajo|subi|baj[oó]|compro|comprar|consigo|donde|central|centrales|verdura|jitomate|tomate|chile|cebolla|papa|ranking|lista|paga|pagan|pagaron|conviene|cuales|compara|precio|precios|cuesta|vale)/.test(n)) quiere.add("consulta_precios");
   if ((D.pagina && D.pagina.pagina === "mapa.html") || /\b(mapa|muestrame|ensename|produce|producen|produccion|estado|estados|donde se (produce|da|cultiva))\b/.test(n)) quiere.add("mostrar_en_mapa");
   if (/\b(central|centrales|donde|mercado|plaza|mejor pagan|paga mas|pagan mas|guadalajara|morelia|ciudad|lejos|cerca)\b/.test(n)) quiere.add("comparar_centrales");
   if (/\b(compr|quien|quienes|clientes|empacadora|bodega|vendo|vender|vend)/.test(n)) quiere.add("buscar_compradores");

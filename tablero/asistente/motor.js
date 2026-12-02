@@ -2274,6 +2274,18 @@ function respaldoSinIA(D, est, texto, ex, n, ahora) {
   // Tops y comparaciones de precios de toda la tabla del SNIIM (frutas y verduras): "top 5 de frutas más caras",
   // "¿dónde está más barato el jitomate?". Con IA lo razona ella con consulta_precios; esto es el respaldo sin IA.
   const qp = D.precios ? preguntaDePrecios(D, texto) : null;
+  if (qp && qp.agrupar === "central" && qp.calculo !== "cambio" && /\bbarat/.test(n) && /\b(caro|cara|caros|caras)\b/.test(n)) {
+    // "¿Dónde está más barato y dónde más caro?": las dos puntas.
+    const lim = Math.min(qp.limite || 3, 3);
+    const a = consultaPrecios(D, { ...qp, orden: "asc", limite: lim }), z = consultaPrecios(D, { ...qp, orden: "desc", limite: lim });
+    if (!a.error && !z.error) {
+      const prod = (qp.productos || "").split(",")[0];
+      const l = (r) => r.resultados.map((x, i) => `${i + 1}. ${x.central}: **${f2(x.precio_mediano_kg)}**`).join("\n");
+      const t = `**${prod}** (MXN/kg, ${fechaLarga(a.fecha_datos)})\nMás barato:\n${l(a)}\nMás caro:\n${l(z)}\nFuente: SNIIM, precio frecuente de mayoreo.`;
+      const c = (x) => x.central.split(" (")[0];
+      return [{ texto: t, voz: `El ${prod} más barato está en ${c(a.resultados[0])}, a ${hablarPesos(a.resultados[0].precio_mediano_kg)}; el más caro en ${c(z.resultados[0])}, a ${hablarPesos(z.resultados[0].precio_mediano_kg)}.` }];
+    }
+  }
   if (qp) {
     const r = consultaPrecios(D, qp);
     if (r.error) { const t = `No pude armar esa lista: ${r.error}.`; return [{ texto: t, voz: t }]; }
