@@ -1,0 +1,39 @@
+{
+  "esquema": "tdl-bronce-meta/1",
+  "contenido_original": {
+    "archivo": "sniim__todos-aguascalientes-centro-comercial-agropecuario-de-aguascalientes__2026-12-01_2026-12-01__20261202T032210Z-46f48d.html",
+    "descripcion": "Bytes tal como los entregó la fuente; no se modifican."
+  },
+  "metadatos_captura": {
+    "fuente": "sniim",
+    "fuente_url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=01%2F12%2F2026&fechaFinal=01%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=10&Destino=Aguascalientes%3A+Centro+Comercial+Agropecuario+de+Aguascalientes&PreciosPorId=1&RegistrosPorPagina=500",
+    "fecha_captura": "2026-12-02T03:22:19Z",
+    "identificador_ejecucion": "20261202T032210Z-46f48d",
+    "formato_original": "html",
+    "sha256": "ce661dfa37aa50c04b71f5b47eca8ac4cda247422c8c44f6cea25a164bbeec8a",
+    "bytes": 48749,
+    "http_status": 200,
+    "registros_detectados": 56,
+    "estado_captura": "ok",
+    "advertencias": [],
+    "colision_nombre": false,
+    "etiqueta": "Todos__Aguascalientes: Centro Comercial Agropecuario de Aguascalientes",
+    "producto": "Todos",
+    "producto_id": "-1",
+    "mercado": "Aguascalientes: Centro Comercial Agropecuario de Aguascalientes",
+    "mercado_id": "10",
+    "fecha_ref_inicio": "2026-12-01",
+    "fecha_ref_fin": "2026-12-01",
+    "parametros": {
+      "fechaInicio": "01/12/2026",
+      "fechaFinal": "01/12/2026",
+      "ProductoId": "-1",
+      "OrigenId": "-1",
+      "Origen": "Todos",
+      "DestinoId": "10",
+      "Destino": "Aguascalientes: Centro Comercial Agropecuario de Aguascalientes",
+      "PreciosPorId": "1",
+      "RegistrosPorPagina": "500"
+    }
+  }
+}
