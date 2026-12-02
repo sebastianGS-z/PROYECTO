@@ -33,7 +33,7 @@ from src.economia.liquidacion import liquidar, precio_minimo_comprador
 from src.inteligencia.portal import SITIO, _pagina, _sparkline, fecha_larga
 
 MERCADO_COLIMA = 80
-RESUMEN_DENUE = "data/publico/mercado_local_colima.json"
+RESUMEN_DENUE = "config/mercado_local_colima.json"  # resumen fijo del DENUE: la captura diaria no lo rehace
 PRODUCCION = "data/publico/produccion_municipal_siap_colima.csv"
 PRECIOS = "data/publico/precios_sniim_actuales.csv"
 
@@ -302,6 +302,7 @@ def ejecutar(base: Path = BASE_DIR, denue: Path | None = None) -> dict[str, str]
     (base / FRUTAS_COLIMA).write_text(json.dumps({"fuente": "SIAP, producción de Colima (último año cerrado)",
                                                   "frutas": frutas_colima(base)}, ensure_ascii=False, indent=1), encoding="utf-8")
     if denue:
+        (base / RESUMEN_DENUE).parent.mkdir(parents=True, exist_ok=True)
         (base / RESUMEN_DENUE).write_text(json.dumps(resumir_denue(denue), ensure_ascii=False, indent=1), encoding="utf-8")
     (base / "tablero/colima.html").write_text(pagina(base), encoding="utf-8")
     return {"colima": "tablero/colima.html", "compradores_locales": RESUMEN_DENUE, "frutas": FRUTAS_COLIMA}
