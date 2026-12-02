@@ -42,7 +42,11 @@ def test_sin_conexion_guarda_archivos_que_existen():
     sw = (tablero / "sw.js").read_text(encoding="utf-8")
     fijos = re.findall(r'"((?:\.\./data/publico/asistente/|asistente/|marca/)?[\w./-]+\.(?:html|js|json|svg|png|webmanifest))"', sw.split("];")[0])
     assert "inicio.html" in fijos and "colima.html" in fijos
-    for rel in fijos:
+    from src.inteligencia.colima import FRUTAS_COLIMA
+
+    generados = {"../" + FRUTAS_COLIMA}  # lo escribe la captura diaria (python main.py colima)
+    assert generados <= set(fijos)
+    for rel in set(fijos) - generados:
         assert (tablero / rel).resolve().is_file(), rel
     for fruta in re.search(r"\.\.\.\[(.*?)\]", sw, re.S).group(1).replace('"', "").replace("\n", "").split(","):
         assert (tablero / f"../data/publico/asistente/fruta_{fruta.strip()}.json").resolve().is_file(), fruta
