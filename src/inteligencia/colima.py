@@ -24,12 +24,13 @@ import sys
 import zipfile
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 import pandas as pd
 
 from config.settings import BASE_DIR
 from src.economia.liquidacion import liquidar, precio_minimo_comprador
-from src.inteligencia.portal import _pagina, _sparkline, fecha_larga
+from src.inteligencia.portal import SITIO, _pagina, _sparkline, fecha_larga
 
 MERCADO_COLIMA = 80
 RESUMEN_DENUE = "data/publico/mercado_local_colima.json"
@@ -230,6 +231,14 @@ def seccion_ejemplo(papaya: dict[str, Any]) -> str:
             '(estimados, a validar en el piloto). Fórmula: src/economia/liquidacion.py.</p>')
 
 
+def enlace_compartir(precios: pd.DataFrame, fecha: str | None) -> str:
+    """Enlace de WhatsApp (sin número: la persona elige a quién) con los precios de hoy de la central de Colima."""
+    lineas = [f"Precio de hoy en la central de Colima ({fecha_larga(fecha)}, SNIIM):"]
+    lineas += [f"• {r['variante'].split(' - ')[0]}: ${float(r['precio_frecuente_mxn_kg']):,.2f}/kg" for _, r in precios.iterrows()]
+    lineas.append(f"Lo que recibe el productor y venta directa: {SITIO}colima.html")
+    return "https://wa.me/?text=" + quote("\n".join(lineas))
+
+
 def pagina(base: Path = BASE_DIR) -> str:
     prod = produccion(base)
     anio = int(prod["Anio"].max()) if not prod.empty else 0
@@ -251,7 +260,8 @@ def pagina(base: Path = BASE_DIR) -> str:
             f'{kpi_papaya}'
             f'<div class="card"><span class="muted">Negocios de Colima que compran fruta</span><div class="big">{compradores:,}</div></div></div>'
             '<div class="acciones"><a class="cta grande" href="directo.html">Vender directo</a>'
-            '<a class="cta grande claro" href="directo.html#comprador">Quiero comprar fruta</a></div></div></section>')
+            '<a class="cta grande claro" href="directo.html#comprador">Quiero comprar fruta</a>'
+            f'<a class="cta grande claro" href="{html.escape(enlace_compartir(precios, fecha))}" target="_blank" rel="noopener">Compartir por WhatsApp</a></div></div></section>')
     pasos = ('<div class="pasos">'
              '<div class="card"><h3>El comprador pide</h3><p class="muted">Un restaurante, hotel o frutería de Colima manda su pedido por WhatsApp: fruta, kilos y día.</p></div>'
              '<div class="card"><h3>Buscamos al productor</h3><p class="muted">Le ofrecemos el pedido a un productor de Colima con el precio, el flete y la comisión escritos antes de cortar.</p></div>'

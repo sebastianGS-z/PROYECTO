@@ -33,3 +33,17 @@ def test_archivos_de_marca_y_manifiesto_existen():
     for icono in m["icons"]:
         assert (tablero / icono["src"]).is_file()
     assert (tablero / "marca/og.jpg").is_file() and (tablero / "marca/apple-touch-icon.png").is_file()
+
+
+def test_sin_conexion_guarda_archivos_que_existen():
+    import re
+
+    tablero = Path(BASE_DIR) / "tablero"
+    sw = (tablero / "sw.js").read_text(encoding="utf-8")
+    fijos = re.findall(r'"((?:\.\./data/publico/asistente/|asistente/|marca/)?[\w./-]+\.(?:html|js|json|svg|png|webmanifest))"', sw.split("];")[0])
+    assert "inicio.html" in fijos and "colima.html" in fijos
+    for rel in fijos:
+        assert (tablero / rel).resolve().is_file(), rel
+    for fruta in re.search(r"\.\.\.\[(.*?)\]", sw, re.S).group(1).replace('"', "").replace("\n", "").split(","):
+        assert (tablero / f"../data/publico/asistente/fruta_{fruta.strip()}.json").resolve().is_file(), fruta
+    assert "serviceWorker" in (tablero / "inicio.html").read_text(encoding="utf-8")

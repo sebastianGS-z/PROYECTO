@@ -315,11 +315,13 @@ def _colima_hoy(base: Path) -> str:
         llega = f'<p class="muted">Al productor le llegan <b>${rural:,.2f}</b> (SIAP {anio}): {rural / hoy * 100:.0f} %</p>' if rural else ""
         tarjetas.append(f'<div class="fruta"><h3>{html.escape(producto)}</h3><div class="precio"><span class="big">${hoy:,.2f}</span><span class="u">/kg</span></div>'
                         f'<span class="muted">{html.escape(r["variante"])}</span>{llega}</div>')
+    compartir = colima.enlace_compartir(precios, fecha)
     return (f'<h2 class="sec">En Colima hoy</h2><p class="muted">Central de Colima, {fecha_larga(fecha)} (SNIIM). Fruta de origen Colima.</p>'
             f'<div class="grid frutas local">{"".join(tarjetas)}</div>'
             '<style>@media (max-width:540px){.local{grid-template-columns:1fr 1fr}.local .fruta{padding:12px}.local .precio .big{font-size:24px}.local .muted{font-size:12px}}</style>'
             '<div class="acciones" style="margin-top:12px"><a class="cta" href="colima.html">Ver todo Colima: producción y compradores</a>'
-            '<a class="cta suave" href="directo.html">Calcular cuánto recibiría</a></div>')
+            '<a class="cta suave" href="directo.html">Calcular cuánto recibiría</a>'
+            f'<a class="cta suave" href="{html.escape(compartir)}" target="_blank" rel="noopener">Compartir precios de hoy por WhatsApp</a></div>')
 
 
 # --------------------------------------------------------------------------------------------------
@@ -498,7 +500,10 @@ def cabeza(ruta: Path) -> str:
             f'<meta property="og:site_name" content="AGROCOL"><meta property="og:title" content="{html.escape(titulo)}">'
             f'<meta property="og:description" content="{DESCRIPCION}"><meta property="og:url" content="{SITIO}{ruta.name}">'
             f'<meta property="og:image" content="{SITIO}marca/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
-            '<meta name="twitter:card" content="summary_large_image"><!--/agrocol-cabeza-->')
+            '<meta name="twitter:card" content="summary_large_image">'
+            # Sin conexión: guarda lo último que se vio (tablero/sw.js). Si el navegador no lo permite, no pasa nada.
+            "<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>"
+            '<!--/agrocol-cabeza-->')
 
 
 def inyectar_cabeza(ruta: Path) -> bool:
