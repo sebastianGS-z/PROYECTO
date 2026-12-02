@@ -133,20 +133,25 @@ export const MODELOS_GEMINI = "gemini-2.5-flash,gemini-2.0-flash";
 export function modelosGemini(env) {
   return [...new Set(String(env.GEMINI_MODELOS || MODELOS_GEMINI).split(",").map((x) => x.trim()).filter(Boolean))];
 }
-// Cualquier proveedor con API compatible con OpenAI (Gemini, GitHub Models): mismas herramientas y mensajes.
-async function compatibleModelo(nombre, url, clave, modelo, messages, tools, fetchFn, extra = {}) {
+// Cualquier proveedor con API compatible con OpenAI (por ahora Gemini): mismas herramientas y mensajes.
+async function compatibleModelo(nombre, url, clave, modelo, messages, tools, fetchFn, extra = {}, encabezados = {}) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 20000);
   try {
     const r = await fetchFn(url, { method: "POST", signal: ctl.signal,
-      headers: { Authorization: `Bearer ${clave}`, "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${clave}`, "Content-Type": "application/json", ...encabezados },
       body: JSON.stringify({ model: modelo, messages: [{ role: "system", content: INSTRUCCIONES }, ...messages], ...(tools.length ? { tools, tool_choice: "auto" } : {}),
         temperature: 0.3, max_tokens: 1500, ...extra }) });
     if (!r.ok) {
       const cuerpo = typeof r.text === "function" ? String(await r.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 400) : "";
       throw new Error(`${nombre} ${r.status}${cuerpo ? ` (${cuerpo})` : ""}`);
     }
-    const m = ((await r.json()).choices || [])[0];
+    let datos;
+    if (typeof r.text === "function") {
+      const crudo = await r.text();
+      try { datos = JSON.parse(crudo); } catch { throw new Error(`${nombre}: respuesta que no es JSON (status ${r.status}, ${(r.headers && r.headers.get && r.headers.get("content-type")) || "?"}: ${String(crudo).slice(0, 80)})`); }
+    } else datos = await r.json();
+    const m = (datos.choices || [])[0];
     if (!m || !m.message) throw new Error(`${nombre} sin respuesta`);
     const content = String(m.message.content || "").replace(/<think>[\s\S]*?<\/think>\s*/g, "").trim();
     const tool_calls = (m.message.tool_calls || []).map((c, i) => ({ id: c.id || `gm_${Date.now()}_${i}`, type: "function",
@@ -163,22 +168,6 @@ async function gemini(env, messages, tools, fetchFn) {
   const motivos = [];
   for (const modelo of modelosGemini(env)) {
     try { return { ...(await compatibleModelo("Gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", env.GEMINI_API_KEY, modelo, messages, tools, fetchFn, { reasoning_effort: "low" })), modelo }; }
-    catch (e) { motivos.push(`${modelo}: ${e.message}`); }
-  }
-  throw new Error(motivos.join("; "));
-}
-
-// ---------------------------------------------------------------- GitHub Models (gratis con la cuenta de GitHub, sin tarjeta)
-// Token de GitHub con permiso "Models: read" en el secreto GITHUB_MODELS_TOKEN; modelos en GITHUB_MODELOS.
-export const MODELOS_GITHUB = "openai/gpt-4.1-mini,openai/gpt-4o-mini";
-export function modelosGithub(env) {
-  return [...new Set(String(env.GITHUB_MODELOS || MODELOS_GITHUB).split(",").map((x) => x.trim()).filter(Boolean))];
-}
-async function githubModels(env, messages, tools, fetchFn) {
-  if (!env.GITHUB_MODELS_TOKEN) throw new Error("sin token de GitHub Models");
-  const motivos = [];
-  for (const modelo of modelosGithub(env)) {
-    try { return { ...(await compatibleModelo("GitHub Models", "https://models.github.ai/inference/chat/completions", env.GITHUB_MODELS_TOKEN, modelo, messages, tools, fetchFn)), modelo }; }
     catch (e) { motivos.push(`${modelo}: ${e.message}`); }
   }
   throw new Error(motivos.join("; "));
@@ -396,7 +385,7 @@ export async function atender(request, env, fetchFn = fetch) {
   if (request.method === "OPTIONS") return new Response(null, { status: c.ok ? 204 : 403, headers: c.headers });
   if (request.method === "GET" && url.pathname === "/salud") {
     const dia = new Date().toISOString().slice(0, 10);
-    return json({ ok: true, groq: !!env.GROQ_API_KEY, github: !!env.GITHUB_MODELS_TOKEN, gemini: !!env.GEMINI_API_KEY, respaldo: !!env.AI, modelos: modelosGroq(env), modelos_github: modelosGithub(env), modelos_gemini: modelosGemini(env), modelos_cf: modelosCF(env), hoy: { dia, ...(CONTEO[dia] || {}), nota: "muestra de esta instancia; el total está en los registros del Worker" } }, 200, c.headers);
+    return json({ ok: true, groq: !!env.GROQ_API_KEY, gemini: !!env.GEMINI_API_KEY, respaldo: !!env.AI, modelos: modelosGroq(env), modelos_gemini: modelosGemini(env), modelos_cf: modelosCF(env), hoy: { dia, ...(CONTEO[dia] || {}), nota: "muestra de esta instancia; el total está en los registros del Worker" } }, 200, c.headers);
   }
   if (request.method !== "POST" || !["/chat", "/voz"].includes(url.pathname)) return json({ error: "no encontrado" }, 404, c.headers);
   if (!c.ok) return json({ error: "origen no permitido" }, 403, {});
@@ -425,27 +414,17 @@ export async function atender(request, env, fetchFn = fetch) {
     return json({ message, proveedor: "groq", modelo, esfuerzo }, 200, c.headers);
   } catch (e) {
     if (!e.respaldo) { contar("error_502"); return json({ error: String(e.message || e) }, 502, c.headers); }
-    // Respaldos con herramientas: GitHub Models y Gemini (salvo que una prueba pida otro en particular).
+    // Respaldo con herramientas: Gemini (salvo que una prueba pida un modelo de Workers AI en particular).
     const prueba = env.PRUEBA_RESPALDO === "1" ? body.modelo_respaldo : null;
     const pideCF = prueba && modelosCF(env).includes(prueba);
     let motivoGemini = "";
-    if (!pideCF && prueba !== "gemini") {
-      try {
-        const { modelo: modeloH, ...message } = await githubModels(env, messages, tools, fetchFn);
-        contar("respuesta", { proveedor: "github", modelo: modeloH });
-        return json({ message, proveedor: "github", modelo: modeloH, motivo: String(e.message || e) }, 200, c.headers);
-      } catch (eh) {
-        motivoGemini = String(eh.message || eh);
-        if (prueba === "github") return json({ error: `GitHub Models no disponible: ${motivoGemini}` }, 503, c.headers);
-      }
-    }
-    if (!pideCF && prueba !== "github") {
+    if (!pideCF) {
       try {
         const { modelo: modeloG, ...message } = await gemini(env, messages, tools, fetchFn);
         contar("respuesta", { proveedor: "gemini", modelo: modeloG });
         return json({ message, proveedor: "gemini", modelo: modeloG, motivo: String(e.message || e) }, 200, c.headers);
       } catch (eg) {
-        motivoGemini = `${motivoGemini ? `${motivoGemini}; ` : ""}${String(eg.message || eg)}`;
+        motivoGemini = String(eg.message || eg);
         if (env.PRUEBA_RESPALDO === "1" && body.modelo_respaldo === "gemini") return json({ error: `Gemini no disponible: ${motivoGemini}` }, 503, c.headers);
       }
     }
