@@ -94,6 +94,8 @@ const MUNICIPIOS = ["Armería", "Colima", "Comala", "Coquimatlán", "Cuauhtémoc
 const CENTRAL_COLIMA = "80";
 const $ = (id) => document.getElementById(id);
 const dinero = (x) => x.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pesos = (x) => (x < 0 ? "−$" : "$") + dinero(Math.abs(x));
+const NOTA_PRIVADA = "Esta página no guarda sus datos: el pedido viaja solo en el mensaje de WhatsApp que usted envía.";
 const datos = {};
 
 async function cargar(clave) {
@@ -107,10 +109,14 @@ async function cargar(clave) {
 function referencia(d) {
   const hoy = (d?.hoy || []).filter((h) => h.central === CENTRAL_COLIMA && h.unidad === "MXN/kg");
   if (!hoy.length) return null;
+  // Primero la fruta con origen Colima (la que vende el productor); si la central solo cotiza fruta de otro estado, se avisa.
+  const deColima = hoy.filter((h) => (h.origenes || []).includes("Colima"));
+  const base = deColima.length ? deColima : hoy;
   // Si hay varias variantes (p. ej. plátano macho y manzano), se toma la más barata de primera: mejor quedarse corto que prometer de más.
-  const candidatas = hoy.filter((h) => /primera/i.test(h.variante));
-  const primera = (candidatas.length ? candidatas : hoy).reduce((a, b) => (b.precio < a.precio ? b : a));
-  return { precio: primera.precio, variante: primera.variante, fecha: primera.fecha };
+  const candidatas = base.filter((h) => /primera/i.test(h.variante));
+  const primera = (candidatas.length ? candidatas : base).reduce((a, b) => (b.precio < a.precio ? b : a));
+  const origen = deColima.length ? null : (primera.origenes || []).join(", ") || null;
+  return { precio: primera.precio, variante: primera.variante, fecha: primera.fecha, origen };
 }
 
 function opciones(sel, lista, etiqueta = (x) => x) {
@@ -131,7 +137,9 @@ async function cambiarFruta() {
   const ref = referencia(d);
   actual = { d, ref, rural: d?.rural_estados?.Colima || null };
   $("p-precio").value = ref ? ref.precio : "";
-  $("p-precio-ref").textContent = ref ? `Central de Colima, ${ref.variante}, ${ref.fecha} (SNIIM).` : "Sin precio por kg en la central de Colima: capture el del comprador.";
+  $("p-precio-ref").textContent = !ref ? "Hoy la central de Colima no publica precio por kg de esta fruta: escriba lo que le ofrece el comprador."
+    : `Central de Colima, ${ref.variante}, ${ref.fecha} (SNIIM).` + (ref.origen ? ` Ojo: es fruta de ${ref.origen}, no de Colima; use el precio de su comprador si lo tiene.` : "");
+  $("p-precio").placeholder = ref ? "" : "Ej. 15";
   calcular();
 }
 
@@ -140,6 +148,10 @@ function calcular() {
   const rural = actual?.rural?.precio_kg ?? null;
   const fruta = NOMBRES[$("p-fruta").value];
   let l;
+  if ($("p-precio").value.trim() === "") {
+    out.innerHTML = `<p class="error">Escriba el precio que le ofrece el comprador (MXN por kg) para ver cuánto recibiría.</p>`;
+    return;
+  }
   try {
     l = liquidar($("p-precio").value, $("p-kg").value, { flete: $("p-flete").value || 0, merma: ($("p-merma").value || 0) / 100, rural });
   } catch (e) {
@@ -152,15 +164,15 @@ function calcular() {
   const minimo = meta ? precioMinimoComprador(meta, l.kg, opts) : null;
   out.innerHTML = `
     <div class="grande">
-      <div><span>Usted recibiría</span><strong>$${dinero(l.pago)}</strong><span>${dinero(l.pagoKg)} MXN por kg entregado</span></div>
-      <div><span>Precio rural en Colima (SIAP ${actual?.rural?.anio ?? "—"})</span><strong>${rural ? "$" + dinero(rural) : "—"}</strong><span>${l.mejora === null ? "sin referencia" : (l.mejora >= 0 ? "+" : "") + Math.round(l.mejora) + " % frente a esa referencia"}</span></div>
+      <div><span>${l.pago > 0 ? "Usted recibiría" : "En este viaje perdería"}</span><strong>${pesos(l.pago)}</strong><span>${l.pago > 0 ? dinero(l.pagoKg) + " MXN por kg entregado" : "el flete y la comisión cuestan más que la venta"}</span></div>
+      <div><span>Precio rural en Colima (SIAP ${actual?.rural?.anio ?? "—"})</span><strong>${rural ? "$" + dinero(rural) : "—"}</strong><span>${l.mejora === null ? "sin referencia" : l.pago <= 0 ? "no se compara: el viaje no deja ganancia" : (l.mejora >= 0 ? "+" : "") + Math.round(l.mejora) + " % frente a esa referencia"}</span></div>
     </div>
     <table>
       <tr><td>${dinero(l.kg)} kg entregados, ${dinero(l.mermaPct)} % de merma</td><td class="num">${dinero(l.vendibles)} kg vendibles</td></tr>
       <tr><td>Venta al comprador (${dinero(l.precio)} MXN/kg)</td><td class="num">$${dinero(l.venta)}</td></tr>
       <tr><td>Comisión del proyecto (${Math.round(l.comisionPct)} %)</td><td class="num">−$${dinero(l.comision)}</td></tr>
       <tr><td>Flete</td><td class="num">−$${dinero(l.flete)}</td></tr>
-      <tr class="total"><td>Pago al productor, el mismo día</td><td class="num">$${dinero(l.pago)}</td></tr>
+      <tr class="total"><td>Pago al productor, el mismo día</td><td class="num">${pesos(l.pago)}</td></tr>
     </table>
     <p class="lectura ${clase}">${lectura(l)}</p>
     ${minimo ? `<p class="nota">Para recibir el precio rural más ${MEJORA_OBJETIVO * 100} % (${dinero(meta)} MXN/kg), el comprador tiene que pagar al menos <b>${dinero(minimo)} MXN/kg</b>.</p>` : ""}
@@ -176,10 +188,20 @@ function boton(texto, etiqueta) {
 function pedido() {
   const precio = $("c-precio").value ? `${$("c-precio").value} MXN/kg` : "a cotizar";
   const texto = `Hola, quiero hacer un pedido de fruta de Colima.\nFruta: ${NOMBRES[$("c-fruta").value]} (${$("c-calidad").value})\nKilos: ${$("c-kg").value}\nEntrega: ${$("c-fecha").value || "por acordar"} en ${$("c-municipio").value}\nNegocio: ${$("c-negocio").value}\nPrecio: ${precio}\nFactura: ${$("c-factura").value}`;
-  const url = enlaceWhatsApp(WHATSAPP_EQUIPO, texto);
   const a = $("c-enviar");
-  if (url) { a.href = url; a.removeAttribute("aria-disabled"); }
-  else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); $("c-nota").textContent = "Pronto: el número de WhatsApp del equipo todavía no está publicado. Esta página no guarda sus datos."; }
+  const kg = Number($("c-kg").value);
+  const hoy = new Date().toISOString().slice(0, 10);
+  let problema = null;
+  if (!$("c-kg").value.trim() || !Number.isFinite(kg) || kg <= 0) problema = "Escriba cuántos kilos necesita (más de cero).";
+  else if ($("c-fecha").value && $("c-fecha").value < hoy) problema = "La fecha de entrega ya pasó: elija hoy o un día después.";
+  else if ($("c-precio").value && !(Number($("c-precio").value) > 0)) problema = "El precio que puede pagar debe ser mayor que cero, o déjelo vacío.";
+  const url = problema ? null : enlaceWhatsApp(WHATSAPP_EQUIPO, texto);
+  if (url) { a.href = url; a.removeAttribute("aria-disabled"); $("c-nota").textContent = NOTA_PRIVADA; $("c-nota").classList.remove("error"); }
+  else {
+    a.removeAttribute("href"); a.setAttribute("aria-disabled", "true");
+    $("c-nota").textContent = problema || "Pronto: el número de WhatsApp del equipo todavía no está publicado. Esta página no guarda sus datos.";
+    $("c-nota").classList.toggle("error", !!problema);
+  }
 }
 
 for (const b of document.querySelectorAll('[role="tab"]')) {
@@ -196,6 +218,7 @@ for (const id of ["p-kg", "p-precio", "p-flete", "p-merma", "p-municipio"]) $(id
 for (const el of document.querySelectorAll("#comprador input, #comprador select")) el.addEventListener("input", pedido);
 const manana = new Date(Date.now() + 86400000);
 $("c-fecha").value = manana.toISOString().slice(0, 10);
+$("c-fecha").min = new Date().toISOString().slice(0, 10);
 if (new URLSearchParams(location.search).get("vista") === "comprador" || location.hash === "#comprador") $("t-comprador").click();
 pedido();
 cambiarFruta();

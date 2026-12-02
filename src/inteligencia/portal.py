@@ -505,8 +505,8 @@ def inyectar_flotante(ruta: Path) -> bool:
 def ejecutar(base: Path = BASE_DIR) -> dict[str, str]:
     (base / "tablero/inicio.html").write_text(inicio(base), encoding="utf-8")
     (base / "tablero/admin.html").write_text(admin(base), encoding="utf-8")
-    # Misma barra en todas las vistas que genera otro módulo (mapa.html la pone su propio generador; index.html trae su menú).
-    for vista in ("directo.html", "cliente.html", "laboratorio.html", "preguntas.html", "inteligencia.html", "asistente.html"):
+    # Misma barra en todas las vistas que genera otro módulo (index.html trae su propio menú).
+    for vista in ("directo.html", "cliente.html", "laboratorio.html", "preguntas.html", "inteligencia.html", "asistente.html", "mapa.html"):
         inyectar_barra(base / "tablero" / vista)
     # El asistente sobrepuesto en todas las páginas (la captura diaria corre portal después de mapa, así que mapa.html también).
     for vista in CON_ASISTENTE:

@@ -23,7 +23,7 @@ function fraccion(v, nombre) {
 
 export function liquidar(precioComprador, kgEntregados, { flete = 0, merma = 0, comision = COMISION, otros = 0, rural = null } = {}) {
   const precio = num(precioComprador, "El precio del comprador", true);
-  const kg = num(kgEntregados, "Los kilos", true);
+  const kg = num(kgEntregados, "La cantidad de kilos", true);
   const fl = num(flete, "El flete"), ot = num(otros, "Otros costos");
   const m = fraccion(merma, "La merma"), c = fraccion(comision, "La comisión");
   const r = rural === null || rural === undefined || rural === "" ? null : num(rural, "El precio rural", true);
@@ -40,7 +40,7 @@ export function liquidar(precioComprador, kgEntregados, { flete = 0, merma = 0, 
 // Cuánto debe pagar el comprador por kg para que el productor reciba `objetivoKg` por kg entregado.
 export function precioMinimoComprador(objetivoKg, kgEntregados, { flete = 0, merma = 0, comision = COMISION, otros = 0 } = {}) {
   const obj = num(objetivoKg, "El pago objetivo");
-  const kg = num(kgEntregados, "Los kilos", true);
+  const kg = num(kgEntregados, "La cantidad de kilos", true);
   const m = fraccion(merma, "La merma"), c = fraccion(comision, "La comisión");
   return (obj * kg + num(flete, "El flete") + num(otros, "Otros costos")) / (1 - c) / (kg * (1 - m));
 }
