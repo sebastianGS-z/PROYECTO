@@ -1,0 +1,39 @@
+{
+  "esquema": "tdl-bronce-meta/1",
+  "contenido_original": {
+    "archivo": "sniim__todos-chiapas-central-de-abasto-de-tuxtla-gutierrez__2026-12-01_2026-12-01__20261202T222224Z-544280.html",
+    "descripcion": "Bytes tal como los entregó la fuente; no se modifican."
+  },
+  "metadatos_captura": {
+    "fuente": "sniim",
+    "fuente_url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=01%2F12%2F2026&fechaFinal=01%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=70&Destino=Chiapas%3A+Central+de+Abasto+de+Tuxtla+Guti%C3%A9rrez&PreciosPorId=1&RegistrosPorPagina=500",
+    "fecha_captura": "2026-12-02T22:22:48Z",
+    "identificador_ejecucion": "20261202T222224Z-544280",
+    "formato_original": "html",
+    "sha256": "e878c37ac41747481155758d898beebaa59140b88116de6548e053c9d0b79a3f",
+    "bytes": 40058,
+    "http_status": 200,
+    "registros_detectados": 43,
+    "estado_captura": "ok",
+    "advertencias": [],
+    "colision_nombre": false,
+    "etiqueta": "Todos__Chiapas: Central de Abasto de Tuxtla Gutiérrez",
+    "producto": "Todos",
+    "producto_id": "-1",
+    "mercado": "Chiapas: Central de Abasto de Tuxtla Gutiérrez",
+    "mercado_id": "70",
+    "fecha_ref_inicio": "2026-12-01",
+    "fecha_ref_fin": "2026-12-01",
+    "parametros": {
+      "fechaInicio": "01/12/2026",
+      "fechaFinal": "01/12/2026",
+      "ProductoId": "-1",
+      "OrigenId": "-1",
+      "Origen": "Todos",
+      "DestinoId": "70",
+      "Destino": "Chiapas: Central de Abasto de Tuxtla Gutiérrez",
+      "PreciosPorId": "1",
+      "RegistrosPorPagina": "500"
+    }
+  }
+}

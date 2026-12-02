@@ -107,7 +107,7 @@ En los últimos 12 meses las cotizaciones de limón en Guadalajara se repartiero
 
 - **Confianza:** media — mide presencia en cotizaciones publicadas, no toneladas vendidas
 - **Qué hacer:** Si otro estado domina, su fruta compite por precio: diferénciese por calidad o por calendario.
-- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-11-01
+- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-12-01
 
 ### 14. ¿Cuánto se produce en mi municipio y a cuánto se pagó?
 
@@ -119,7 +119,7 @@ Cierre agrícola 2025: Tecomán: 206,005 t a 9.46 MXN/kg; Armería: 77,844 t a 1
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 885.8 millones a 50 países (código HS 080550). Principales compradores: USA (USD 811.3 millones, 21.06 MXN/kg, +50 % desde 2019); Canada (USD 45.5 millones, 27.27 MXN/kg, +22 % desde 2019); Japan (USD 10.1 millones, 91.17 MXN/kg, +0 % desde 2019); Netherlands (USD 5.9 millones, 36.15 MXN/kg, -82 % desde 2019). El valor promedio de exportación fue **21.73 MXN/kg** frente a 24.94 MXN/kg en las centrales nacionales (origen Colima, últimos 12 meses): **-13 %**. Mercados grandes donde México vende poco: Germany (importa USD 428 millones; México tiene 0.5 %); Netherlands (importa USD 270 millones; México tiene 2.2 %); France (importa USD 245 millones; México tiene 0.9 %). Nota: HS 080550 agrupa limones y limas.
+En 2024 México exportó USD 885.8 millones a 50 países (código HS 080550). Principales compradores: USA (USD 811.3 millones, 21.06 MXN/kg, +50 % desde 2019); Canada (USD 45.5 millones, 27.27 MXN/kg, +22 % desde 2019); Japan (USD 10.1 millones, 91.17 MXN/kg, +0 % desde 2019); Netherlands (USD 5.9 millones, 36.15 MXN/kg, -82 % desde 2019). El valor promedio de exportación fue **21.73 MXN/kg** frente a 25.48 MXN/kg en las centrales nacionales (origen Colima, últimos 12 meses): **-15 %**. Mercados grandes donde México vende poco: Germany (importa USD 428 millones; México tiene 0.5 %); Netherlands (importa USD 270 millones; México tiene 2.2 %); France (importa USD 245 millones; México tiene 0.9 %). Nota: HS 080550 agrupa limones y limas.
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor); el código HS agrupa varias frutas
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -245,7 +245,7 @@ En los últimos 12 meses las cotizaciones de papaya en Guadalajara se repartiero
 
 - **Confianza:** media — mide presencia en cotizaciones publicadas, no toneladas vendidas
 - **Qué hacer:** Si otro estado domina, su fruta compite por precio: diferénciese por calidad o por calendario.
-- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-11-01
+- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-12-01
 
 ### 14. ¿Cuánto se produce en mi municipio y a cuánto se pagó?
 
@@ -257,7 +257,7 @@ Cierre agrícola 2025: Tecomán: 81,902 t a 7.70 MXN/kg; Ixtlahuacán: 32,256 t 
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 153.9 millones a 12 países (código HS 080720). Principales compradores: USA (USD 135.4 millones, 12.43 MXN/kg, +47 % desde 2019); Canada (USD 17.4 millones, 27.10 MXN/kg, +61 % desde 2019); Germany (USD 1.0 millones, 49.36 MXN/kg, +93 % desde 2019); Netherlands (USD 0.0 millones, 52.14 MXN/kg, -61 % desde 2019). El valor promedio de exportación fue **13.32 MXN/kg** frente a 20.40 MXN/kg en las centrales nacionales (origen Colima, últimos 12 meses): **-35 %**. Mercados grandes donde México vende poco: Portugal (importa USD 34 millones; México tiene 0.0 %); Germany (importa USD 26 millones; México tiene 4.0 %); Spain (importa USD 22 millones; México tiene 0.0 %).
+En 2024 México exportó USD 153.9 millones a 12 países (código HS 080720). Principales compradores: USA (USD 135.4 millones, 12.43 MXN/kg, +47 % desde 2019); Canada (USD 17.4 millones, 27.10 MXN/kg, +61 % desde 2019); Germany (USD 1.0 millones, 49.36 MXN/kg, +93 % desde 2019); Netherlands (USD 0.0 millones, 52.14 MXN/kg, -61 % desde 2019). El valor promedio de exportación fue **13.32 MXN/kg** frente a 20.48 MXN/kg en las centrales nacionales (origen Colima, últimos 12 meses): **-35 %**. Mercados grandes donde México vende poco: Portugal (importa USD 34 millones; México tiene 0.0 %); Germany (importa USD 26 millones; México tiene 4.0 %); Spain (importa USD 22 millones; México tiene 0.0 %).
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor)
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -383,7 +383,7 @@ En los últimos 12 meses las cotizaciones de plátano en Guadalajara se repartie
 
 - **Confianza:** media — mide presencia en cotizaciones publicadas, no toneladas vendidas
 - **Qué hacer:** Si otro estado domina, su fruta compite por precio: diferénciese por calidad o por calendario.
-- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-11-01
+- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-12-01
 
 ### 14. ¿Cuánto se produce en mi municipio y a cuánto se pagó?
 
@@ -395,7 +395,7 @@ Cierre agrícola 2025: Tecomán: 296,573 t a 4.89 MXN/kg; Manzanillo: 64,581 t a
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 299.0 millones a 21 países (código HS 080390). Principales compradores: USA (USD 197.9 millones, 12.27 MXN/kg, -19 % desde 2019); Japan (USD 62.3 millones, 17.95 MXN/kg, +30 % desde 2019); Canada (USD 24.4 millones, 17.56 MXN/kg, +24 % desde 2019); China (USD 13.3 millones, 16.86 MXN/kg). El valor promedio de exportación fue **13.68 MXN/kg** frente a 21.56 MXN/kg en las centrales nacionales (origen Colima, últimos 12 meses): **-37 %**. Mercados grandes donde México vende poco: USA (importa USD 2,829 millones; México tiene 7.0 %); Germany (importa USD 1,090 millones; México tiene 0.0 %); Japan (importa USD 973 millones; México tiene 6.4 %). Nota: HS 080390 son plátanos frescos o secos, excepto plátano macho.
+En 2024 México exportó USD 299.0 millones a 21 países (código HS 080390). Principales compradores: USA (USD 197.9 millones, 12.27 MXN/kg, -19 % desde 2019); Japan (USD 62.3 millones, 17.95 MXN/kg, +30 % desde 2019); Canada (USD 24.4 millones, 17.56 MXN/kg, +24 % desde 2019); China (USD 13.3 millones, 16.86 MXN/kg). El valor promedio de exportación fue **13.68 MXN/kg** frente a 21.80 MXN/kg en las centrales nacionales (origen Colima, últimos 12 meses): **-37 %**. Mercados grandes donde México vende poco: USA (importa USD 2,829 millones; México tiene 7.0 %); Germany (importa USD 1,090 millones; México tiene 0.0 %); Japan (importa USD 973 millones; México tiene 6.4 %). Nota: HS 080390 son plátanos frescos o secos, excepto plátano macho.
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor); el código HS agrupa varias frutas
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -533,7 +533,7 @@ Cierre agrícola 2025: Manzanillo: 30,022 t a 5.38 MXN/kg; Tecomán: 20,666 t a 
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 725.1 millones a 54 países (código HS 080450). Principales compradores: USA (USD 571.3 millones, 27.37 MXN/kg, +53 % desde 2019); Canada (USD 101.1 millones, 38.75 MXN/kg, +47 % desde 2019); Spain (USD 13.8 millones, 101.09 MXN/kg, +85 % desde 2019); Germany (USD 10.6 millones, 72.55 MXN/kg, +572 % desde 2019). El valor promedio de exportación fue **30.08 MXN/kg** frente a 29.94 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+0 %**. Mercados grandes donde México vende poco: China (importa USD 676 millones; México tiene 0.0 %); Netherlands (importa USD 309 millones; México tiene 0.6 %); United Kingdom (importa USD 285 millones; México tiene 1.7 %). Nota: HS 080450 agrupa guayaba, mango y mangostán.
+En 2024 México exportó USD 725.1 millones a 54 países (código HS 080450). Principales compradores: USA (USD 571.3 millones, 27.37 MXN/kg, +53 % desde 2019); Canada (USD 101.1 millones, 38.75 MXN/kg, +47 % desde 2019); Spain (USD 13.8 millones, 101.09 MXN/kg, +85 % desde 2019); Germany (USD 10.6 millones, 72.55 MXN/kg, +572 % desde 2019). El valor promedio de exportación fue **30.08 MXN/kg** frente a 29.35 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+2 %**. Mercados grandes donde México vende poco: China (importa USD 676 millones; México tiene 0.0 %); Netherlands (importa USD 309 millones; México tiene 0.6 %); United Kingdom (importa USD 285 millones; México tiene 1.7 %). Nota: HS 080450 agrupa guayaba, mango y mangostán.
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor); el código HS agrupa varias frutas
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -559,9 +559,9 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 ### 1. ¿A cuánto se va a pagar el coco el próximo mes?
 
-No hay pronóstico estadístico para el coco: el SNIIM lo cotiza por pieza, no por kilogramo, y el observatorio no convierte piezas a kilos sin un peso verificable. **Referencia de temporada:** en diciembre de los últimos 10 años, en Guadalajara · Mercado de Abasto, se pagó una mediana de **18.00 MXN/pieza** (entre 11.50 y 35.33); en 2025 fue 31.00.
+No hay pronóstico estadístico para el coco: el SNIIM lo cotiza por pieza, no por kilogramo, y el observatorio no convierte piezas a kilos sin un peso verificable. **Referencia de temporada:** en diciembre de los últimos 11 años, en Guadalajara · Mercado de Abasto, se pagó una mediana de **18.00 MXN/pieza** (entre 11.50 y 35.33); en 2026 fue 31.00.
 
-- **Confianza:** media — referencia del mismo mes en 10 años (no es un modelo de pronóstico)
+- **Confianza:** media — referencia del mismo mes en 11 años (no es un modelo de pronóstico)
 - **Qué hacer:** Úsela como orden de magnitud para negociar; confírmela con el precio de hoy (pregunta 6).
 - **Fuente:** SNIIM · mismo mes de años anteriores · **Datos a:** 2026-12
 
@@ -659,7 +659,7 @@ En los últimos 12 meses las cotizaciones de coco en Guadalajara se repartieron 
 
 - **Confianza:** media — mide presencia en cotizaciones publicadas, no toneladas vendidas
 - **Qué hacer:** Si otro estado domina, su fruta compite por precio: diferénciese por calidad o por calendario.
-- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-11-01
+- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-12-01
 
 ### 14. ¿Cuánto se produce en mi municipio y a cuánto se pagó?
 
@@ -793,11 +793,11 @@ En Guadalajara · Mercado de Abasto el precio cambió en promedio **7 %** de un 
 
 ### 13. ¿De qué otros estados llega fruta a competir en Guadalajara?
 
-En los últimos 12 meses las cotizaciones de tamarindo en Guadalajara se repartieron así por estado de origen: Jalisco 70 %, Baja California Sur 17 %, Colima 13 %.
+En los últimos 12 meses las cotizaciones de tamarindo en Guadalajara se repartieron así por estado de origen: Jalisco 78 %, Baja California Sur 19 %, Colima 3 %.
 
 - **Confianza:** media — mide presencia en cotizaciones publicadas, no toneladas vendidas
 - **Qué hacer:** Si otro estado domina, su fruta compite por precio: diferénciese por calidad o por calendario.
-- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-11-01
+- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-12-01
 
 ### 14. ¿Cuánto se produce en mi municipio y a cuánto se pagó?
 
@@ -809,7 +809,7 @@ Cierre agrícola 2025: Coquimatlán: 4,941 t a 11.28 MXN/kg; Colima: 2,426 t a 8
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 5.1 millones a 22 países (código HS 081340). Principales compradores: USA (USD 4.4 millones, 58.83 MXN/kg, -30 % desde 2019); Canada (USD 0.5 millones, 273.91 MXN/kg, -43 % desde 2019); Saudi Arabia (USD 0.1 millones, 123.20 MXN/kg); United Kingdom (USD 0.1 millones, 107.53 MXN/kg). El valor promedio de exportación fue **65.34 MXN/kg** frente a 51.50 MXN/kg en las centrales nacionales (origen Colima, últimos 12 meses): **+27 %**. Mercados grandes donde México vende poco: USA (importa USD 208 millones; México tiene 2.1 %); China (importa USD 196 millones; México tiene 0.0 %); Germany (importa USD 127 millones; México tiene 0.0 %). Nota: HS 081340 agrupa tamarindo y otras frutas secas.
+En 2024 México exportó USD 5.1 millones a 22 países (código HS 081340). Principales compradores: USA (USD 4.4 millones, 58.83 MXN/kg, -30 % desde 2019); Canada (USD 0.5 millones, 273.91 MXN/kg, -43 % desde 2019); Saudi Arabia (USD 0.1 millones, 123.20 MXN/kg); United Kingdom (USD 0.1 millones, 107.53 MXN/kg). El valor promedio de exportación fue **65.34 MXN/kg** frente a 44.98 MXN/kg en las centrales nacionales (origen Colima, últimos 12 meses): **+45 %**. Mercados grandes donde México vende poco: USA (importa USD 208 millones; México tiene 2.1 %); China (importa USD 196 millones; México tiene 0.0 %); Germany (importa USD 127 millones; México tiene 0.0 %). Nota: HS 081340 agrupa tamarindo y otras frutas secas.
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor); el código HS agrupa varias frutas
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -935,7 +935,7 @@ En los últimos 12 meses las cotizaciones de guayaba en Guadalajara se repartier
 
 - **Confianza:** media — mide presencia en cotizaciones publicadas, no toneladas vendidas
 - **Qué hacer:** Si otro estado domina, su fruta compite por precio: diferénciese por calidad o por calendario.
-- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-11-01
+- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-12-01
 
 ### 14. ¿Cuánto se produce en mi municipio y a cuánto se pagó?
 
@@ -947,7 +947,7 @@ Cierre agrícola 2025: Comala: 301 t a 5.47 MXN/kg; Ixtlahuacán: 75 t a 5.64 MX
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 725.1 millones a 54 países (código HS 080450). Principales compradores: USA (USD 571.3 millones, 27.37 MXN/kg, +53 % desde 2019); Canada (USD 101.1 millones, 38.75 MXN/kg, +47 % desde 2019); Spain (USD 13.8 millones, 101.09 MXN/kg, +85 % desde 2019); Germany (USD 10.6 millones, 72.55 MXN/kg, +572 % desde 2019). El valor promedio de exportación fue **30.08 MXN/kg** frente a 26.57 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+13 %**. Mercados grandes donde México vende poco: China (importa USD 676 millones; México tiene 0.0 %); Netherlands (importa USD 309 millones; México tiene 0.6 %); United Kingdom (importa USD 285 millones; México tiene 1.7 %). Nota: HS 080450 agrupa guayaba, mango y mangostán.
+En 2024 México exportó USD 725.1 millones a 54 países (código HS 080450). Principales compradores: USA (USD 571.3 millones, 27.37 MXN/kg, +53 % desde 2019); Canada (USD 101.1 millones, 38.75 MXN/kg, +47 % desde 2019); Spain (USD 13.8 millones, 101.09 MXN/kg, +85 % desde 2019); Germany (USD 10.6 millones, 72.55 MXN/kg, +572 % desde 2019). El valor promedio de exportación fue **30.08 MXN/kg** frente a 26.61 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+13 %**. Mercados grandes donde México vende poco: China (importa USD 676 millones; México tiene 0.0 %); Netherlands (importa USD 309 millones; México tiene 0.6 %); United Kingdom (importa USD 285 millones; México tiene 1.7 %). Nota: HS 080450 agrupa guayaba, mango y mangostán.
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor); el código HS agrupa varias frutas
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -1073,7 +1073,7 @@ En los últimos 12 meses las cotizaciones de aguacate en Guadalajara se repartie
 
 - **Confianza:** media — mide presencia en cotizaciones publicadas, no toneladas vendidas
 - **Qué hacer:** Si otro estado domina, su fruta compite por precio: diferénciese por calidad o por calendario.
-- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-11-01
+- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-12-01
 
 ### 14. ¿Cuánto se produce en mi municipio y a cuánto se pagó?
 
@@ -1085,7 +1085,7 @@ Cierre agrícola 2025: Comala: 3,405 t a 17.47 MXN/kg; Cuauhtémoc: 2,294 t a 17
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 4,024.2 millones a 56 países (código HS 080440). Principales compradores: USA (USD 3,494.3 millones, 60.03 MXN/kg, +38 % desde 2019); Canada (USD 284.7 millones, 50.20 MXN/kg, +27 % desde 2019); Japan (USD 107.8 millones, 55.56 MXN/kg, -50 % desde 2019); Honduras (USD 27.8 millones, 36.77 MXN/kg, +94 % desde 2019). El valor promedio de exportación fue **58.13 MXN/kg** frente a 39.96 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+45 %**. Mercados grandes donde México vende poco: Netherlands (importa USD 1,299 millones; México tiene 0.4 %); France (importa USD 696 millones; México tiene 0.7 %); Spain (importa USD 665 millones; México tiene 1.2 %).
+En 2024 México exportó USD 4,024.2 millones a 56 países (código HS 080440). Principales compradores: USA (USD 3,494.3 millones, 60.03 MXN/kg, +38 % desde 2019); Canada (USD 284.7 millones, 50.20 MXN/kg, +27 % desde 2019); Japan (USD 107.8 millones, 55.56 MXN/kg, -50 % desde 2019); Honduras (USD 27.8 millones, 36.77 MXN/kg, +94 % desde 2019). El valor promedio de exportación fue **58.13 MXN/kg** frente a 40.44 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+44 %**. Mercados grandes donde México vende poco: Netherlands (importa USD 1,299 millones; México tiene 0.4 %); France (importa USD 696 millones; México tiene 0.7 %); Spain (importa USD 665 millones; México tiene 1.2 %).
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor)
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -1211,7 +1211,7 @@ En los últimos 12 meses las cotizaciones de sandía en Guadalajara se repartier
 
 - **Confianza:** media — mide presencia en cotizaciones publicadas, no toneladas vendidas
 - **Qué hacer:** Si otro estado domina, su fruta compite por precio: diferénciese por calidad o por calendario.
-- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-11-01
+- **Fuente:** SNIIM · origen reportado · **Datos a:** 2026-12-01
 
 ### 14. ¿Cuánto se produce en mi municipio y a cuánto se pagó?
 
@@ -1223,7 +1223,7 @@ Cierre agrícola 2025: Armería: 7,557 t a 6.56 MXN/kg; Manzanillo: 7,066 t a 6.
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 413.1 millones a 10 países (código HS 080711). Principales compradores: USA (USD 371.0 millones, 10.35 MXN/kg, +9 % desde 2019); Canada (USD 41.6 millones, 13.06 MXN/kg, +18 % desde 2019); Japan (USD 0.4 millones, 26.60 MXN/kg, +594 % desde 2019); Antigua and Barbuda (USD 0.0 millones, 93.39 MXN/kg, +1461 % desde 2019). El valor promedio de exportación fue **10.58 MXN/kg** frente a 16.94 MXN/kg en las centrales nacionales (origen Colima, últimos 12 meses): **-38 %**. Mercados grandes donde México vende poco: Germany (importa USD 389 millones; México tiene 0.0 %); France (importa USD 170 millones; México tiene 0.0 %); United Kingdom (importa USD 168 millones; México tiene 0.0 %).
+En 2024 México exportó USD 413.1 millones a 10 países (código HS 080711). Principales compradores: USA (USD 371.0 millones, 10.35 MXN/kg, +9 % desde 2019); Canada (USD 41.6 millones, 13.06 MXN/kg, +18 % desde 2019); Japan (USD 0.4 millones, 26.60 MXN/kg, +594 % desde 2019); Antigua and Barbuda (USD 0.0 millones, 93.39 MXN/kg, +1461 % desde 2019). El valor promedio de exportación fue **10.58 MXN/kg** frente a 17.75 MXN/kg en las centrales nacionales (origen Colima, últimos 12 meses): **-40 %**. Mercados grandes donde México vende poco: Germany (importa USD 389 millones; México tiene 0.0 %); France (importa USD 170 millones; México tiene 0.0 %); United Kingdom (importa USD 168 millones; México tiene 0.0 %).
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor)
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -1249,7 +1249,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 ### 1. ¿A cuánto se va a pagar la guanábana el próximo mes?
 
-No hay pronóstico estadístico para la guanábana: es fruta de temporada: el SNIIM la cotizó solo 81 de los últimos 120 meses, así que nunca hay 36 meses seguidos. Para la temporada, use la pregunta de precio de hoy y el calendario de meses. **Referencia de temporada:** en diciembre de los últimos 6 años, en Guadalajara · Mercado de Abasto, se pagó una mediana de **20.50 MXN/kg** (entre 15.00 y 25.73); en 2022 fue 25.73.
+No hay pronóstico estadístico para la guanábana: es fruta de temporada: el SNIIM la cotizó solo 82 de los últimos 120 meses, así que nunca hay 36 meses seguidos. Para la temporada, use la pregunta de precio de hoy y el calendario de meses. **Referencia de temporada:** en diciembre de los últimos 6 años, en Guadalajara · Mercado de Abasto, se pagó una mediana de **20.50 MXN/kg** (entre 15.00 y 25.73); en 2022 fue 25.73.
 
 - **Confianza:** baja — referencia del mismo mes en 6 años (no es un modelo de pronóstico)
 - **Qué hacer:** Úsela como orden de magnitud para negociar; confírmela con el precio de hoy (pregunta 6).

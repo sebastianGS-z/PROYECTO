@@ -1,0 +1,39 @@
+{
+  "esquema": "tdl-bronce-meta/1",
+  "contenido_original": {
+    "archivo": "sniim__todos-puebla-central-de-abasto-de-puebla__2026-12-01_2026-12-01__20261202T222224Z-544280.html",
+    "descripcion": "Bytes tal como los entregó la fuente; no se modifican."
+  },
+  "metadatos_captura": {
+    "fuente": "sniim",
+    "fuente_url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=01%2F12%2F2026&fechaFinal=01%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=210&Destino=Puebla%3A+Central+de+Abasto+de+Puebla&PreciosPorId=1&RegistrosPorPagina=500",
+    "fecha_captura": "2026-12-02T22:23:43Z",
+    "identificador_ejecucion": "20261202T222224Z-544280",
+    "formato_original": "html",
+    "sha256": "e21bbd66a5e7e9e5cf3af9d63542a0d714239f60ee712c42ecff5d1b9b630bc9",
+    "bytes": 54597,
+    "http_status": 200,
+    "registros_detectados": 65,
+    "estado_captura": "ok",
+    "advertencias": [],
+    "colision_nombre": false,
+    "etiqueta": "Todos__Puebla: Central de Abasto de Puebla",
+    "producto": "Todos",
+    "producto_id": "-1",
+    "mercado": "Puebla: Central de Abasto de Puebla",
+    "mercado_id": "210",
+    "fecha_ref_inicio": "2026-12-01",
+    "fecha_ref_fin": "2026-12-01",
+    "parametros": {
+      "fechaInicio": "01/12/2026",
+      "fechaFinal": "01/12/2026",
+      "ProductoId": "-1",
+      "OrigenId": "-1",
+      "Origen": "Todos",
+      "DestinoId": "210",
+      "Destino": "Puebla: Central de Abasto de Puebla",
+      "PreciosPorId": "1",
+      "RegistrosPorPagina": "500"
+    }
+  }
+}
