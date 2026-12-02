@@ -267,7 +267,7 @@ def inicio(base: Path = BASE_DIR) -> str:
             '<h1>¿A cuánto se paga hoy su fruta?</h1>'
             '<p class="lead">Precio de hoy en la central de Colima y en las del país, hacia dónde va y a quién venderle. '
             'Y si quiere, le conseguimos comprador en Colima y le pagamos el mismo día.</p>'
-            f'{fresco}<div class="acciones"><a class="cta grande" href="directo.html">Vender directo en Colima</a>'
+            f'{fresco}<div class="acciones"><a class="cta grande" href="directo.html">Vender directo</a>'
             '<a class="cta grande claro" href="asistente.html">🎤 Preguntar al asistente</a>'
             '<a class="cta grande claro" href="directo.html#comprador">Soy comprador</a></div></div></section>')
     local = _colima_hoy(base)
@@ -285,7 +285,7 @@ def inicio(base: Path = BASE_DIR) -> str:
               f'{confianza}'
               '<h2 class="sec">¿Qué quiere hacer?</h2><div class="grid">'
               '<a class="card ir" href="asistente.html?q=quiero%20vender"><h3>Vender mi cosecha</h3><p class="muted">El asistente le dice a qué central mandar, le arma la oferta y le da compradores con teléfono.</p></a>'
-              '<a class="card ir" href="directo.html"><h3>Vender directo en Colima</h3><p class="muted">Le conseguimos comprador y le pagamos el mismo día, con el precio, el flete y la comisión a la vista.</p></a>'
+              '<a class="card ir" href="directo.html"><h3>Vender directo, en todo México</h3><p class="muted">Le conseguimos comprador y le pagamos el mismo día, con el precio, el flete y la comisión a la vista.</p></a>'
               '<a class="card ir" href="cliente.html"><h3>Comprar o comparar centrales</h3><p class="muted">Precios por central, costo de flete y margen para su ruta.</p></a>'
               '<a class="card ir" href="mapa.html"><h3>Ver dónde se produce</h3><p class="muted">Mapa de producción y de las centrales que pagan más.</p></a>'
               '<a class="card ir" href="preguntas.html"><h3>Preguntas del productor</h3><p class="muted">¿Me ofrecen buen precio? ¿Vendo o espero? Respuestas con sus datos.</p></a></div>'

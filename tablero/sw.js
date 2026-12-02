@@ -6,7 +6,7 @@ const BASICOS = [
   "manifest.webmanifest", "marca/icono.svg", "marca/icono-192.png",
   "asistente/config.js", "asistente/liquidacion.js", "asistente/flotante.js", "asistente/motor.js", "asistente/ia.js",
   "asistente/precios.js", "asistente/voz.js", "asistente/memoria.js", "asistente/dictado.js",
-  "../data/publico/asistente/base.json", "../data/publico/asistente/frutas_colima.json", "../data/publico/asistente/precios.json", "../data/publico/asistente/proyecto.json",
+  "../data/publico/asistente/base.json", "../data/publico/asistente/frutas_estados.json", "../data/publico/asistente/precios.json", "../data/publico/asistente/proyecto.json",
   ...["papaya", "platano", "mango", "sandia", "pina", "tamarindo", "melon", "aguacate", "coco", "guanabana", "guayaba", "limon"]
     .map((f) => `../data/publico/asistente/fruta_${f}.json`),
 ];
