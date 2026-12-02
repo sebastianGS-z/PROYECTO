@@ -31,7 +31,7 @@ PRODUCTOS = {k: v["nombre"] for k, v in FRUTAS.items()}
 # Menú público: solo lo que usan productores y compradores. Lo técnico (evidencia de las entregas E1–E4 y operación)
 # queda en "Documentación técnica", al pie de cada página y en la sección de la portada.
 # El asistente ya no va en el menú: está sobrepuesto en todas las páginas (botón "Asistente", tablero/asistente/flotante.js).
-NAV = [("inicio.html", "Inicio"), ("cliente.html", "Para compradores"), ("mapa.html", "Mapa"),
+NAV = [("inicio.html", "Inicio"), ("directo.html", "Vender directo"), ("cliente.html", "Para compradores"), ("mapa.html", "Mapa"),
        ("preguntas.html", "Preguntas del productor"), ("inteligencia.html", "Reporte")]
 TECNICA = [("index.html", "Panel técnico de pronósticos", "Serie completa, modelos, errores fuera de muestra (E4)"),
            ("laboratorio.html", "Laboratorio estadístico", "Series, experimento y análisis multivariado (E1–E3)"),
@@ -282,6 +282,7 @@ def inicio(base: Path = BASE_DIR) -> str:
               f'{confianza}'
               '<h2 class="sec">¿Qué quiere hacer?</h2><div class="grid">'
               '<a class="card ir" href="asistente.html?q=quiero%20vender"><h3>Vender mi cosecha</h3><p class="muted">El asistente le dice a qué central mandar, le arma la oferta y le da compradores con teléfono.</p></a>'
+              '<a class="card ir" href="directo.html"><h3>Vender directo en Colima</h3><p class="muted">Le conseguimos comprador y le pagamos el mismo día, con el precio, el flete y la comisión a la vista.</p></a>'
               '<a class="card ir" href="cliente.html"><h3>Comprar o comparar centrales</h3><p class="muted">Precios por central, costo de flete y margen para su ruta.</p></a>'
               '<a class="card ir" href="mapa.html"><h3>Ver dónde se produce</h3><p class="muted">Mapa de producción y de las centrales que pagan más.</p></a>'
               '<a class="card ir" href="preguntas.html"><h3>Preguntas del productor</h3><p class="muted">¿Me ofrecen buen precio? ¿Vendo o espero? Respuestas con sus datos.</p></a></div>'
@@ -452,7 +453,7 @@ def inyectar_barra(ruta: Path) -> bool:
 
 FLOTANTE = '<script type="module" src="asistente/flotante.js"></script>'
 # Páginas con el asistente sobrepuesto (todas las del tablero menos la propia del asistente, que se carga dentro del marco).
-CON_ASISTENTE = ("inicio.html", "admin.html", "cliente.html", "laboratorio.html", "preguntas.html", "inteligencia.html", "index.html", "mapa.html")
+CON_ASISTENTE = ("inicio.html", "admin.html", "directo.html", "cliente.html", "laboratorio.html", "preguntas.html", "inteligencia.html", "index.html", "mapa.html")
 
 
 def inyectar_flotante(ruta: Path) -> bool:
@@ -473,7 +474,7 @@ def ejecutar(base: Path = BASE_DIR) -> dict[str, str]:
     (base / "tablero/inicio.html").write_text(inicio(base), encoding="utf-8")
     (base / "tablero/admin.html").write_text(admin(base), encoding="utf-8")
     # Misma barra en todas las vistas que genera otro módulo (mapa.html la pone su propio generador; index.html trae su menú).
-    for vista in ("cliente.html", "laboratorio.html", "preguntas.html", "inteligencia.html"):
+    for vista in ("directo.html", "cliente.html", "laboratorio.html", "preguntas.html", "inteligencia.html"):
         inyectar_barra(base / "tablero" / vista)
     # El asistente sobrepuesto en todas las páginas (la captura diaria corre portal después de mapa, así que mapa.html también).
     for vista in CON_ASISTENTE:
