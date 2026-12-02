@@ -182,5 +182,5 @@ def test_tablero_laboratorio_se_genera_con_y_sin_resultados(tmp_path):
     assert "Ejecute primero" in vacio.read_text(encoding="utf-8")
     real = tablero.generar(destino=tmp_path / "lab.html")
     texto = real.read_text(encoding="utf-8")
-    assert "<title>Laboratorio estadístico · OAIC</title>" in texto
+    assert "<title>Laboratorio estadístico · AGROCOL</title>" in texto
     assert tablero.main(["--destino", str(tmp_path / "otro.html")]) == 0

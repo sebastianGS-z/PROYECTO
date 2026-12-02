@@ -12,6 +12,7 @@
     python main.py reporte (reporte de inteligencia imprimible y API estática de datos)
     python main.py preguntas (preguntas del agricultor respondidas con datos y calculadora de precio)
     python main.py portal (página de inicio para clientes y panel de administración)
+    python main.py colima [--denue ZIP] (página local de Colima: central de Colima, producción y compradores)
     python main.py mapa (mapa interactivo: producción municipal y centrales de abasto)
     python main.py exportacion (mercados extranjeros por fruta: destinos, oportunidades y prima de exportación)
     python main.py comtrade-captura [--anios ...] (UN Comtrade por fruta y año + tipo de cambio USD/MXN)
@@ -80,6 +81,8 @@ def main(argv: list[str] | None = None) -> int:
         from src.inteligencia.exportacion import main as f
     elif cmd == "mapa":
         from src.inteligencia.mapa import main as f
+    elif cmd == "colima":
+        from src.inteligencia.colima import main as f
     elif cmd == "portal":
         from src.inteligencia.portal import main as f
     elif cmd == "preguntas":

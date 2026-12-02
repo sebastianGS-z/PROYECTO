@@ -92,7 +92,7 @@ Detalle: <a href="https://github.com/sebastianGS-z/PROYECTO/blob/main/docs/E3/mu
     cuerpo = "\n".join(secciones) or '<p class="empty">Ejecute primero los laboratorios: python -m laboratorio.e1_series, e2_experimento y e3_multivariado.</p>'
     pagina = f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Laboratorio estadístico · OAIC</title>
+<title>Laboratorio estadístico · AGROCOL</title>
 <style>
 :root{{--ink:#17231f;--muted:#66746e;--line:#e3e9e4;--paper:#f4f7f3;--surface:#fff;--forest:#143d31;--lime:#d9ed8c}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}}

@@ -95,7 +95,7 @@ def rss(alertas: list[dict[str, Any]], ahora: datetime) -> str:
     items = "".join(f"<item><title>{html.escape(a['titulo'])}</title><link>{html.escape(a['enlace'])}</link>"
                     f"<guid isPermaLink=\"false\">{a['id']}</guid><category>{html.escape(a['tipo'])}</category>"
                     f"<description>{html.escape(a['texto'])}</description><pubDate>{format_datetime(ahora)}</pubDate></item>" for a in alertas)
-    return ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>OAIC · Alertas de precios de frutas de Colima</title>'
+    return ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>AGROCOL · Alertas de precios de frutas de Colima</title>'
             f"<link>{SITIO}inicio.html</link><description>Alertas calculadas con datos oficiales (SNIIM, SIAP, UN Comtrade). No es asesoría financiera.</description>"
             f"<language>es-mx</language><lastBuildDate>{format_datetime(ahora)}</lastBuildDate>{items}</channel></rss>\n")
 
