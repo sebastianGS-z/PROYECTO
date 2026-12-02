@@ -50,6 +50,8 @@ export function sinFormato(t) {
   for (const [re, por] of ABREVIATURAS) s = s.replace(re, por);
   // "Central de Abasto INDIA" → "India" (no es sigla: se lee como palabra).
   s = s.replace(/\b([A-ZÁÉÍÓÚÑ])([A-ZÁÉÍÓÚÑ]{3,})\b/g, (m, a, b) => (SIGLAS_LETRAS.has(m) ? m : a + b.toLowerCase()));
+  // Un solo decimal en dinero: "4.6 MXN/kg" se dice "4 pesos con 60", no "cuatro punto seis".
+  s = s.replace(/(\$\s?)?\b(\d+)\.(\d)(?!\d)(?=\s*(?:MXN|pesos|el kilo|por kilo)|(?<=\$\s?\d+\.\d))/g, (m, sig, e, d) => `${sig || ""}${e}.${d}0`);
   // Dinero: $409 mil → 409 mil pesos; 21.50 pesos → 21 pesos con 50; 40,000.00 → 40,000.
   // "21,50" (coma decimal) → 21.50; "65 200 pesos" (miles con espacio) → 65200; "$8 pesos" → "8 pesos" (sin "pesos pesos").
   s = s.replace(/\b(\d+),(\d{2})(?!\d)/g, "$1.$2").replace(/\b(\d{1,3}) (\d{3})\b(?=\s*(?:pesos|mxn|kg|kilos|toneladas|mil)\b)/gi, "$1$2")
@@ -145,7 +147,7 @@ export function numeroEnPalabras(n, corto = false) {
 }
 
 const FEMENINO = /^(?:central(?:es)?|toneladas?|hectáreas?|cajas?|empresas?|semanas?|horas?|piezas?|opci(?:ón|ones)|ofertas?|personas?|huertas?|veces|vez)$/i;
-const NO_SUSTANTIVO = /^(?:por|y|o|de|del|a|al|en|con|que|punto|coma|más|menos|entre|para|veces)$/i;
+const NO_SUSTANTIVO = /^(?:por|y|o|de|del|a|al|en|con|que|punto|coma|más|menos|entre|para|veces|el|la|los|las|cada)$/i;
 
 // Cambia las cifras del texto por palabras: 40000 → cuarenta mil; 18.9 → dieciocho punto nueve; 21 pesos → veintiún pesos.
 export function enPalabras(t) {
@@ -166,10 +168,21 @@ export const paraDecir = (t) => enPalabras(pronunciable(t));
 
 // Une oraciones seguidas hasta ``max`` caracteres: la voz del navegador hace un hueco entre una lectura y otra, así
 // que conviene darle bloques más largos (Chrome corta lecturas de más de unos 15 segundos, por eso el tope).
-export function bloques(partes, max = 220) {
+// La primera oración va sola (y si es larga, hasta su primera coma): así la voz empieza a hablar en cuanto llega la
+// respuesta, sin esperar a preparar un bloque largo (las voces en línea de Chrome bajan todo el audio antes de sonar).
+export function primeraCorta(partes, primero = 90) {
+  const lista = [...(partes || [])];
+  if (lista.length && lista[0].length > primero) {
+    const m = lista[0].match(new RegExp(`^(.{20,${primero}}?,)\\s+(.+)$`));
+    if (m) lista.splice(0, 1, m[1], m[2]);
+  }
+  return lista;
+}
+export function bloques(partes, max = 220, primero = 90) {
   const out = [];
-  for (const p of partes || []) {
-    if (out.length && (out[out.length - 1] + " " + p).length <= max) out[out.length - 1] += " " + p;
+  const lista = primeraCorta(partes, primero);
+  for (const [i, p] of lista.entries()) {
+    if (i > 1 && out.length && (out[out.length - 1] + " " + p).length <= max) out[out.length - 1] += " " + p;
     else out.push(p);
   }
   return out;
@@ -197,40 +210,66 @@ export function frases(texto, max = 240) {
   return out;
 }
 
-export function calidad(v) {
+// En Android las voces del sistema son las de Google (motor de voz de Google): suenan naturales aunque su nombre no lo
+// diga ("Español (México)", "es-mx-x-…-local"). En Edge, las "Natural" de Microsoft; en Chrome de escritorio, "Google …".
+export const esAndroid = (ua = globalThis.navigator ? globalThis.navigator.userAgent : "") => /Android/i.test(String(ua || ""));
+export function calidad(v, ua) {
   if (!v) return "sin voz";
-  const n = v.name || "";
-  if (/espeak|robot|festival|mbrola/i.test(n)) return "robotica";
-  if (/natural|neural|online|premium|enhanced|mejorad/i.test(n) || /^Google /.test(n)) return "natural";
+  const n = `${v.name || ""} ${v.voiceURI || ""}`;
+  if (/espeak|robot|festival|mbrola|pico/i.test(n)) return "robotica";
+  if (/natural|neural|online|premium|enhanced|mejorad|wavenet/i.test(n) || /^Google /.test(v.name || "")) return "natural";
+  if (esAndroid(ua) && !/samsung|sec_tts/i.test(n)) return "natural";
   return "normal";
 }
 
-function puntos(v) {
+function puntos(v, ua) {
   const lang = (v.lang || "").replace("_", "-");
   if (!/^es/i.test(lang)) return -1;
-  let p = { natural: 300, normal: 200, robotica: 50 }[calidad(v)];
+  let p = { natural: 300, normal: 200, robotica: 50 }[calidad(v, ua)];
+  if (v.localService === false) p += 3; // en línea (Google, Microsoft Natural): mejor que la local del mismo nivel
   p += /^es-MX$/i.test(lang) ? 30 : /^es-(US|419)$/i.test(lang) ? 20 : /^es-ES$/i.test(lang) ? 5 : 10;
   if (/paulina|dalia|jorge|sabina|monica|mónica|raul|raúl/i.test(v.name || "")) p += 5;
   return p;
 }
 
 // La mejor voz en español; la que eligió el productor tiene prioridad. Sin voces en español: null.
-export function elegirVoz(voces, preferida = null) {
+export function elegirVoz(voces, preferida = null, ua) {
   const lista = voces || [];
   if (preferida) { const x = lista.find((v) => v.name === preferida); if (x) return x; }
-  const es = lista.filter((v) => puntos(v) >= 0).sort((a, b) => puntos(b) - puntos(a));
+  const es = lista.filter((v) => puntos(v, ua) >= 0).sort((a, b) => puntos(b, ua) - puntos(a, ua));
   return es[0] || null;
 }
 
-export function vocesEspanol(voces) {
-  return (voces || []).filter((v) => puntos(v) >= 0).sort((a, b) => puntos(b) - puntos(a));
+export function vocesEspanol(voces, ua) {
+  return (voces || []).filter((v) => puntos(v, ua) >= 0).sort((a, b) => puntos(b, ua) - puntos(a, ua));
 }
 
-// Motor a usar: la voz natural (Piper en la página) cuando está instalada, salvo que el productor elija la del navegador.
-export function motorVoz(pref, naturalLista, hayNavegador) {
-  if (naturalLista && (pref || {}).motor !== "navegador") return "natural";
-  if (hayNavegador) return "navegador";
-  return naturalLista ? "natural" : null;
+// Motor a usar. Lo que el productor eligió manda. Si no eligió: la mejor voz del aparato cuando es natural (Google en
+// Android y Chrome, "Natural" de Microsoft en Edge); si la del aparato es normal o robótica, la voz natural de la página
+// (Piper) cuando está instalada; y si no, la del aparato.
+export function motorVoz(pref, naturalLista, hayNavegador, vozAparato = undefined, ua) {
+  const m = (pref || {}).motor;
+  if (m === "navegador" && hayNavegador) return "navegador";
+  if (m === "natural" && naturalLista) return "natural";
+  if (hayNavegador && vozAparato !== undefined && calidad(vozAparato, ua) === "natural") return "navegador";
+  if (naturalLista) return "natural";
+  return hayNavegador ? "navegador" : null;
+}
+
+// Interrumpir hablando: mientras el asistente habla, el micrófono (con cancelación de eco) mide el nivel cada 50 ms.
+// Los primeros ``calibrarMs`` fijan el ruido de fondo y el eco que se cuela; después, si el nivel pasa claramente de ese
+// fondo durante ``sostenidoMs`` seguidos, es la persona hablando: el asistente se calla y la escucha.
+export function detectorInterrupcion({ calibrarMs = 450, sostenidoMs = 300, minimo = 0.045, factor = 2.6 } = {}) {
+  let t0 = null, fondo = 0, n = 0, desde = null;
+  return (nivel, t) => {
+    if (t0 === null) t0 = t;
+    if (t - t0 < calibrarMs) { fondo = (fondo * n + nivel) / (n + 1); n++; return false; }
+    const umbral = Math.max(minimo, fondo * factor);
+    if (nivel > umbral) { if (desde === null) desde = t; return t - desde >= sostenidoMs; }
+    desde = null;
+    fondo = fondo * 0.98 + nivel * 0.02; // el fondo se ajusta despacio a lo que no es voz
+    return false;
+  };
 }
 
 export function velocidadReproduccion(v) {

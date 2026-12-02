@@ -577,6 +577,13 @@ export function paraVoz(m) {
   const lineas = String(m.texto || "").split("\n").map((l) => l.trim()).filter(Boolean);
   let cab = lineas.find((l) => !/^([•\-–]|\d+\)|[🟢🟡🔴])/u.test(l)) || "";
   cab = cab.replace(/\s*\([^)]*\)/g, "").replace(/\bFuente:.*$/i, "");
+  // Si el encabezado presenta una lista ("Top 5 frutas más caras:"), se dicen los tres primeros renglones como se
+  // hablan, sin viñetas ni paréntesis: "Cereza, 267 pesos el kilo; kiwi, 102 pesos con 50…".
+  const items = lineas.filter((l) => /^(\d+[.)]|[•\-–])\s/.test(l)).slice(0, 3)
+    .map((l) => l.replace(/^(\d+[.)]|[•\-–])\s+/, "").replace(/\s*\([^)]*\)/g, "").replace(/\*\*/g, "").replace(/\s*[–—]\s*/g, ", ").replace(/:\s*/, ", ").replace(/[.;]\s*$/, "").trim());
+  const linCab = lineas.find((l) => l.startsWith(cab.slice(0, 12))) || cab;
+  const porKilo = /MXN\/kg|el kilo|por kilo/i.test(linCab) ? " MXN/kg" : ""; // "Toluca: 16.67" → "16 pesos con 67 el kilo"
+  if (items.length >= 2 && /:\s*$|\b(son|siguientes)\s*:?\s*$/i.test(linCab)) cab = `${cab.replace(/[:.]\s*$/, "")}: ${items.map((x) => (/\d$/.test(x) ? `${x}${porKilo}` : x)).join(". ")}.`;
   const t = limpiarVoz(`${sem}${cab}`);
   return recortarVoz(/[.!?]$/.test(t) || !t ? t : `${t}.`);
 }
@@ -2274,6 +2281,24 @@ function respaldoSinIA(D, est, texto, ex, n, ahora) {
   // Tops y comparaciones de precios de toda la tabla del SNIIM (frutas y verduras): "top 5 de frutas más caras",
   // "¿dónde está más barato el jitomate?". Con IA lo razona ella con consulta_precios; esto es el respaldo sin IA.
   const qp = D.precios ? preguntaDePrecios(D, texto) : null;
+  if (qp && qp.comparar) {
+    // "Compara el limón de Guadalajara contra Monterrey": el precio de cada ciudad y la diferencia.
+    const r = consultaPrecios(D, qp);
+    const cmp = r.comparacion;
+    if (r.error || !cmp) { const t = `No pude comparar esos lugares: ${r.error || "no hay precios por kilo de eso en ellos"}.`; return [{ texto: t, voz: t }]; }
+    const dicho = qp.productos ? qp.productos.split(",")[0] : "la fruta";
+    const enDatos = String(((r.resultados[0] || {}).productos || [])[0] || "").split(/\s+/)[0];
+    const prod = normalizar(enDatos) === normalizar(dicho) ? enDatos.toLowerCase() : dicho; // "limón" con acento, "jitomate" como se dice
+    const lin = cmp.lugares.map((l) => l.sin_precio ? `• ${l.lugar}: el SNIIM no publica precio de ${prod} hoy${l.mas_cercana ? ` (la central con precio más cercana es ${l.mas_cercana.central}, a ${f0(l.mas_cercana.km)} km)` : ""}.`
+      : `• ${l.lugar}: **${f2(l.precio_mediano_kg)} MXN/kg** (${l.centrales.join(" y ")})`).join("\n");
+    const varied = (cmp.por_variedad || []).length > 1 ? `\nPor variedad: ${cmp.por_variedad.map((v) => `${v.producto}: ${cmp.lugares.filter((l) => !l.sin_precio).map((l) => `${l.lugar} ${f2(v[l.lugar])}`).join(" · ")}`).join("; ")}.` : "";
+    const ok = cmp.lugares.filter((l) => !l.sin_precio);
+    const dif = cmp.diferencia_kg == null ? "" : cmp.mas_caro_en === "igual" ? "\nEstán al mismo precio." : `\nEn **${cmp.mas_caro_en}** se paga **${f2(cmp.diferencia_kg)} pesos más por kilo** (${f0(cmp.diferencia_pct)} % más).`;
+    const t = `**${prod.charAt(0).toUpperCase() + prod.slice(1)}: ${cmp.lugares.map((l) => l.lugar).join(" contra ")}** (mayoreo, ${fechaLarga(r.fecha_datos)})\n${lin}${varied}${dif}\nSe comparan ${cmp.base}.${r.avisos.length ? `\n${r.avisos.join(" ")}` : ""}\nFuente: SNIIM, precio frecuente de mayoreo.`;
+    const voz = ok.length >= 2 ? `${prod.charAt(0).toUpperCase() + prod.slice(1)}: en ${ok[0].lugar} a ${hablarPesos(ok[0].precio_mediano_kg)} el kilo y en ${ok[1].lugar} a ${hablarPesos(ok[1].precio_mediano_kg)}.${cmp.mas_caro_en && cmp.mas_caro_en !== "igual" ? ` En ${cmp.mas_caro_en} pagan ${hablarPesos(cmp.diferencia_kg)} más por kilo.` : ""}`
+      : t.replace(/\*\*/g, "").split("\n").slice(1, 3).join(" ");
+    return [{ texto: t, voz }];
+  }
   if (qp && qp.agrupar === "central" && qp.calculo !== "cambio" && /\bbarat/.test(n) && /\b(caro|cara|caros|caras)\b/.test(n)) {
     // "¿Dónde está más barato y dónde más caro?": las dos puntas.
     const lim = Math.min(qp.limite || 3, 3);
@@ -2291,9 +2316,11 @@ function respaldoSinIA(D, est, texto, ex, n, ahora) {
     if (r.error) { const t = `No pude armar esa lista: ${r.error}.`; return [{ texto: t, voz: t }]; }
     if (!r.error) {
       const nombreDe = (x) => x.producto || x.central || x.estado;
-      const rango = (x) => (!x.mas_barato ? "" : x.cotizaciones === 1 ? ` (solo en ${x.mas_barato.central})` : ` (de ${f2(x.mas_barato.precio_kg)} en ${x.mas_barato.central} a ${f2(x.mas_caro.precio_kg)} en ${x.mas_caro.central})`);
+      const rango = (x) => (!x.mas_barato ? "" : x.cotizaciones === 1 ? (qp.central ? "" : ` (solo en ${x.mas_barato.central})`)
+        : x.mas_barato.central === x.mas_caro.central ? (x.mas_barato.precio_kg === x.mas_caro.precio_kg ? "" : ` (de ${f2(x.mas_barato.precio_kg)} a ${f2(x.mas_caro.precio_kg)} según la variedad)`)
+          : ` (de ${f2(x.mas_barato.precio_kg)} en ${x.mas_barato.central} a ${f2(x.mas_caro.precio_kg)} en ${x.mas_caro.central})`);
       const titulo = qp.central && qp.agrupar === "central" && r.resultados.length === 1 ? `Precio de ${(qp.productos || "").split(",")[0]} (MXN/kg, ${fechaLarga(r.fecha_datos)}):` : qp.calculo === "cambio" ? `Lo que más ${qp.orden === "desc" ? "subió" : "bajó"} (precio mediano, MXN/kg):` : qp.agrupar === "estado" ? `En qué estado está más ${qp.orden === "asc" ? "barato" : "caro"} ${(qp.productos || "").split(",")[0]} (MXN/kg, ${fechaLarga(r.fecha_datos)}):` : qp.agrupar === "central" ? `Dónde ${qp.orden === "asc" ? "está más barato" : "se paga más"} ${(r.resultados[0].productos || [qp.productos])[0].toLowerCase()} (MXN/kg, ${fechaLarga(r.fecha_datos)}):`
-        : `${qp.orden === "asc" ? "Los más baratos" : "Los más caros"}${qp.categoria ? ` (${qp.categoria === "fruta" ? "frutas" : "verduras y otros"})` : ""} hoy, precio mediano en las centrales (MXN/kg, ${fechaLarga(r.fecha_datos)}):`;
+        : `${qp.orden === "asc" ? "Los más baratos" : "Los más caros"}${qp.categoria ? ` (${qp.categoria === "fruta" ? "frutas" : "verduras y otros"})` : ""} hoy, precio mediano ${qp.central ? `en ${qp.central}` : qp.estado ? `en ${qp.estado}` : "en las centrales"} (MXN/kg, ${fechaLarga(r.fecha_datos)}):`;
       const lineas = r.resultados.map((x, i) => qp.calculo === "cambio" ? `${i + 1}. ${nombreDe(x)}: **${x.cambio_pct > 0 ? "+" : ""}${f2(x.cambio_pct)} %** (de ${f2(x.antes_kg)} a ${f2(x.precio_mediano_kg)})`
         : qp.agrupar === "producto" ? `${i + 1}. ${x.producto}: **${f2(x.precio_mediano_kg)}**${rango(x)}` : `${i + 1}. ${nombreDe(x)}: **${f2(x.precio_mediano_kg)}**`);
       const t = `${titulo}\n${lineas.join("\n")}${r.avisos.length ? `\n${r.avisos.join(" ")}` : ""}\nFuente: SNIIM, precio frecuente de mayoreo.`;

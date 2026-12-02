@@ -43,11 +43,11 @@ export function herramientas(D, frutas = null) {
         fruta: { ...fruta, description: "Clave de la fruta, opcional" }, estado: { type: "string", description: "Estado de la República, opcional" } }, required: ["seccion"] } } },
     { type: "function", function: { name: "consulta_precios", description: "Consulta general de los precios de mayoreo de hoy del SNIIM (frutas, verduras, chiles; todas las centrales; MXN/kg) y de la historia de la fruta. Filtre, agrupe, ordene y calcule para contestar tops (más caros o baratos), dónde comprar barato, dónde pagan mejor, qué subió o bajó y comparar centrales. Puede llamarla varias veces.",
       parameters: { type: "object", properties: {
-        productos: { type: "string", description: "Uno o varios productos con sus palabras (jitomate, limón, chile serrano), opcional" },
+        productos: { type: "string", description: "Uno o varios productos separados por coma (jitomate, limón, chile serrano). Para un grupo (tropicales, cítricos, frutos rojos) decida usted qué frutas entran y páselas todas. Opcional" },
         categoria: { type: "string", enum: ["fruta", "verdura", "todo"] },
-        central: { type: "string", description: "Ciudad o nombre de la central, opcional" }, estado: { type: "string", description: "Estado, opcional" },
+        central: { type: "string", description: "Ciudad o central. Para comparar ciudades, páselas juntas separadas por coma (Guadalajara, Monterrey): trae el precio de cada una y la diferencia (comparacion). Opcional" }, estado: { type: "string", description: "Estado, opcional" },
         agrupar: { type: "string", enum: ["producto", "central", "estado"], description: "producto: ranking de productos; central: dónde está más caro o barato un producto" },
-        calculo: { type: "string", enum: ["precio", "minimo", "maximo", "cambio", "diferencia"], description: "precio mediano (por omisión), cambio % entre fechas, diferencia contra central_ref" },
+        calculo: { type: "string", enum: ["precio", "cambio", "diferencia"], description: "precio mediano (por omisión, para tops y dónde está más caro o barato), cambio % entre fechas, diferencia contra central_ref" },
         orden: { type: "string", enum: ["desc", "asc"], description: "desc: más caro primero; asc: más barato primero" },
         limite: { type: "number", description: "Cuántos (1 a 20)" }, dias: { type: "number", description: "Para cambio: contra hace cuántos días (7 por omisión)" },
         central_ref: { type: "string", description: "Para diferencia: central de referencia" }, fecha: { type: "string", description: "AAAA-MM-DD, opcional (por omisión el último día)" } } } } },
@@ -67,14 +67,14 @@ export function herramientas(D, frutas = null) {
 // largas costaba unos 1,300 tokens por vuelta (el plan gratuito de Groq da 8,000 por minuto).
 const DESCRIPCION_CORTA = {
   precio_hoy: "Precios de mayoreo de hoy de una fruta: central cercana, las que mejor pagan y semáforo.",
-  consulta_mercado: "Análisis de una fruta por tema (vender_o_esperar, pronostico, caro_barato, temporada, mejor_central, margen, ingreso_ha, clima, etc.).",
+  consulta_mercado: "Análisis histórico de una fruta por tema (vender_o_esperar, pronostico, caro_barato, temporada, mejor_central histórica, margen, ingreso_ha, clima, etc.). No es el precio de hoy.",
   comparar_centrales: "Qué central paga más que la referencia, con distancia y flete extra.",
-  buscar_compradores: "Compradores reales cercanos con teléfono (se muestran en tarjetas).",
+  buscar_compradores: "Quién le compra SU fruta: compradores reales cercanos con teléfono (tarjetas). Para dónde comprar barato, consulta_precios.",
   precio_en_huerta: "Rango que le llega al productor en huerta y mayoreo de referencia.",
   calcular_venta: "Cuentas de una venta: bruto, flete, merma, otros costos y lo que le queda.",
   evaluar_oferta: "Dice si un precio ofrecido es bajo, normal o bueno. Úsela siempre que le ofrezcan un precio.",
   mis_ofertas: "Ofertas guardadas en este teléfono.",
-  consulta_precios: "Consulta general de precios SNIIM de hoy (frutas y verduras, todas las centrales, MXN/kg): filtrar, agrupar, ordenar, cambio y diferencia; para tops y comparaciones.",
+  consulta_precios: "Precios SNIIM de hoy (frutas y verduras, todas las centrales, MXN/kg): tops, dónde está más barato o dónde pagan mejor HOY (agrupar central), comparar ciudades, qué subió.",
   mostrar_en_mapa: "Muestra en el mapa lo que se pregunta (mueve el mapa o deja el botón) y da las cifras.",
   actualizar_oferta: "Corrige datos de la oferta en curso (fruta, kg, toneladas, fecha AAAA-MM-DD, municipio, entrega, precio).",
   consulta_proyecto: "Datos de cualquier sección: pagina (lo que está viendo), paginas, produccion, pronosticos, hallazgos, frescura, clima, centrales, alertas.",
@@ -192,7 +192,13 @@ export function ejecutar(D, est, nombre, args = {}, ahora = new Date()) {
         mostrar: r.total ? [{ texto: "Sus ofertas:", voz: "", tarjetas: m.tarjetas }] : [] };
     }
     case "consulta_proyecto": return { datos: consultaProyecto(D, est, args) };
-    case "consulta_precios": return { datos: consultaPrecios(D, args) };
+    case "consulta_precios": {
+      // Si preguntó por "fruta" (o "verdura") y la IA no lo filtró, se filtra: "¿qué fruta se paga mejor?" no es el chile seco.
+      const q = M.normalizar(contextoUsuario.texto || "");
+      const a = { ...args };
+      if (!a.categoria && !a.productos && !a.producto) a.categoria = /\bfrutas?\b/.test(q) && !/\bverduras?\b/.test(q) ? "fruta" : /\b(verduras?|hortalizas?)\b/.test(q) && !/\bfrutas?\b/.test(q) ? "verdura" : undefined;
+      return { datos: consultaPrecios(D, a) };
+    }
     case "mostrar_en_mapa": {
       const m = M.mostrarEnMapa(D, est, { pestana: args.pestana, estado: args.estado, fruta, anio: args.anio, variable: args.variable, dia: args.dia });
       return { datos: { respuesta: plano(m.texto), mapa: { pestana: m.mapa.pestana, estado: m.mapa.estado_nombre, fruta: m.mapa.cultivo_nombre, enlace: m.mapa.url }, aviso: "El mapa se mueve solo (o queda el botón): no diga que ya se ve, ni lo describa paso a paso; si el mapa no puede mostrar algo, lo avisa él." },
@@ -703,7 +709,8 @@ async function conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs, sinVe
         // Si rechaza un tema, se lee el texto (la VOZ a veces contesta lo que el texto rechazó).
         const voz = /^(Lo siento|Solo puedo)/i.test(ver.texto) ? null : ver.voz;
         let tx = cuentaSinMerma && !/merma/i.test(ver.texto) ? `${ver.texto}\n\nTodavía falta descontar la merma (suele ser de 2 a 5 %) y el empaque.` : ver.texto;
-        tx = sinCentralesInventadas(D, tx, datos).replace(/\bkilogramo(s?)\b/gi, "kilo$1"); // en el campo se dice kilo
+        tx = sinCentralesInventadas(D, tx, datos).replace(/\bkilogramo(s?)\b/gi, "kilo$1") // en el campo se dice kilo
+          .replace(/≈\s*/g, "unos ").replace(/\bMXN por kg\b/g, "pesos el kilo");
         // El pronóstico del observatorio es mensual: "la próxima semana" se dice "el próximo mes" (no hay pronóstico semanal).
         if (JSON.stringify(datos).includes("próximo mes") || /pronostic/.test(JSON.stringify(datos))) tx = tx.replace(/\b(en )?(la )?(pr[oó]xima|siguiente|otra) semana\b/gi, "el próximo mes");
         const ojo = avisoCentralLejana(tx, datos);
