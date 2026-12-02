@@ -121,6 +121,17 @@ test("servidor: si Groq llega al límite responde Gemini (con herramientas); sin
   assert.ok(pedidos.some((u) => /generativelanguage\.googleapis\.com\/v1beta\/openai\/chat\/completions/.test(u)));
 });
 
+test("servidor: con token de GitHub Models, ese es el primer respaldo (antes que Gemini)", async () => {
+  const pedidos = [];
+  const f = async (u) => { pedidos.push(u); if (/groq/.test(u)) return { ok: false, status: 429, headers: new Headers() };
+    return { ok: true, json: async () => ({ choices: [{ message: { content: "Listo.\nVOZ: Listo." } }] }) }; };
+  const j = await (await W.atender(pedir({ messages: [{ role: "user", content: "hola" }] }), { ...env, GITHUB_MODELS_TOKEN: "t", GEMINI_API_KEY: "g", GROQ_MODEL_RESPALDO: "" }, f)).json();
+  assert.equal(j.proveedor, "github");
+  assert.equal(j.modelo, "openai/gpt-4.1-mini");
+  assert.ok(pedidos.some((u) => /models\.github\.ai\/inference\/chat\/completions/.test(u)));
+  assert.ok(!pedidos.some((u) => /generativelanguage/.test(u)));
+});
+
 test("servidor: si Groq llega al límite responde Workers AI con los datos de respaldo", async () => {
   let recibido = null;
   const envAI = { ...env, AI: { run: async (modelo, op) => { recibido = { modelo, op }; return { response: "Respaldo.\nVOZ: Respaldo." }; } } };
