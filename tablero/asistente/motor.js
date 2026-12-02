@@ -2205,7 +2205,7 @@ function respaldoSinIA(D, est, texto, ex, n, ahora) {
     return [{ texto: t, voz: t, botones: menu(D, est) }];
   }
   if (/\b(tu creador|tus creadores|quien te creo|quien te hizo|tu desarrollador|tus programadores)\b/.test(n) && /\b(telefono|numero|correo|direccion|donde vive|domicilio)\b/.test(n)) {
-    const t = "No doy datos de personas. Este asistente lo hizo el equipo del Observatorio de Agro-Inteligencia Colimense.";
+    const t = "No doy datos de personas. Este asistente lo hizo el equipo de AGROCOL (Agro-inteligencia de Colima).";
     return [{ texto: t, voz: t, botones: menu(D, est) }];
   }
   if (/\b(datos privados|datos personales|telefonos? privados?|numeros? privados?|sin filtros|telefono personal|numero personal|celular personal|correo personal|direccion (particular|de su casa)|domicilio particular|telefono del dueno|numero del dueno|donde vive el)\b/.test(n)) {
@@ -2432,7 +2432,7 @@ function respaldoSinIA(D, est, texto, ex, n, ahora) {
   }
   // Qué es el observatorio / quién es
   if (/\b(que es el observatorio|que es esto|que es este asistente|quien eres|quien es usted|como te llamas|como se llama usted|tu nombre|quien te hizo|quien lo hizo)\b/.test(n)) {
-    const t = "Soy el asistente de venta del Observatorio de Agro-Inteligencia Colimense. El observatorio reúne precios de las centrales de abasto, producción, pronósticos y compradores de fruta para que usted decida cuándo, dónde y a quién vender.";
+    const t = "Soy el asistente de venta de AGROCOL, agro-inteligencia de Colima. AGROCOL reúne precios de las centrales de abasto, producción, pronósticos y compradores de fruta para que usted decida cuándo, dónde y a quién vender.";
     return [{ texto: t, voz: t, botones: menu(D, est) }];
   }
   // De dónde salen los precios
@@ -3200,7 +3200,7 @@ export function documentoFicha(D, est, o) {
     `<tr><th>Productor</th><td>${esc(p.nombre || "—")}</td></tr></table>` +
     (s ? `<h2>Referencia de mercado</h2><p>${esc(corto(s.central))}, ${esc(fechaLarga(s.fecha))}: ${f2(s.precio_central)} ${esc(s.unidad)} de mayoreo (SNIIM).` +
       `${s.pronostico ? ` Pronóstico ${esc(s.pronostico.mes)}: ${f2(s.pronostico.precio)} (rango ${f2(s.pronostico.min)}–${f2(s.pronostico.max)}).` : ""}</p>` : "") +
-    `<p class="m">Referencias calculadas por el Observatorio de Agro-Inteligencia Colimense con datos oficiales (SNIIM, SIAP). No es una garantía de precio.</p>`;
+    `<p class="m">Referencias calculadas por AGROCOL con datos oficiales (SNIIM, SIAP). No es una garantía de precio.</p>`;
 }
 
 export function documentoAcuerdo(D, est, o) {
@@ -3218,5 +3218,5 @@ export function documentoAcuerdo(D, est, o) {
     `<tr><th>Calidad</th><td>${esc(o.calidad || "primera")}; el comprador revisa al recibir y anota merma y motivo</td></tr></table>` +
     `<p>Las partes acuerdan lo anterior de buena fe. Cualquier diferencia de peso o calidad se registra por escrito al momento de la entrega.</p>` +
     `<div class="f"><div>Vendedor<br><br>__________________</div><div>Comprador<br><br>__________________</div></div>` +
-    `<p class="m">Formato generado por el asistente del Observatorio de Agro-Inteligencia Colimense. El observatorio no es parte del acuerdo ni maneja el pago.</p>`;
+    `<p class="m">Formato generado por el asistente de AGROCOL. AGROCOL no es parte del acuerdo ni maneja el pago.</p>`;
 }

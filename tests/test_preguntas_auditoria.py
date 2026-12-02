@@ -86,7 +86,7 @@ def test_html_y_markdown(tmp_path):
     d = _datos()
     resp = pq.responder(d)
     pagina = pq.html_preguntas(resp, pq.referencias_calculadora(d), "2025-12")
-    assert "<title>Preguntas del productor · OAIC</title>" in pagina and "Confianza" in pagina and "Qué hacer" in pagina and 'id="oferta"' in pagina and "Plátano" in pagina
+    assert "<title>Preguntas del productor · AGROCOL</title>" in pagina and "Confianza" in pagina and "Qué hacer" in pagina and 'id="oferta"' in pagina and "Plátano" in pagina
     md = pq.markdown_preguntas(resp, "2025-12")
     assert md.count("### ") == len(pq.RESPUESTAS) * len(pq.PRODUCTOS) and "**Confianza:**" in md and "Lo que todavía no responde" in md
 

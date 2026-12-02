@@ -31,7 +31,7 @@ PRODUCTOS = {k: v["nombre"] for k, v in FRUTAS.items()}
 # Menú público: solo lo que usan productores y compradores. Lo técnico (evidencia de las entregas E1–E4 y operación)
 # queda en "Documentación técnica", al pie de cada página y en la sección de la portada.
 # El asistente ya no va en el menú: está sobrepuesto en todas las páginas (botón "Asistente", tablero/asistente/flotante.js).
-NAV = [("inicio.html", "Inicio"), ("directo.html", "Vender directo"), ("cliente.html", "Para compradores"), ("mapa.html", "Mapa"),
+NAV = [("inicio.html", "Inicio"), ("colima.html", "Colima"), ("directo.html", "Vender directo"), ("cliente.html", "Para compradores"), ("mapa.html", "Mapa"),
        ("preguntas.html", "Preguntas del productor"), ("inteligencia.html", "Reporte")]
 TECNICA = [("index.html", "Panel técnico de pronósticos", "Serie completa, modelos, errores fuera de muestra (E4)"),
            ("laboratorio.html", "Laboratorio estadístico", "Series, experimento y análisis multivariado (E1–E3)"),
@@ -263,11 +263,14 @@ def inicio(base: Path = BASE_DIR) -> str:
     lista_alertas = "".join(f'<li><b>{html.escape(a["titulo"])}</b> <span class="muted">{html.escape(a["texto"][:150])}</span></li>' for a in alertas[:4])
     fresco = (f'<div id="fresco" class="fresco" data-fecha="{fecha or ""}"><b>Precios del {fecha_larga(fecha)}</b>'
               f'<small>Último día publicado por el SNIIM (Secretaría de Economía). Se actualiza solo cada día hábil.</small></div>')
-    hero = ('<section class="hero"><div class="in"><p class="kicker">Observatorio de Agro-Inteligencia Colimense</p>'
+    hero = ('<section class="hero"><div class="in"><p class="kicker">AGROCOL · Agro-inteligencia de Colima</p>'
             '<h1>¿A cuánto se paga hoy su fruta?</h1>'
-            '<p class="lead">Precio de mayoreo de hoy en las centrales de abasto del país, hacia dónde va y a quién venderle. Gratis, con datos oficiales.</p>'
-            f'{fresco}<div class="acciones"><a class="cta grande" href="asistente.html">🎤 Preguntar al asistente</a>'
-            '<a class="cta grande claro" href="cliente.html">Soy comprador</a></div></div></section>')
+            '<p class="lead">Precio de hoy en la central de Colima y en las del país, hacia dónde va y a quién venderle. '
+            'Y si quiere, le conseguimos comprador en Colima y le pagamos el mismo día.</p>'
+            f'{fresco}<div class="acciones"><a class="cta grande" href="directo.html">Vender directo en Colima</a>'
+            '<a class="cta grande claro" href="asistente.html">🎤 Preguntar al asistente</a>'
+            '<a class="cta grande claro" href="directo.html#comprador">Soy comprador</a></div></div></section>')
+    local = _colima_hoy(base)
     confianza = ""
     if ci.get("series"):
         mejora = f", con {ci['mejora_media_pct']:.0f} % menos error en promedio" if ci.get("mejora_media_pct") is not None else ""
@@ -277,7 +280,7 @@ def inicio(base: Path = BASE_DIR) -> str:
                      'En las demás le decimos la verdad: <b>el mejor estimado es el precio actual</b>.</p>'
                      '<a class="cta suave" href="index.html">Ver cómo se calcula</a></section>')
     tecnica = "".join(f'<li><a href="{h}">{html.escape(t)}</a> <span class="muted">— {html.escape(d)}</span></li>' for h, t, d in TECNICA)
-    cuerpo = (f'<h2 class="sec">Precio de hoy por fruta</h2><p class="muted">Precio frecuente de mayoreo, en pesos. ▲▼ cómo ha ido en los días publicados.</p>'
+    cuerpo = (f'{local}<h2 class="sec">Precio de hoy por fruta en el país</h2><p class="muted">Precio frecuente de mayoreo, en pesos. ▲▼ cómo ha ido en los días publicados.</p>'
               f'<div class="grid frutas">{"".join(t for _, t in tarjetas)}</div>'
               f'{confianza}'
               '<h2 class="sec">¿Qué quiere hacer?</h2><div class="grid">'
@@ -290,7 +293,33 @@ def inicio(base: Path = BASE_DIR) -> str:
               '<a class="cta suave" href="inteligencia.html">Reporte del mes (imprimible)</a> <a class="cta suave" href="alertas.xml">Recibir alertas (RSS)</a></div>'
               f'<details class="tecnica" id="documentacion"><summary>Documentación técnica</summary><ul>{tecnica}</ul>'
               '<p class="muted">Evidencia de las entregas E1–E4, operación y datos abiertos. Fuentes: SNIIM, SIAP, NOAA, INEGI, UN Comtrade. No es asesoría financiera.</p></details>')
-    return _pagina("Precios de fruta hoy · Observatorio Agro Colima", "", "inicio.html", hero + f"<main>{cuerpo}</main>" + FRESCURA_JS, sin_header=True)
+    return _pagina("AGROCOL · Precio de la fruta de Colima hoy", "", "inicio.html", hero + f"<main>{cuerpo}</main>" + FRESCURA_JS, sin_header=True)
+
+
+def _colima_hoy(base: Path) -> str:
+    """Franja local de la portada: precio de hoy en la central de Colima frente a lo que recibe el productor (SIAP)."""
+    from src.inteligencia import colima  # import tardío: colima usa utilidades de este módulo
+
+    precios, fecha = colima.precios_central_colima(base)
+    prod = colima.produccion(base)
+    if precios.empty or prod.empty:
+        return ""
+    anio = int(prod["Anio"].max())
+    tarjetas = []
+    for producto in ("Papaya", "Limón", "Plátano", "Sandía"):
+        r = precios[precios["producto_base"] == producto]
+        if r.empty:
+            continue
+        r = r.iloc[0]
+        hoy, rural = float(r["precio_frecuente_mxn_kg"]), colima.precio_rural(prod, r["cultivo_siap"], anio)
+        llega = f'<p class="muted">Al productor le llegan <b>${rural:,.2f}</b> (SIAP {anio}): {rural / hoy * 100:.0f} %</p>' if rural else ""
+        tarjetas.append(f'<div class="fruta"><h3>{html.escape(producto)}</h3><div class="precio"><span class="big">${hoy:,.2f}</span><span class="u">/kg</span></div>'
+                        f'<span class="muted">{html.escape(r["variante"])}</span>{llega}</div>')
+    return (f'<h2 class="sec">En Colima hoy</h2><p class="muted">Central de Colima, {fecha_larga(fecha)} (SNIIM). Fruta de origen Colima.</p>'
+            f'<div class="grid frutas local">{"".join(tarjetas)}</div>'
+            '<style>@media (max-width:540px){.local{grid-template-columns:1fr 1fr}.local .fruta{padding:12px}.local .precio .big{font-size:24px}.local .muted{font-size:12px}}</style>'
+            '<div class="acciones" style="margin-top:12px"><a class="cta" href="colima.html">Ver todo Colima: producción y compradores</a>'
+            '<a class="cta suave" href="directo.html">Calcular cuánto recibiría</a></div>')
 
 
 # --------------------------------------------------------------------------------------------------
@@ -432,7 +461,10 @@ def barra(actual: str) -> str:
     estilo = "text-decoration:none;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap"
     enlaces = "".join(f'<a href="{h}"{" aria-current=page" if h == actual else ""} style="color:{"#d9ed8c" if h == actual else "#e7eee9"};{estilo}">{n}</a>' for h, n in NAV)
     tecnica = f'<a href="{NAV_TECNICA}" style="color:#9fb7a9;{estilo};margin-left:auto;font-weight:500">Documentación técnica</a>'
-    return f'<nav class="oaic-nav" aria-label="Secciones" style="background:#143d31;padding:8px 16px;display:flex;gap:6px;overflow-x:auto">{enlaces}{tecnica}</nav>'
+    marca = ('<a href="inicio.html" aria-label="AGROCOL, inicio" style="text-decoration:none;display:flex;align-items:center;gap:7px;margin-right:8px;white-space:nowrap">'
+             '<span aria-hidden="true" style="display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#d9ed8c;color:#143d31;font:800 12px system-ui,sans-serif">AG</span>'
+             '<span style="color:#fff;font:800 14px system-ui,sans-serif;letter-spacing:.06em">AGROCOL</span></a>')
+    return f'<nav class="oaic-nav" aria-label="Secciones" style="background:#143d31;padding:8px 16px;display:flex;align-items:center;gap:6px;overflow-x:auto">{marca}{enlaces}{tecnica}</nav>'
 
 
 def inyectar_barra(ruta: Path) -> bool:
@@ -453,7 +485,7 @@ def inyectar_barra(ruta: Path) -> bool:
 
 FLOTANTE = '<script type="module" src="asistente/flotante.js"></script>'
 # Páginas con el asistente sobrepuesto (todas las del tablero menos la propia del asistente, que se carga dentro del marco).
-CON_ASISTENTE = ("inicio.html", "admin.html", "directo.html", "cliente.html", "laboratorio.html", "preguntas.html", "inteligencia.html", "index.html", "mapa.html")
+CON_ASISTENTE = ("inicio.html", "colima.html", "admin.html", "directo.html", "cliente.html", "laboratorio.html", "preguntas.html", "inteligencia.html", "index.html", "mapa.html")
 
 
 def inyectar_flotante(ruta: Path) -> bool:
@@ -474,7 +506,7 @@ def ejecutar(base: Path = BASE_DIR) -> dict[str, str]:
     (base / "tablero/inicio.html").write_text(inicio(base), encoding="utf-8")
     (base / "tablero/admin.html").write_text(admin(base), encoding="utf-8")
     # Misma barra en todas las vistas que genera otro módulo (mapa.html la pone su propio generador; index.html trae su menú).
-    for vista in ("directo.html", "cliente.html", "laboratorio.html", "preguntas.html", "inteligencia.html"):
+    for vista in ("directo.html", "cliente.html", "laboratorio.html", "preguntas.html", "inteligencia.html", "asistente.html"):
         inyectar_barra(base / "tablero" / vista)
     # El asistente sobrepuesto en todas las páginas (la captura diaria corre portal después de mapa, así que mapa.html también).
     for vista in CON_ASISTENTE:

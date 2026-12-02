@@ -709,7 +709,7 @@ def html_preguntas(resp: dict[str, list[dict[str, Any]]], calc: dict[str, Any], 
     no = "".join(f"<li><b>{html.escape(q)}</b> {html.escape(a)}</li>" for q, a in NO_RESPONDE)
     return f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Preguntas del productor · OAIC</title>
+<title>Preguntas del productor · AGROCOL</title>
 <style>
 :root{{--ink:#17231f;--muted:#5f6d67;--line:#dde5df;--paper:#f4f7f3;--forest:#143d31;--lime:#d9ed8c;--gold:#c08a32}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}}

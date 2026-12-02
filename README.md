@@ -76,6 +76,7 @@ Sitio: **<https://sebastiangs-z.github.io/PROYECTO/>** (se publica con GitHub Pa
 | Vista | Para quién | Qué muestra |
 |---|---|---|
 | [`tablero/inicio.html`](tablero/inicio.html) | Cliente | Precio, pronóstico con rango y confianza por producto; hallazgos; accesos |
+| [`tablero/colima.html`](tablero/colima.html) | Productor / comprador local | Parte local de AGROCOL: precio de hoy en la central de Colima contra el precio rural SIAP, producción 2025 por cultivo y municipio, compradores posibles por municipio (conteos DENUE) y una liquidación de venta directa con el precio de hoy |
 | [`tablero/preguntas.html`](tablero/preguntas.html) | Productor | 14 preguntas para cada una de las 10 frutas, con índice de confianza (0–100 %), qué hacer y calculadora de precio justo |
 | [`tablero/mapa.html`](tablero/mapa.html) | Productor / comprador | Producción municipal por cultivo y año (SIAP 2016–2025), centrales con diferencia de precio comprobada frente a la referencia, y países que compran cada fruta a México |
 | [`tablero/inteligencia.html`](tablero/inteligencia.html) | Cliente | Reporte imprimible: pronóstico, plazas, margen del productor, calendario, señales |

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102b24">
-<title>OAIC · Observatorio agrocolimense</title>
+<title>AGROCOL · Observatorio agrocolimense</title>
 <style>
 :root{color-scheme:light;--ink:#17231f;--muted:#66746e;--line:#e3e9e4;--paper:#f4f7f3;--surface:#fff;--forest:#143d31;--forest-2:#205644;--lime:#d9ed8c;--gold:#c08a32;--blue:#648a9b;--red:#a85242;--shadow:0 12px 32px rgba(21,48,37,.06)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,select,a{font:inherit}a{color:inherit;text-decoration:none}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:246px;padding:25px 16px;background:var(--forest);color:#edf4ef;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:3px 9px 27px;border-bottom:1px solid #ffffff20}.brandmark{width:38px;height:38px;border-radius:12px;background:var(--lime);color:var(--forest);display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:-.05em}.brand b{display:block;font-size:14px;letter-spacing:.02em}.brand small{color:#aec5b9;font-size:11px}.nav-label{margin:24px 10px 9px;color:#91ad9f;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:700}.nav{display:grid;gap:4px}.nav a{min-height:42px;padding:10px 11px;border-radius:9px;color:#cfddd4;font-size:13px;display:flex;gap:11px;align-items:center}.nav a:hover,.nav a.active{background:#ffffff16;color:white}.nav-icon{display:grid;place-items:center;width:19px;color:#a9c39e;font-size:15px}.sidebar-bottom{margin-top:auto;padding:15px 11px;border-top:1px solid #ffffff20;color:#a9beb2;font-size:11px}.side-status{display:flex;align-items:center;gap:8px;color:#e0e9e3;font-weight:600;margin-bottom:5px}.dot{width:7px;height:7px;border-radius:50%;background:#b1d77e;box-shadow:0 0 0 4px #b1d77e20}
@@ -24,7 +24,7 @@ main{margin-left:246px;min-height:100vh}.topbar{height:68px;padding:0 38px;borde
 <body>
 <div class="app">
 <aside class="sidebar" aria-label="Navegación del observatorio">
-  <a class="brand" href="#inicio"><span class="brandmark" aria-hidden="true">OA</span><span><b>OAIC</b><small>Observatorio agrocolimense</small></span></a>
+  <a class="brand" href="#inicio"><span class="brandmark" aria-hidden="true">AG</span><span><b>AGROCOL</b><small>Agro-inteligencia de Colima</small></span></a>
   <div class="nav-label">Espacio de trabajo</div>
   <nav class="nav">
     <a class="active" href="#inicio"><span class="nav-icon">⌂</span>Resumen general</a>
@@ -44,7 +44,7 @@ main{margin-left:246px;min-height:100vh}.topbar{height:68px;padding:0 38px;borde
   <div class="sidebar-bottom"><div class="side-status"><i class="dot"></i>Pipeline disponible</div>Capas Bronce · Plata · Oro<br>Actualización desde datos versionados</div>
 </aside>
 <main id="inicio">
-  <div class="topbar"><div class="crumb">OAIC <span aria-hidden="true">/</span> <strong>Panel de análisis</strong></div><div class="topmeta"><span class="badge"><i class="dot"></i>Datos trazables</span><span class="updated">Corte: <strong id="cut-date"></strong></span></div></div>
+  <div class="topbar"><div class="crumb">AGROCOL <span aria-hidden="true">/</span> <strong>Panel de análisis</strong></div><div class="topmeta"><span class="badge"><i class="dot"></i>Datos trazables</span><span class="updated">Corte: <strong id="cut-date"></strong></span></div></div>
   <div class="content">
     <header class="page-head"><div><p class="eyebrow">Observatorio de Agro-Inteligencia Colimense</p><h1>Panel de análisis</h1><p class="subtitle">Precios mayoristas de productos con origen Colima, evolución mensual y estimaciones exploratorias basadas en datos SNIIM.</p></div><div class="head-actions"><a class="button" href="cliente.html">Vista para clientes</a><a class="button button-primary" href="inteligencia.html">Reporte de inteligencia</a><a class="button" href="laboratorio.html">Laboratorio estadístico</a><a class="button" href="../data/publico/panel_mensual_actual.csv">⇩ Descargar datos</a><a class="button button-primary" href="#precios">Ver análisis <span aria-hidden="true">↓</span></a></div></header>
     <section class="hero" aria-labelledby="hero-title"><div class="hero-inner"><div class="hero-kicker"><i class="dot"></i>LECTURA DEL MERCADO · SNIIM</div><h2 id="hero-title">Precios con origen Colima, comparables y trazables</h2><p>Consulta el historial y las estimaciones mensuales normalizadas a MXN/kg cuando el peso está declarado. Las cotizaciones permanecen ligadas a su captura de origen.</p><div class="hero-bottom"><span class="badge"><i class="dot"></i>Último periodo cerrado <strong id="closed-period"></strong></span><span class="badge">Horizonte <strong id="horizon"></strong> meses</span><span class="badge">Validación temporal walk-forward</span></div></div></section>

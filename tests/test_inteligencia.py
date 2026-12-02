@@ -106,7 +106,7 @@ def test_reporte_y_api_de_extremo_a_extremo(tmp_path):
     (base / "data/publico/inteligencia.json").write_text(json.dumps({"hallazgos": ["Hallazgo de prueba"], "ultimo_mes_cerrado": "2026-10"}))
     r = rp.ejecutar(base)
     texto = (base / "tablero/inteligencia.html").read_text(encoding="utf-8")
-    assert "Hallazgo de prueba" in texto and "Flete extra máximo" in texto and "<title>Reporte de inteligencia · OAIC</title>" in texto
+    assert "Hallazgo de prueba" in texto and "Flete extra máximo" in texto and "<title>Reporte de inteligencia · AGROCOL</title>" in texto
     assert "Hallazgo de prueba" in (base / "docs/E4/reporte_inteligencia.md").read_text(encoding="utf-8")
     indice = json.loads((base / "data/publico/api/v1/index.json").read_text(encoding="utf-8"))
     assert set(r["api_recursos"]) == set(indice["recursos"]) >= {"plazas", "pronosticos"}
