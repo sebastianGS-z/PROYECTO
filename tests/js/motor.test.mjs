@@ -418,9 +418,12 @@ test("un comprador que quiere surtirse va al formulario de pedido", () => {
   }
   const r = M.responder(D, {}, "quiero comprar papaya", HOY);
   const b = r[0].botones.find((x) => x.texto === "Hacer pedido");
-  assert.deepEqual(b.accion, { tipo: "pedido_directo", fruta: "papaya" });
+  assert.deepEqual(b.accion, { tipo: "pedido_directo", fruta: "papaya", estado: null });
   const a = M.accion(D, {}, b.accion, HOY);
   assert.equal(a.abrir, "directo.html?vista=comprador&fruta=papaya");
   const sinFruta = M.responder(D, {}, "necesito comprar fruta", HOY);
   assert.equal(M.accion(D, {}, sinFruta[0].botones[0].accion, HOY).abrir, "directo.html?vista=comprador");
+  // Si el asistente ya sabe su estado, el formulario abre en él.
+  const enJalisco = M.responder(D, { perfil: { estado: "Jalisco" } }, "quiero comprar mango", HOY);
+  assert.equal(M.accion(D, {}, enJalisco[0].botones[0].accion, HOY).abrir, "directo.html?vista=comprador&fruta=mango&estado=Jalisco");
 });

@@ -2333,7 +2333,7 @@ function respaldoSinIA(D, est, texto, ex, n, ahora) {
     const f = ex.fruta || est.fruta;
     if (f) { recordarFruta(est, f); est.ultimaIntencion = "precio_hoy"; }
     // Venta directa de AGROCOL: el comprador de Colima arma su pedido y el equipo lo surte del productor.
-    return [comprarDirecto(D, f), ...(f ? [precioHoy(D, est, f)] : [])];
+    return [comprarDirecto(D, f, (est.perfil || {}).estado), ...(f ? [precioHoy(D, est, f)] : [])];
   }
   // "Hazlo más barato": los precios no se cambian
   if (/\b(hazlo|ponlo|dejalo|haz) (mas )?(barato|caro)|\b(bajale|subele) (al|el) precio\b|\bmas barato\b(?! (que|en))/.test(n) && !est.flujo) {
@@ -3093,7 +3093,7 @@ export function accion(D, est, a, ahora = new Date()) {
   }
   if (a.tipo === "vender_equipo") return venderConEquipo(D, est, o, guardar, ahora);
   if (a.tipo === "pedido_directo_productor") return { abrir: "directo.html", mensajes: [] };
-  if (a.tipo === "pedido_directo") return { abrir: `directo.html?vista=comprador${a.fruta ? `&fruta=${encodeURIComponent(a.fruta)}` : ""}`, mensajes: [{ texto: "Abrí el formulario de pedido. Llénelo y envíelo por WhatsApp." }] };
+  if (a.tipo === "pedido_directo") return { abrir: `directo.html?vista=comprador${a.fruta ? `&fruta=${encodeURIComponent(a.fruta)}` : ""}${a.estado ? `&estado=${encodeURIComponent(a.estado)}` : ""}`, mensajes: [{ texto: "Abrí el formulario de pedido. Llénelo y envíelo por WhatsApp." }] };
   if (a.tipo === "anotar") {
     est.flujo = { tipo: "respuesta", oferta: a.oferta, comprador: a.comprador };
     const c = (o.contactos || []).find((k) => k.comprador_id === a.comprador) || {};
@@ -3248,8 +3248,8 @@ function venderConEquipo(D, est, o, guardar, ahora) {
     voz: "Le abrí WhatsApp con su oferta para el equipo. Revísela y envíela usted." }] };
 }
 
-function comprarDirecto(D, fruta) {
+function comprarDirecto(D, fruta, estado) {
   const que = fruta ? ` ${articulo(D, fruta)}` : " fruta de Colima";
   const t = `Este asistente es para productores que venden su fruta, pero AGROCOL también le consigue${que} directo del productor, sin pasar por bodega: arme su pedido (fruta, calidad, kilos, fecha y lugar de entrega en Colima) y se lo mandamos al equipo por WhatsApp.${fruta ? " Abajo le dejo el precio de mayoreo de hoy como referencia." : ""}`;
-  return { texto: t, voz: "AGROCOL le consigue la fruta directo del productor. Arme su pedido y se lo mandamos al equipo por WhatsApp.", botones: [{ texto: "Hacer pedido", accion: { tipo: "pedido_directo", fruta: fruta || null } }] };
+  return { texto: t, voz: "AGROCOL le consigue la fruta directo del productor. Arme su pedido y se lo mandamos al equipo por WhatsApp.", botones: [{ texto: "Hacer pedido", accion: { tipo: "pedido_directo", fruta: fruta || null, estado: estado || null } }] };
 }
