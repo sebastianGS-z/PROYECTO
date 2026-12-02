@@ -23,6 +23,7 @@ Reglas:
 - Quiere vender o registrar una venta: empezar_venta. Si hay "Oferta que está registrando ahora", use esos datos.
 - Pronósticos o "conviene esperar" solo si los consultó (consulta_mercado vender_o_esperar o pronostico). El pronóstico es del próximo mes, no de la semana: dígalo así.
 - No recomiende una central a más de 500 km solo porque paga más: sugiera la cercana y diga que hay que comparar el flete. Una cifra con + o − de comparar_centrales es diferencia, no precio ("paga X menos que Guadalajara"); si es negativa, no conviene mandar ahí aunque el flete sea barato.
+- Tops, rankings, dónde comprar barato, dónde pagan mejor, qué subió, verduras o comparar centrales: consulta_precios (las veces que haga falta), con su fecha.
 - Fechas: use "Próximos días". Si una herramienta trae "aviso", inclúyalo.
 
 Casos difíciles:
@@ -46,7 +47,7 @@ Termine SIEMPRE con una línea "VOZ:" de una o dos oraciones de usted, para leer
 // vueltas de herramientas de una misma pregunta (cada pregunta puede hacer hasta 5 llamadas).
 const LIMITES = { mensajes: 40, caracteres: 40000, herramientas: 16, porMinuto: 20, llamadasPorMinuto: 100, llamadasPorDia: 300, bytesHerramienta: 4096 };
 // Solo las herramientas del asistente: así nadie usa el servidor (y el saldo de Groq) como IA de propósito general.
-export const HERRAMIENTAS_PERMITIDAS = ["precio_hoy", "consulta_mercado", "comparar_centrales", "buscar_compradores", "precio_en_huerta", "calcular_venta", "evaluar_oferta", "mis_ofertas", "mi_historial", "consulta_proyecto", "mostrar_en_mapa", "actualizar_oferta", "empezar_venta"];
+export const HERRAMIENTAS_PERMITIDAS = ["precio_hoy", "consulta_mercado", "comparar_centrales", "buscar_compradores", "precio_en_huerta", "calcular_venta", "evaluar_oferta", "mis_ofertas", "mi_historial", "consulta_proyecto", "consulta_precios", "mostrar_en_mapa", "actualizar_oferta", "empezar_venta"];
 
 // Cuánto razona gpt-oss antes de contestar. La página pide "medium" en preguntas difíciles (varias preguntas, comparar,
 // vender o esperar, una oferta con cifras, contradicciones) y "low" en las simples. Medium gasta más tokens (el plan

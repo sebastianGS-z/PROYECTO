@@ -170,9 +170,11 @@ async function cargar() {
   const frutas = Object.fromEntries(await Promise.all(base.frutas.map(async (f) => [f.clave, await (await fetch(`${RUTA}fruta_${f.clave}.json`)).json()])));
   const indice = await (await fetch(RUTA + "compradores.json")).json();
   // Resumen de todo el observatorio (páginas, producción, pronósticos, frescura, clima…) para contestar de cualquier sección.
-  let proyecto = null;
+  let proyecto = null, precios = null;
   try { proyecto = await (await fetch(RUTA + "proyecto.json")).json(); } catch { /* sin resumen: contesta con lo demás */ }
-  return { base, frutas, proyecto, compradores: { fuente: indice.fuente, empresas: indice.empresas || [], indice } };
+  // Tabla de precios del SNIIM (frutas y verduras) para los tops y las comparaciones.
+  try { precios = await (await fetch(RUTA + "precios.json")).json(); } catch { /* sin tabla: contesta fruta por fruta */ }
+  return { base, frutas, proyecto, precios, compradores: { fuente: indice.fuente, empresas: indice.empresas || [], indice } };
 }
 
 // El directorio nacional va por estado: se cargan el estado del productor, los vecinos (≤ 700 km) y los de las

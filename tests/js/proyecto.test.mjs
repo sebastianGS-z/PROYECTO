@@ -116,3 +116,43 @@ test("mostrar_en_mapa: formato estable del mapa, cifras del SIAP y botón; en el
   assert.ok(W.HERRAMIENTAS_PERMITIDAS.includes("mostrar_en_mapa"));
   assert.ok(IA.herramientasPara(D0, "¿dónde se produce más mango?").some((t) => t.function.name === "mostrar_en_mapa"));
 });
+
+// ---------------------------------------------------------------- consulta general de precios (tops, dónde comprar, comparar)
+const P = await import(path.join(raiz, "tablero/asistente/precios.js"));
+const DP = { ...D0, precios: leer("precios.json") };
+test("consulta_precios: tops por producto con fecha y MXN/kg, frutas frescas y verduras sin secos, sin mezclar unidades", () => {
+  const caras = P.consultaPrecios(DP, { categoria: "fruta", orden: "desc", limite: 5 });
+  assert.equal(caras.resultados.length, 5);
+  assert.match(caras.unidad, /MXN\/kg/);
+  assert.match(caras.fecha_datos, /^\d{4}-\d{2}-\d{2}$/);
+  for (let i = 1; i < caras.resultados.length; i++) assert.ok(caras.resultados[i - 1].precio_mediano_kg >= caras.resultados[i].precio_mediano_kg);
+  assert.ok(caras.resultados.every((x) => !/pasa/i.test(x.producto)), "sin ciruela pasa");
+  const verdu = P.consultaPrecios(DP, { categoria: "verdura", orden: "desc", limite: 20 });
+  assert.ok(verdu.resultados.every((x) => !/^(Nuez|Cacahuate|Jamaica)/.test(x.producto)), "sin nueces ni secos");
+  const baratas = P.consultaPrecios(DP, { categoria: "verdura", orden: "asc", limite: 3 });
+  assert.ok(baratas.resultados[0].precio_mediano_kg <= baratas.resultados[2].precio_mediano_kg);
+});
+
+test("consulta_precios: dónde comprar barato y dónde pagan mejor un producto, con sinónimos de campo", () => {
+  const jit = P.consultaPrecios(DP, { productos: "jitomate", agrupar: "central", orden: "asc", limite: 3 });
+  assert.equal(jit.agrupado_por, "central");
+  assert.ok(jit.resultados.every((x) => x.productos.some((p) => /^Tomate (Saladette|Bola)/.test(p))), "jitomate = tomate saladette o bola");
+  assert.ok(jit.resultados[0].precio_mediano_kg <= jit.resultados[1].precio_mediano_kg);
+  const lim = P.consultaPrecios(DP, { productos: "limones", agrupar: "central", orden: "desc", limite: 3 });
+  assert.ok(lim.resultados[0].precio_mediano_kg >= lim.resultados[2].precio_mediano_kg);
+  assert.ok(P.consultaPrecios(DP, { productos: "nectarina" }).error, "lo que el SNIIM no tiene, lo dice");
+  assert.ok(P.consultaPrecios(DP, { productos: "limon", central: "Narnia" }).error);
+  const gdl = P.consultaPrecios(DP, { central: "Guadalajara", categoria: "fruta", orden: "desc", limite: 3 });
+  assert.ok(gdl.resultados.length >= 1);
+});
+
+test("consulta_precios: sin sacar fruta para comparar fechas, el cambio lo dice claro; la herramienta y el motor sin IA", () => {
+  const c = P.consultaPrecios(DP, { categoria: "fruta", calculo: "cambio", dias: 30 });
+  assert.ok(c.error || c.resultados.every((x) => typeof x.cambio_pct === "number"));
+  assert.ok(W.HERRAMIENTAS_PERMITIDAS.includes("consulta_precios"));
+  assert.ok(IA.herramientasPara(DP, "top 5 de verduras más caras").some((t) => t.function.name === "consulta_precios"));
+  assert.equal(IA.ejecutar(DP, {}, "consulta_precios", { categoria: "fruta", limite: 3 }).datos.resultados.length, 3);
+  const sinIA = M.responder(DP, { perfil: {} }, "¿dónde está más barato el jitomate?", HOY)[0].texto;
+  assert.match(sinIA, /^Dónde está más barato tomate (saladette|bola) \(MXN\/kg/);
+  assert.match(M.responder(DP, { perfil: {} }, "top 3 frutas más caras", HOY)[0].texto, /^Los más caros \(frutas\)[\s\S]*\n1\. .*\n2\. .*\n3\. /);
+});
