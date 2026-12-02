@@ -110,6 +110,17 @@ test("servidor: añade las instrucciones, oculta la clave y rechaza orígenes aj
   assert.equal(ajeno.status, 403);
 });
 
+test("servidor: si Groq llega al límite responde Gemini (con herramientas); sin Gemini, Workers AI", async () => {
+  const pedidos = [];
+  const f = async (u, o) => { pedidos.push(u); if (/groq/.test(u)) return { ok: false, status: 429, headers: new Headers() };
+    return { ok: true, json: async () => ({ choices: [{ message: { content: "", tool_calls: [{ id: "g1", type: "function", function: { name: "precio_hoy", arguments: "{\"fruta\":\"limon\"}" } }] } }] }) }; };
+  const tools = IA.herramientasPara(D, "¿a cómo está el limón?");
+  const j = await (await W.atender(pedir({ messages: [{ role: "user", content: "¿a cómo está el limón?" }], tools }), { ...env, GEMINI_API_KEY: "g", GROQ_MODEL_RESPALDO: "" }, f)).json();
+  assert.equal(j.proveedor, "gemini");
+  assert.equal(j.message.tool_calls[0].function.name, "precio_hoy");
+  assert.ok(pedidos.some((u) => /generativelanguage\.googleapis\.com\/v1beta\/openai\/chat\/completions/.test(u)));
+});
+
 test("servidor: si Groq llega al límite responde Workers AI con los datos de respaldo", async () => {
   let recibido = null;
   const envAI = { ...env, AI: { run: async (modelo, op) => { recibido = { modelo, op }; return { response: "Respaldo.\nVOZ: Respaldo." }; } } };

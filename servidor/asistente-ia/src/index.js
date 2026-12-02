@@ -126,6 +126,47 @@ async function groq(env, messages, tools, fetchFn, esfuerzo = "low") {
   throw Object.assign(new Error(motivos.join("; ")), { respaldo: true });
 }
 
+// ---------------------------------------------------------------- Gemini (Google AI Studio, gratis sin tarjeta)
+// Primer respaldo después de Groq: API compatible con OpenAI (mismas herramientas y mensajes). Clave en el secreto
+// GEMINI_API_KEY; modelos en GEMINI_MODELOS (lista; si uno no existe o se agota, sigue el siguiente).
+export const MODELOS_GEMINI = "gemini-2.5-flash,gemini-2.0-flash";
+export function modelosGemini(env) {
+  return [...new Set(String(env.GEMINI_MODELOS || MODELOS_GEMINI).split(",").map((x) => x.trim()).filter(Boolean))];
+}
+async function geminiModelo(env, modelo, messages, tools, fetchFn) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const r = await fetchFn("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", { method: "POST", signal: ctl.signal,
+      headers: { Authorization: `Bearer ${env.GEMINI_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ model: modelo, messages: [{ role: "system", content: INSTRUCCIONES }, ...messages], ...(tools.length ? { tools, tool_choice: "auto" } : {}),
+        temperature: 0.3, max_tokens: 1500, reasoning_effort: "low" }) });
+    if (!r.ok) {
+      const cuerpo = typeof r.text === "function" ? String(await r.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 120) : "";
+      throw new Error(`Gemini ${r.status}${cuerpo ? ` (${cuerpo})` : ""}`);
+    }
+    const m = ((await r.json()).choices || [])[0];
+    if (!m || !m.message) throw new Error("Gemini sin respuesta");
+    const content = String(m.message.content || "").replace(/<think>[\s\S]*?<\/think>\s*/g, "").trim();
+    const tool_calls = (m.message.tool_calls || []).map((c, i) => ({ id: c.id || `gm_${Date.now()}_${i}`, type: "function",
+      function: { name: String((c.function || {}).name || ""), arguments: typeof (c.function || {}).arguments === "string" ? c.function.arguments : JSON.stringify((c.function || {}).arguments || {}) } }));
+    if (!content && !tool_calls.length) throw new Error("Gemini respuesta vacía");
+    return { content, tool_calls };
+  } catch (e) {
+    if (e.name === "AbortError") throw new Error("Gemini tardó demasiado");
+    throw e;
+  } finally { clearTimeout(t); }
+}
+async function gemini(env, messages, tools, fetchFn) {
+  if (!env.GEMINI_API_KEY) throw new Error("sin clave de Gemini");
+  const motivos = [];
+  for (const modelo of modelosGemini(env)) {
+    try { return { ...(await geminiModelo(env, modelo, messages, tools, fetchFn)), modelo }; }
+    catch (e) { motivos.push(`${modelo}: ${e.message}`); }
+  }
+  throw new Error(motivos.join("; "));
+}
+
 // Qué tope de Groq se agotó (para el motivo del respaldo).
 export function topeGroq(r) {
   const h = (k) => (r.headers && r.headers.get(k)) || "";
@@ -338,7 +379,7 @@ export async function atender(request, env, fetchFn = fetch) {
   if (request.method === "OPTIONS") return new Response(null, { status: c.ok ? 204 : 403, headers: c.headers });
   if (request.method === "GET" && url.pathname === "/salud") {
     const dia = new Date().toISOString().slice(0, 10);
-    return json({ ok: true, groq: !!env.GROQ_API_KEY, respaldo: !!env.AI, modelos: modelosGroq(env), hoy: { dia, ...(CONTEO[dia] || {}), nota: "muestra de esta instancia; el total está en los registros del Worker" } }, 200, c.headers);
+    return json({ ok: true, groq: !!env.GROQ_API_KEY, gemini: !!env.GEMINI_API_KEY, respaldo: !!env.AI, modelos: modelosGroq(env), modelos_gemini: modelosGemini(env), modelos_cf: modelosCF(env), hoy: { dia, ...(CONTEO[dia] || {}), nota: "muestra de esta instancia; el total está en los registros del Worker" } }, 200, c.headers);
   }
   if (request.method !== "POST" || !["/chat", "/voz"].includes(url.pathname)) return json({ error: "no encontrado" }, 404, c.headers);
   if (!c.ok) return json({ error: "origen no permitido" }, 403, {});
@@ -367,16 +408,29 @@ export async function atender(request, env, fetchFn = fetch) {
     return json({ message, proveedor: "groq", modelo, esfuerzo }, 200, c.headers);
   } catch (e) {
     if (!e.respaldo) { contar("error_502"); return json({ error: String(e.message || e) }, 502, c.headers); }
+    // Primer respaldo: Gemini (salvo que una prueba pida un modelo de Workers AI en particular).
+    const pideCF = env.PRUEBA_RESPALDO === "1" && modelosCF(env).includes(body.modelo_respaldo);
+    let motivoGemini = "";
+    if (!pideCF) {
+      try {
+        const { modelo: modeloG, ...message } = await gemini(env, messages, tools, fetchFn);
+        contar("respuesta", { proveedor: "gemini", modelo: modeloG });
+        return json({ message, proveedor: "gemini", modelo: modeloG, motivo: String(e.message || e) }, 200, c.headers);
+      } catch (eg) {
+        motivoGemini = String(eg.message || eg);
+        if (env.PRUEBA_RESPALDO === "1" && body.modelo_respaldo === "gemini") return json({ error: `Gemini no disponible: ${motivoGemini}` }, 503, c.headers);
+      }
+    }
     try {
       // En una prueba del respaldo se puede pedir un solo modelo de la lista (para comparar gpt-oss contra Llama).
       const solo = env.PRUEBA_RESPALDO === "1" && modelosCF(env).includes(body.modelo_respaldo) ? body.modelo_respaldo : null;
       const { modelo: modeloCF, ...message } = await workersAI(env, messages, respaldo, tools, solo);
       contar("respuesta", { proveedor: "workers-ai", modelo: modeloCF });
-      return json({ message, proveedor: "workers-ai", modelo: modeloCF, motivo: String(e.message || e) }, 200, c.headers);
+      return json({ message, proveedor: "workers-ai", modelo: modeloCF, motivo: `${String(e.message || e)}${motivoGemini ? `; ${motivoGemini}` : ""}` }, 200, c.headers);
     } catch (e2) {
       // Solo el tipo de tope (429, 404…), nunca el texto de la pregunta.
       contar("error_503", { causa: (String(e.message).match(/Groq \d{3}/g) || []).join(",").slice(0, 80) });
-      return json({ error: `IA no disponible: ${e.message}; ${e2.message}` }, 503, c.headers);
+      return json({ error: `IA no disponible: ${e.message}; ${motivoGemini ? `${motivoGemini}; ` : ""}${e2.message}` }, 503, c.headers);
     }
   }
 }

@@ -628,7 +628,7 @@ export async function conversar({ D, est, texto, url, fetchFn = fetch, ahora = n
   const r = await conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs });
   const frutasDichas = frutasDeTexto(D, texto);
   if (frutasDichas.length === 1) { M.recordarFruta(est, frutasDichas[0]); const it = M.intencion(texto); if (it) est.ultimaIntencion = it; }
-  if (clave && ["groq", "workers-ai"].includes(r.origen) && !r.motivo) {
+  if (clave && ["groq", "gemini", "workers-ai"].includes(r.origen) && !r.motivo) {
     const hoy = clave.split("|")[0];
     const vigentes = Object.entries(est.cacheIA || {}).filter(([k]) => k.startsWith(`${hoy}|`)).slice(-(MAX_CACHE - 1));
     est.cacheIA = Object.fromEntries([...vigentes, [clave, { mensajes: r.mensajes, origen: r.origen }]]);
@@ -694,7 +694,7 @@ async function conversarIA({ D, est, texto, url, fetchFn, ahora, tiempoMs, sinVe
           const f = frutasDeTexto(D, texto)[0] || est.fruta;
           if (f && D.frutas[f]) mostrar.push(...(ejecutar(D, est, "buscar_compradores", { fruta: f }).mostrar || []));
         }
-        return { mensajes: [{ texto: tx, voz: voz || undefined, fuente: `IA (${proveedor === "workers-ai" ? "Cloudflare Workers AI" : "Groq"}) con datos del observatorio` }, ...mostrar], origen: proveedor || "ia", actualizo,
+        return { mensajes: [{ texto: tx, voz: voz || undefined, fuente: `IA (${proveedor === "workers-ai" ? "Cloudflare Workers AI" : proveedor === "gemini" ? "Google Gemini" : "Groq"}) con datos del observatorio` }, ...mostrar], origen: proveedor || "ia", actualizo,
           ...(ver.quitadas ? { motivo: `cifra no verificada (${ver.quitadas} oración${ver.quitadas > 1 ? "es" : ""} quitada${ver.quitadas > 1 ? "s" : ""})` } : {}) };
       }
       mensajes.push({ role: "assistant", content: msg.content || "", tool_calls: llamadas });
