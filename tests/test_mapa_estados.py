@@ -108,6 +108,8 @@ def test_ejecutar_publica_estados_y_la_pagina_los_usa(tmp_path):
     assert (geo / "estados_mexico.json").stat().st_size < 400_000 and (geo / "produccion_estatal.json").stat().st_size < 1_500_000
     pagina = (tmp_path / "tablero/mapa.html").read_text(encoding="utf-8")
     assert "estados_mexico.json" in pagina and "isla (no productora)" in pagina and '"limon": "Limón"' in pagina
+    # API estable para el asistente: hash y función global.
+    assert "window.mapaIr=mapaIr" in pagina and "#produccion/estado=16/cultivo=limon/anio=2025" in pagina and "clima.js" in pagina
 
 
 def test_ejecutar_sin_marco_no_borra_lo_publicado(tmp_path):
