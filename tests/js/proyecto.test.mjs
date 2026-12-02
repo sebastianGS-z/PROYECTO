@@ -156,3 +156,17 @@ test("consulta_precios: sin sacar fruta para comparar fechas, el cambio lo dice 
   assert.match(sinIA, /^Dónde está más barato tomate (saladette|bola) \(MXN\/kg/);
   assert.match(M.responder(DP, { perfil: {} }, "top 3 frutas más caras", HOY)[0].texto, /^Los más caros \(frutas\)[\s\S]*\n1\. .*\n2\. .*\n3\. /);
 });
+
+test("si la IA dice que no tiene precios de algo que la tabla sí tiene, contesta el motor con los datos", async () => {
+  const D = { ...D0, precios: leer("precios.json") };
+  const resp = (content) => ({ ok: true, json: async () => ({ proveedor: "groq", message: { content } }) });
+  let llamadas = 0;
+  const fetchFn = async () => { llamadas++; return resp("Lo siento, no dispongo de precios para chile habanero."); };
+  const r = await IA.conversar({ D, est: {}, texto: "chile habanero, ¿dónde está más barato y dónde más caro?", url: "https://x/chat", fetchFn, ahora: HOY });
+  assert.equal(llamadas, 1, "la IA sí leyó la pregunta");
+  assert.equal(r.origen, "motor");
+  assert.equal(r.motivo, "la IA no encontró datos que sí hay");
+  const t = r.mensajes.map((m) => m.texto).join("\n");
+  assert.match(t, /Más barato:[\s\S]*Más caro:/);
+  assert.doesNotMatch(t, /no dispongo/);
+});

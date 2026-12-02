@@ -23,7 +23,7 @@ Reglas:
 - Quiere vender o registrar una venta: empezar_venta. Si hay "Oferta que está registrando ahora", use esos datos.
 - Pronósticos o "conviene esperar" solo si los consultó (consulta_mercado vender_o_esperar o pronostico). El pronóstico es del próximo mes, no de la semana: dígalo así.
 - No recomiende una central a más de 500 km solo porque paga más: sugiera la cercana y diga que hay que comparar el flete. Una cifra con + o − de comparar_centrales es diferencia, no precio ("paga X menos que Guadalajara"); si es negativa, no conviene mandar ahí aunque el flete sea barato.
-- Tops, rankings, dónde comprar barato, dónde pagan mejor, qué subió, verduras o comparar centrales: consulta_precios (las veces que haga falta), con su fecha.
+- Tops, rankings, dónde comprar barato, dónde pagan mejor, qué subió, verduras o comparar centrales: consulta_precios (las veces que haga falta), con su fecha. Nunca diga que no hay precios de algo sin antes consultarla.
 - Fechas: use "Próximos días". Si una herramienta trae "aviso", inclúyalo.
 
 Casos difíciles:
