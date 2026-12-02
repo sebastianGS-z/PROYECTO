@@ -142,7 +142,7 @@ async function geminiModelo(env, modelo, messages, tools, fetchFn) {
       body: JSON.stringify({ model: modelo, messages: [{ role: "system", content: INSTRUCCIONES }, ...messages], ...(tools.length ? { tools, tool_choice: "auto" } : {}),
         temperature: 0.3, max_tokens: 1500, reasoning_effort: "low" }) });
     if (!r.ok) {
-      const cuerpo = typeof r.text === "function" ? String(await r.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 120) : "";
+      const cuerpo = typeof r.text === "function" ? String(await r.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 400) : "";
       throw new Error(`Gemini ${r.status}${cuerpo ? ` (${cuerpo})` : ""}`);
     }
     const m = ((await r.json()).choices || [])[0];
