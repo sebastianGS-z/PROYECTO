@@ -1,6 +1,6 @@
 {
   "esquema": "oaic-iso25012/1",
-  "generado_utc": "2026-12-03T00:10:50+00:00",
+  "generado_utc": "2026-12-03T16:05:42+00:00",
   "fecha_medicion": "2026-12-03",
   "filas_oro": 3811,
   "columnas_oro": 66,
@@ -9,7 +9,7 @@
       "definicion": "celdas no nulas en las columnas obligatorias de Oro / celdas totales de esas columnas",
       "valor": 1.0,
       "columnas_obligatorias_ausentes": [],
-      "completitud_tabla_completa": 0.7996,
+      "completitud_tabla_completa": 0.8006,
       "nota": "Las columnas de clima pueden ser nulas por diseño (NOAA sin publicación); se reportan en la completitud de tabla completa.",
       "por_columna_clima": {
         "tavg_c_mean": 0.3453,
@@ -44,8 +44,8 @@
     "trazabilidad": {
       "definicion": "filas con linaje a Bronce (archivo, SHA-256, ingesta, índice) / filas",
       "valor": 1.0,
-      "archivos_bronce_referenciados": 3500,
-      "archivos_bronce_presentes": 3500,
+      "archivos_bronce_referenciados": 3540,
+      "archivos_bronce_presentes": 3540,
       "proporcion_archivos_presentes": 1.0
     },
     "credibilidad": {
