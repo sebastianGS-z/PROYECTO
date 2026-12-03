@@ -2,6 +2,21 @@
 
 Proyecto **OAIC · E0–E4** · Captura, capas Medallion, analítica reproducible y tablero local.
 
+> **AGROCOL · Agro-inteligencia de Colima** es el nombre del producto que se publica en
+> **<https://sebastiangs-z.github.io/PROYECTO/>**; OAIC queda como nombre académico de las entregas E0–E4.
+> AGROCOL muestra el precio de hoy de la fruta en la central de Colima frente al precio rural (SIAP), lo que recibe
+> el productor, una página **Vender directo** para todo México (modelo "coyote justo": acopio por pedido, sin
+> inventario ni crédito), mapa de producción con clima, comparación de centrales y un **asistente de venta con IA y voz**.
+> Funciona sin conexión con los últimos datos vistos (service worker) y se instala en el teléfono como app.
+>
+> | Pieza | Dónde |
+> |---|---|
+> | Captura y pipeline (Python) | `main.py`, `pipeline/`, `src/`, `.github/workflows/captura_diaria.yml` (dos veces al día) |
+> | Sitio estático | `tablero/` + `data/publico/`, publicado por `.github/workflows/pages.yml` |
+> | Asistente: motor de reglas (cifras exactas) | `tablero/asistente/motor.js` |
+> | Asistente: IA | `tablero/asistente/ia.js` → servidor `servidor/asistente-ia/` (Cloudflare Worker que guarda la clave de Groq; respaldo Workers AI) |
+> | Privacidad | [Aviso de privacidad del asistente](docs/etica-datos.md#aviso-de-privacidad-del-asistente) |
+
 ## 1. Descripción
 Sistema modular en Python que captura datos crudos de dos fuentes públicas y los guarda sin alterarlos, con trazabilidad e integridad (SHA-256):
 
@@ -77,6 +92,7 @@ Sitio: **<https://sebastiangs-z.github.io/PROYECTO/>** (se publica con GitHub Pa
 |---|---|---|
 | [`tablero/inicio.html`](tablero/inicio.html) | Cliente | Precio, pronóstico con rango y confianza por producto; hallazgos; accesos |
 | [`tablero/colima.html`](tablero/colima.html) | Productor / comprador local | Parte local de AGROCOL: precio de hoy en la central de Colima contra el precio rural SIAP, producción 2025 por cultivo y municipio, compradores posibles por municipio (conteos DENUE en `config/mercado_local_colima.json`) y una liquidación de venta directa con el precio de hoy |
+| [`tablero/directo.html`](tablero/directo.html) | Productor de cualquier estado | Vender directo: estado, municipio y central más cercana, liquidación con el precio de hoy (`src/economia/liquidacion.py`) y mensaje de WhatsApp al equipo (el número vive en `tablero/asistente/config.local.js`, fuera de git; sin él el botón dice "Pronto") |
 | [`tablero/preguntas.html`](tablero/preguntas.html) | Productor | 14 preguntas para cada una de las 10 frutas, con índice de confianza (0–100 %), qué hacer y calculadora de precio justo |
 | [`tablero/mapa.html`](tablero/mapa.html) | Productor / comprador | Producción municipal por cultivo y año (SIAP 2016–2025), centrales con diferencia de precio comprobada frente a la referencia, y países que compran cada fruta a México |
 | [`tablero/inteligencia.html`](tablero/inteligencia.html) | Cliente | Reporte imprimible: pronóstico, plazas, margen del productor, calendario, señales |
@@ -93,7 +109,7 @@ Sitio: **<https://sebastiangs-z.github.io/PROYECTO/>** (se publica con GitHub Pa
 
 **Precios reales e historial de aciertos.** `python main.py inflacion-captura` guarda en Bronce el índice de precios al consumidor de México (Banco Mundial, FP.CPI.TOTL) para expresar precios e ingresos de años anteriores en pesos de hoy. `python main.py aciertos` publica qué tanto ha acertado el pronóstico (rango de 80 %, dirección y error, fuera de muestra) y agrega cada pronóstico emitido a `data/publico/historial_pronosticos.csv` para medir los aciertos reales mes a mes.
 
-**Asistente de venta ([`tablero/asistente.html`](tablero/asistente.html)).** Chat privado para el productor, sin modelo de IA ni servidor, que se usa **hablando** (el productor habla y el asistente contesta en voz y en texto; incluye una **voz natural** opcional que corre en la página —Piper `es_MX-ald-medium` con `@diffusionstudio/vits-web@1.0.3`, MIT—, se descarga una vez (~63 MB) y queda guardada en el navegador) y se lee de un vistazo con **semáforo verde, amarillo o rojo** y números de color. Funciona en **todo México**: ubica al productor en cualquiera de los municipios del país y usa compradores DENUE de los 32 estados. Incluye precios de hoy por central, central conveniente, demanda, compradores con teléfono (DENUE de INEGI) y el flujo completo de venta (oferta → precio sugerido → contacto por WhatsApp, llamada o correo → contraofertas → acuerdo → entrega → cobro). La memoria vive solo en el navegador del productor (IndexedDB). `python main.py denue-captura` descarga el DENUE oficial de los 32 estados a Bronce (algunos estados vienen partidos, como el Estado de México) (los ZIP no se versionan; sí su SHA-256) y `python main.py asistente` arma `data/publico/asistente/`. Pruebas: `node --test tests/js/motor.test.mjs` (154 frases de productor, venta completa y garantía de que toda cifra existe en los datos). Plan y guion de demo: [docs/chatbot/](docs/chatbot/).
+**Asistente de venta ([`tablero/asistente.html`](tablero/asistente.html)).** Chat para el productor que se usa **hablando**. Contesta primero una IA (Groq `openai/gpt-oss-120b` vía el Worker de `servidor/asistente-ia/`, con respaldo en Workers AI) que consulta los datos con herramientas; las cifras siempre salen del motor de reglas (`motor.js`), que también contesta solo si la IA no está disponible o se agota el saldo gratuito. Se usa (el productor habla y el asistente contesta en voz y en texto; incluye una **voz natural** opcional que corre en la página —Piper `es_MX-ald-medium` con `@diffusionstudio/vits-web@1.0.3`, MIT—, se descarga una vez (~63 MB) y queda guardada en el navegador) y se lee de un vistazo con **semáforo verde, amarillo o rojo** y números de color. Funciona en **todo México**: ubica al productor en cualquiera de los municipios del país y usa compradores DENUE de los 32 estados. Incluye precios de hoy por central, central conveniente, demanda, compradores con teléfono (DENUE de INEGI) y el flujo completo de venta (oferta → precio sugerido → contacto por WhatsApp, llamada o correo → contraofertas → acuerdo → entrega → cobro). La memoria vive solo en el navegador del productor (IndexedDB). `python main.py denue-captura` descarga el DENUE oficial de los 32 estados a Bronce (algunos estados vienen partidos, como el Estado de México) (los ZIP no se versionan; sí su SHA-256) y `python main.py asistente` arma `data/publico/asistente/`. Pruebas: `node --test tests/js/*.mjs` (213 pruebas: frases de productor, venta completa, IA con respuestas simuladas, voz, liquidación y garantía de que toda cifra existe en los datos). Plan y guion de demo: [docs/chatbot/](docs/chatbot/).
 
 **Alertas.** `python main.py alertas` escribe `tablero/alertas.xml` (RSS 2.0) y `data/publico/alertas.json`: precio alto o bajo frente a su historia, pronóstico que se aleja del dato del mes, central que paga más con confianza alta, prima de exportación ≥ 20 % y fuentes sin datos nuevos. Cualquier lector de RSS o servicio de "RSS a correo" avisa sin que el observatorio guarde datos personales.
 
@@ -224,7 +240,7 @@ RUN_INTEGRATION=1 python -m pytest -m integration -s   # contra SNIIM y NOAA NCE
 Los HTML/JSON de las pruebas unitarias son *fixtures* controlados, no capturas reales.
 
 ## 15. GitHub Actions
-`.github/workflows/validacion.yml` es la puerta de calidad 2: en cada push y pull request corre gitleaks sobre todo el historial, ruff, pip-audit, pruebas con cobertura mínima de 60 %, regenera Plata/Oro desde Bronce y falla si hay registros perdidos sin cuarentena, y calcula las métricas de fiabilidad e ISO/IEC 25012. Para reproducir exactamente: Python 3.12 y `pip install -r requirements-lock.txt`. Los workflows históricos y diarios actualizan las fuentes conforme a la política, ejecutan E1/E2/E4, refrescan el CSV público actual y el tablero, validan Bronce y publican con `GITHUB_TOKEN`. La captura diaria corre a las **03:00 UTC = 21:00 en Colima**; los schedules solo corren desde la rama por defecto.
+`.github/workflows/validacion.yml` es la puerta de calidad 2: en cada push y pull request corre gitleaks sobre todo el historial, ruff, pip-audit, pruebas con cobertura mínima de 60 %, regenera Plata/Oro desde Bronce y falla si hay registros perdidos sin cuarentena, y calcula las métricas de fiabilidad e ISO/IEC 25012. Para reproducir exactamente: Python 3.12 y `pip install -r requirements-lock.txt`. Los workflows históricos y diarios actualizan las fuentes conforme a la política, ejecutan E1/E2/E4, refrescan el CSV público actual y el tablero, validan Bronce y publican con `GITHUB_TOKEN`. La captura diaria está programada cuatro veces al día (05:17, 07:17, 10:47 y 12:47 en Colima) porque GitHub atrasa o se salta corridas programadas: con varias oportunidades al día, una que corra basta. Si ninguna corre, se lanza a mano en Actions → "Captura diaria TDL" → Run workflow. Los schedules solo corren desde la rama por defecto.
 
 ## 16. Limitaciones conocidas
 * **SNIIM sin API oficial**: se consulta el formulario público; fixtures unitarios cubren el parser y `pytest -m integration` permite validar el sitio actual. Cambios de estructura dejan captura fallida/parcial, no generan datos inventados.

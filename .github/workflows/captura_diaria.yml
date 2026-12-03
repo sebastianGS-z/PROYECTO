@@ -1,12 +1,16 @@
 name: Captura diaria TDL
 
-# Horario: dos veces al día, 13:17 UTC = 07:17 en Colima (mañana) y 18:47 UTC = 12:47 en Colima (mediodía, cuando el
-# SNIIM ya publicó más centrales). Colima es UTC-6 (México no usa horario de verano desde 2022).
-# Minutos "raros" a propósito: a la hora en punto GitHub retrasa los 'schedule' (se vieron atrasos de 8 a 10 horas).
-# Nota: GitHub solo ejecuta 'schedule' desde la rama por defecto.
+# Horario: cuatro oportunidades al día (Colima es UTC-6; México no usa horario de verano desde 2022):
+#   11:17 UTC = 05:17 · 13:17 UTC = 07:17 · 16:47 UTC = 10:47 · 18:47 UTC = 12:47 (el SNIIM ya publicó más centrales).
+# GitHub atrasa los 'schedule' (se vieron 8 a 10 horas) y a veces se los salta: del 1 al 2 de diciembre de 2026 no lanzó
+# ninguna de las dos corridas diarias. Con cuatro horarios basta con que corra una; repetir la captura del mismo día es
+# seguro (Bronce es inmutable y cada corrida queda con su run_id). Minutos "raros" a propósito: a la hora en punto hay más
+# retraso. GitHub solo ejecuta 'schedule' desde la rama por defecto.
 on:
   schedule:
+    - cron: "17 11 * * *"
     - cron: "17 13 * * *"
+    - cron: "47 16 * * *"
     - cron: "47 18 * * *"
   workflow_dispatch:
     inputs:

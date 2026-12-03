@@ -4,7 +4,17 @@
 
 OAIC es un flujo reproducible de datos que conserva las fuentes originales, las valida, agrega precios a nivel mensual, integra contexto geográfico y clima disponible, y genera pronósticos exploratorios con trazabilidad y evaluación temporal. No estima ingresos en parcela ni garantiza decisiones comerciales.
 
-## Demostración de 7 minutos
+## Demostración AGROCOL (viernes 4 de diciembre de 2026)
+
+Se presenta el software funcionando en <https://sebastiangs-z.github.io/PROYECTO/>. Antes de empezar: lanzar la captura diaria a mano si no corrió esa mañana, abrir una vez cada página en el equipo de la demo (queda la copia sin conexión), tener el hotspot del celular listo y no gastar el saldo gratuito de la IA en ensayos ese día.
+
+1. **Inicio y Colima (1 min).** Precio de hoy en la central de Colima frente a lo que se paga en huerta (SIAP): esa diferencia es el problema.
+2. **Vender directo (2 min).** Elegir estado, municipio, fruta y kilos; mostrar la liquidación línea por línea (venta, comisión 10 %, flete, pago al productor) y el mensaje de WhatsApp que se arma. Explicar el modelo coyote justo: acopio por pedido, sin inventario ni crédito, pago el mismo día.
+3. **Asistente con voz (2 min).** Preguntar hablando "¿a cuánto está la papaya en Colima?" y luego "tengo 3 toneladas, ¿dónde me conviene venderla?". Explicar que las cifras salen siempre del motor con datos oficiales y que, si la IA se agota, contesta el motor.
+4. **Mapa y comparar centrales (1 min).** Producción por municipio, clima y la central que paga más con su nivel de confianza.
+5. **Cómo se sostiene (1 min).** Captura automática con SHA-256 y puerta de calidad (CI), 234 pruebas de Python y 213 del asistente, y la parte académica E1–E3 en el laboratorio.
+
+## Demostración académica de 7 minutos
 
 1. **Problema y alcance (1 min).** SNIIM publica cotizaciones por mercado, origen y presentación. La unidad se normaliza a MXN/kg solo cuando el kilogramo o el peso aparecen explícitamente en la presentación. El alcance pronosticable actual se limita a las series de origen Colima con 36 meses mensuales continuos.
 2. **Captura y procedencia (1 min).** Mostrar una captura Bronce, su manifiesto y metadatos; explicar SHA-256, consulta ética y por qué una ausencia queda vacía. Los códigos SNIIM se leen del sidecar, no se interpretan por intuición: `140` es Guadalajara y `100` Iztapalapa.
