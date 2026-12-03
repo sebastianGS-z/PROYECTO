@@ -127,11 +127,11 @@ test("servidor: si Groq llega al límite responde Workers AI con los datos de re
   const r = await W.atender(pedir({ messages: [{ role: "user", content: "precio del limón" }], tools: [], respaldo: "{\"fruta\":\"limon\"}" }), envAI, async () => ({ ok: false, status: 429 }));
   const j = await r.json();
   assert.equal(j.proveedor, "workers-ai");
-  assert.equal(recibido.modelo, "@cf/openai/gpt-oss-120b", "primero gpt-oss-120b (mismo modelo que Groq)");
+  assert.equal(recibido.modelo, "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "Llama: gpt-oss de Workers AI no pedía herramientas");
   assert.match((recibido.op.input || recibido.op.messages)[0].content, /fruta.*limon/);
-  // si gpt-oss falla, sigue Llama
+  // con una lista en CF_MODELOS, si el primero falla sigue el siguiente
   const usados = [];
-  const envDos = { ...env, AI: { run: async (modelo) => { usados.push(modelo); if (/gpt-oss/.test(modelo)) throw new Error("caído"); return { response: "Llama.\nVOZ: Llama." }; } } };
+  const envDos = { ...env, CF_MODELOS: "@cf/openai/gpt-oss-120b,@cf/meta/llama-3.3-70b-instruct-fp8-fast", AI: { run: async (modelo) => { usados.push(modelo); if (/gpt-oss/.test(modelo)) throw new Error("caído"); return { response: "Llama.\nVOZ: Llama." }; } } };
   const j2 = await (await W.atender(pedir({ messages: [{ role: "user", content: "precio del limón" }], tools: [] }), envDos, async () => ({ ok: false, status: 429 }))).json();
   assert.equal(j2.modelo, "@cf/meta/llama-3.3-70b-instruct-fp8-fast");
   assert.deepEqual(usados, ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]);

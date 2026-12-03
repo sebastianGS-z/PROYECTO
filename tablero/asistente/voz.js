@@ -33,6 +33,21 @@ const ABREVIATURAS = [
   [/(\d)\s?mm\b/g, "$1 milímetros"], [/(\d)\s?(?:lt|L)\b/g, "$1 litros"], [/(\d)\s?[kK]\b(?!g)/g, "$1 mil"],
 ];
 
+// Un precio sin la palabra "pesos" ("en Monterrey está a 17.5 y en Guadalajara a 20.5") se dice "17 pesos con 50", no
+// "diecisiete punto cinco". Solo si el mensaje habla de dinero o de a cómo está algo ("está a 17.5"), y si la cifra no
+// lleva otra unidad (%, toneladas, kilómetros, grados…) ni es un rendimiento, una merma o una temperatura.
+const HABLA_DE_DINERO = /\$|(?<![\p{L}])(?:pesos?|precios?|pag\p{L}*|cuest\p{L}*|vale|valen|cotiz\p{L}*|barat\p{L}*|car[oa]s?|compr\p{L}*|vend\p{L}*|ofrec\p{L}*|oferta|centra(?:l|les)|mercados?|abastos?|MXN|est[aá]n? a \d)(?![\p{L}])/iu;
+const OTRA_UNIDAD = /^\s*(?:%|por\s?ciento|t\b|ton|tonelad|kg|kilos?\b|km|kil[oó]metro|ha\b|hect[aá]rea|°|grados|mm\b|cm\b|m\b|metros|litros|veces|d[ií]as|horas|semanas|meses|años|cajas|piezas|mil(?:es|lones|lón)?\b|pesos|MXN|[\d/x×*])/i;
+const NO_ES_PRECIO = /(?:rind\p{L}*|rend\p{L}*|produc\p{L}*|temperatura|máxima|mínima|grados|lluvia|llov\p{L}*|merma|número|#)(?:\s+(?:es|fue|será|de|del|a|en|un|una|el|la|unos?|como))*\s*$/iu;
+export function preciosSueltos(s) {
+  if (!HABLA_DE_DINERO.test(s)) return s;
+  return s.replace(/(?<![\d.,$#])\b(\d{1,4})\.(\d{1,2})\b(?![.,]?\d)/g, (m, e, d, i, todo) => {
+    if (OTRA_UNIDAD.test(todo.slice(i + m.length)) || NO_ES_PRECIO.test(todo.slice(Math.max(0, i - 30), i))) return m;
+    const c = d.length === 1 ? `${d}0` : d;
+    return c === "00" ? `${e} pesos` : `${e} pesos con ${c}`;
+  });
+}
+
 // Pasa a texto hablado lo que un modelo de IA escribe con formato: negritas, viñetas, comillas, símbolos de cuentas,
 // rangos, fechas, teléfonos y razones sociales (S.A. de C.V.). Va antes de ``pronunciable``.
 export function sinFormato(t) {
@@ -69,6 +84,7 @@ export function sinFormato(t) {
   s = s.replace(/\b(\d[\d,]*)\.(\d{2})\s+(?:el|por)\s+(?:kilo|kilogramo|kg)\b/g, "$1 pesos con $2 el kilo")
     .replace(/\b(pesos con \d+)\s+(?:por|el)\s+(?:kilogramo|kilo|kg)\b/g, "$1 el kilo").replace(/\bkilogramos\b/gi, "kilos").replace(/\bkilogramo\b/gi, "kilo");
   s = s.replace(/\bpesos\s*(?:por|el|\/)?\s*(?:kgs?|kilos?|kilogramos?)\b/gi, "pesos el kilo").replace(/\b(\d+)\s+peso\b/g, (m, n) => (n === "1" ? m : `${n} pesos`));
+  s = preciosSueltos(s);
   // Cifras grandes se dicen redondeadas: 210,199 → unos 210 mil (nadie dice "doscientos diez mil ciento noventa y nueve").
   s = s.replace(/(^|[^\d.,])(\d{1,3}(?:,\d{3}){1,2}|\d{5,7})(?![\d.,]*\d)/g, (m, pre, num) => {
     const v = Number(num.replace(/,/g, ""));

@@ -19,8 +19,9 @@ GROQ_MODEL = "openai/gpt-oss-120b"
 # Modelos de Groq que se prueban en orden si el principal se agota (cada uno tiene su propio tope gratuito), antes de
 # Workers AI. Separados por coma; "" lo desactiva.
 GROQ_MODEL_RESPALDO = "openai/gpt-oss-20b"
-# Respaldo en Workers AI, en orden: gpt-oss-120b (mismo modelo que Groq) y, si falla, Llama 3.3 70B.
-CF_MODELOS = "@cf/openai/gpt-oss-120b,@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+# Respaldo en Workers AI: Llama 3.3 70B. (gpt-oss-120b de Workers AI se midió el 3 dic y salió peor: no pedía las
+# herramientas. Ver el comentario de MODELOS_CF en src/index.js.)
+CF_MODELOS = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 # Solo para probar el respaldo a propósito ({"probar_respaldo": true} en la petición); "0" en producción.
 PRUEBA_RESPALDO = "0"
 

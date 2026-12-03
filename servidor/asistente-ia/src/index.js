@@ -1,7 +1,7 @@
 // Servidor del asistente con IA (Cloudflare Worker). Solo hace tres cosas:
 //  1. guarda la clave de Groq (secreto GROQ_API_KEY, nunca en el repositorio ni en la página);
 //  2. añade las instrucciones del asistente y limita quién y cuánto lo usa (orígenes permitidos y tope por minuto);
-//  3. pide la respuesta a Groq (gpt-oss-120b) y, si Groq llega a su límite o falla, a Workers AI (Llama 3.3 70B).
+//  3. pide la respuesta a Groq (gpt-oss-120b) y, si Groq llega a su límite o falla, a Gemini y luego a Workers AI (Llama 3.3 70B).
 // Las herramientas (precios, pronósticos, compradores) se ejecutan en el teléfono del productor, con los datos del
 // observatorio; aquí no se guarda ninguna conversación.
 
@@ -243,9 +243,12 @@ export function llamadasWorkersAI(r) {
   }).filter((c) => c.function.name);
 }
 
-// Respaldo en Workers AI, en cadena: primero gpt-oss-120b (el mismo modelo que en Groq, mucho mejor que Llama para
-// razonar y usar herramientas) y, si falla, Llama 3.3 70B. CF_MODELOS: lista separada por comas.
-export const MODELOS_CF = "@cf/openai/gpt-oss-120b,@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+// Respaldo en Workers AI: Llama 3.3 70B. CF_MODELOS: lista separada por comas (se prueban en orden).
+// gpt-oss-120b de Workers AI se midió el 3 dic contra Llama con 10 preguntas difíciles y de precios: nunca pidió una
+// herramienta (contestó solo con los datos de respaldo), 4 de 8 veces dijo que no había datos o dio una cifra que no
+// era, y gastaba dos llamadas por pregunta. Llama pidió las herramientas y contestó bien 8 de 9. Se queda el código de
+// gpt-oss (formato "Responses") por si se vuelve a probar.
+export const MODELOS_CF = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 export function modelosCF(env) {
   return [...new Set(String(env.CF_MODELOS || env.CF_MODEL_LISTA || MODELOS_CF).split(",").map((x) => x.trim()).filter(Boolean))];
 }
