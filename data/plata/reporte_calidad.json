@@ -1,19 +1,19 @@
 {
   "esquema": "tdl-e1-quality/1",
-  "generado_utc": "2026-12-03T16:02:57.620303+00:00",
+  "generado_utc": "2026-12-03T20:09:54.042726+00:00",
   "bronce": "data/bronce",
-  "registros_bronce_parseados": 76190,
-  "registros_plata_validos": 74775,
-  "registros_cuarentena": 8,
+  "registros_bronce_parseados": 76249,
+  "registros_plata_validos": 74778,
+  "registros_cuarentena": 9,
   "registros_rechazados_por_reglas": 0,
-  "registros_duplicados_descartados": 1415,
+  "registros_duplicados_descartados": 1471,
   "conflictos_duplicados": 809,
   "filas_oro": 3811,
   "integridad": "Pandera estricto; SHA-256 Bronce verificado antes de parsear",
   "linaje_oro": {
     "filas_oro_verificadas": 3811,
     "referencias_bronce_precio": 73827,
-    "referencias_bronce_clima": 37887,
+    "referencias_bronce_clima": 38100,
     "campos": [
       "linaje_precios_bronce",
       "linaje_clima_bronce"
@@ -384,12 +384,12 @@
       },
       "prcp_mm": {
         "n_aplicable": 1128,
-        "faltantes": 698,
-        "porcentaje": 61.88,
+        "faltantes": 695,
+        "porcentaje": 61.61,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
           "estacion": {
-            "MXM00076654": 0.6188
+            "MXM00076654": 0.6161
           },
           "mes": {
             "1": 0.6667,
@@ -402,7 +402,7 @@
             "8": 0.5699,
             "9": 0.5111,
             "10": 0.4409,
-            "11": 0.5833,
+            "11": 0.5583,
             "12": 0.3789
           }
         },
@@ -413,10 +413,10 @@
       "inicio_calendario_esperado": "2023-11-01",
       "fin_calendario_esperado": "2026-12-02",
       "inicio_ultima_serie_observada": "2023-11-01",
-      "fin_ultima_serie_observada": "2026-11-21",
+      "fin_ultima_serie_observada": "2026-11-24",
       "dias_calendario_esperados": 1128,
-      "dias_con_algun_dato": 929,
-      "dias_sin_registro_util": 199,
+      "dias_con_algun_dato": 932,
+      "dias_sin_registro_util": 196,
       "nota": "Rango derivado de fechas válidas. No incluye posibles faltantes anteriores o posteriores al rango observado."
     }
   },
@@ -504,7 +504,7 @@
         "tratamiento": "se conserva el original; *_analisis aplica winsorización IQR para el modelado"
       },
       "prcp_mm": {
-        "filas_marcadas": 97,
+        "filas_marcadas": 99,
         "grupos_evaluados": 1,
         "metodos": [
           "IQR 1.5×",

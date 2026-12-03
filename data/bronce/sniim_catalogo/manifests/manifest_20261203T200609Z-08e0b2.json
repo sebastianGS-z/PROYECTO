@@ -1,0 +1,859 @@
+{
+  "run_id": "20261203T200609Z-08e0b2",
+  "fuente": "sniim_catalogo",
+  "modo": "diaria",
+  "disparador": "local",
+  "inicio": "2026-12-03T20:06:11Z",
+  "fin": "2026-12-03T20:07:44Z",
+  "duracion_s": 92.58,
+  "estado": "exitosa",
+  "solicitudes": 0,
+  "registros": 2063,
+  "consultas": [
+    {
+      "mercado_id": "10",
+      "mercado": "Aguascalientes: Centro Comercial Agropecuario de Aguascalientes",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 60,
+      "archivo": "sniim__todos-aguascalientes-centro-comercial-agropecuario-de-aguascalientes__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "33",
+      "mercado": "Baja California : Central de Abasto INDIA, Tijuana",
+      "fecha": "2026-12-02",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__todos-baja-california-central-de-abasto-india-tijuana__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "20",
+      "mercado": "Baja California Sur: Unión de Comerciantes de La Paz",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 51,
+      "archivo": "sniim__todos-baja-california-sur-union-de-comerciantes-de-la-paz__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "40",
+      "mercado": "Campeche: Mercado \"Pedro Sáinz de Baranda\", Campeche",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 55,
+      "archivo": "sniim__todos-campeche-mercado-pedro-sainz-de-baranda-campeche__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "50",
+      "mercado": "Coahuila: Central de Abasto de La Laguna, Torreón",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 65,
+      "archivo": "sniim__todos-coahuila-central-de-abasto-de-la-laguna-torreon__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "80",
+      "mercado": "Colima: Centros de distribución de Colima",
+      "fecha": "2026-12-02",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__todos-colima-centros-de-distribucion-de-colima__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "70",
+      "mercado": "Chiapas: Central de Abasto de Tuxtla Gutiérrez",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 43,
+      "archivo": "sniim__todos-chiapas-central-de-abasto-de-tuxtla-gutierrez__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "71",
+      "mercado": "Chiapas: Tapachula",
+      "fecha": "2026-12-02",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__todos-chiapas-tapachula__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "61",
+      "mercado": "Chihuahua: Central de Abasto de Chihuahua",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 28,
+      "archivo": "sniim__todos-chihuahua-central-de-abasto-de-chihuahua__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "63",
+      "mercado": "Chihuahua: Mercado de Abasto de Cd. Juárez",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 29,
+      "archivo": "sniim__todos-chihuahua-mercado-de-abasto-de-cd-juarez__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "100",
+      "mercado": "DF: Central de Abasto de Iztapalapa DF",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 80,
+      "archivo": "sniim__todos-df-central-de-abasto-de-iztapalapa-df__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "102",
+      "mercado": "Durango: Central de Abasto \"Francisco Villa\"",
+      "fecha": "2026-12-02",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__todos-durango-central-de-abasto-francisco-villa__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "101",
+      "mercado": "Durango: Centro de Distribución y Abasto de Gómez Palacio",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 57,
+      "archivo": "sniim__todos-durango-centro-de-distribucion-y-abasto-de-gomez-palacio__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "110",
+      "mercado": "Guanajuato: Central de Abasto de León",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 55,
+      "archivo": "sniim__todos-guanajuato-central-de-abasto-de-leon__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "112",
+      "mercado": "Guanajuato: Mercado de Abasto de Celaya (\"Benito Juárez\")",
+      "fecha": "2026-12-02",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__todos-guanajuato-mercado-de-abasto-de-celaya-benito-juarez__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "111",
+      "mercado": "Guanajuato: Módulo de Abasto Irapuato",
+      "fecha": "2026-12-02",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__todos-guanajuato-modulo-de-abasto-irapuato__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "121",
+      "mercado": "Guerrero: Central de Abastos de Acapulco",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 44,
+      "archivo": "sniim__todos-guerrero-central-de-abastos-de-acapulco__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "122",
+      "mercado": "Guerrero: Chilpancingo de los Bravo",
+      "fecha": "2026-12-02",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__todos-guerrero-chilpancingo-de-los-bravo__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "130",
+      "mercado": "Hidalgo: Central de Abasto de Pachuca",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 48,
+      "archivo": "sniim__todos-hidalgo-central-de-abasto-de-pachuca__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "140",
+      "mercado": "Jalisco: Mercado de Abasto de Guadalajara",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 90,
+      "archivo": "sniim__todos-jalisco-mercado-de-abasto-de-guadalajara__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "141",
+      "mercado": "Jalisco: Mercado Felipe Ángeles de Guadalajara",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 84,
+      "archivo": "sniim__todos-jalisco-mercado-felipe-angeles-de-guadalajara__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "151",
+      "mercado": "México: Central de Abasto de Ecatepec",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 61,
+      "archivo": "sniim__todos-mexico-central-de-abasto-de-ecatepec__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "150",
+      "mercado": "México: Central de Abasto de Toluca",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 55,
+      "archivo": "sniim__todos-mexico-central-de-abasto-de-toluca__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "160",
+      "mercado": "Michoacán: Mercado de Abasto de Morelia",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 85,
+      "archivo": "sniim__todos-michoacan-mercado-de-abasto-de-morelia__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "170",
+      "mercado": "Morelos: Central de Abasto de Cuautla",
+      "fecha": "2026-12-02",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__todos-morelos-central-de-abasto-de-cuautla__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "172",
+      "mercado": "Morelos: Mercado \"Adolfo López Mateos\" de Cuernavaca",
+      "fecha": "2026-12-02",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__todos-morelos-mercado-adolfo-lopez-mateos-de-cuernavaca__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "180",
+      "mercado": "Nayarit: Mercado de abasto 'Adolfo López Mateos' de Tepic",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 80,
+      "archivo": "sniim__todos-nayarit-mercado-de-abasto-adolfo-lopez-mateos-de-tepic__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "181",
+      "mercado": "Nayarit: Nayarabastos de Tepic",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 80,
+      "archivo": "sniim__todos-nayarit-nayarabastos-de-tepic__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "190",
+      "mercado": "Nuevo León: Mercado de Abasto \"Estrella\" de San Nicolás de los Garza",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 93,
+      "archivo": "sniim__todos-nuevo-leon-mercado-de-abasto-estrella-de-san-nicolas-de-los-garza__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "200",
+      "mercado": "Oaxaca: Módulo de Abasto de Oaxaca",
+      "fecha": "2026-12-02",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__todos-oaxaca-modulo-de-abasto-de-oaxaca__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "210",
+      "mercado": "Puebla: Central de Abasto de Puebla",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 65,
+      "archivo": "sniim__todos-puebla-central-de-abasto-de-puebla__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "220",
+      "mercado": "Querétaro: Mercado de Abasto de Querétaro",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 60,
+      "archivo": "sniim__todos-queretaro-mercado-de-abasto-de-queretaro__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "230",
+      "mercado": "Quintana Roo: Mercado de Chetumal, Quintana Roo",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 69,
+      "archivo": "sniim__todos-quintana-roo-mercado-de-chetumal-quintana-roo__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "231",
+      "mercado": "Quintana Roo: Módulo de Abasto Cancún",
+      "fecha": "2026-12-02",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__todos-quintana-roo-modulo-de-abasto-cancun__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "240",
+      "mercado": "San Luis Potosí: Centro de Abasto de San Luis Potosí",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 47,
+      "archivo": "sniim__todos-san-luis-potosi-centro-de-abasto-de-san-luis-potosi__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "250",
+      "mercado": "Sinaloa: Central de Abasto de Culiacán",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 48,
+      "archivo": "sniim__todos-sinaloa-central-de-abasto-de-culiacan__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "252",
+      "mercado": "Sinaloa: Zona de Abasto de Mazatlán",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 37,
+      "archivo": "sniim__todos-sinaloa-zona-de-abasto-de-mazatlan__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "261",
+      "mercado": "Sonora: Central de Abasto de Cd. Obregón",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 51,
+      "archivo": "sniim__todos-sonora-central-de-abasto-de-cd-obregon__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "260",
+      "mercado": "Sonora: Mercado de Abasto \"Francisco I. Madero\" de Hermosillo",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 51,
+      "archivo": "sniim__todos-sonora-mercado-de-abasto-francisco-i-madero-de-hermosillo__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "270",
+      "mercado": "Tabasco: Central de Abasto de Villahermosa",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 54,
+      "archivo": "sniim__todos-tabasco-central-de-abasto-de-villahermosa__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "281",
+      "mercado": "Tamaulipas: Módulo de Abasto de Reynosa",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 39,
+      "archivo": "sniim__todos-tamaulipas-modulo-de-abasto-de-reynosa__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "280",
+      "mercado": "Tamaulipas: Módulo de Abasto de Tampico, Madero y Altamira",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 33,
+      "archivo": "sniim__todos-tamaulipas-modulo-de-abasto-de-tampico-madero-y-altamira__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "301",
+      "mercado": "Veracruz: Central de Abasto de Jalapa",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 61,
+      "archivo": "sniim__todos-veracruz-central-de-abasto-de-jalapa__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "302",
+      "mercado": "Veracruz: Central de Abasto de Minatitlán",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 54,
+      "archivo": "sniim__todos-veracruz-central-de-abasto-de-minatitlan__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "306",
+      "mercado": "Veracruz: Mercado Malibrán",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 63,
+      "archivo": "sniim__todos-veracruz-mercado-malibran__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "310",
+      "mercado": "Yucatán: Central de Abasto de Mérida",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 38,
+      "archivo": "sniim__todos-yucatan-central-de-abasto-de-merida__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "311",
+      "mercado": "Yucatán: Centro Mayorista Oxkutzcab",
+      "fecha": "2026-12-02",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__todos-yucatan-centro-mayorista-oxkutzcab__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "312",
+      "mercado": "Yucatán: Mercado \"Casa del Pueblo\"",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 16,
+      "archivo": "sniim__todos-yucatan-mercado-casa-del-pueblo__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "mercado_id": "320",
+      "mercado": "Zacatecas: Mercado de Abasto de Zacatecas",
+      "fecha": "2026-12-02",
+      "estado": "ok",
+      "registros": 34,
+      "archivo": "sniim__todos-zacatecas-mercado-de-abasto-de-zacatecas__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "error": null,
+      "advertencias": []
+    }
+  ],
+  "archivos": [
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-aguascalientes-centro-comercial-agropecuario-de-aguascalientes__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "8bbf038e567c17dc25a3c1f2761ebbc323dc4c6e96e9c396e16e24d32fb5ed93",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=10&Destino=Aguascalientes%3A+Centro+Comercial+Agropecuario+de+Aguascalientes&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 51105
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-baja-california-central-de-abasto-india-tijuana__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "4c3a34b6cb709c8fa21fe63f012eed7a72dd02da698f1184bad7a16efd33821c",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=33&Destino=Baja+California+%3A+Central+de+Abasto+INDIA%2C+Tijuana&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9434
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-baja-california-sur-union-de-comerciantes-de-la-paz__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "8c69efa61f96ef911e473afb7f59378fe30271043ab7cb949cfa008f4ef73366",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=20&Destino=Baja+California+Sur%3A+Uni%C3%B3n+de+Comerciantes+de+La+Paz&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 45520
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-campeche-mercado-pedro-sainz-de-baranda-campeche__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "27024f79ae7abf884125c64a3a3391e98f3763963a1b8078cdcc26ad161693cf",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=40&Destino=Campeche%3A+Mercado+%22Pedro+S%C3%A1inz+de+Baranda%22%2C+Campeche&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 48554
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-coahuila-central-de-abasto-de-la-laguna-torreon__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "bf7074a80f56b82081d142b1eef00a72d9b205f40b39657d5cff76f6d865b11b",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=50&Destino=Coahuila%3A+Central+de+Abasto+de+La+Laguna%2C+Torre%C3%B3n&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 53968
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-colima-centros-de-distribucion-de-colima__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "6cd76be25111425b913e9664b70b4582328eba952609ac5940f9d674249aba82",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-chiapas-central-de-abasto-de-tuxtla-gutierrez__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "1d5f6ccd8e3020ad623c1f70bf282a6c42d8492c31c13e1637b4db520d27ca66",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=70&Destino=Chiapas%3A+Central+de+Abasto+de+Tuxtla+Guti%C3%A9rrez&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 40051
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-chiapas-tapachula__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "322856f77cf64ecbac376654e93c0f9b6c027b8642d80724d9557a08100263f5",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=71&Destino=Chiapas%3A+Tapachula&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9400
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-chihuahua-central-de-abasto-de-chihuahua__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "f64f711be64efe126c75fdb632068c0f328e2b243d6f635d68147e3a3cd05f48",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=61&Destino=Chihuahua%3A+Central+de+Abasto+de+Chihuahua&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 31299
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-chihuahua-mercado-de-abasto-de-cd-juarez__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "7fc9c37d648d9076734aba75c6fa6242d976dcd9dff00eb203cfdf0145c2e097",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=63&Destino=Chihuahua%3A+Mercado+de+Abasto+de+Cd.+Ju%C3%A1rez&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 31505
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-df-central-de-abasto-de-iztapalapa-df__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "b36c46b66f45649d524fddb14e4095a442eef0e42895fd1985de6fd8512eb62d",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 63962
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-durango-central-de-abasto-francisco-villa__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "8489ae38bb35d6fb1ab30ad079a55a2851155bccd7599454fc72f2792c415f6b",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=102&Destino=Durango%3A+Central+de+Abasto+%22Francisco+Villa%22&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9431
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-durango-centro-de-distribucion-y-abasto-de-gomez-palacio__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "efc7375b08a6cd0b9f0d6a1b455dc29264b0efa4d4f97ffe2de9a6414daecc42",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=101&Destino=Durango%3A+Centro+de+Distribuci%C3%B3n+y+Abasto+de+G%C3%B3mez+Palacio&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 49014
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-guanajuato-central-de-abasto-de-leon__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "27811aa3a73117176f4c42498bb3aa32bf2507e452fc59bc38fc726f4403bc68",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=110&Destino=Guanajuato%3A+Central+de+Abasto+de+Le%C3%B3n&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 47708
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-guanajuato-mercado-de-abasto-de-celaya-benito-juarez__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "3ae4e48ccf750c17adc2df4fe7f22b55bfe5c24fc8746557144e28eb5be34c4d",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=112&Destino=Guanajuato%3A+Mercado+de+Abasto+de+Celaya+%28%22Benito+Ju%C3%A1rez%22%29&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9449
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-guanajuato-modulo-de-abasto-irapuato__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "d096a8d92e0c2b501399fab72939ee6090ad4bf7d1bedefc32cdb4a4363e057f",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=111&Destino=Guanajuato%3A+M%C3%B3dulo+de+Abasto+Irapuato&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-guerrero-central-de-abastos-de-acapulco__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "e1de65213713b408efb87b9852219b5f8dca836b797fc57324e382c0b7380a9c",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=121&Destino=Guerrero%3A+Central+de+Abastos+de+Acapulco&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 40542
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-guerrero-chilpancingo-de-los-bravo__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "032e48f327990cfc26814743776f4241539425759a415d37f8c239a2eebbb11c",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=122&Destino=Guerrero%3A+Chilpancingo+de+los+Bravo&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9418
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-hidalgo-central-de-abasto-de-pachuca__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "a7198df3e542b9ffdff38a2699cfab095f0574735bcf83ecabe187e0b0e8aee4",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=130&Destino=Hidalgo%3A+Central+de+Abasto+de+Pachuca&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 43597
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-jalisco-mercado-de-abasto-de-guadalajara__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "591a7c55f2d3bbe110a80c1977250f51f6bc49753a13c2a6afd563eb617b6834",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 70598
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-jalisco-mercado-felipe-angeles-de-guadalajara__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "5b5800cd3afa46f0da6f63c7be1b6ce9e757bf602d4f7c8ce1fdddbb0a70b039",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=141&Destino=Jalisco%3A+Mercado+Felipe+%C3%81ngeles+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 66851
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-mexico-central-de-abasto-de-ecatepec__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "13b4b9a6054ecf9c3165d42b98ac74e8870b40ec720a0112b57a5acdaa14a423",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=151&Destino=M%C3%A9xico%3A+Central+de+Abasto+de+Ecatepec&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 52538
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-mexico-central-de-abasto-de-toluca__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "b8957fc8eeef9930034062bfeb8a8cc56bca90f373f0e657853f876d1d8efe17",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=150&Destino=M%C3%A9xico%3A+Central+de+Abasto+de+Toluca&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 48289
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-michoacan-mercado-de-abasto-de-morelia__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "b1c1291e73726738439d2da3354d8e7c9e4e27f05824f3a82021e482b41880ff",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 66309
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-morelos-central-de-abasto-de-cuautla__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "42d79495cc5768972bfd1808a8a4875aca098c921ef4809a292262a04e23a139",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=170&Destino=Morelos%3A+Central+de+Abasto+de+Cuautla&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9420
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-morelos-mercado-adolfo-lopez-mateos-de-cuernavaca__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "dd684c0935c832ad11353cc2f65ebdda3ad7a9845f0e9e136cfcbacabb489bef",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=172&Destino=Morelos%3A+Mercado+%22Adolfo+L%C3%B3pez+Mateos%22+de+Cuernavaca&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9444
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-nayarit-mercado-de-abasto-adolfo-lopez-mateos-de-tepic__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "e54c596d4caa0fb1a3203507096e2791e7e81db6f62dfce505e03dcb5a05d2c6",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=180&Destino=Nayarit%3A+Mercado+de+abasto+%27Adolfo+L%C3%B3pez+Mateos%27+de+Tepic&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 62075
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-nayarit-nayarabastos-de-tepic__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "ce48b1f9baeb794a0f198a4a329ee2d967d9ea6e83c96e3726213c88cdc85579",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=181&Destino=Nayarit%3A+Nayarabastos+de+Tepic&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 62038
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-nuevo-leon-mercado-de-abasto-estrella-de-san-nicolas-de-los-garza__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "157400239e869d12a139936a36dc0c0e4591bf4b2c299b035a4502f087ff8610",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=190&Destino=Nuevo+Le%C3%B3n%3A+Mercado+de+Abasto+%22Estrella%22+de+San+Nicol%C3%A1s+de+los+Garza&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 71864
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-oaxaca-modulo-de-abasto-de-oaxaca__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "938bb4d82a092aa8dd802db347e4f044b1131c1810ae37eb1bcb9195016672c8",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=200&Destino=Oaxaca%3A+M%C3%B3dulo+de+Abasto+de+Oaxaca&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-puebla-central-de-abasto-de-puebla__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "d5f732231935dbc4cfc0084917e51683a9e9f16913fec21ebf3e86085cf7bd1f",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=210&Destino=Puebla%3A+Central+de+Abasto+de+Puebla&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 54596
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-queretaro-mercado-de-abasto-de-queretaro__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "32bad63a0b6e831450eacb409a89077cc0abefccf69b68f7e9c854432d5f69b6",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=220&Destino=Quer%C3%A9taro%3A+Mercado+de+Abasto+de+Quer%C3%A9taro&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 50706
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-quintana-roo-mercado-de-chetumal-quintana-roo__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "8c3669ad621670422a3c5c9638f8b32efac90e748f4531bc2823e6d2fc47b883",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=230&Destino=Quintana+Roo%3A+Mercado+de+Chetumal%2C+Quintana+Roo&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 56647
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-quintana-roo-modulo-de-abasto-cancun__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "94d7a1a66464fa4657c5b6b56a78383fea7606347f416e4388c75faed53bb8d3",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=231&Destino=Quintana+Roo%3A+M%C3%B3dulo+de+Abasto+Canc%C3%BAn&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9430
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-san-luis-potosi-centro-de-abasto-de-san-luis-potosi__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "7310cb5949d1268193fe0b44a46c4701d6900779a9446c94067c8c6bf61c6cb5",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=240&Destino=San+Luis+Potos%C3%AD%3A+Centro+de+Abasto+de+San+Luis+Potos%C3%AD&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 42833
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-sinaloa-central-de-abasto-de-culiacan__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "d8a1dcf020d2cbebb8f9c1c9c7b8c8d5c45d642bb97a58a9db0fad95b5dd4f9b",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=250&Destino=Sinaloa%3A+Central+de+Abasto+de+Culiac%C3%A1n&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 42782
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-sinaloa-zona-de-abasto-de-mazatlan__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "0394935d81dee884242d520cfead2aa321746ace1638f1f03fec36a5e3622469",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=252&Destino=Sinaloa%3A+Zona+de+Abasto+de+Mazatl%C3%A1n&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 36537
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-sonora-central-de-abasto-de-cd-obregon__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "b38ecf0bdd1499ca11e69a4326a4e0549bebb2c47fa9e96b6477a65a5670e7c0",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=261&Destino=Sonora%3A+Central+de+Abasto+de+Cd.+Obreg%C3%B3n&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 45491
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-sonora-mercado-de-abasto-francisco-i-madero-de-hermosillo__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "fb913a9ab716859afe6bb9d8c3cda9fd1b620a5113173581901d87fc53a826b2",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=260&Destino=Sonora%3A+Mercado+de+Abasto+%22Francisco+I.+Madero%22+de+Hermosillo&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 45236
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-tabasco-central-de-abasto-de-villahermosa__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "fc3c38a11ea8b20eab4127758b50b7c20629657cdbffc80926d64a0437c919af",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=270&Destino=Tabasco%3A+Central+de+Abasto+de+Villahermosa&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 47396
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-tamaulipas-modulo-de-abasto-de-reynosa__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "83684575b61fc2adea531649aa63286b7ebc6cd5b3c5d3e71158fc9dbd21a4ff",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=281&Destino=Tamaulipas%3A+M%C3%B3dulo+de+Abasto+de+Reynosa&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 38548
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-tamaulipas-modulo-de-abasto-de-tampico-madero-y-altamira__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "d150214d7f697a2161839905fd79fd276b912c720a1e4a44e0251887775603b7",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=280&Destino=Tamaulipas%3A+M%C3%B3dulo+de+Abasto+de+Tampico%2C+Madero+y+Altamira&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 34012
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-veracruz-central-de-abasto-de-jalapa__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "ccfdf3199e7ff183afd47a9f8269230173668aaac5e6e1b619f0b01c434cdcb4",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=301&Destino=Veracruz%3A+Central+de+Abasto+de+Jalapa&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 51409
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-veracruz-central-de-abasto-de-minatitlan__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "93a077e3c51fac8b2286110eb48b4f6f54f08a88ea041b3f2fb063d985ac52db",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=302&Destino=Veracruz%3A+Central+de+Abasto+de+Minatitl%C3%A1n&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 46954
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-veracruz-mercado-malibran__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "d0bfaf1f0f0d571692378b1eb04515de0c7d7f7bac1c3bf3027cc7ad0551181c",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=306&Destino=Veracruz%3A+Mercado+Malibr%C3%A1n&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 52691
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-yucatan-central-de-abasto-de-merida__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "b3ca52e8a6469173c6954dc08f664af996728bcaf45adac1b0510500a2c05507",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=310&Destino=Yucat%C3%A1n%3A+Central+de+Abasto+de+M%C3%A9rida&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 37251
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-yucatan-centro-mayorista-oxkutzcab__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "fa22f96e923c41a7007e258a28aa5357856a680d98a3de327f69211e9a96fd3d",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=311&Destino=Yucat%C3%A1n%3A+Centro+Mayorista+Oxkutzcab&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9423
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-yucatan-mercado-casa-del-pueblo__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "f86cbfefa856c11dc57f39413264849a18bcf79141c0f1309f076ffa9124cb27",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=312&Destino=Yucat%C3%A1n%3A+Mercado+%22Casa+del+Pueblo%22&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 23371
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__todos-zacatecas-mercado-de-abasto-de-zacatecas__2026-12-02_2026-12-02__20261203T200609Z-08e0b2.html",
+      "sha256": "6813da39034d4303660aa20de84d800faddbd473dc2248adaf1245929e22ff7f",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=02%2F12%2F2026&fechaFinal=02%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=320&Destino=Zacatecas%3A+Mercado+de+Abasto+de+Zacatecas&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 34590
+    }
+  ],
+  "errores": [],
+  "parametros": {
+    "producto": "Todos",
+    "producto_id": "-1",
+    "fecha": "2026-12-02",
+    "mercados": [
+      "10",
+      "33",
+      "20",
+      "40",
+      "50",
+      "80",
+      "70",
+      "71",
+      "61",
+      "63",
+      "100",
+      "102",
+      "101",
+      "110",
+      "112",
+      "111",
+      "121",
+      "122",
+      "130",
+      "140",
+      "141",
+      "151",
+      "150",
+      "160",
+      "170",
+      "172",
+      "180",
+      "181",
+      "190",
+      "200",
+      "210",
+      "220",
+      "230",
+      "231",
+      "240",
+      "250",
+      "252",
+      "261",
+      "260",
+      "270",
+      "281",
+      "280",
+      "301",
+      "302",
+      "306",
+      "310",
+      "311",
+      "312",
+      "320"
+    ]
+  },
+  "esquema": "tdl-manifest/1",
+  "archivos_generados": 49
+}
