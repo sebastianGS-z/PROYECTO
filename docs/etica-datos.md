@@ -22,12 +22,23 @@
 - INEGI se usa a nivel municipal con población y vivienda agregadas, nunca microdatos censales. La geometría delimita unidades territoriales oficiales, no predios ni parcelas individuales.
 - NOAA se limita a observaciones ambientales de una estación meteorológica y SNIIM a precios de referencia.
 - Los archivos de origen conservan solo los campos devueltos por estas fuentes públicas. Los informes y mapas no incluyen información personal.
-- La importación comercial de DENUE conserva identificador del establecimiento, razón social, actividad económica y ubicación de negocio necesaria para prospección; descarta teléfonos y correos. Los registros comerciales locales se excluyen de Git, pero el equipo debe protegerlos mediante permisos del sistema y minimizar la información capturada.
+- La importación comercial de DENUE conserva identificador del establecimiento, razón social, actividad económica y ubicación de negocio necesaria para prospección. Desde el asistente de venta (2026-11-27) también publica el teléfono, el correo y el sitio web **del negocio** tal como los difunde INEGI en el DENUE, porque el productor necesita contactar al comprador. Algunos establecimientos son personas físicas con actividad empresarial: cualquier negocio puede pedir que se retire su registro abriendo un issue en el repositorio, y se excluye en la siguiente captura. Los registros comerciales locales se excluyen de Git, pero el equipo debe protegerlos mediante permisos del sistema y minimizar la información capturada.
 - Las cotizaciones, rutas, proveedores, pilotos y costos son registros internos del equipo, no datos públicos del observatorio. No deben publicarse en `data/publico/` sin autorización y revisión de datos confidenciales.
 
 ### Grabación de entrevista
 
 `ENTREVISTA.m4a` contiene voces identificables y, por ello, sí es dato personal aunque las transcripciones estén anonimizadas. El equipo confirmó el 2026-11-20 que la persona entrevistada autorizó publicar la grabación y usarla en la defensa. El archivo se limita a evidencia académica; no se reutiliza para identificación biométrica, entrenamiento de modelos ni difusión fuera del proyecto. Si cambia el alcance del consentimiento, debe retirarse el audio de la publicación y evaluarse por separado la eliminación del historial Git.
+
+## Aviso de privacidad del asistente
+
+Aplica a `tablero/asistente.html` y al botón del asistente en las demás páginas de AGROCOL (Ley Federal de Protección de Datos Personales en Posesión de los Particulares).
+
+- **Qué se guarda y dónde.** Las ofertas, el historial y las preferencias de voz se guardan solo en el navegador de quien usa el asistente (IndexedDB). El equipo no tiene servidor de base de datos ni cuentas de usuario; "Borrar todo de este teléfono" las elimina.
+- **Qué sale del teléfono.** Para contestar con IA, la pregunta y las últimas frases de la conversación se envían al servidor del asistente (Cloudflare Workers, cuenta del equipo), que las reenvía a un proveedor de IA: Groq y, si se agota, Workers AI de Cloudflare. Ambos operan en Estados Unidos. Si se usa el dictado, el audio de la pregunta se transcribe con Whisper en esos mismos proveedores.
+- **Qué no se guarda.** El servidor del asistente no guarda el texto de las preguntas ni el audio, y no escribe la dirección IP en sus registros: la mantiene en memoria hasta un día solo para aplicar el tope de preguntas. Sus registros cuentan respuestas por proveedor y por día. Las condiciones de retención de cada proveedor de IA son las suyas.
+- **Recomendación al productor.** No escribir nombre completo, teléfono, domicilio ni datos bancarios en el chat: el asistente no los necesita.
+- **Venta directa.** La página "Vender directo" arma un mensaje de WhatsApp que el productor envía por su cuenta; AGROCOL no recibe ni guarda ese mensaje.
+- **Contacto y derechos ARCO.** Por medio de un issue en el repositorio del proyecto o del WhatsApp del equipo cuando se publique.
 
 ## Sesgos, límites y uso responsable
 

@@ -79,3 +79,19 @@ La regeneración final reportó 18,963 registros Bronce parseados, 18,061 en Pla
 | Relatoría final, pitch y video | **Pendiente del equipo** |
 
 Cambios de fondo en esta actualización: intervalos de predicción en todas las series; pronóstico de referencia de mercado para productos sin 36 meses de origen Colima (plátano); captura de 12 meses en 16 centrales destino para comparar plazas con pruebas de Wilcoxon / signos; margen del productor con SIAP; calendario de venta con prueba de Kruskal-Wallis (resultado: **no significativo** con 3 años, y así se comunica); captura climática con ventana de 30 días por el rezago de NOAA.
+
+## Actualización 2026-12-02 · AGROCOL
+
+Desde el 2 de diciembre el sitio público se presenta como **AGROCOL · Agro-inteligencia de Colima**; OAIC sigue siendo el nombre académico de las entregas. Lo que se agregó después del 27 de noviembre:
+
+| Pieza | Qué hace | Evidencia |
+|---|---|---|
+| Página de Colima | Precio de hoy en la central de Colima frente al precio rural SIAP, producción 2025 por cultivo y municipio, compradores posibles por municipio (DENUE) | [`tablero/colima.html`](../../tablero/colima.html) · `src/inteligencia/colima.py` · `tests/test_colima.py` |
+| Vender directo (todo México) | Estado, municipio y central más cercana; liquidación transparente al productor (venta − comisión 10 % − flete − otros costos) y mensaje de WhatsApp al equipo | [`tablero/directo.html`](../../tablero/directo.html) · `src/economia/liquidacion.py` · `tablero/asistente/liquidacion.js` · `tests/js/liquidacion.test.mjs` |
+| Modelo "coyote justo" | Acopio por pedido: sin inventario, sin camión propio y sin crédito; el comprador paga al recibir y el productor cobra el mismo día | [modelo_negocio.md](modelo_negocio.md) |
+| Asistente de venta con IA y voz | IA (Groq `openai/gpt-oss-120b`) con herramientas sobre los datos; las cifras salen del motor de reglas, que también contesta si la IA no está disponible; dictado con Whisper y voz natural en el navegador | [`tablero/asistente.html`](../../tablero/asistente.html) · `tablero/asistente/` · `servidor/asistente-ia/` · `tests/js/` (213 pruebas) · [QA del chatbot](../chatbot/) |
+| Mapa con clima | Producción por estado y municipio, centrales y pestaña de clima (Open-Meteo) | [`tablero/mapa.html`](../../tablero/mapa.html) · `tablero/clima.js` |
+| Sin conexión e instalable | Service worker con la última copia de las páginas y los datos del asistente; manifiesto para instalar en el teléfono | `tablero/sw.js` · `tablero/manifest.webmanifest` |
+| Privacidad | Aviso de lo que sale del teléfono hacia los proveedores de IA | [etica-datos.md](../etica-datos.md#aviso-de-privacidad-del-asistente) |
+
+Operación: la captura diaria está programada cuatro veces al día porque GitHub se saltó las corridas programadas del 1 y 2 de diciembre; si ninguna corre, se lanza a mano (Actions → "Captura diaria TDL" → Run workflow). Pendiente del equipo: relatoría final, pitch y video, y el hallazgo INT-07 (registro PSP y commits del segundo integrante).
