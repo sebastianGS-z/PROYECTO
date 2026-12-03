@@ -98,7 +98,7 @@ test("frases: corta por oraciones completas, no a media frase", () => {
 test("voz: lo que escribe la IA se dice bien (negritas, cuentas, rangos, fechas, razones sociales, números en palabras)", () => {
   const d = (t) => V.frases(V.paraDecir(t));
   assert.deepEqual(d("Le quedaría **40,000 MXN**. – Ingreso bruto: 2,000 kg × 21.50 = 43,000 MXN."),
-    ["Le quedaría cuarenta mil pesos.", "Ingreso bruto: dos mil kilos por veintiuno punto cinco, igual a cuarenta y tres mil pesos."]);
+    ["Le quedaría cuarenta mil pesos.", "Ingreso bruto: dos mil kilos por veintiún pesos con cincuenta, igual a cuarenta y tres mil pesos."]);
   assert.deepEqual(d("Contacte a \"Empaque Del Pacífico S.A. de C.V.\" (56 km)."), ["Contacte a Empaque Del Pacífico, cincuenta y seis kilómetros."]);
   assert.deepEqual(d("Ingreso por ha (≈ $409 mil), con 53 t/ha."), ["Ingreso por hectárea, unos cuatrocientos nueve mil pesos, con cincuenta y tres toneladas por hectárea."]);
   assert.deepEqual(d("Merma de 2–5 %. Baja a 18.9 MXN/kg en 2026-12. Hay 21 compradores y 1 central."),
@@ -205,4 +205,15 @@ test("cifras como persona: un decimal en pesos, 'veintiuno el kilo' y sin símbo
   assert.equal(V.paraDecir("La papaya está a 4.6 MXN/kg."), "La papaya está a cuatro pesos con sesenta el kilo.");
   assert.equal(V.paraDecir("Limón: 21 el kilo."), "Limón: veintiuno el kilo.");
   assert.equal(V.paraDecir("El precio mediano es ≈ 20.5 MXN por kg."), "El precio mediano es unos veinte pesos con cincuenta el kilo.");
+});
+
+test("voz: un precio sin la palabra pesos se dice en pesos, no 'punto cinco' (y lo que no es precio se queda igual)", () => {
+  const d = (t) => V.paraDecir(t);
+  assert.equal(d("El limón en Monterrey está a 17.5 y en Guadalajara a 20.5."), "El limón en Monterrey está a diecisiete pesos con cincuenta y en Guadalajara a veinte pesos con cincuenta.");
+  assert.equal(d("Central de Pachuca, 15 pesos; Tampico, 16.32"), "Central de Pachuca, quince pesos, Tampico, dieciséis pesos con treinta y dos.");
+  assert.equal(d("Le ofrecen 7.5 por kilo de mango."), "Le ofrecen siete pesos con cincuenta el kilo de mango.");
+  assert.match(d("El limón subió 14.21 % y se paga a 18 pesos."), /catorce punto veintiuno por ciento/);
+  assert.match(d("Se paga bien y rinde 17.5 toneladas por hectárea."), /diecisiete punto cinco toneladas/);
+  assert.match(d("La merma fue de 3.5 y le pagan 40,000 pesos."), /tres punto cinco/);
+  assert.equal(d("Mañana: máxima de 31.5 y mínima de 19.5."), "Mañana: máxima de treinta y uno punto cinco y mínima de diecinueve punto cinco.");
 });

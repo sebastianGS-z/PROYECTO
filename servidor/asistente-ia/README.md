@@ -58,7 +58,7 @@ En `wrangler.toml`:
   modelo tiene su propio tope gratuito; uno que ya no exista (404) o no acepte la petición (400) se salta. `""` lo
   desactiva. Cuando Groq se agota, el motivo dice qué tope fue (por ejemplo `tokens/min 8000`); en un 400 trae el
   principio del error de Groq. (Llama 4 Scout se quitó: respondía 404 en esta cuenta.)
-- `CF_MODEL`: el modelo de Workers AI (último respaldo).
+- `CF_MODELOS`: los modelos de Workers AI (último respaldo), en orden y separados por coma. Hoy solo Llama 3.3 70B: gpt-oss-120b de Workers AI se midió el 3 de diciembre y no pedía las herramientas.
 
 Luego `npx wrangler deploy`.
 
