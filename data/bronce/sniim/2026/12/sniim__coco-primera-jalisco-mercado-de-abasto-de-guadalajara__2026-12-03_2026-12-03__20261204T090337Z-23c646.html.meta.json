@@ -1,0 +1,39 @@
+{
+  "esquema": "tdl-bronce-meta/1",
+  "contenido_original": {
+    "archivo": "sniim__coco-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-03_2026-12-03__20261204T090337Z-23c646.html",
+    "descripcion": "Bytes tal como los entregó la fuente; no se modifican."
+  },
+  "metadatos_captura": {
+    "fuente": "sniim",
+    "fuente_url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=03%2F12%2F2026&fechaFinal=03%2F12%2F2026&ProductoId=250&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+    "fecha_captura": "2026-12-04T09:06:22Z",
+    "identificador_ejecucion": "20261204T090337Z-23c646",
+    "formato_original": "html",
+    "sha256": "3a693c7d6c7c9da02393e543c867fab83fc646fa4262d0ec9aca0a48c5c9b889",
+    "bytes": 14682,
+    "http_status": 200,
+    "registros_detectados": 1,
+    "estado_captura": "ok",
+    "advertencias": [],
+    "colision_nombre": false,
+    "etiqueta": "Coco - Primera__Jalisco: Mercado de Abasto de Guadalajara",
+    "producto": "Coco - Primera",
+    "producto_id": "250",
+    "mercado": "Jalisco: Mercado de Abasto de Guadalajara",
+    "mercado_id": "140",
+    "fecha_ref_inicio": "2026-12-03",
+    "fecha_ref_fin": "2026-12-03",
+    "parametros": {
+      "fechaInicio": "03/12/2026",
+      "fechaFinal": "03/12/2026",
+      "ProductoId": "250",
+      "OrigenId": "-1",
+      "Origen": "Todos",
+      "DestinoId": "140",
+      "Destino": "Jalisco: Mercado de Abasto de Guadalajara",
+      "PreciosPorId": "1",
+      "RegistrosPorPagina": "500"
+    }
+  }
+}
