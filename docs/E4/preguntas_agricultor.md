@@ -55,11 +55,11 @@ Ninguna de las 8 centrales comparadas pagó significativamente más que Guadalaj
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-02 (producto de origen Colima; MXN/kg, mediana por central): más altas en Jalisco 25.00; Zacatecas 25.00; Tabasco 24.00; Aguascalientes 23.68; la más baja, San Luis Potosí 15.59. Cotizó en 15 centrales.
+Cotizaciones del 2026-12-03 (producto de origen Colima; MXN/kg, mediana por central): más altas en Zacatecas 26.00; Jalisco 25.00; Tabasco 24.00; Aguascalientes 23.68; la más baja, San Luis Potosí 15.59. Cotizó en 15 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-02
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-03
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -139,7 +139,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-03
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-04
 
 ## Papaya
 
@@ -193,11 +193,11 @@ Pagaron **más** que Guadalajara · Mercado de Abasto, con diferencia comprobada
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-02 (producto de origen Colima; MXN/kg, mediana por central): más altas en Zacatecas 25.00; Querétaro 25.00; Jalisco 21.50; San Luis Potosí 21.00; la más baja, Colima 18.00. Cotizó en 6 centrales.
+Cotizaciones del 2026-12-03 (producto de origen Colima; MXN/kg, mediana por central): más altas en Querétaro 26.00; Zacatecas 25.00; Jalisco 21.50; San Luis Potosí 21.00; la más baja, Colima 18.00. Cotizó en 6 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-02
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-03
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -277,7 +277,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-03
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-04
 
 ## Plátano
 
@@ -331,11 +331,11 @@ Pagaron **más** que Querétaro · Mercado de Abasto, con diferencia comprobada:
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-02 (producto de origen Colima; MXN/kg, mediana por central): más altas en Baja California  43.00; Querétaro 23.12; Baja California Sur 22.22; Colima 19.50; la más baja, San Luis Potosí 12.00. Cotizó en 6 centrales.
+Cotizaciones del 2026-12-03 (producto de origen Colima; MXN/kg, mediana por central): más altas en Baja California  43.00; Querétaro 23.12; Baja California Sur 22.22; Colima 19.50; la más baja, San Luis Potosí 12.00. Cotizó en 6 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-02
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-03
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -415,7 +415,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-03
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-04
 
 ## Mango
 
@@ -469,11 +469,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-02 (todos los orígenes; MXN/kg, mediana por central): más altas en Jalisco 82.50; Quintana Roo 67.00; Coahuila 66.67; Oaxaca 49.67; la más baja, Sonora 21.67. Cotizó en 14 centrales.
+Cotizaciones del 2026-12-03 (todos los orígenes; MXN/kg, mediana por central): más altas en Jalisco 82.50; Coahuila 66.67; Quintana Roo 65.00; Oaxaca 49.67; la más baja, Sonora 21.67. Cotizó en 14 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-02
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-03
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -533,7 +533,7 @@ Cierre agrícola 2025: Manzanillo: 30,022 t a 5.38 MXN/kg; Tecomán: 20,666 t a 
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 725.1 millones a 54 países (código HS 080450). Principales compradores: USA (USD 571.3 millones, 27.37 MXN/kg, +53 % desde 2019); Canada (USD 101.1 millones, 38.75 MXN/kg, +47 % desde 2019); Spain (USD 13.8 millones, 101.09 MXN/kg, +85 % desde 2019); Germany (USD 10.6 millones, 72.55 MXN/kg, +572 % desde 2019). El valor promedio de exportación fue **30.08 MXN/kg** frente a 29.46 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+2 %**. Mercados grandes donde México vende poco: China (importa USD 676 millones; México tiene 0.0 %); Netherlands (importa USD 309 millones; México tiene 0.6 %); United Kingdom (importa USD 285 millones; México tiene 1.7 %). Nota: HS 080450 agrupa guayaba, mango y mangostán.
+En 2024 México exportó USD 725.1 millones a 54 países (código HS 080450). Principales compradores: USA (USD 571.3 millones, 27.37 MXN/kg, +53 % desde 2019); Canada (USD 101.1 millones, 38.75 MXN/kg, +47 % desde 2019); Spain (USD 13.8 millones, 101.09 MXN/kg, +85 % desde 2019); Germany (USD 10.6 millones, 72.55 MXN/kg, +572 % desde 2019). El valor promedio de exportación fue **30.08 MXN/kg** frente a 29.57 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+2 %**. Mercados grandes donde México vende poco: China (importa USD 676 millones; México tiene 0.0 %); Netherlands (importa USD 309 millones; México tiene 0.6 %); United Kingdom (importa USD 285 millones; México tiene 1.7 %). Nota: HS 080450 agrupa guayaba, mango y mangostán.
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor); el código HS agrupa varias frutas
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -553,7 +553,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-03
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-04
 
 ## Coco
 
@@ -691,7 +691,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-03
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-04
 
 ## Tamarindo
 
@@ -745,11 +745,11 @@ Ninguna de las 1 centrales comparadas pagó significativamente más que Guadalaj
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-02 (producto de origen Colima; MXN/kg, mediana por central): más altas en Jalisco 92.50; Zacatecas 70.00; Coahuila 65.00; Nuevo León 60.00; la más baja, Colima 51.00. Cotizó en 6 centrales.
+Cotizaciones del 2026-12-03 (producto de origen Colima; MXN/kg, mediana por central): más altas en Jalisco 92.50; Zacatecas 70.00; Coahuila 65.00; Nuevo León 60.00; la más baja, Colima 51.00. Cotizó en 6 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-02
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-03
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -829,7 +829,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-03
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-04
 
 ## Guayaba
 
@@ -883,11 +883,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-02 (todos los orígenes; MXN/kg, mediana por central): más altas en Chihuahua 45.00; Guerrero 45.00; Quintana Roo 45.00; Baja California Sur 36.36; la más baja, México 9.23. Cotizó en 31 centrales.
+Cotizaciones del 2026-12-03 (todos los orígenes; MXN/kg, mediana por central): más altas en Quintana Roo 46.33; Guerrero 45.00; Chihuahua 45.00; Baja California Sur 36.36; la más baja, México 8.46. Cotizó en 31 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-02
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-03
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -967,13 +967,13 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-03
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-04
 
 ## Aguacate
 
 ### 1. ¿A cuánto se va a pagar el aguacate el próximo mes?
 
-En Guadalajara · Mercado de Abasto (Aguacate Hass - Primera, origen todos los orígenes) se espera alrededor de **27.25 MXN/kg** para 2026-12. 4 de cada 5 veces el precio cae entre 14.36 y 40.14 MXN/kg; 19 de cada 20, entre 12.00 y 42.51. No hay 36 meses continuos de aguacate de origen Colima en una central, así que es una **referencia del mercado** con fruta de todos los orígenes.
+En Guadalajara · Mercado de Abasto (Aguacate Hass - Primera, origen todos los orígenes) se espera alrededor de **27.25 MXN/kg** para 2026-12. 4 de cada 5 veces el precio cae entre 14.36 y 40.14 MXN/kg; 19 de cada 20, entre 12.00 y 42.51. No hay 36 meses continuos de aguacate de origen Colima en una central, así que es una **referencia del mercado** con fruta de todos los orígenes. En lo que va de 2026-12 (6 cotizaciones) el precio observado es **26.11 MXN/kg** (-4 % frente al pronóstico). Va en línea con el pronóstico.
 
 - **Confianza:** media — error típico 12 % en 6 meses no vistos; el rango de 80 % acertó en 75 % de esos meses; 77 meses de historia
 - **Qué hacer:** Planee con el rango, no con el número exacto; si su costo de producción está cerca del mínimo del rango, asegure parte del volumen con un acuerdo de precio.
@@ -1021,11 +1021,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-02 (todos los orígenes; MXN/kg, mediana por central): más altas en Sinaloa 96.00; Sinaloa 95.00; Tamaulipas 90.00; Guerrero 75.00; la más baja, Campeche 17.50. Cotizó en 40 centrales.
+Cotizaciones del 2026-12-03 (todos los orígenes; MXN/kg, mediana por central): más altas en Sinaloa 96.00; Sinaloa 95.00; Tamaulipas 90.00; Guerrero 75.00; la más baja, Campeche 17.69. Cotizó en 40 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-02
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-03
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -1085,7 +1085,7 @@ Cierre agrícola 2025: Comala: 3,405 t a 17.47 MXN/kg; Cuauhtémoc: 2,294 t a 17
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 4,024.2 millones a 56 países (código HS 080440). Principales compradores: USA (USD 3,494.3 millones, 60.03 MXN/kg, +38 % desde 2019); Canada (USD 284.7 millones, 50.20 MXN/kg, +27 % desde 2019); Japan (USD 107.8 millones, 55.56 MXN/kg, -50 % desde 2019); Honduras (USD 27.8 millones, 36.77 MXN/kg, +94 % desde 2019). El valor promedio de exportación fue **58.13 MXN/kg** frente a 40.37 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+44 %**. Mercados grandes donde México vende poco: Netherlands (importa USD 1,299 millones; México tiene 0.4 %); France (importa USD 696 millones; México tiene 0.7 %); Spain (importa USD 665 millones; México tiene 1.2 %).
+En 2024 México exportó USD 4,024.2 millones a 56 países (código HS 080440). Principales compradores: USA (USD 3,494.3 millones, 60.03 MXN/kg, +38 % desde 2019); Canada (USD 284.7 millones, 50.20 MXN/kg, +27 % desde 2019); Japan (USD 107.8 millones, 55.56 MXN/kg, -50 % desde 2019); Honduras (USD 27.8 millones, 36.77 MXN/kg, +94 % desde 2019). El valor promedio de exportación fue **58.13 MXN/kg** frente a 40.31 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+44 %**. Mercados grandes donde México vende poco: Netherlands (importa USD 1,299 millones; México tiene 0.4 %); France (importa USD 696 millones; México tiene 0.7 %); Spain (importa USD 665 millones; México tiene 1.2 %).
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor)
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -1105,7 +1105,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-03
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-04
 
 ## Sandía
 
@@ -1243,7 +1243,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-03
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-04
 
 ## Guanábana
 
@@ -1297,11 +1297,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-02 (todos los orígenes; MXN/kg, mediana por central): más altas en Michoacán 50.00; Nayarit 37.00; Nayarit 37.00; la más baja, Nayarit 37.00. Cotizó en 3 centrales.
+Cotizaciones del 2026-12-03 (todos los orígenes; MXN/kg, mediana por central): más altas en Michoacán 50.00; Nayarit 37.00; Nayarit 37.00; la más baja, Nayarit 37.00. Cotizó en 3 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-02
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-03
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -1381,7 +1381,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-03
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-04
 
 ## Lo que todavía no responde
 

@@ -5,7 +5,7 @@
 ## Hallazgos principales
 
 1. Tamarindo: el valor de exportación de México en 2024 (65.34 MXN/kg) superó en 45 % al precio mayorista nacional (44.98 MXN/kg); principal comprador: USA. Es valor aduanal: descuente certificación, empaque y logística antes de comparar. (HS 081340 agrupa tamarindo y otras frutas secas.)
-2. Aguacate: el valor de exportación de México en 2024 (58.13 MXN/kg) superó en 44 % al precio mayorista nacional (40.37 MXN/kg); principal comprador: USA. Es valor aduanal: descuente certificación, empaque y logística antes de comparar.
+2. Aguacate: el valor de exportación de México en 2024 (58.13 MXN/kg) superó en 44 % al precio mayorista nacional (40.31 MXN/kg); principal comprador: USA. Es valor aduanal: descuente certificación, empaque y logística antes de comparar.
 3. Plátano 2021: el productor de Colima recibió en promedio 5.31 MXN/kg (SIAP) mientras el mayorista de origen Colima se cotizó en 11.46 MXN/kg en Guadalajara: el productor capta 46 % del precio mayorista.
 4. Mango 2023: el productor de Colima recibió en promedio 5.56 MXN/kg (SIAP) mientras el mayorista de origen Colima se cotizó en 22.98 MXN/kg en Guadalajara: el productor capta 24 % del precio mayorista.
 5. Guanábana 2023: el productor de Colima recibió en promedio 6.83 MXN/kg (SIAP) mientras el mayorista de origen Colima se cotizó en 24.76 MXN/kg en Guadalajara: el productor capta 28 % del precio mayorista.
