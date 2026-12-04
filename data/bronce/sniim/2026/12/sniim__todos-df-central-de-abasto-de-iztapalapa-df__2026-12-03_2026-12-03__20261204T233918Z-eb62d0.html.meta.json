@@ -1,0 +1,39 @@
+{
+  "esquema": "tdl-bronce-meta/1",
+  "contenido_original": {
+    "archivo": "sniim__todos-df-central-de-abasto-de-iztapalapa-df__2026-12-03_2026-12-03__20261204T233918Z-eb62d0.html",
+    "descripcion": "Bytes tal como los entregó la fuente; no se modifican."
+  },
+  "metadatos_captura": {
+    "fuente": "sniim",
+    "fuente_url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=03%2F12%2F2026&fechaFinal=03%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+    "fecha_captura": "2026-12-04T23:39:48Z",
+    "identificador_ejecucion": "20261204T233918Z-eb62d0",
+    "formato_original": "html",
+    "sha256": "c6a9883b9afe0be2c1f4a576f9e41a890f27eba3eadadd8c5f655e902077134a",
+    "bytes": 63970,
+    "http_status": 200,
+    "registros_detectados": 80,
+    "estado_captura": "ok",
+    "advertencias": [],
+    "colision_nombre": false,
+    "etiqueta": "Todos__DF: Central de Abasto de Iztapalapa DF",
+    "producto": "Todos",
+    "producto_id": "-1",
+    "mercado": "DF: Central de Abasto de Iztapalapa DF",
+    "mercado_id": "100",
+    "fecha_ref_inicio": "2026-12-03",
+    "fecha_ref_fin": "2026-12-03",
+    "parametros": {
+      "fechaInicio": "03/12/2026",
+      "fechaFinal": "03/12/2026",
+      "ProductoId": "-1",
+      "OrigenId": "-1",
+      "Origen": "Todos",
+      "DestinoId": "100",
+      "Destino": "DF: Central de Abasto de Iztapalapa DF",
+      "PreciosPorId": "1",
+      "RegistrosPorPagina": "500"
+    }
+  }
+}
