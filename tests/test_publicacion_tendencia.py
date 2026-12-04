@@ -129,3 +129,17 @@ def test_ingenuos_del_backtest():
     v = np.arange(1, 25, dtype=float)  # 24 meses: 1..24
     assert _ajustar("ingenuo", v, 3).tolist() == [24.0, 24.0, 24.0]
     assert _ajustar("estacional_ingenuo", v, 3).tolist() == [13.0, 14.0, 15.0]  # mismo mes del año anterior
+
+
+def test_workflows_evitan_engordar_git_y_pages_regenera_pesados():
+    from pathlib import Path
+
+    from config.settings import BASE_DIR
+
+    captura = (Path(BASE_DIR) / ".github/workflows/captura_diaria.yml").read_text(encoding="utf-8")
+    pages = (Path(BASE_DIR) / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+    for ruta in vg.DERIVADOS_PESADOS:
+        assert f"':!{ruta}'" in captura, f"captura_diaria.yml debe excluir {ruta} del commit diario"
+    assert "python main.py capas" in pages
+    assert "panel_mensual_actual.csv" in pages
+    assert "construir_api" in pages

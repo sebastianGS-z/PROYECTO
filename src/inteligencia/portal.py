@@ -489,9 +489,9 @@ SITIO = "https://sebastiangs-z.github.io/PROYECTO/tablero/"
 DESCRIPCION = "Precio de hoy de la fruta de Colima, lo que recibe el productor y venta directa con pago el mismo día. Datos oficiales SNIIM, SIAP e INEGI."
 
 
-def cabeza(ruta: Path) -> str:
+def cabeza(ruta: Path, contenido: str | None = None) -> str:
     """Ícono, manifiesto (se instala en el celular) y vista previa para WhatsApp y redes, igual en todas las páginas."""
-    t = ruta.read_text(encoding="utf-8")
+    t = ruta.read_text(encoding="utf-8") if contenido is None else contenido
     i, j = t.find("<title>"), t.find("</title>")
     titulo = html.unescape(t[i + 7:j]) if 0 <= i < j else "AGROCOL"
     return ('<!--agrocol-cabeza--><link rel="icon" href="marca/icono.svg" type="image/svg+xml">'
@@ -518,13 +518,14 @@ def inyectar_cabeza(ruta: Path) -> bool:
     if k < 0:
         return False
     extra = "" if 'name="description"' in t else f'<meta name="description" content="{DESCRIPCION}">'
-    ruta.write_text(t[:k] + extra, encoding="utf-8")  # sin el bloque viejo, para leer el título
-    bloque = cabeza(ruta)
+    bloque = cabeza(ruta, contenido=t[:k] + extra)
     ruta.write_text(t[:k] + extra + bloque + t[k:], encoding="utf-8")
     return True
 
 
 FLOTANTE = '<script type="module" src="asistente/flotante.js"></script>'
+# Páginas que reciben la barra del portal (index.html trae su propio menú).
+VISTAS_CON_BARRA = ("directo.html", "cliente.html", "laboratorio.html", "preguntas.html", "inteligencia.html", "asistente.html", "mapa.html")
 # Páginas con el asistente sobrepuesto (todas las del tablero menos la propia del asistente, que se carga dentro del marco).
 CON_ASISTENTE = ("inicio.html", "colima.html", "admin.html", "directo.html", "cliente.html", "laboratorio.html", "preguntas.html", "inteligencia.html", "index.html", "mapa.html")
 
@@ -543,24 +544,27 @@ def inyectar_flotante(ruta: Path) -> bool:
     return True
 
 
+def sincronizar_vistas(base: Path = BASE_DIR) -> dict[str, int]:
+    """Sincroniza barra de navegación, metadatos Open Graph/PWA y asistente flotante en las vistas del tablero."""
+    barras = sum(inyectar_barra(base / "tablero" / v) for v in VISTAS_CON_BARRA)
+    cabezas = sum(inyectar_cabeza(v) for v in sorted((base / "tablero").glob("*.html")))
+    flotantes = sum(inyectar_flotante(base / "tablero" / v) for v in CON_ASISTENTE)
+    return {"barras": barras, "cabezas": cabezas, "flotantes": flotantes}
+
+
 def ejecutar(base: Path = BASE_DIR) -> dict[str, str]:
     (base / "tablero/inicio.html").write_text(inicio(base), encoding="utf-8")
     (base / "tablero/admin.html").write_text(admin(base), encoding="utf-8")
-    # Misma barra en todas las vistas que genera otro módulo (index.html trae su propio menú).
-    for vista in ("directo.html", "cliente.html", "laboratorio.html", "preguntas.html", "inteligencia.html", "asistente.html", "mapa.html"):
-        inyectar_barra(base / "tablero" / vista)
-    # Ícono, manifiesto y vista previa para compartir, en todas las páginas del tablero.
-    for vista in sorted((base / "tablero").glob("*.html")):
-        inyectar_cabeza(vista)
-    # El asistente sobrepuesto en todas las páginas (la captura diaria corre portal después de mapa, así que mapa.html también).
-    for vista in CON_ASISTENTE:
-        inyectar_flotante(base / "tablero" / vista)
+    sincronizar_vistas(base)
     return {"inicio": "tablero/inicio.html", "admin": "tablero/admin.html"}
 
 
 def main(argv: list[str] | None = None) -> int:
-    argparse.ArgumentParser(description=__doc__).parse_args(argv)
-    print(json.dumps(ejecutar(), ensure_ascii=False))
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--solo-navegacion", action="store_true", help="sincroniza barra, cabeza PWA y botón flotante sin regenerar inicio/admin")
+    a = ap.parse_args(argv)
+    res = sincronizar_vistas() if a.solo_navegacion else ejecutar()
+    print(json.dumps(res, ensure_ascii=False))
     return 0
 
 

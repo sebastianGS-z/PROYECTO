@@ -389,7 +389,7 @@ export async function atender(request, env, fetchFn = fetch) {
   if (request.method === "OPTIONS") return new Response(null, { status: c.ok ? 204 : 403, headers: c.headers });
   if (request.method === "GET" && url.pathname === "/salud") {
     const dia = new Date().toISOString().slice(0, 10);
-    return json({ ok: true, groq: !!env.GROQ_API_KEY, gemini: !!env.GEMINI_API_KEY, respaldo: !!env.AI, modelos: modelosGroq(env), modelos_gemini: modelosGemini(env), modelos_cf: modelosCF(env), hoy: { dia, ...(CONTEO[dia] || {}), nota: "muestra de esta instancia; el total está en los registros del Worker" } }, 200, c.headers);
+    return json({ ok: true, groq: !!env.GROQ_API_KEY, gemini: !!env.GEMINI_API_KEY, respaldo: !!env.AI, cron: !!env.GITHUB_DISPATCH_TOKEN, modelos: modelosGroq(env), modelos_gemini: modelosGemini(env), modelos_cf: modelosCF(env), hoy: { dia, ...(CONTEO[dia] || {}), nota: "muestra de esta instancia; el total está en los registros del Worker" } }, 200, c.headers);
   }
   if (request.method !== "POST" || !["/chat", "/voz"].includes(url.pathname)) return json({ error: "no encontrado" }, 404, c.headers);
   if (!c.ok) return json({ error: "origen no permitido" }, 403, {});
@@ -446,4 +446,69 @@ export async function atender(request, env, fetchFn = fetch) {
   }
 }
 
-export default { fetch: (request, env) => atender(request, env) };
+// ---------------------------------------------------------------- cron puntual → GitHub Actions (OQ1 ≥ 95 %)
+// GitHub Actions atrasa o se salta los crons programados. Este Cron Trigger de Cloudflare dispara el workflow
+// `captura_diaria.yml` vía `workflow_dispatch` con un guard idempotente: omite si ya hay una corrida en curso o si ya
+// terminó una exitosa en las últimas 3 horas (así corren el corte de la mañana y el de mediodía sin desperdiciar minutos).
+const VENTANA_RECIENTE_MS = 3 * 3600 * 1000;
+
+export async function dispararCaptura(env, fetchFn = fetch, ahora = new Date()) {
+  const token = env && env.GITHUB_DISPATCH_TOKEN;
+  const repo = (env && env.GITHUB_REPO) || "sebastianGS-z/PROYECTO";
+  const workflow = (env && env.GITHUB_WORKFLOW) || "captura_diaria.yml";
+  const ref = (env && env.GITHUB_REF) || "main";
+  if (!token) {
+    contar("cron_omitido", { motivo: "sin_token" }, ahora);
+    return { ok: false, omitido: true, motivo: "sin_token" };
+  }
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    Accept: "application/vnd.github+json",
+    "User-Agent": "oaic-asistente-ia-cron",
+    "X-GitHub-Api-Version": "2022-11-28",
+  };
+  const base = `https://api.github.com/repos/${repo}/actions/workflows/${encodeURIComponent(workflow)}`;
+  try {
+    const rRuns = await fetchFn(`${base}/runs?branch=${encodeURIComponent(ref)}&per_page=5`, { method: "GET", headers });
+    if (rRuns && rRuns.ok) {
+      const datos = await rRuns.json();
+      const runs = Array.isArray(datos && datos.workflow_runs) ? datos.workflow_runs : [];
+      if (runs.some((x) => ["in_progress", "queued", "waiting"].includes(x && x.status))) {
+        contar("cron_omitido", { motivo: "en_curso" }, ahora);
+        return { ok: true, omitido: true, motivo: "en_curso" };
+      }
+      const reciente = runs.find((x) => x && x.status === "completed" && x.conclusion === "success" && x.created_at
+        && Math.abs(ahora.getTime() - Date.parse(x.created_at)) < VENTANA_RECIENTE_MS);
+      if (reciente) {
+        contar("cron_omitido", { motivo: "reciente" }, ahora);
+        return { ok: true, omitido: true, motivo: "reciente" };
+      }
+    }
+  } catch { /* si falla la consulta de corridas previas, se intenta disparar de todos modos */ }
+  try {
+    const r = await fetchFn(`${base}/dispatches`, {
+      method: "POST",
+      headers: { ...headers, "Content-Type": "application/json" },
+      body: JSON.stringify({ ref }),
+    });
+    if (r && (r.status === 204 || r.ok)) {
+      contar("cron_disparado", { workflow, ref }, ahora);
+      return { ok: true, disparado: true, status: r.status };
+    }
+    const status = (r && r.status) || 0;
+    contar("cron_error", { status }, ahora);
+    return { ok: false, disparado: false, status };
+  } catch (e) {
+    contar("cron_error", { causa: String((e && e.message) || e).slice(0, 80) }, ahora);
+    return { ok: false, disparado: false, error: String((e && e.message) || e) };
+  }
+}
+
+export default {
+  fetch: (request, env) => atender(request, env),
+  scheduled: (_event, env, ctx) => {
+    const p = dispararCaptura(env);
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(p);
+    return p;
+  },
+};

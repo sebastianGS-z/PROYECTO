@@ -124,7 +124,18 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ calidad/bitacora_capturas.csv calidad/reportes/ tablero/index.html tablero/cliente.html tablero/inteligencia.html tablero/preguntas.html tablero/mapa.html tablero/inicio.html tablero/colima.html tablero/admin.html tablero/laboratorio.html tablero/alertas.xml tablero/asistente.html docs/E4/reporte_inteligencia.md docs/E4/preguntas_agricultor.md
+          # Excluir los 4 derivados pesados (~132 MB/día) que se regeneran de forma determinista desde data/bronce/
+          # al desplegar GitHub Pages (pages.yml) y en cada puerta de calidad (validacion.yml). Así Git no se infla a diario.
+          git add -- data/ \
+            ':!data/plata/precios_clima.csv' \
+            ':!data/oro/panel_mensual.csv' \
+            ':!data/publico/panel_mensual_actual.csv' \
+            ':!data/publico/api/v1/panel_mensual.json' \
+            calidad/bitacora_capturas.csv calidad/reportes/ \
+            tablero/index.html tablero/cliente.html tablero/inteligencia.html tablero/preguntas.html tablero/mapa.html tablero/inicio.html tablero/colima.html tablero/admin.html tablero/laboratorio.html tablero/alertas.xml tablero/asistente.html \
+            docs/E4/reporte_inteligencia.md docs/E4/preguntas_agricultor.md
+          # Dejar limpios los derivados pesados excluidos para evitar stashes innecesarios en el rebase.
+          git checkout -- data/plata/precios_clima.csv data/oro/panel_mensual.csv data/publico/panel_mensual_actual.csv data/publico/api/v1/panel_mensual.json 2>/dev/null || true
           # Lo que el pipeline cambió y no se publica (queda en el log para saber qué falta en el git add).
           git status --short | grep -v '^[AM] ' || true
           if git diff --cached --quiet; then

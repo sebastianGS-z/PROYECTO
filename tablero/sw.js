@@ -1,10 +1,12 @@
 // AGROCOL sin conexión: si se cae el internet, el sitio sigue abriendo con los últimos datos que se vieron.
 // Estrategia: primero la red (datos frescos) con un tiempo límite; si falla, la copia guardada.
-const VERSION = "agrocol-v1";
+const VERSION = "agrocol-v2";
 const BASICOS = [
   "inicio.html", "colima.html", "directo.html", "cliente.html", "mapa.html", "preguntas.html", "inteligencia.html", "asistente.html",
   "manifest.webmanifest", "marca/icono.svg", "marca/icono-192.png",
-  "asistente/config.js", "asistente/liquidacion.js", "asistente/flotante.js", "asistente/motor.js", "asistente/ia.js",
+  "asistente/config.js", "asistente/liquidacion.js", "asistente/flotante.js", "asistente/motor.js",
+  "asistente/motor/texto.js", "asistente/motor/mercado.js", "asistente/motor/mapa.js", "asistente/motor/ofertas.js",
+  "asistente/ia.js",
   "asistente/precios.js", "asistente/voz.js", "asistente/memoria.js", "asistente/dictado.js",
   "../data/publico/asistente/base.json", "../data/publico/asistente/frutas_estados.json", "../data/publico/asistente/precios.json", "../data/publico/asistente/proyecto.json",
   ...["papaya", "platano", "mango", "sandia", "pina", "tamarindo", "melon", "aguacate", "coco", "guanabana", "guayaba", "limon"]

@@ -51,3 +51,31 @@ def test_sin_conexion_guarda_archivos_que_existen():
     for fruta in re.search(r"\.\.\.\[(.*?)\]", sw, re.S).group(1).replace('"', "").replace("\n", "").split(","):
         assert (tablero / f"../data/publico/asistente/fruta_{fruta.strip()}.json").resolve().is_file(), fruta
     assert "serviceWorker" in portal.cabeza(tablero / "colima.html")
+
+
+def test_todas_las_vistas_tienen_navegacion_cabeza_y_asistente_sincronizados():
+    tablero = Path(BASE_DIR) / "tablero"
+    vistas_barra = ("inicio.html", "colima.html", "admin.html", *portal.VISTAS_CON_BARRA)
+    for vista in vistas_barra:
+        t = (tablero / vista).read_text(encoding="utf-8")
+        assert portal.barra(vista) in t, f"barra desincronizada en {vista}"
+        assert "<!--agrocol-cabeza-->" in t, f"falta bloque agrocol-cabeza en {vista}"
+    for vista in portal.CON_ASISTENTE:
+        t = (tablero / vista).read_text(encoding="utf-8")
+        assert portal.FLOTANTE in t, f"falta asistente flotante en {vista}"
+
+
+def test_inyectar_cabeza_escribe_una_sola_vez_sin_truncar(tmp_path, monkeypatch):
+    p = tmp_path / "vista.html"
+    p.write_text("<!doctype html><html><head><title>Prueba</title></head><body>ok</body></html>", encoding="utf-8")
+    escrituras = []
+    orig = Path.write_text
+
+    def espia(self, data, *a, **kw):
+        escrituras.append(data)
+        return orig(self, data, *a, **kw)
+
+    monkeypatch.setattr(Path, "write_text", espia)
+    assert portal.inyectar_cabeza(p)
+    assert len(escrituras) == 1
+    assert "</body></html>" in escrituras[0] and "<!--agrocol-cabeza-->" in escrituras[0]

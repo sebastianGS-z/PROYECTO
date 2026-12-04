@@ -94,3 +94,43 @@ def test_comprobante_y_dict():
     assert "Otros costos" not in sin_otros and "SIAP" not in sin_otros
     d = r.to_dict()
     assert d["pago_productor"] == r.pago_productor and d["conviene"] == r.conviene and d["lectura"] == r.lectura()
+
+
+def test_paridad_exacta_entre_python_y_js():
+    import json
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    from config.settings import BASE_DIR
+
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node no disponible en este entorno")
+    casos = [
+        {"precio": 20, "kg": 1000, "flete": 1500, "merma": 0.05, "comision": 0.10, "otros": 0, "rural": 12},
+        {"precio": 15.5, "kg": 2500, "flete": 3200, "merma": 0.03, "comision": 0.08, "otros": 450, "rural": 11.2},
+        {"precio": 5, "kg": 100, "flete": 2000, "merma": 0.0, "comision": 0.10, "otros": 0, "rural": 8},
+        {"precio": 18, "kg": 400, "flete": 0, "merma": 0.0, "comision": 0.10, "otros": 0, "rural": None},
+    ]
+    js_path = (Path(BASE_DIR) / "tablero/asistente/liquidacion.js").resolve().as_uri()
+    script = (
+        f'import {{ liquidar, precioMinimoComprador }} from "{js_path}";'
+        f'const casos = {json.dumps(casos)};'
+        'console.log(JSON.stringify(casos.map((c) => ({'
+        '  liq: liquidar(c.precio, c.kg, { flete: c.flete, merma: c.merma, comision: c.comision, otros: c.otros, rural: c.rural }),'
+        '  min: precioMinimoComprador(13.8, c.kg, { flete: c.flete, merma: c.merma, comision: c.comision, otros: c.otros })'
+        '}))));'
+    )
+    out = subprocess.run([node, "--input-type=module", "-e", script], check=True, capture_output=True, text=True).stdout
+    resultados_js = json.loads(out)
+    for c, js in zip(casos, resultados_js, strict=True):
+        py = liquidar(c["precio"], c["kg"], flete=c["flete"], merma=c["merma"], comision=c["comision"], otros_costos=c["otros"], precio_rural_kg=c["rural"])
+        assert js["liq"]["vendibles"] == pytest.approx(py.kg_vendibles, abs=1e-2)
+        assert js["liq"]["venta"] == pytest.approx(py.venta, abs=1e-2)
+        assert js["liq"]["comision"] == pytest.approx(py.comision, abs=1e-2)
+        assert js["liq"]["pago"] == pytest.approx(py.pago_productor, abs=1e-2)
+        assert js["liq"]["pagoKg"] == pytest.approx(py.pago_productor_kg, abs=1e-3)
+        assert js["liq"]["conviene"] is py.conviene
+        py_min = precio_minimo_comprador(13.8, c["kg"], flete=c["flete"], merma=c["merma"], comision=c["comision"], otros_costos=c["otros"])
+        assert js["min"] == pytest.approx(py_min, abs=1e-3)

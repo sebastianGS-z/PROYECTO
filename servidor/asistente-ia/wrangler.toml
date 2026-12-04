@@ -24,6 +24,17 @@ GROQ_MODEL_RESPALDO = "openai/gpt-oss-20b"
 CF_MODELOS = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 # Solo para probar el respaldo a propósito ({"probar_respaldo": true} en la petición); "0" en producción.
 PRUEBA_RESPALDO = "0"
+# Repositorio y workflow que dispara el Cron Trigger puntual (ver [triggers] abajo).
+GITHUB_REPO = "sebastianGS-z/PROYECTO"
+GITHUB_WORKFLOW = "captura_diaria.yml"
+GITHUB_REF = "main"
 
-# La clave de Groq NO va aquí: se guarda como secreto con
+# Disparo puntual de la captura diaria en GitHub Actions (evita retrasos/saltos de GitHub para cumplir OQ1 ≥ 95 %).
+# 12:30 UTC = 06:30 Colima · 18:30 UTC = 12:30 Colima (cuando el SNIIM ya publicó la mayoría de las centrales).
+# Sin el secreto GITHUB_DISPATCH_TOKEN el cron se omite sin error.
+[triggers]
+crons = ["30 12 * * *", "30 18 * * *"]
+
+# Las claves NO van aquí: se guardan como secretos con
 #   npx wrangler secret put GROQ_API_KEY
+#   npx wrangler secret put GITHUB_DISPATCH_TOKEN   # PAT fine-grained: Actions (Read and write) en GITHUB_REPO
