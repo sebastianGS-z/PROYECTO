@@ -27,10 +27,22 @@ jobs:
   # artefacto antes de que quede registrado y falla con "No artifacts named github-pages".
   armar:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main   # en workflow_run, tomar los datos recién publicados por la captura
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar dependencias
+        run: python -m pip install -r requirements-lock.txt
+      - name: Regenerar derivados pesados desde Bronce (no se commitean a diario)
+        run: |
+          python main.py capas
+          cp data/oro/panel_mensual.csv data/publico/panel_mensual_actual.csv
+          python -c "from src.inteligencia.reporte import construir_api; construir_api()"
       - name: Armar el sitio
         run: |
           mkdir -p _site/data

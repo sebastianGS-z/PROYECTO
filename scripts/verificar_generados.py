@@ -22,6 +22,15 @@ GENERADOS = (
     "tablero/mapa.html", "tablero/laboratorio.html", "tablero/alertas.xml",
 )
 
+# Derivados pesados (~132 MB) regenerables desde Bronce que captura_diaria.yml excluye de git add
+# y pages.yml construye al vuelo antes de desplegar GitHub Pages.
+DERIVADOS_PESADOS = (
+    "data/plata/precios_clima.csv",
+    "data/oro/panel_mensual.csv",
+    "data/publico/panel_mensual_actual.csv",
+    "data/publico/api/v1/panel_mensual.json",
+)
+
 
 def generados(rutas: list[str]) -> list[str]:
     return [r for r in rutas if any(fnmatch.fnmatch(r, p) for p in GENERADOS)]

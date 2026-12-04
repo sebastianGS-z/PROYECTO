@@ -1607,3 +1607,52 @@ test("frescura: días hábiles sin fines de semana y aviso a partir de 3 días h
   assert.equal(viejo.viejo, true); assert.match(viejo.texto, /3 días hábiles de atraso/);
   assert.equal(M.frescura({ frutas: {} }).fecha, null);
 });
+
+test("servidor: cron puntual omite sin token, si hay corrida en curso o reciente, y dispara workflow_dispatch cuando toca", async () => {
+  const ahora = new Date("2026-12-03T18:30:00Z");
+  // Sin token: omite sin hacer red
+  let llamadas = 0;
+  const sinToken = await W.dispararCaptura({}, async () => { llamadas++; }, ahora);
+  assert.equal(sinToken.omitido, true); assert.equal(sinToken.motivo, "sin_token"); assert.equal(llamadas, 0);
+
+  const envCron = { GITHUB_DISPATCH_TOKEN: "ghp_test", GITHUB_REPO: "sebastianGS-z/PROYECTO", GITHUB_WORKFLOW: "captura_diaria.yml", GITHUB_REF: "main" };
+
+  // Corrida ya en curso → no dispara
+  const metodosEnCurso = [];
+  const enCurso = await W.dispararCaptura(envCron, async (_u, op) => {
+    metodosEnCurso.push(op.method);
+    return { ok: true, json: async () => ({ workflow_runs: [{ status: "in_progress", created_at: "2026-12-03T18:20:00Z" }] }) };
+  }, ahora);
+  assert.equal(enCurso.omitido, true); assert.equal(enCurso.motivo, "en_curso"); assert.deepEqual(metodosEnCurso, ["GET"]);
+
+  // Corrida exitosa reciente (< 3 h) → no duplica
+  const metodosReciente = [];
+  const reciente = await W.dispararCaptura(envCron, async (_u, op) => {
+    metodosReciente.push(op.method);
+    return { ok: true, json: async () => ({ workflow_runs: [{ status: "completed", conclusion: "success", created_at: "2026-12-03T17:00:00Z" }] }) };
+  }, ahora);
+  assert.equal(reciente.omitido, true); assert.equal(reciente.motivo, "reciente"); assert.deepEqual(metodosReciente, ["GET"]);
+
+  // Corrida exitosa anterior (> 3 h) → dispara POST dispatches con ref: main
+  const peticiones = [];
+  const ok = await W.dispararCaptura(envCron, async (u, op) => {
+    peticiones.push({ u, method: op.method, body: op.body, auth: op.headers.Authorization });
+    if (op.method === "GET") return { ok: true, json: async () => ({ workflow_runs: [{ status: "completed", conclusion: "success", created_at: "2026-12-03T12:30:00Z" }] }) };
+    return { ok: true, status: 204 };
+  }, ahora);
+  assert.equal(ok.ok, true); assert.equal(ok.disparado, true); assert.equal(ok.status, 204);
+  assert.equal(peticiones.length, 2);
+  assert.equal(peticiones[1].method, "POST");
+  assert.match(peticiones[1].u, /\/actions\/workflows\/captura_diaria\.yml\/dispatches$/);
+  assert.equal(peticiones[1].body, JSON.stringify({ ref: "main" }));
+  assert.equal(peticiones[1].auth, "Bearer ghp_test");
+
+  // Error HTTP de GitHub → responde controlado sin lanzar
+  const fallo = await W.dispararCaptura(envCron, async (_u, op) => (op.method === "GET" ? { ok: false, status: 500 } : { ok: false, status: 403 }), ahora);
+  assert.equal(fallo.ok, false); assert.equal(fallo.status, 403);
+
+  // /salud refleja si el cron está armado
+  const s1 = await (await W.atender(new Request("https://w.example/salud", { method: "GET" }), env)).json();
+  const s2 = await (await W.atender(new Request("https://w.example/salud", { method: "GET" }), { ...env, ...envCron })).json();
+  assert.equal(s1.cron, false); assert.equal(s2.cron, true);
+});

@@ -62,6 +62,22 @@ En `wrangler.toml`:
 
 Luego `npx wrangler deploy`.
 
+## Cron puntual para la captura diaria (OQ1 ≥ 95 %)
+
+GitHub Actions suele atrasar varias horas (o saltarse) sus propios eventos `schedule`. Este mismo Worker incluye un
+**Cron Trigger** (`[triggers]` en `wrangler.toml`) que corre puntualmente a las **06:30** y **12:30** hora de Colima
+(`12:30` y `18:30` UTC) y dispara `.github/workflows/captura_diaria.yml` vía `workflow_dispatch`:
+
+- Antes de disparar, consulta las últimas corridas del workflow y **omite** el disparo si ya hay una corrida en curso
+  o si terminó una exitosa hace menos de 3 horas.
+- Para activarlo, cree un *Fine-grained Personal Access Token* en GitHub limitado únicamente al repositorio
+  `sebastianGS-z/PROYECTO` con permiso **Actions: Read and write**, y guárdelo como secreto:
+  ```bash
+  npx wrangler secret put GITHUB_DISPATCH_TOKEN
+  npx wrangler deploy
+  ```
+- Verifique en `/salud` que aparezca `"cron": true`. Sin ese secreto el cron se omite de forma segura.
+
 ## Pruebas
 
-`node --test tests/js/ia.test.mjs` (la IA se simula: herramientas, ciclo de consultas, respaldo y servidor).
+`node --test tests/js/ia.test.mjs` (la IA se simula: herramientas, ciclo de consultas, respaldo, cron y servidor).
