@@ -1,0 +1,39 @@
+{
+  "esquema": "tdl-bronce-meta/1",
+  "contenido_original": {
+    "archivo": "sniim__todos-queretaro-mercado-de-abasto-de-queretaro__2026-12-03_2026-12-03__20261204T195122Z-109855.html",
+    "descripcion": "Bytes tal como los entregó la fuente; no se modifican."
+  },
+  "metadatos_captura": {
+    "fuente": "sniim",
+    "fuente_url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=03%2F12%2F2026&fechaFinal=03%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=220&Destino=Quer%C3%A9taro%3A+Mercado+de+Abasto+de+Quer%C3%A9taro&PreciosPorId=1&RegistrosPorPagina=500",
+    "fecha_captura": "2026-12-04T19:52:28Z",
+    "identificador_ejecucion": "20261204T195122Z-109855",
+    "formato_original": "html",
+    "sha256": "bf88273f61d4d160c289517f52898e159cc228f1364416ad0a3a9154d750d0c2",
+    "bytes": 50701,
+    "http_status": 200,
+    "registros_detectados": 60,
+    "estado_captura": "ok",
+    "advertencias": [],
+    "colision_nombre": false,
+    "etiqueta": "Todos__Querétaro: Mercado de Abasto de Querétaro",
+    "producto": "Todos",
+    "producto_id": "-1",
+    "mercado": "Querétaro: Mercado de Abasto de Querétaro",
+    "mercado_id": "220",
+    "fecha_ref_inicio": "2026-12-03",
+    "fecha_ref_fin": "2026-12-03",
+    "parametros": {
+      "fechaInicio": "03/12/2026",
+      "fechaFinal": "03/12/2026",
+      "ProductoId": "-1",
+      "OrigenId": "-1",
+      "Origen": "Todos",
+      "DestinoId": "220",
+      "Destino": "Querétaro: Mercado de Abasto de Querétaro",
+      "PreciosPorId": "1",
+      "RegistrosPorPagina": "500"
+    }
+  }
+}
