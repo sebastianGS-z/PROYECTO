@@ -135,7 +135,7 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
@@ -273,7 +273,7 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
@@ -411,7 +411,7 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
@@ -549,7 +549,7 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
@@ -687,7 +687,7 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
@@ -825,7 +825,7 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
@@ -963,7 +963,7 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
@@ -1101,7 +1101,7 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
@@ -1239,7 +1239,7 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
@@ -1377,7 +1377,7 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.

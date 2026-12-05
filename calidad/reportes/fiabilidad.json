@@ -1,6 +1,6 @@
 {
   "esquema": "oaic-fiabilidad/1",
-  "generado_utc": "2026-12-05T21:30:11+00:00",
+  "generado_utc": "2026-12-05T23:06:01+00:00",
   "definiciones": {
     "operativo": "≥1 ejecución diaria programada y ninguna fuente fallida/parcial",
     "falla": "inicio de una racha de días caídos (sin ejecución o con fuente fallida/parcial)",
@@ -11,13 +11,13 @@
       "desde": "2026-11-09",
       "hasta": "2026-12-05",
       "dias": 27,
-      "dias_operativos": 21,
-      "n_fallas": 2,
-      "mtbf_h": 252.0,
+      "dias_operativos": 20,
+      "n_fallas": 3,
+      "mtbf_h": 160.0,
       "mtbf_cota_inferior_h": null,
-      "mttr_h": 72.0,
-      "disponibilidad": 0.7777777777777778,
-      "disponibilidad_formula": 0.7778,
+      "mttr_h": 56.0,
+      "disponibilidad": 0.7407407407407407,
+      "disponibilidad_formula": 0.7407,
       "horas_observadas": 648.0,
       "nota": "A = MTBF / (MTBF + MTTR), granularidad diaria."
     },
@@ -25,13 +25,13 @@
       "desde": "2026-11-14",
       "hasta": "2026-12-05",
       "dias": 22,
-      "dias_operativos": 19,
-      "n_fallas": 1,
-      "mtbf_h": 456.0,
+      "dias_operativos": 18,
+      "n_fallas": 2,
+      "mtbf_h": 216.0,
       "mtbf_cota_inferior_h": null,
-      "mttr_h": 72.0,
-      "disponibilidad": 0.8636363636363636,
-      "disponibilidad_formula": 0.8636,
+      "mttr_h": 48.0,
+      "disponibilidad": 0.8181818181818182,
+      "disponibilidad_formula": 0.8182,
       "horas_observadas": 528.0,
       "nota": "A = MTBF / (MTBF + MTTR), granularidad diaria."
     },
@@ -39,25 +39,25 @@
       "desde": "2026-11-22",
       "hasta": "2026-12-05",
       "dias": 14,
-      "dias_operativos": 11,
-      "n_fallas": 1,
-      "mtbf_h": 264.0,
+      "dias_operativos": 10,
+      "n_fallas": 2,
+      "mtbf_h": 120.0,
       "mtbf_cota_inferior_h": null,
-      "mttr_h": 72.0,
-      "disponibilidad": 0.7857142857142857,
-      "disponibilidad_formula": 0.7857,
+      "mttr_h": 48.0,
+      "disponibilidad": 0.7142857142857143,
+      "disponibilidad_formula": 0.7143,
       "horas_observadas": 336.0,
       "nota": "A = MTBF / (MTBF + MTTR), granularidad diaria."
     }
   },
   "por_fuente": {
     "noaa_ncei": {
-      "ejecuciones": 31,
+      "ejecuciones": 32,
       "tasa_exito_tecnico": 1.0,
-      "tasa_con_datos_nuevos": 0.4516,
+      "tasa_con_datos_nuevos": 0.4688,
       "estados": {
         "sin_resultados": 17,
-        "exitosa": 14
+        "exitosa": 15
       },
       "duracion_s_mediana": 1.95,
       "duracion_s_max": 18.35,
@@ -65,15 +65,16 @@
       "dias_desde_ultimo_dato_nuevo": 0
     },
     "sniim": {
-      "ejecuciones": 31,
-      "tasa_exito_tecnico": 1.0,
-      "tasa_con_datos_nuevos": 0.7742,
+      "ejecuciones": 32,
+      "tasa_exito_tecnico": 0.9688,
+      "tasa_con_datos_nuevos": 0.75,
       "estados": {
         "exitosa": 24,
-        "sin_resultados": 7
+        "sin_resultados": 7,
+        "parcial": 1
       },
-      "duracion_s_mediana": 122.55,
-      "duracion_s_max": 316.4,
+      "duracion_s_mediana": 127.9,
+      "duracion_s_max": 322.96,
       "ultimo_dia_con_datos_nuevos": "2026-12-05",
       "dias_desde_ultimo_dato_nuevo": 0
     }
@@ -84,13 +85,13 @@
   },
   "puntualidad_schedule": {
     "cron_utc": "03:00",
-    "ejecuciones": 24,
-    "retraso_h_mediana": 8.71,
+    "ejecuciones": 25,
+    "retraso_h_mediana": 8.85,
     "retraso_h_max": 20.58
   },
   "objetivo_OQ1": {
     "meta": 0.95,
-    "medido_ventana_14d": 0.7857142857142857,
+    "medido_ventana_14d": 0.7142857142857143,
     "cumple": false
   },
   "detalle_diario": [
@@ -396,17 +397,17 @@
     },
     {
       "dia": "2026-12-05",
-      "ejecuciones": 3,
-      "operativo": true,
+      "ejecuciones": 4,
+      "operativo": false,
       "fuentes_con_datos_nuevos": [
         "noaa_ncei",
         "sniim"
       ],
       "estados": {
-        "sniim": "exitosa",
+        "sniim": "parcial",
         "noaa_ncei": "exitosa"
       },
-      "motivo_caida": null
+      "motivo_caida": "fuente fallida/parcial"
     }
   ]
 }
