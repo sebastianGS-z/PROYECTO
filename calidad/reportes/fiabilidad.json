@@ -1,6 +1,6 @@
 {
   "esquema": "oaic-fiabilidad/1",
-  "generado_utc": "2026-12-05T01:35:49+00:00",
+  "generado_utc": "2026-12-05T19:34:54+00:00",
   "definiciones": {
     "operativo": "≥1 ejecución diaria programada y ninguna fuente fallida/parcial",
     "falla": "inicio de una racha de días caídos (sin ejecución o con fuente fallida/parcial)",
@@ -52,12 +52,12 @@
   },
   "por_fuente": {
     "noaa_ncei": {
-      "ejecuciones": 29,
+      "ejecuciones": 30,
       "tasa_exito_tecnico": 1.0,
-      "tasa_con_datos_nuevos": 0.4138,
+      "tasa_con_datos_nuevos": 0.4333,
       "estados": {
         "sin_resultados": 17,
-        "exitosa": 12
+        "exitosa": 13
       },
       "duracion_s_mediana": 1.95,
       "duracion_s_max": 18.35,
@@ -65,15 +65,15 @@
       "dias_desde_ultimo_dato_nuevo": 0
     },
     "sniim": {
-      "ejecuciones": 29,
+      "ejecuciones": 30,
       "tasa_exito_tecnico": 1.0,
-      "tasa_con_datos_nuevos": 0.7586,
+      "tasa_con_datos_nuevos": 0.7667,
       "estados": {
-        "exitosa": 22,
+        "exitosa": 23,
         "sin_resultados": 7
       },
-      "duracion_s_mediana": 118.83,
-      "duracion_s_max": 311.77,
+      "duracion_s_mediana": 120.69,
+      "duracion_s_max": 316.4,
       "ultimo_dia_con_datos_nuevos": "2026-12-05",
       "dias_desde_ultimo_dato_nuevo": 0
     }
@@ -84,8 +84,8 @@
   },
   "puntualidad_schedule": {
     "cron_utc": "03:00",
-    "ejecuciones": 22,
-    "retraso_h_mediana": 8.43,
+    "ejecuciones": 23,
+    "retraso_h_mediana": 8.57,
     "retraso_h_max": 20.58
   },
   "objetivo_OQ1": {
@@ -396,7 +396,7 @@
     },
     {
       "dia": "2026-12-05",
-      "ejecuciones": 1,
+      "ejecuciones": 2,
       "operativo": true,
       "fuentes_con_datos_nuevos": [
         "noaa_ncei",

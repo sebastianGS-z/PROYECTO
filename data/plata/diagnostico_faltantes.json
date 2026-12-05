@@ -2,7 +2,7 @@
   "regla": "No se imputan precios ni precipitación. MAR/MCAR/MNAR no se prueban solo con valores observados; se reportan asociaciones descriptivas.",
   "variables": {
     "precio_min": {
-      "n_aplicable": 73870,
+      "n_aplicable": 73924,
       "faltantes": 0,
       "porcentaje": 0.0,
       "mecanismo": "sin_faltantes",
@@ -48,7 +48,7 @@
       "decision_imputacion": "no_imputar: una cotización ausente no se deduce de las restantes"
     },
     "precio_max": {
-      "n_aplicable": 73870,
+      "n_aplicable": 73924,
       "faltantes": 0,
       "porcentaje": 0.0,
       "mecanismo": "sin_faltantes",
@@ -94,7 +94,7 @@
       "decision_imputacion": "no_imputar: una cotización ausente no se deduce de las restantes"
     },
     "precio_frecuente": {
-      "n_aplicable": 73870,
+      "n_aplicable": 73924,
       "faltantes": 0,
       "porcentaje": 0.0,
       "mecanismo": "sin_faltantes",
@@ -140,8 +140,8 @@
       "decision_imputacion": "no_imputar: una cotización ausente no se deduce de las restantes"
     },
     "precio_min_kg": {
-      "n_aplicable": 73870,
-      "faltantes": 2386,
+      "n_aplicable": 73924,
+      "faltantes": 2389,
       "porcentaje": 3.23,
       "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
       "tasas_por_grupo": {
@@ -170,7 +170,7 @@
           "101": 0.0,
           "140": 0.0627,
           "141": 0.0,
-          "160": 0.1024,
+          "160": 0.1007,
           "190": 0.0,
           "20": 0.0,
           "220": 0.0,
@@ -180,14 +180,14 @@
           "320": 0.0,
           "33": 0.0,
           "50": 0.0,
-          "80": 0.015
+          "80": 0.0162
         }
       },
       "decision_imputacion": "no_imputar: una cotización ausente no se deduce de las restantes"
     },
     "precio_max_kg": {
-      "n_aplicable": 73870,
-      "faltantes": 2386,
+      "n_aplicable": 73924,
+      "faltantes": 2389,
       "porcentaje": 3.23,
       "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
       "tasas_por_grupo": {
@@ -216,7 +216,7 @@
           "101": 0.0,
           "140": 0.0627,
           "141": 0.0,
-          "160": 0.1024,
+          "160": 0.1007,
           "190": 0.0,
           "20": 0.0,
           "220": 0.0,
@@ -226,14 +226,14 @@
           "320": 0.0,
           "33": 0.0,
           "50": 0.0,
-          "80": 0.015
+          "80": 0.0162
         }
       },
       "decision_imputacion": "no_imputar: una cotización ausente no se deduce de las restantes"
     },
     "precio_frecuente_kg": {
-      "n_aplicable": 73870,
-      "faltantes": 2386,
+      "n_aplicable": 73924,
+      "faltantes": 2389,
       "porcentaje": 3.23,
       "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
       "tasas_por_grupo": {
@@ -262,7 +262,7 @@
           "101": 0.0,
           "140": 0.0627,
           "141": 0.0,
-          "160": 0.1024,
+          "160": 0.1007,
           "190": 0.0,
           "20": 0.0,
           "220": 0.0,
@@ -272,19 +272,19 @@
           "320": 0.0,
           "33": 0.0,
           "50": 0.0,
-          "80": 0.015
+          "80": 0.0162
         }
       },
       "decision_imputacion": "no_imputar: una cotización ausente no se deduce de las restantes"
     },
     "tavg_c": {
-      "n_aplicable": 1129,
-      "faltantes": 259,
-      "porcentaje": 22.94,
+      "n_aplicable": 1130,
+      "faltantes": 258,
+      "porcentaje": 22.83,
       "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
       "tasas_por_grupo": {
         "estacion": {
-          "MXM00076654": 0.2294
+          "MXM00076654": 0.2283
         },
         "mes": {
           "1": 0.3763,
@@ -297,20 +297,20 @@
           "8": 0.2151,
           "9": 0.1667,
           "10": 0.1613,
-          "11": 0.25,
-          "12": 0.3646
+          "11": 0.2333,
+          "12": 0.3711
         }
       },
       "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
     },
     "tmax_c": {
-      "n_aplicable": 1129,
-      "faltantes": 457,
-      "porcentaje": 40.48,
+      "n_aplicable": 1130,
+      "faltantes": 456,
+      "porcentaje": 40.35,
       "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
       "tasas_por_grupo": {
         "estacion": {
-          "MXM00076654": 0.4048
+          "MXM00076654": 0.4035
         },
         "mes": {
           "1": 0.4946,
@@ -323,20 +323,20 @@
           "8": 0.4839,
           "9": 0.4333,
           "10": 0.3226,
-          "11": 0.475,
-          "12": 0.5417
+          "11": 0.4583,
+          "12": 0.5464
         }
       },
       "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
     },
     "tmin_c": {
-      "n_aplicable": 1129,
-      "faltantes": 457,
-      "porcentaje": 40.48,
+      "n_aplicable": 1130,
+      "faltantes": 456,
+      "porcentaje": 40.35,
       "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
       "tasas_por_grupo": {
         "estacion": {
-          "MXM00076654": 0.4048
+          "MXM00076654": 0.4035
         },
         "mes": {
           "1": 0.4946,
@@ -349,20 +349,20 @@
           "8": 0.4839,
           "9": 0.4333,
           "10": 0.3226,
-          "11": 0.475,
-          "12": 0.5417
+          "11": 0.4583,
+          "12": 0.5464
         }
       },
       "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
     },
     "prcp_mm": {
-      "n_aplicable": 1129,
-      "faltantes": 696,
-      "porcentaje": 61.65,
+      "n_aplicable": 1130,
+      "faltantes": 693,
+      "porcentaje": 61.33,
       "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
       "tasas_por_grupo": {
         "estacion": {
-          "MXM00076654": 0.6165
+          "MXM00076654": 0.6133
         },
         "mes": {
           "1": 0.6667,
@@ -375,8 +375,8 @@
           "8": 0.5699,
           "9": 0.5111,
           "10": 0.4409,
-          "11": 0.5583,
-          "12": 0.3854
+          "11": 0.525,
+          "12": 0.3918
         }
       },
       "decision_imputacion": "no_imputar: precipitación es episódica; ausencia no significa cero"
@@ -384,12 +384,12 @@
   },
   "calendario_climatico": {
     "inicio_calendario_esperado": "2023-11-01",
-    "fin_calendario_esperado": "2026-12-03",
+    "fin_calendario_esperado": "2026-12-04",
     "inicio_ultima_serie_observada": "2023-11-01",
-    "fin_ultima_serie_observada": "2026-11-24",
-    "dias_calendario_esperados": 1129,
-    "dias_con_algun_dato": 932,
-    "dias_sin_registro_util": 197,
+    "fin_ultima_serie_observada": "2026-11-28",
+    "dias_calendario_esperados": 1130,
+    "dias_con_algun_dato": 936,
+    "dias_sin_registro_util": 194,
     "nota": "Rango derivado de fechas válidas. No incluye posibles faltantes anteriores o posteriores al rango observado."
   }
 }
