@@ -1,6 +1,6 @@
 {
   "esquema": "oaic-fiabilidad/1",
-  "generado_utc": "2026-12-06T00:53:00+00:00",
+  "generado_utc": "2026-12-06T19:33:15+00:00",
   "definiciones": {
     "operativo": "≥1 ejecución diaria programada y ninguna fuente fallida/parcial",
     "falla": "inicio de una racha de días caídos (sin ejecución o con fuente fallida/parcial)",
@@ -52,29 +52,29 @@
   },
   "por_fuente": {
     "noaa_ncei": {
-      "ejecuciones": 33,
+      "ejecuciones": 34,
       "tasa_exito_tecnico": 1.0,
-      "tasa_con_datos_nuevos": 0.4848,
+      "tasa_con_datos_nuevos": 0.5,
       "estados": {
         "sin_resultados": 17,
-        "exitosa": 16
+        "exitosa": 17
       },
-      "duracion_s_mediana": 1.95,
+      "duracion_s_mediana": 1.94,
       "duracion_s_max": 18.35,
       "ultimo_dia_con_datos_nuevos": "2026-12-06",
       "dias_desde_ultimo_dato_nuevo": 0
     },
     "sniim": {
-      "ejecuciones": 33,
-      "tasa_exito_tecnico": 0.9697,
-      "tasa_con_datos_nuevos": 0.7576,
+      "ejecuciones": 34,
+      "tasa_exito_tecnico": 0.9706,
+      "tasa_con_datos_nuevos": 0.7353,
       "estados": {
         "exitosa": 25,
-        "sin_resultados": 7,
+        "sin_resultados": 8,
         "parcial": 1
       },
-      "duracion_s_mediana": 133.25,
-      "duracion_s_max": 322.96,
+      "duracion_s_mediana": 187.28,
+      "duracion_s_max": 344.32,
       "ultimo_dia_con_datos_nuevos": "2026-12-06",
       "dias_desde_ultimo_dato_nuevo": 0
     }
@@ -85,8 +85,8 @@
   },
   "puntualidad_schedule": {
     "cron_utc": "03:00",
-    "ejecuciones": 26,
-    "retraso_h_mediana": 8.71,
+    "ejecuciones": 27,
+    "retraso_h_mediana": 8.85,
     "retraso_h_max": 20.58
   },
   "objetivo_OQ1": {
@@ -411,14 +411,14 @@
     },
     {
       "dia": "2026-12-06",
-      "ejecuciones": 1,
+      "ejecuciones": 2,
       "operativo": true,
       "fuentes_con_datos_nuevos": [
         "noaa_ncei",
         "sniim"
       ],
       "estados": {
-        "sniim": "exitosa",
+        "sniim": "sin_resultados",
         "noaa_ncei": "exitosa"
       },
       "motivo_caida": null

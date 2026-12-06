@@ -278,13 +278,13 @@
       "decision_imputacion": "no_imputar: una cotización ausente no se deduce de las restantes"
     },
     "tavg_c": {
-      "n_aplicable": 1130,
-      "faltantes": 258,
-      "porcentaje": 22.83,
+      "n_aplicable": 1131,
+      "faltantes": 259,
+      "porcentaje": 22.9,
       "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
       "tasas_por_grupo": {
         "estacion": {
-          "MXM00076654": 0.2283
+          "MXM00076654": 0.229
         },
         "mes": {
           "1": 0.3763,
@@ -298,19 +298,19 @@
           "9": 0.1667,
           "10": 0.1613,
           "11": 0.2333,
-          "12": 0.3711
+          "12": 0.3776
         }
       },
       "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
     },
     "tmax_c": {
-      "n_aplicable": 1130,
-      "faltantes": 456,
-      "porcentaje": 40.35,
+      "n_aplicable": 1131,
+      "faltantes": 457,
+      "porcentaje": 40.41,
       "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
       "tasas_por_grupo": {
         "estacion": {
-          "MXM00076654": 0.4035
+          "MXM00076654": 0.4041
         },
         "mes": {
           "1": 0.4946,
@@ -324,19 +324,19 @@
           "9": 0.4333,
           "10": 0.3226,
           "11": 0.4583,
-          "12": 0.5464
+          "12": 0.551
         }
       },
       "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
     },
     "tmin_c": {
-      "n_aplicable": 1130,
-      "faltantes": 456,
-      "porcentaje": 40.35,
+      "n_aplicable": 1131,
+      "faltantes": 457,
+      "porcentaje": 40.41,
       "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
       "tasas_por_grupo": {
         "estacion": {
-          "MXM00076654": 0.4035
+          "MXM00076654": 0.4041
         },
         "mes": {
           "1": 0.4946,
@@ -350,19 +350,19 @@
           "9": 0.4333,
           "10": 0.3226,
           "11": 0.4583,
-          "12": 0.5464
+          "12": 0.551
         }
       },
       "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
     },
     "prcp_mm": {
-      "n_aplicable": 1130,
-      "faltantes": 693,
-      "porcentaje": 61.33,
+      "n_aplicable": 1131,
+      "faltantes": 705,
+      "porcentaje": 62.33,
       "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
       "tasas_por_grupo": {
         "estacion": {
-          "MXM00076654": 0.6133
+          "MXM00076654": 0.6233
         },
         "mes": {
           "1": 0.6667,
@@ -375,8 +375,8 @@
           "8": 0.5699,
           "9": 0.5111,
           "10": 0.4409,
-          "11": 0.525,
-          "12": 0.3918
+          "11": 0.6167,
+          "12": 0.398
         }
       },
       "decision_imputacion": "no_imputar: precipitación es episódica; ausencia no significa cero"
@@ -384,12 +384,12 @@
   },
   "calendario_climatico": {
     "inicio_calendario_esperado": "2023-11-01",
-    "fin_calendario_esperado": "2026-12-04",
+    "fin_calendario_esperado": "2026-12-05",
     "inicio_ultima_serie_observada": "2023-11-01",
     "fin_ultima_serie_observada": "2026-11-28",
-    "dias_calendario_esperados": 1130,
-    "dias_con_algun_dato": 936,
-    "dias_sin_registro_util": 194,
+    "dias_calendario_esperados": 1131,
+    "dias_con_algun_dato": 927,
+    "dias_sin_registro_util": 204,
     "nota": "Rango derivado de fechas válidas. No incluye posibles faltantes anteriores o posteriores al rango observado."
   }
 }
