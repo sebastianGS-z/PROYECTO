@@ -139,7 +139,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-06
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-07
 
 ## Papaya
 
@@ -277,7 +277,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-06
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-07
 
 ## Plátano
 
@@ -415,7 +415,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-06
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-07
 
 ## Mango
 
@@ -553,7 +553,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-06
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-07
 
 ## Coco
 
@@ -691,7 +691,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-06
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-07
 
 ## Tamarindo
 
@@ -829,7 +829,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-06
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-07
 
 ## Guayaba
 
@@ -967,7 +967,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-06
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-07
 
 ## Aguacate
 
@@ -1105,7 +1105,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-06
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-07
 
 ## Sandía
 
@@ -1243,7 +1243,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-06
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-07
 
 ## Guanábana
 
@@ -1381,7 +1381,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-06
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-07
 
 ## Lo que todavía no responde
 
