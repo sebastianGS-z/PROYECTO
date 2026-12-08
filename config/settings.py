@@ -20,9 +20,8 @@ CONFIG_DIR = BASE_DIR / "config"
 COLIMA_TZ = timezone(timedelta(hours=-6), "UTC-6")
 
 # ÚNICO lugar del correo de contacto del User-Agent (scraping ético: la fuente debe poder escribirle al equipo).
-# PENDIENTE(correo-real): reemplazar por el correo real del equipo. En GitHub Actions se puede fijar sin tocar el
-# código con la variable o secreto TDL_USER_AGENT.
-CONTACTO_EQUIPO = "equipo@correo.mx"
+# En GitHub Actions también se puede sobreescribir con la variable o secreto TDL_USER_AGENT.
+CONTACTO_EQUIPO = "sgragedad@gmail.com"
 DEFAULT_USER_AGENT = f"TDL-Observatorio/1.0 (proyecto academico; contacto: {CONTACTO_EQUIPO})"
 
 

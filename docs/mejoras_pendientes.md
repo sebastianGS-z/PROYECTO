@@ -40,4 +40,4 @@ Estado: ✅ integrada · 🟡 parcial · ⏳ pendiente (con lo que hace falta).
 | 17 | Tamaño del repositorio | ⏳ | Bronce crece con cada captura histórica; evaluar Git LFS o publicar Bronce histórico como release |
 | 18 | Acciones de GitHub con Node 20 | ⏳ | Actualizar cuando salgan versiones nuevas |
 | 19 | Pruebas de scripts antiguos | 🟡 | Los módulos nuevos (alertas, aciertos, inflación) ya tienen pruebas; faltan los capturadores antiguos |
-| 20 | Pendientes del equipo | ⏳ | Auditoría cruzada externa, registros PSP y commits de José, correo real en el User-Agent, decisión sobre el audio del historial, carta de un cliente |
+| 20 | Pendientes del equipo | ⏳ | Auditoría cruzada externa, registros PSP y commits de José, decisión sobre el audio del historial, video de 2 min y carta de un cliente |

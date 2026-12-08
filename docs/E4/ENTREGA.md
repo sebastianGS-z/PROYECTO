@@ -1,7 +1,65 @@
-# E4 · Evidencia técnica para defensa
+# Entrega E4 · Observatorio de Agro-Inteligencia Colimense (OAIC / AGROCOL)
 
-**Proyecto:** Observatorio de Agro-Inteligencia Colimense (OAIC)  
-**Corte local:** 26 de noviembre de 2026  
+Equipo: Sebastián Grageda Sandoval y José Negrete Orozco · Etiqueta: `e4` · Tablero: <https://sebastiangs-z.github.io/PROYECTO/>  
+**Corte actualizado:** 8 de diciembre de 2026
+
+## Resumen en tres líneas
+
+OAIC (publicado como **AGROCOL**) captura diariamente precios mayoristas de SNIIM, clima NOAA NCEI, cartografía INEGI, producción municipal SIAP y comercio exterior UN Comtrade en capas Medallion inmutables (Bronce → Plata → Oro con SHA-256 y cuarentena). Con esa base genera pronósticos mensuales evaluados en holdout independiente con intervalos de 80/95 %, comparaciones pareadas entre plazas, experimento factorial $2^3$ y mapas multivariados PCA/MANOVA. Todo se publica automáticamente en GitHub Pages tras pasar integración continua (`ruff`, 238 pruebas Python con 73.65 % de cobertura, pruebas JS, `pip-audit`, `gitleaks` y puerta de datos).
+
+## Rúbrica E4 · Demo Day y reporte final
+
+| Criterio de la rúbrica | Puntos | Evidencia (enlace) | Nota del equipo |
+|---|---:|---|---|
+| Pitch (7 min) | 20 | [guion_defensa.md](guion_defensa.md) | Organizado alrededor de las 3 preguntas del cliente (obtener, demostrar, certificar) |
+| Demo en vivo (+ Plan B) | 20 | <https://sebastiangs-z.github.io/PROYECTO/> · `.github/workflows/captura_diaria.yml` | Disparo en vivo por Actions → *Captura diaria TDL*; **pendiente** enlazar video Plan B grabado |
+| Reporte de inteligencia (2 págs) | 20 | [`tablero/inteligencia.html`](../../tablero/inteligencia.html) · [reporte_inteligencia.md](reporte_inteligencia.md) | Hallazgos con p-valores, flete de equilibrio e incertidumbre explícita |
+| Reporte técnico y relatoría final | 20 | [reporte_tecnico.md](reporte_tecnico.md) · [relatoria-final.md](../relatoria-final.md) | Reproducible desde Bronce; falta que José añada su reflexión individual en commit propio |
+| Preguntas cruzadas (defensa individual) | 10 | [guion_defensa.md](guion_defensa.md) · [preguntas_agricultor.md](preguntas_agricultor.md) | Ambos integrantes preparan defensa de las tres materias |
+| Modelo de negocio | 10 | [modelo_negocio.md](modelo_negocio.md) | Segmentos, precios, costos de operación ($0 infra, ~$2,700 MXN/mes con mantenimiento) y modelo "coyote justo" |
+| Bono: Sello TDL obtenido | +5 | [sello_tdl.md](../calidad/sello_tdl.md) | Cumple cobertura (73.65 %), completitud (100 %), 0 secretos y 0 críticos internos; **pendiente** auditoría cruzada externa y verificación de tercero |
+| Bono: cliente real | +5 | [docs/E0/entrevistas.md](../E0/entrevistas.md) | **Pendiente** carta o video de intención de un cliente del sector |
+| Video de 2 min para portafolio | — | *(pendiente de grabar y enlazar)* | Requerido en el cierre de E4 |
+
+## Ingeniería de Datos
+
+| Criterio de la rúbrica | Evidencia (enlace) | Nota del equipo |
+|---|---|---|
+| Captura multifuente ética y automatizada | `extractores/`, `config/settings.py`, `.github/workflows/captura_diaria.yml` | 4 horarios diarios; `CONTACTO_EQUIPO` actualizado a `sgragedad@gmail.com` (`INT-09` cerrado) |
+| Capas Medallion, puerta de calidad y linaje | `src/tdl_e1/pipeline.py`, [`data/plata/reporte_calidad.json`](../../data/plata/reporte_calidad.json) | Al 2026-12-08: 77,074 parseados, 74,926 válidos en Plata, 2,148 duplicados resueltos, 3,811 filas Oro con linaje SHA-256 |
+| Fuente especializada y ética de datos | `src/tdl_e2/geoespacial.py`, [etica-datos.md](../etica-datos.md) | Marco Geoestadístico INEGI + SIAP + UN Comtrade; cero datos personales |
+| Optimización medida y dataset abierto | [`benchmarks/comparativa.json`](../../benchmarks/comparativa.json), [datasheet.md](../E3/datasheet.md), [`data/publico/api/v1/index.json`](../../data/publico/api/v1/index.json) | −36.45 % mediana de tiempo, hashes CSV idénticos, licencia CC BY 4.0 |
+
+## Análisis Estadístico
+
+| Criterio de la rúbrica | Evidencia (enlace) | Nota del equipo |
+|---|---|---|
+| Series de tiempo y pronósticos (E1/E4) | [laboratorio_series.md](../E1/laboratorio_series.md), [`data/oro/reporte_observatorio_e4.json`](../../data/oro/reporte_observatorio_e4.json) | Al 2026-12-08: 8 series pronosticables (24 pronósticos), intervalos 80/95 %, holdout independiente |
+| Experimento factorial $2^3$, $3\times 2$ y $2^{4-1}$ (E2) | [experimento_factorial.md](../E2/experimento_factorial.md), `laboratorio/e2_experimento.py` | Corrido sobre copias locales de Bronce; parser explica 96 % de variación; confirmación verificada |
+| Análisis multivariado PCA y MANOVA (E3) | [multivariado.md](../E3/multivariado.md), `laboratorio/e3_multivariado.py`, [`tablero/laboratorio.html`](../../tablero/laboratorio.html) | Normalidad rechazada → puerta 3 aplica Pillai con permutación ($p = 0.001$) |
+
+## Calidad en los Sistemas de Información
+
+| Criterio de la rúbrica | Evidencia (enlace) | Nota del equipo |
+|---|---|---|
+| Plan SQA, requerimientos y CI (E1) | [plan_sqa.md](../calidad/plan_sqa.md), [requerimientos.md](../calidad/requerimientos.md), `.github/workflows/validacion.yml` | `ruff` sin avisos, `pytest --cov` 73.65 % (238 pruebas), `pip-audit`, `gitleaks` |
+| Fiabilidad, disponibilidad y frescura | [`calidad/reportes/fiabilidad.json`](../../calidad/reportes/fiabilidad.json), [fiabilidad_seguridad.md](../calidad/fiabilidad_seguridad.md) | 100 % en ventana E3 (14–27 nov); 71.4 % en ventana móvil al 8 dic por fallas de cron 28–30 nov y 5 dic parcial; alertas de frescura: `[]` |
+| ISO/IEC 25010, ISO/IEC 25012 y modelos de proceso | [iso25010.md](../calidad/iso25010.md), [iso25012.md](../calidad/iso25012.md), [modelos_proceso.md](../calidad/modelos_proceso.md), [tendencias.md](../calidad/tendencias.md) | Completitud obligatoria 100 %, exactitud/consistencia/unicidad/trazabilidad/comprensibilidad 100 % al 2026-12-08 |
+| Auditoría, retrospectiva PSP y Sello TDL | [cierre_hallazgos.md](../calidad/auditoria/cierre_hallazgos.md), [retrospectiva_psp.md](../calidad/retrospectiva_psp.md), [sello_tdl.md](../calidad/sello_tdl.md) | 0 críticos internos abiertos; **pendientes del equipo:** auditoría cruzada externa (`auditoria_emitida.md` / `auditoria_recibida.md`) e `INT-07` (commits y PSP de José) |
+
+## Relatoría final del proyecto
+
+Enlace directo: [`docs/relatoria-final.md`](../relatoria-final.md) (integra [E1](../relatoria-E1.md), [E2](../relatoria-E2.md) y [E3](../relatoria-E3.md)).
+
+## Issues de la entrega anterior
+
+* **Issue `#18` (`Falló la captura diaria del 2026-12-05`, etiqueta `captura-fallida`):** respuesta parcial de SNIIM el 5 de diciembre. Mitigado con 4 horarios diarios en `captura_diaria.yml`; la captura diaria y la publicación en Pages se ejecutaron correctamente el 6, 7 y 8 de diciembre (`dias_desde_ultimo_dato_nuevo: 0` en SNIIM y NOAA).
+* **Auditoría interna (`INT-01` a `INT-14`):** 11 cerrados (incluyendo `INT-01` crítico e `INT-09` correo real en `User-Agent` cerrado el 2026-12-08), 1 parcial (`INT-08` historial de audio) y 1 abierto dependiente del segundo integrante (`INT-07`). Detalle en [`cierre_hallazgos.md`](../calidad/auditoria/cierre_hallazgos.md).
+
+---
+
+## Detalle técnico histórico (cortes del 26 nov al 2 dic 2026)
+
 **Propósito:** mostrar el flujo operativo, los datos observados, la interfaz del cliente y los límites de uso con evidencia reproducible.
 
 ## Qué hace el sistema y qué valor aporta
@@ -76,7 +134,7 @@ La regeneración final reportó 18,963 registros Bronce parseados, 18,061 en Pla
 | Observatorio en línea | <https://sebastiangs-z.github.io/PROYECTO/> (se publica tras cada captura diaria) |
 | API de datos | `data/publico/api/v1/index.json` |
 | Demo en vivo | Actions → "Captura diaria TDL" → *Run workflow*: captura, puerta de calidad, pronóstico, reporte y publicación |
-| Relatoría final, pitch y video | **Pendiente del equipo** |
+| Relatoría final y guion de pitch | [relatoria-final.md](../relatoria-final.md) · [guion_defensa.md](guion_defensa.md) *(video de 2 min y reflexión de José pendientes)* |
 
 Cambios de fondo en esta actualización: intervalos de predicción en todas las series; pronóstico de referencia de mercado para productos sin 36 meses de origen Colima (plátano); captura de 12 meses en 16 centrales destino para comparar plazas con pruebas de Wilcoxon / signos; margen del productor con SIAP; calendario de venta con prueba de Kruskal-Wallis (resultado: **no significativo** con 3 años, y así se comunica); captura climática con ventana de 30 días por el rezago de NOAA.
 
@@ -94,4 +152,4 @@ Desde el 2 de diciembre el sitio público se presenta como **AGROCOL · Agro-int
 | Sin conexión e instalable | Service worker con la última copia de las páginas y los datos del asistente; manifiesto para instalar en el teléfono | `tablero/sw.js` · `tablero/manifest.webmanifest` |
 | Privacidad | Aviso de lo que sale del teléfono hacia los proveedores de IA | [etica-datos.md](../etica-datos.md#aviso-de-privacidad-del-asistente) |
 
-Operación: la captura diaria está programada cuatro veces al día porque GitHub se saltó las corridas programadas del 1 y 2 de diciembre; si ninguna corre, se lanza a mano (Actions → "Captura diaria TDL" → Run workflow). Pendiente del equipo: relatoría final, pitch y video, y el hallazgo INT-07 (registro PSP y commits del segundo integrante).
+Operación: la captura diaria está programada cuatro veces al día porque GitHub se saltó las corridas programadas del 1 y 2 de diciembre; si ninguna corre, se lanza a mano (Actions → "Captura diaria TDL" → Run workflow). Pendiente del equipo al 2026-12-08: video de 2 min (+ Plan B grabado), auditoría cruzada externa (`auditoria_emitida.md` y `auditoria_recibida.md`), reflexión/commits/PSP de José (`INT-07`) y carta de cliente (bono).
