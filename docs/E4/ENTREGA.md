@@ -18,7 +18,7 @@ OAIC (publicado como **AGROCOL**) captura diariamente precios mayoristas de SNII
 | Preguntas cruzadas (defensa individual) | 10 | [guion_defensa.md](guion_defensa.md) · [preguntas_agricultor.md](preguntas_agricultor.md) | Ambos integrantes preparan defensa de las tres materias |
 | Modelo de negocio | 10 | [modelo_negocio.md](modelo_negocio.md) | Segmentos, precios, costos de operación ($0 infra, ~$2,700 MXN/mes con mantenimiento) y modelo "coyote justo" |
 | Bono: Sello TDL obtenido | +5 | [sello_tdl.md](../calidad/sello_tdl.md) | Cumple cobertura (73.65 %), completitud (100 %), 0 secretos y 0 críticos internos; **pendiente** auditoría cruzada externa y verificación de tercero |
-| Bono: cliente real | +5 | [docs/E0/entrevistas.md](../E0/entrevistas.md) | **Pendiente** carta o video de intención de un cliente del sector |
+| Bono: cliente real | +5 | [evidencias/video_venta.mp4](evidencias/video_venta.mp4) · [docs/E0/entrevistas.md](../E0/entrevistas.md) | Video de evidencia de venta / cliente real grabado el 2026-12-08 (5 min 2 s) |
 | Video de 2 min para portafolio | — | *(pendiente de grabar y enlazar)* | Requerido en el cierre de E4 |
 
 ## Ingeniería de Datos
@@ -152,4 +152,4 @@ Desde el 2 de diciembre el sitio público se presenta como **AGROCOL · Agro-int
 | Sin conexión e instalable | Service worker con la última copia de las páginas y los datos del asistente; manifiesto para instalar en el teléfono | `tablero/sw.js` · `tablero/manifest.webmanifest` |
 | Privacidad | Aviso de lo que sale del teléfono hacia los proveedores de IA | [etica-datos.md](../etica-datos.md#aviso-de-privacidad-del-asistente) |
 
-Operación: la captura diaria está programada cuatro veces al día porque GitHub se saltó las corridas programadas del 1 y 2 de diciembre; si ninguna corre, se lanza a mano (Actions → "Captura diaria TDL" → Run workflow). Pendiente del equipo al 2026-12-08: video de 2 min (+ Plan B grabado), auditoría cruzada externa (`auditoria_emitida.md` y `auditoria_recibida.md`), reflexión/commits/PSP de José (`INT-07`) y carta de cliente (bono).
+Operación: la captura diaria está programada cuatro veces al día porque GitHub se saltó las corridas programadas del 1 y 2 de diciembre; si ninguna corre, se lanza a mano (Actions → "Captura diaria TDL" → Run workflow). Pendiente del equipo al 2026-12-08: video de 2 min (+ Plan B grabado), auditoría cruzada externa (`auditoria_emitida.md` y `auditoria_recibida.md`) y reflexión/commits/PSP de José (`INT-07`). Video de evidencia de venta / cliente real agregado en `docs/E4/evidencias/video_venta.mp4`.

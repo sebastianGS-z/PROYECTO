@@ -88,7 +88,7 @@ Lo que no se mide continuamente se degrada sin avisar. Medir cobertura sobre tod
 * **Ingeniería de Datos:** `extractores/`, `src/tdl_e1/pipeline.py`, `src/tdl_e2/geoespacial.py`, [ética y legalidad](etica-datos.md), [datasheet E3](E3/datasheet.md), [benchmark reproducible](../benchmarks/comparativa.json) y [calidad de Plata/Oro](../data/plata/reporte_calidad.json).
 * **Análisis Estadístico:** [series de tiempo E1](E1/laboratorio_series.md), [experimento factorial E2](E2/experimento_factorial.md), [PCA y MANOVA E3](E3/multivariado.md), `laboratorio/`, y [reporte operativo E4](../data/oro/reporte_observatorio_e4.json).
 * **Calidad en SI:** [Plan SQA](calidad/plan_sqa.md), [requerimientos](calidad/requerimientos.md), [fiabilidad y seguridad](calidad/fiabilidad_seguridad.md), [ISO/IEC 25010](calidad/iso25010.md), [ISO/IEC 25012](calidad/iso25012.md), [modelos de proceso](calidad/modelos_proceso.md), [retrospectiva PSP](calidad/retrospectiva_psp.md), [tendencias](calidad/tendencias.md), [cierre de hallazgos](calidad/auditoria/cierre_hallazgos.md), [Sello TDL](calidad/sello_tdl.md) y CI en `.github/workflows/validacion.yml`.
-* **Producto público y cierre E4:** <https://sebastiangs-z.github.io/PROYECTO/>, [reporte de inteligencia](E4/reporte_inteligencia.md), [reporte técnico final](E4/reporte_tecnico.md), [modelo de negocio](E4/modelo_negocio.md) y [guion de defensa](E4/guion_defensa.md).
+* **Producto público y cierre E4:** <https://sebastiangs-z.github.io/PROYECTO/>, [reporte de inteligencia](E4/reporte_inteligencia.md), [reporte técnico final](E4/reporte_tecnico.md), [modelo de negocio](E4/modelo_negocio.md), [guion de defensa](E4/guion_defensa.md) y [video de evidencia de venta / cliente real](E4/evidencias/video_venta.mp4).
 
 ---
 
