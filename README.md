@@ -115,13 +115,30 @@ Sitio: **<https://sebastiangs-z.github.io/PROYECTO/>** (se publica con GitHub Pa
 
 Regenerar todo desde Bronce: `python main.py capas && python main.py observatorio && python -m calidad.metricas && python main.py exportacion && python main.py aciertos && python main.py inteligencia && python main.py reporte && python main.py preguntas && python main.py alertas && python main.py asistente && python main.py mapa && python main.py portal`. Fuentes históricas adicionales: `python main.py siap-captura --anios 2016 ... 2025` (cierres agrícolas SIAP) y `python main.py historica --inicio 2016-11-01 ...` (SNIIM).
 
-## Mapa de evidencias por materia
+## Documentación completa y mapa de evidencias
 
-| Materia | Evidencia principal |
+El **índice maestro con toda la documentación del proyecto** (53 documentos, relatorías, laboratorios, auditorías, guías comerciales, QA del asistente y evidencias) está en **[`docs/README.md`](docs/README.md)**.
+
+### Entregas y relatorías (E0 → E4)
+
+| Etapa | Ficha oficial | Relatoría | Entregables destacados |
+|---|---|---|---|
+| **E0** | [docs/E0/ENTREGA.md](docs/E0/ENTREGA.md) | — | [Propuesta](docs/E0/propuesta.md) · [Entrevistas de campo](docs/E0/entrevistas.md) |
+| **E1** | [docs/E1/ENTREGA.md](docs/E1/ENTREGA.md) | [docs/relatoria-E1.md](docs/relatoria-E1.md) | [Laboratorio E1: series de tiempo](docs/E1/laboratorio_series.md) |
+| **E2** | [docs/E2/ENTREGA.md](docs/E2/ENTREGA.md) | [docs/relatoria-E2.md](docs/relatoria-E2.md) | [Laboratorio E2: experimento factorial](docs/E2/experimento_factorial.md) · [Mapa municipal](docs/E2/mapa_marco_geoestadistico_colima.png) |
+| **E3** | [docs/E3/ENTREGA.md](docs/E3/ENTREGA.md) | [docs/relatoria-E3.md](docs/relatoria-E3.md) | [Datasheet](docs/E3/datasheet.md) · [Laboratorio E3: PCA y MANOVA](docs/E3/multivariado.md) · [Benchmark](docs/E3/evidencias/comparativa.png) |
+| **E4** | [docs/E4/ENTREGA.md](docs/E4/ENTREGA.md) | [docs/relatoria-final.md](docs/relatoria-final.md) | [Reporte de inteligencia](docs/E4/reporte_inteligencia.md) · [Reporte técnico](docs/E4/reporte_tecnico.md) · [Modelo de negocio](docs/E4/modelo_negocio.md) · [Guion de defensa](docs/E4/guion_defensa.md) · [Preguntas del productor](docs/E4/preguntas_agricultor.md) · [Video evidencia de venta](docs/E4/evidencias/video_venta.mp4) |
+
+### Mapa de evidencias por materia y áreas del proyecto
+
+| Área / Materia | Documentación principal |
 |---|---|
-| Ingeniería de Datos | Pipeline Bronce → Plata → Oro (§12), geoespacial (§12.1), optimización y dataset (§12.3), [ética](docs/etica-datos.md), [datasheet](docs/E3/datasheet.md) |
-| Análisis Estadístico | [Series de tiempo E1](docs/E1/laboratorio_series.md) · [Experimento factorial E2](docs/E2/experimento_factorial.md) · [PCA y MANOVA E3](docs/E3/multivariado.md) · código en `laboratorio/` (§12.4) |
-| Calidad | [Plan SQA](docs/calidad/plan_sqa.md) · [Requerimientos](docs/calidad/requerimientos.md) · [Fiabilidad y seguridad](docs/calidad/fiabilidad_seguridad.md) · [ISO/IEC 25010](docs/calidad/iso25010.md) · [ISO/IEC 25012](docs/calidad/iso25012.md) · [Normas](docs/calidad/antecedentes_normativos.md) · [Auditoría](docs/calidad/auditoria/) · [Modelos de proceso](docs/calidad/modelos_proceso.md) · [Retrospectiva PSP](docs/calidad/retrospectiva_psp.md) · [Tendencias](docs/calidad/tendencias.md) · [Solicitud del Sello TDL](docs/calidad/sello_tdl.md) |
+| **Ingeniería de Datos** | Pipeline Bronce → Plata → Oro (§12), geoespacial (§12.1), optimización y dataset (§12.3), [ética y legalidad](docs/etica-datos.md), [datasheet](docs/E3/datasheet.md), [reporte técnico](docs/E4/reporte_tecnico.md), [dataset público](data/publico/README.md) y [licencia CC BY 4.0](data/publico/LICENSE.md) |
+| **Análisis Estadístico** | [Series de tiempo E1](docs/E1/laboratorio_series.md) · [Experimento factorial E2](docs/E2/experimento_factorial.md) · [PCA y MANOVA E3](docs/E3/multivariado.md) · [Reporte de inteligencia](docs/E4/reporte_inteligencia.md) · [Preguntas del productor](docs/E4/preguntas_agricultor.md) · código en `laboratorio/` (§12.4) |
+| **Calidad en SI** | [Plan SQA](docs/calidad/plan_sqa.md) · [Requerimientos](docs/calidad/requerimientos.md) · [Fiabilidad y seguridad](docs/calidad/fiabilidad_seguridad.md) · [ISO/IEC 25010](docs/calidad/iso25010.md) · [ISO/IEC 25012](docs/calidad/iso25012.md) · [Normas](docs/calidad/antecedentes_normativos.md) · [Auditorías](docs/calidad/auditoria/README.md) · [Cierre de hallazgos](docs/calidad/auditoria/cierre_hallazgos.md) · [Modelos de proceso](docs/calidad/modelos_proceso.md) · [Retrospectiva PSP](docs/calidad/retrospectiva_psp.md) · [Tendencias](docs/calidad/tendencias.md) · [Solicitud del Sello TDL](docs/calidad/sello_tdl.md) |
+| **Asistente IA y Producto** | [Plan del asistente](docs/chatbot/PLAN.md) · [Guion demo](docs/chatbot/GUION_DEMO.md) · [QA ronda 5](docs/chatbot/QA-chatbot-ronda5-2026-11-29.md) · [QA adversarial](docs/chatbot/QA-adversarial-2026-11-29.md) · [Servidor Cloudflare Worker](servidor/asistente-ia/README.md) · [Capturas](docs/capturas/) |
+| **Comercial y Negocio** | [Modelo de negocio](docs/E4/modelo_negocio.md) · [Video de venta / cliente real](docs/E4/evidencias/video_venta.mp4) · [Analítica de decisiones](docs/comercial/analitica_decisiones.md) · [Guías comerciales](docs/comercial/) · [Datos comerciales](data/comercial/README.md) |
+| **Planeación, Mejoras y CI** | [Plan de acción](docs/plan_de_accion_y_modificacion.md) · [Análisis de mejoras](docs/analisis-mejoras-2026-11-29.md) · [Ventanas de mejora](docs/mejoras_pendientes.md) · [Notas CI](docs/ci/LEEME.md) · Workflows en `.github/workflows/` |
 
 ## 11. Validación de la Capa Bronce
 ```bash
