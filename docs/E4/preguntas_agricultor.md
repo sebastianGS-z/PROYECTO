@@ -7,7 +7,7 @@
 
 ### 1. ¿A cuánto se va a pagar el limón el próximo mes?
 
-En Guadalajara · Mercado de Abasto (Limón c/semilla # 5 - Primera) se espera alrededor de **22.66 MXN/kg** para 2026-12. 4 de cada 5 veces el precio cae entre 14.97 y 30.36 MXN/kg; 19 de cada 20, entre 13.00 y 32.32. En lo que va de 2026-12 (6 cotizaciones) el precio observado es **25.00 MXN/kg** (+10 % frente al pronóstico). Va en línea con el pronóstico.
+En Guadalajara · Mercado de Abasto (Limón c/semilla # 5 - Primera) se espera alrededor de **22.66 MXN/kg** para 2026-12. 4 de cada 5 veces el precio cae entre 14.97 y 30.36 MXN/kg; 19 de cada 20, entre 13.00 y 32.32. En lo que va de 2026-12 (7 cotizaciones) el precio observado es **24.76 MXN/kg** (+9 % frente al pronóstico). Va en línea con el pronóstico.
 
 - **Confianza:** media — error típico 15 % en 6 meses no vistos; el rango de 80 % acertó en 92 % de esos meses; 77 meses de historia
 - **Qué hacer:** Planee con el rango, no con el número exacto; si su costo de producción está cerca del mínimo del rango, asegure parte del volumen con un acuerdo de precio.
@@ -533,7 +533,7 @@ Cierre agrícola 2025: Manzanillo: 30,022 t a 5.38 MXN/kg; Tecomán: 20,666 t a 
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 725.1 millones a 54 países (código HS 080450). Principales compradores: USA (USD 571.3 millones, 27.37 MXN/kg, +53 % desde 2019); Canada (USD 101.1 millones, 38.75 MXN/kg, +47 % desde 2019); Spain (USD 13.8 millones, 101.09 MXN/kg, +85 % desde 2019); Germany (USD 10.6 millones, 72.55 MXN/kg, +572 % desde 2019). El valor promedio de exportación fue **30.08 MXN/kg** frente a 29.85 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+1 %**. Mercados grandes donde México vende poco: China (importa USD 676 millones; México tiene 0.0 %); Netherlands (importa USD 309 millones; México tiene 0.6 %); United Kingdom (importa USD 285 millones; México tiene 1.7 %). Nota: HS 080450 agrupa guayaba, mango y mangostán.
+En 2024 México exportó USD 725.1 millones a 54 países (código HS 080450). Principales compradores: USA (USD 571.3 millones, 27.37 MXN/kg, +53 % desde 2019); Canada (USD 101.1 millones, 38.75 MXN/kg, +47 % desde 2019); Spain (USD 13.8 millones, 101.09 MXN/kg, +85 % desde 2019); Germany (USD 10.6 millones, 72.55 MXN/kg, +572 % desde 2019). El valor promedio de exportación fue **30.08 MXN/kg** frente a 29.94 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+0 %**. Mercados grandes donde México vende poco: China (importa USD 676 millones; México tiene 0.0 %); Netherlands (importa USD 309 millones; México tiene 0.6 %); United Kingdom (importa USD 285 millones; México tiene 1.7 %). Nota: HS 080450 agrupa guayaba, mango y mangostán.
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor); el código HS agrupa varias frutas
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -973,7 +973,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 ### 1. ¿A cuánto se va a pagar el aguacate el próximo mes?
 
-En Guadalajara · Mercado de Abasto (Aguacate Hass - Primera, origen todos los orígenes) se espera alrededor de **27.25 MXN/kg** para 2026-12. 4 de cada 5 veces el precio cae entre 14.36 y 40.14 MXN/kg; 19 de cada 20, entre 12.00 y 42.51. No hay 36 meses continuos de aguacate de origen Colima en una central, así que es una **referencia del mercado** con fruta de todos los orígenes. En lo que va de 2026-12 (12 cotizaciones) el precio observado es **26.11 MXN/kg** (-4 % frente al pronóstico). Va en línea con el pronóstico.
+En Guadalajara · Mercado de Abasto (Aguacate Hass - Primera, origen todos los orígenes) se espera alrededor de **27.25 MXN/kg** para 2026-12. 4 de cada 5 veces el precio cae entre 14.36 y 40.14 MXN/kg; 19 de cada 20, entre 12.00 y 42.51. No hay 36 meses continuos de aguacate de origen Colima en una central, así que es una **referencia del mercado** con fruta de todos los orígenes. En lo que va de 2026-12 (14 cotizaciones) el precio observado es **26.31 MXN/kg** (-3 % frente al pronóstico). Va en línea con el pronóstico.
 
 - **Confianza:** media — error típico 12 % en 6 meses no vistos; el rango de 80 % acertó en 75 % de esos meses; 77 meses de historia
 - **Qué hacer:** Planee con el rango, no con el número exacto; si su costo de producción está cerca del mínimo del rango, asegure parte del volumen con un acuerdo de precio.
@@ -1085,7 +1085,7 @@ Cierre agrícola 2025: Comala: 3,405 t a 17.47 MXN/kg; Cuauhtémoc: 2,294 t a 17
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 4,024.2 millones a 56 países (código HS 080440). Principales compradores: USA (USD 3,494.3 millones, 60.03 MXN/kg, +38 % desde 2019); Canada (USD 284.7 millones, 50.20 MXN/kg, +27 % desde 2019); Japan (USD 107.8 millones, 55.56 MXN/kg, -50 % desde 2019); Honduras (USD 27.8 millones, 36.77 MXN/kg, +94 % desde 2019). El valor promedio de exportación fue **58.13 MXN/kg** frente a 40.17 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+45 %**. Mercados grandes donde México vende poco: Netherlands (importa USD 1,299 millones; México tiene 0.4 %); France (importa USD 696 millones; México tiene 0.7 %); Spain (importa USD 665 millones; México tiene 1.2 %).
+En 2024 México exportó USD 4,024.2 millones a 56 países (código HS 080440). Principales compradores: USA (USD 3,494.3 millones, 60.03 MXN/kg, +38 % desde 2019); Canada (USD 284.7 millones, 50.20 MXN/kg, +27 % desde 2019); Japan (USD 107.8 millones, 55.56 MXN/kg, -50 % desde 2019); Honduras (USD 27.8 millones, 36.77 MXN/kg, +94 % desde 2019). El valor promedio de exportación fue **58.13 MXN/kg** frente a 40.11 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+45 %**. Mercados grandes donde México vende poco: Netherlands (importa USD 1,299 millones; México tiene 0.4 %); France (importa USD 696 millones; México tiene 0.7 %); Spain (importa USD 665 millones; México tiene 1.2 %).
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor)
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
