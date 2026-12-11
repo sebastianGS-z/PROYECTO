@@ -1,0 +1,39 @@
+{
+  "esquema": "tdl-bronce-meta/1",
+  "contenido_original": {
+    "archivo": "sniim__todos-zacatecas-mercado-de-abasto-de-zacatecas__2026-12-10_2026-12-10__20261211T043356Z-752748.html",
+    "descripcion": "Bytes tal como los entregó la fuente; no se modifican."
+  },
+  "metadatos_captura": {
+    "fuente": "sniim",
+    "fuente_url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=10%2F12%2F2026&fechaFinal=10%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=320&Destino=Zacatecas%3A+Mercado+de+Abasto+de+Zacatecas&PreciosPorId=1&RegistrosPorPagina=500",
+    "fecha_captura": "2026-12-11T04:36:12Z",
+    "identificador_ejecucion": "20261211T043356Z-752748",
+    "formato_original": "html",
+    "sha256": "19adbc31866af254c2d84c6b7464f516387e75c56a2a71846d4391ec27373a41",
+    "bytes": 34590,
+    "http_status": 200,
+    "registros_detectados": 34,
+    "estado_captura": "ok",
+    "advertencias": [],
+    "colision_nombre": false,
+    "etiqueta": "Todos__Zacatecas: Mercado de Abasto de Zacatecas",
+    "producto": "Todos",
+    "producto_id": "-1",
+    "mercado": "Zacatecas: Mercado de Abasto de Zacatecas",
+    "mercado_id": "320",
+    "fecha_ref_inicio": "2026-12-10",
+    "fecha_ref_fin": "2026-12-10",
+    "parametros": {
+      "fechaInicio": "10/12/2026",
+      "fechaFinal": "10/12/2026",
+      "ProductoId": "-1",
+      "OrigenId": "-1",
+      "Origen": "Todos",
+      "DestinoId": "320",
+      "Destino": "Zacatecas: Mercado de Abasto de Zacatecas",
+      "PreciosPorId": "1",
+      "RegistrosPorPagina": "500"
+    }
+  }
+}
