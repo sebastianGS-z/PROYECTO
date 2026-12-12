@@ -55,11 +55,11 @@ Ninguna de las 8 centrales comparadas pagó significativamente más que Guadalaj
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-10 (producto de origen Colima; MXN/kg, mediana por central): más altas en Zacatecas 26.00; Veracruz 25.00; Aguascalientes 23.68; Jalisco 23.33; la más baja, Jalisco 14.50. Cotizó en 15 centrales.
+Cotizaciones del 2026-12-11 (producto de origen Colima; MXN/kg, mediana por central): más altas en Zacatecas 26.00; Veracruz 25.00; Aguascalientes 23.68; Jalisco 23.33; la más baja, Jalisco 14.50. Cotizó en 15 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-10
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-11
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -135,11 +135,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-11
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-12
 
 ## Papaya
 
@@ -193,11 +193,11 @@ Pagaron **más** que Guadalajara · Mercado de Abasto, con diferencia comprobada
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-10 (producto de origen Colima; MXN/kg, mediana por central): más altas en Zacatecas 25.00; Querétaro 23.00; San Luis Potosí 21.00; Jalisco 19.50; la más baja, Jalisco 17.00. Cotizó en 6 centrales.
+Cotizaciones del 2026-12-11 (producto de origen Colima; MXN/kg, mediana por central): más altas en Zacatecas 23.00; Querétaro 23.00; San Luis Potosí 21.00; Jalisco 19.50; la más baja, Jalisco 17.00. Cotizó en 6 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-10
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-11
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -273,11 +273,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-11
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-12
 
 ## Plátano
 
@@ -331,11 +331,11 @@ Pagaron **más** que Querétaro · Mercado de Abasto, con diferencia comprobada:
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-10 (producto de origen Colima; MXN/kg, mediana por central): más altas en Baja California  44.00; Querétaro 23.12; Baja California Sur 22.22; Colima 19.00; la más baja, San Luis Potosí 12.00. Cotizó en 6 centrales.
+Cotizaciones del 2026-12-11 (producto de origen Colima; MXN/kg, mediana por central): más altas en Baja California  44.00; Querétaro 23.12; Baja California Sur 22.22; Colima 20.00; la más baja, San Luis Potosí 12.00. Cotizó en 6 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-10
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-11
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -411,11 +411,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-11
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-12
 
 ## Mango
 
@@ -469,11 +469,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-10 (todos los orígenes; MXN/kg, mediana por central): más altas en Jalisco 82.50; Quintana Roo 65.00; Oaxaca 48.00; Michoacán 46.00; la más baja, Sonora 21.67. Cotizó en 13 centrales.
+Cotizaciones del 2026-12-11 (todos los orígenes; MXN/kg, mediana por central): más altas en Jalisco 82.50; Quintana Roo 65.00; Oaxaca 48.33; Michoacán 46.00; la más baja, Sonora 21.67. Cotizó en 13 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-10
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-11
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -549,11 +549,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-11
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-12
 
 ## Coco
 
@@ -687,11 +687,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-11
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-12
 
 ## Tamarindo
 
@@ -745,11 +745,11 @@ Ninguna de las 1 centrales comparadas pagó significativamente más que Guadalaj
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-10 (producto de origen Colima; MXN/kg, mediana por central): más altas en Jalisco 105.00; Zacatecas 70.00; Coahuila 64.00; Nuevo León 60.00; la más baja, Colima 52.00. Cotizó en 6 centrales.
+Cotizaciones del 2026-12-11 (producto de origen Colima; MXN/kg, mediana por central): más altas en Jalisco 105.00; Zacatecas 65.00; Coahuila 64.00; Nuevo León 60.00; la más baja, Colima 52.00. Cotizó en 6 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-10
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-11
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -825,11 +825,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-11
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-12
 
 ## Guayaba
 
@@ -883,11 +883,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-10 (todos los orígenes; MXN/kg, mediana por central): más altas en Chihuahua 45.00; Guerrero 45.00; Quintana Roo 45.00; Veracruz 36.67; la más baja, San Luis Potosí 10.38. Cotizó en 31 centrales.
+Cotizaciones del 2026-12-11 (todos los orígenes; MXN/kg, mediana por central): más altas en Chihuahua 45.00; Guerrero 45.00; Quintana Roo 45.00; Veracruz 36.67; la más baja, San Luis Potosí 10.38. Cotizó en 31 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-10
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-11
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -963,11 +963,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-11
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-12
 
 ## Aguacate
 
@@ -1021,11 +1021,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-10 (todos los orígenes; MXN/kg, mediana por central): más altas en Sinaloa 93.00; Sinaloa 90.00; Tamaulipas 90.00; Guerrero 75.00; la más baja, Campeche 18.46. Cotizó en 40 centrales.
+Cotizaciones del 2026-12-11 (todos los orígenes; MXN/kg, mediana por central): más altas en Sinaloa 92.00; Sinaloa 90.00; Tamaulipas 90.00; Guerrero 75.00; la más baja, Campeche 18.46. Cotizó en 40 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-10
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-11
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -1101,11 +1101,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-11
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-12
 
 ## Sandía
 
@@ -1159,11 +1159,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-08 (producto de origen Colima; MXN/kg, mediana por central): más altas en Colima 25.00; la más baja, Colima 25.00. Cotizó en 1 centrales.
+Cotizaciones del 2026-12-11 (producto de origen Colima; MXN/kg, mediana por central): más altas en Colima 25.00; la más baja, Colima 25.00. Cotizó en 1 centrales.
 
 - **Confianza:** media — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-08
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-11
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -1239,11 +1239,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-11
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-12
 
 ## Guanábana
 
@@ -1297,11 +1297,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-10 (todos los orígenes; MXN/kg, mediana por central): más altas en Michoacán 50.00; Nayarit 37.00; Nayarit 37.00; la más baja, Nayarit 37.00. Cotizó en 3 centrales.
+Cotizaciones del 2026-12-11 (todos los orígenes; MXN/kg, mediana por central): más altas en Michoacán 50.00; Nayarit 37.00; Nayarit 37.00; la más baja, Nayarit 37.00. Cotizó en 3 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-10
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-11
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -1377,11 +1377,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 71 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 79 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-11
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-12
 
 ## Lo que todavía no responde
 
