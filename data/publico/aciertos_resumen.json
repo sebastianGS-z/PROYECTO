@@ -1,6 +1,6 @@
 {
   "esquema": "oaic-aciertos/1",
-  "generado_utc": "2026-12-12T08:45:20+00:00",
+  "generado_utc": "2026-12-12T10:11:12+00:00",
   "metodo": "Pronóstico a un mes fuera de muestra (walk-forward) del modelo elegido, comparado con el precio real del mes.",
   "advertencia": "El ancho del rango de 80 % se calibró con estos mismos errores, así que su porcentaje de acierto aquí es optimista; la cobertura real se mide con el registro permanente. El error y la dirección sí son fuera de muestra. Los meses en que el precio no cambió (menos de 0.5 %) no cuentan para la dirección.",
   "por_serie": {
