@@ -1,18 +1,18 @@
 {
   "esquema": "tdl-e1-quality/1",
-  "generado_utc": "2026-12-12T04:24:39.575874+00:00",
+  "generado_utc": "2026-12-12T06:43:44.377230+00:00",
   "bronce": "data/bronce",
-  "registros_bronce_parseados": 77895,
-  "registros_plata_validos": 75066,
-  "registros_cuarentena": 33,
+  "registros_bronce_parseados": 77967,
+  "registros_plata_validos": 75120,
+  "registros_cuarentena": 34,
   "registros_rechazados_por_reglas": 0,
-  "registros_duplicados_descartados": 2829,
+  "registros_duplicados_descartados": 2847,
   "conflictos_duplicados": 820,
   "filas_oro": 3811,
   "integridad": "Pandera estricto; SHA-256 Bronce verificado antes de parsear",
   "linaje_oro": {
     "filas_oro_verificadas": 3811,
-    "referencias_bronce_precio": 74107,
+    "referencias_bronce_precio": 74161,
     "referencias_bronce_clima": 38634,
     "campos": [
       "linaje_precios_bronce",
@@ -29,7 +29,7 @@
     "regla": "No se imputan precios ni precipitación. MAR/MCAR/MNAR no se prueban solo con valores observados; se reportan asociaciones descriptivas.",
     "variables": {
       "precio_min": {
-        "n_aplicable": 74107,
+        "n_aplicable": 74161,
         "faltantes": 0,
         "porcentaje": 0.0,
         "mecanismo": "sin_faltantes",
@@ -75,7 +75,7 @@
         "decision_imputacion": "no_imputar: una cotización ausente no se deduce de las restantes"
       },
       "precio_max": {
-        "n_aplicable": 74107,
+        "n_aplicable": 74161,
         "faltantes": 0,
         "porcentaje": 0.0,
         "mecanismo": "sin_faltantes",
@@ -121,7 +121,7 @@
         "decision_imputacion": "no_imputar: una cotización ausente no se deduce de las restantes"
       },
       "precio_frecuente": {
-        "n_aplicable": 74107,
+        "n_aplicable": 74161,
         "faltantes": 0,
         "porcentaje": 0.0,
         "mecanismo": "sin_faltantes",
@@ -167,8 +167,8 @@
         "decision_imputacion": "no_imputar: una cotización ausente no se deduce de las restantes"
       },
       "precio_min_kg": {
-        "n_aplicable": 74107,
-        "faltantes": 2398,
+        "n_aplicable": 74161,
+        "faltantes": 2401,
         "porcentaje": 3.24,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
@@ -197,7 +197,7 @@
             "101": 0.0,
             "140": 0.0627,
             "141": 0.0,
-            "160": 0.0957,
+            "160": 0.0947,
             "190": 0.0,
             "20": 0.0,
             "220": 0.0,
@@ -207,14 +207,14 @@
             "320": 0.0,
             "33": 0.0,
             "50": 0.0,
-            "80": 0.0174
+            "80": 0.0186
           }
         },
         "decision_imputacion": "no_imputar: una cotización ausente no se deduce de las restantes"
       },
       "precio_max_kg": {
-        "n_aplicable": 74107,
-        "faltantes": 2398,
+        "n_aplicable": 74161,
+        "faltantes": 2401,
         "porcentaje": 3.24,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
@@ -243,7 +243,7 @@
             "101": 0.0,
             "140": 0.0627,
             "141": 0.0,
-            "160": 0.0957,
+            "160": 0.0947,
             "190": 0.0,
             "20": 0.0,
             "220": 0.0,
@@ -253,14 +253,14 @@
             "320": 0.0,
             "33": 0.0,
             "50": 0.0,
-            "80": 0.0174
+            "80": 0.0186
           }
         },
         "decision_imputacion": "no_imputar: una cotización ausente no se deduce de las restantes"
       },
       "precio_frecuente_kg": {
-        "n_aplicable": 74107,
-        "faltantes": 2398,
+        "n_aplicable": 74161,
+        "faltantes": 2401,
         "porcentaje": 3.24,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
@@ -289,7 +289,7 @@
             "101": 0.0,
             "140": 0.0627,
             "141": 0.0,
-            "160": 0.0957,
+            "160": 0.0947,
             "190": 0.0,
             "20": 0.0,
             "220": 0.0,
@@ -299,19 +299,19 @@
             "320": 0.0,
             "33": 0.0,
             "50": 0.0,
-            "80": 0.0174
+            "80": 0.0186
           }
         },
         "decision_imputacion": "no_imputar: una cotización ausente no se deduce de las restantes"
       },
       "tavg_c": {
-        "n_aplicable": 1136,
-        "faltantes": 263,
-        "porcentaje": 23.15,
+        "n_aplicable": 1137,
+        "faltantes": 264,
+        "porcentaje": 23.22,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
           "estacion": {
-            "MXM00076654": 0.2315
+            "MXM00076654": 0.2322
           },
           "mes": {
             "1": 0.3763,
@@ -325,19 +325,19 @@
             "9": 0.1667,
             "10": 0.1613,
             "11": 0.2333,
-            "12": 0.3981
+            "12": 0.4038
           }
         },
         "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
       },
       "tmax_c": {
-        "n_aplicable": 1136,
-        "faltantes": 461,
-        "porcentaje": 40.58,
+        "n_aplicable": 1137,
+        "faltantes": 462,
+        "porcentaje": 40.63,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
           "estacion": {
-            "MXM00076654": 0.4058
+            "MXM00076654": 0.4063
           },
           "mes": {
             "1": 0.4946,
@@ -351,19 +351,19 @@
             "9": 0.4333,
             "10": 0.3226,
             "11": 0.4583,
-            "12": 0.5631
+            "12": 0.5673
           }
         },
         "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
       },
       "tmin_c": {
-        "n_aplicable": 1136,
-        "faltantes": 461,
-        "porcentaje": 40.58,
+        "n_aplicable": 1137,
+        "faltantes": 462,
+        "porcentaje": 40.63,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
           "estacion": {
-            "MXM00076654": 0.4058
+            "MXM00076654": 0.4063
           },
           "mes": {
             "1": 0.4946,
@@ -377,19 +377,19 @@
             "9": 0.4333,
             "10": 0.3226,
             "11": 0.4583,
-            "12": 0.5631
+            "12": 0.5673
           }
         },
         "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
       },
       "prcp_mm": {
-        "n_aplicable": 1136,
-        "faltantes": 706,
-        "porcentaje": 62.15,
+        "n_aplicable": 1137,
+        "faltantes": 707,
+        "porcentaje": 62.18,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
           "estacion": {
-            "MXM00076654": 0.6215
+            "MXM00076654": 0.6218
           },
           "mes": {
             "1": 0.6667,
@@ -403,7 +403,7 @@
             "9": 0.5111,
             "10": 0.4409,
             "11": 0.6,
-            "12": 0.4078
+            "12": 0.4135
           }
         },
         "decision_imputacion": "no_imputar: precipitación es episódica; ausencia no significa cero"
@@ -411,19 +411,19 @@
     },
     "calendario_climatico": {
       "inicio_calendario_esperado": "2023-11-01",
-      "fin_calendario_esperado": "2026-12-10",
+      "fin_calendario_esperado": "2026-12-11",
       "inicio_ultima_serie_observada": "2023-11-01",
       "fin_ultima_serie_observada": "2026-12-02",
-      "dias_calendario_esperados": 1136,
+      "dias_calendario_esperados": 1137,
       "dias_con_algun_dato": 931,
-      "dias_sin_registro_util": 205,
+      "dias_sin_registro_util": 206,
       "nota": "Rango derivado de fechas válidas. No incluye posibles faltantes anteriores o posteriores al rango observado."
     }
   },
   "transformaciones": {
     "atipicos": {
       "precio_min": {
-        "filas_marcadas": 1681,
+        "filas_marcadas": 1670,
         "grupos_evaluados": 93,
         "metodos": [
           "IQR 1.5×",
@@ -432,7 +432,7 @@
         "tratamiento": "se conserva el original; *_analisis aplica winsorización IQR para el modelado"
       },
       "precio_max": {
-        "filas_marcadas": 1999,
+        "filas_marcadas": 1990,
         "grupos_evaluados": 93,
         "metodos": [
           "IQR 1.5×",
@@ -441,7 +441,7 @@
         "tratamiento": "se conserva el original; *_analisis aplica winsorización IQR para el modelado"
       },
       "precio_frecuente": {
-        "filas_marcadas": 1765,
+        "filas_marcadas": 1754,
         "grupos_evaluados": 93,
         "metodos": [
           "IQR 1.5×",
@@ -450,7 +450,7 @@
         "tratamiento": "se conserva el original; *_analisis aplica winsorización IQR para el modelado"
       },
       "precio_min_kg": {
-        "filas_marcadas": 1697,
+        "filas_marcadas": 1689,
         "grupos_evaluados": 90,
         "metodos": [
           "IQR 1.5×",
@@ -459,7 +459,7 @@
         "tratamiento": "se conserva el original; *_analisis aplica winsorización IQR para el modelado"
       },
       "precio_max_kg": {
-        "filas_marcadas": 2000,
+        "filas_marcadas": 1994,
         "grupos_evaluados": 90,
         "metodos": [
           "IQR 1.5×",
@@ -468,7 +468,7 @@
         "tratamiento": "se conserva el original; *_analisis aplica winsorización IQR para el modelado"
       },
       "precio_frecuente_kg": {
-        "filas_marcadas": 1773,
+        "filas_marcadas": 1765,
         "grupos_evaluados": 90,
         "metodos": [
           "IQR 1.5×",
@@ -518,43 +518,43 @@
         "metodo": "Min-Max y Z-Score poblacional sobre *_analisis (original o winsorizado); parámetros completos en el reporte",
         "minimo": 4.8,
         "maximo": 1670.0,
-        "media": 186.4280766324369,
-        "desviacion": 201.80415222653608
+        "media": 186.4118856272165,
+        "desviacion": 201.86903453981841
       },
       "precio_max": {
         "metodo": "Min-Max y Z-Score poblacional sobre *_analisis (original o winsorizado); parámetros completos en el reporte",
         "minimo": 5.0,
         "maximo": 1700.0,
-        "media": 222.25190940127115,
-        "desviacion": 242.58369800267707
+        "media": 222.22189729102897,
+        "desviacion": 242.62558768069198
       },
       "precio_frecuente": {
         "metodo": "Min-Max y Z-Score poblacional sobre *_analisis (original o winsorizado); parámetros completos en el reporte",
         "minimo": 4.8,
         "maximo": 1700.0,
-        "media": 195.96450807616014,
-        "desviacion": 212.2668038154165
+        "media": 195.9478531505778,
+        "desviacion": 212.3306139631356
       },
       "precio_min_kg": {
         "metodo": "Min-Max y Z-Score poblacional sobre *_analisis (original o winsorizado); parámetros completos en el reporte",
         "minimo": 2.2222222222222223,
         "maximo": 94.44444444444444,
-        "media": 19.99373089936362,
-        "desviacion": 12.69073918130434
+        "media": 19.99692295034981,
+        "desviacion": 12.692888555294584
       },
       "precio_max_kg": {
         "metodo": "Min-Max y Z-Score poblacional sobre *_analisis (original o winsorizado); parámetros completos en el reporte",
         "minimo": 2.7777777777777777,
         "maximo": 98.0,
-        "media": 23.55808834650338,
-        "desviacion": 14.672315564375202
+        "media": 23.560839342184135,
+        "desviacion": 14.673172200506086
       },
       "precio_frecuente_kg": {
         "metodo": "Min-Max y Z-Score poblacional sobre *_analisis (original o winsorizado); parámetros completos en el reporte",
         "minimo": 2.2222222222222223,
         "maximo": 92.5,
-        "media": 20.82829662979851,
-        "desviacion": 13.037551885391208
+        "media": 20.832080243865967,
+        "desviacion": 13.040176254656775
       },
       "tavg_c": {
         "metodo": "Min-Max y Z-Score poblacional sobre *_analisis (original o winsorizado); parámetros completos en el reporte",
@@ -641,19 +641,19 @@
   "cuarentena": "cada fila incluye ruta, hash cuando disponible, motivo y representación del registro original",
   "normalizacion_precio_kg": {
     "regla": "precio de la presentación dividido entre kg declarados explícitamente por SNIIM; sin peso verificable permanece nulo",
-    "cotizaciones_totales": 74107,
-    "cotizaciones_con_precio_frecuente_kg": 71709,
+    "cotizaciones_totales": 74161,
+    "cotizaciones_con_precio_frecuente_kg": 71760,
     "por_presentacion": {
       "Arpilla de 15 kg.": {
-        "registros": 1070,
-        "convertibles": 1070,
+        "registros": 1072,
+        "convertibles": 1072,
         "kg_por_unidad": [
           15.0
         ]
       },
       "Arpilla de 19 kg.": {
-        "registros": 1560,
-        "convertibles": 1560,
+        "registros": 1562,
+        "convertibles": 1562,
         "kg_por_unidad": [
           19.0
         ]
@@ -666,8 +666,8 @@
         ]
       },
       "Arpilla de 30 kg.": {
-        "registros": 18,
-        "convertibles": 18,
+        "registros": 20,
+        "convertibles": 20,
         "kg_por_unidad": [
           30.0
         ]
@@ -708,36 +708,36 @@
         ]
       },
       "Caja de 18 kg.": {
-        "registros": 13096,
-        "convertibles": 13096,
+        "registros": 13101,
+        "convertibles": 13101,
         "kg_por_unidad": [
           18.0
         ]
       },
       "Caja de 19 kg.": {
-        "registros": 735,
-        "convertibles": 735,
+        "registros": 736,
+        "convertibles": 736,
         "kg_por_unidad": [
           19.0
         ]
       },
       "Caja de 20 kg.": {
-        "registros": 3538,
-        "convertibles": 3538,
+        "registros": 3539,
+        "convertibles": 3539,
         "kg_por_unidad": [
           20.0
         ]
       },
       "Caja de 28 kg.": {
-        "registros": 3524,
-        "convertibles": 3524,
+        "registros": 3525,
+        "convertibles": 3525,
         "kg_por_unidad": [
           28.0
         ]
       },
       "Caja de 30 kg.": {
-        "registros": 543,
-        "convertibles": 543,
+        "registros": 544,
+        "convertibles": 544,
         "kg_por_unidad": [
           30.0
         ]
@@ -757,35 +757,35 @@
         ]
       },
       "Caja de 7 kg.": {
-        "registros": 283,
-        "convertibles": 283,
+        "registros": 284,
+        "convertibles": 284,
         "kg_por_unidad": [
           7.0
         ]
       },
       "Caja de 8 kg.": {
-        "registros": 2193,
-        "convertibles": 2193,
+        "registros": 2194,
+        "convertibles": 2194,
         "kg_por_unidad": [
           8.0
         ]
       },
       "Caja de 9 kg.": {
-        "registros": 6925,
-        "convertibles": 6925,
+        "registros": 6928,
+        "convertibles": 6928,
         "kg_por_unidad": [
           9.0
         ]
       },
       "Kilogramo": {
-        "registros": 30328,
-        "convertibles": 30328,
+        "registros": 30359,
+        "convertibles": 30359,
         "kg_por_unidad": [
           1.0
         ]
       },
       "Pieza": {
-        "registros": 2398,
+        "registros": 2401,
         "convertibles": 0,
         "kg_por_unidad": []
       }
