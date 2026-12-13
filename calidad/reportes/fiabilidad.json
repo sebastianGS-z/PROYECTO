@@ -1,6 +1,6 @@
 {
   "esquema": "oaic-fiabilidad/1",
-  "generado_utc": "2026-12-13T05:30:55+00:00",
+  "generado_utc": "2026-12-13T06:55:58+00:00",
   "definiciones": {
     "operativo": "≥1 ejecución diaria programada y ninguna fuente fallida/parcial",
     "falla": "inicio de una racha de días caídos (sin ejecución o con fuente fallida/parcial)",
@@ -52,28 +52,28 @@
   },
   "por_fuente": {
     "noaa_ncei": {
-      "ejecuciones": 59,
+      "ejecuciones": 60,
       "tasa_exito_tecnico": 1.0,
-      "tasa_con_datos_nuevos": 0.7119,
+      "tasa_con_datos_nuevos": 0.7167,
       "estados": {
-        "exitosa": 42,
+        "exitosa": 43,
         "sin_resultados": 17
       },
-      "duracion_s_mediana": 1.95,
+      "duracion_s_mediana": 1.96,
       "duracion_s_max": 18.35,
       "ultimo_dia_con_datos_nuevos": "2026-12-13",
       "dias_desde_ultimo_dato_nuevo": 0
     },
     "sniim": {
-      "ejecuciones": 59,
-      "tasa_exito_tecnico": 0.9831,
-      "tasa_con_datos_nuevos": 0.7458,
+      "ejecuciones": 60,
+      "tasa_exito_tecnico": 0.9833,
+      "tasa_con_datos_nuevos": 0.7333,
       "estados": {
         "exitosa": 44,
-        "sin_resultados": 14,
+        "sin_resultados": 15,
         "parcial": 1
       },
-      "duracion_s_mediana": 280.83,
+      "duracion_s_mediana": 282.27,
       "duracion_s_max": 430.93,
       "ultimo_dia_con_datos_nuevos": "2026-12-13",
       "dias_desde_ultimo_dato_nuevo": 0
@@ -85,8 +85,8 @@
   },
   "puntualidad_schedule": {
     "cron_utc": "03:00",
-    "ejecuciones": 52,
-    "retraso_h_mediana": 6.92,
+    "ejecuciones": 53,
+    "retraso_h_mediana": 6.88,
     "retraso_h_max": 20.58
   },
   "objetivo_OQ1": {
@@ -508,14 +508,14 @@
     },
     {
       "dia": "2026-12-13",
-      "ejecuciones": 2,
+      "ejecuciones": 3,
       "operativo": true,
       "fuentes_con_datos_nuevos": [
         "noaa_ncei",
         "sniim"
       ],
       "estados": {
-        "sniim": "exitosa",
+        "sniim": "sin_resultados",
         "noaa_ncei": "exitosa"
       },
       "motivo_caida": null

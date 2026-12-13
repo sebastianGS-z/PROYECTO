@@ -1,12 +1,12 @@
 {
   "esquema": "tdl-e1-quality/1",
-  "generado_utc": "2026-12-13T05:25:14.960278+00:00",
+  "generado_utc": "2026-12-13T06:50:31.218740+00:00",
   "bronce": "data/bronce",
-  "registros_bronce_parseados": 78261,
+  "registros_bronce_parseados": 78281,
   "registros_plata_validos": 75123,
   "registros_cuarentena": 38,
   "registros_rechazados_por_reglas": 0,
-  "registros_duplicados_descartados": 3138,
+  "registros_duplicados_descartados": 3158,
   "conflictos_duplicados": 820,
   "filas_oro": 3811,
   "integridad": "Pandera estricto; SHA-256 Bronce verificado antes de parsear",
@@ -305,13 +305,13 @@
         "decision_imputacion": "no_imputar: una cotización ausente no se deduce de las restantes"
       },
       "tavg_c": {
-        "n_aplicable": 1137,
-        "faltantes": 263,
-        "porcentaje": 23.13,
+        "n_aplicable": 1138,
+        "faltantes": 264,
+        "porcentaje": 23.2,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
           "estacion": {
-            "MXM00076654": 0.2313
+            "MXM00076654": 0.232
           },
           "mes": {
             "1": 0.3763,
@@ -325,19 +325,19 @@
             "9": 0.1667,
             "10": 0.1613,
             "11": 0.2333,
-            "12": 0.3942
+            "12": 0.4
           }
         },
         "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
       },
       "tmax_c": {
-        "n_aplicable": 1137,
-        "faltantes": 461,
-        "porcentaje": 40.55,
+        "n_aplicable": 1138,
+        "faltantes": 462,
+        "porcentaje": 40.6,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
           "estacion": {
-            "MXM00076654": 0.4055
+            "MXM00076654": 0.406
           },
           "mes": {
             "1": 0.4946,
@@ -351,19 +351,19 @@
             "9": 0.4333,
             "10": 0.3226,
             "11": 0.4583,
-            "12": 0.5577
+            "12": 0.5619
           }
         },
         "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
       },
       "tmin_c": {
-        "n_aplicable": 1137,
-        "faltantes": 461,
-        "porcentaje": 40.55,
+        "n_aplicable": 1138,
+        "faltantes": 462,
+        "porcentaje": 40.6,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
           "estacion": {
-            "MXM00076654": 0.4055
+            "MXM00076654": 0.406
           },
           "mes": {
             "1": 0.4946,
@@ -377,19 +377,19 @@
             "9": 0.4333,
             "10": 0.3226,
             "11": 0.4583,
-            "12": 0.5577
+            "12": 0.5619
           }
         },
         "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
       },
       "prcp_mm": {
-        "n_aplicable": 1137,
-        "faltantes": 704,
-        "porcentaje": 61.92,
+        "n_aplicable": 1138,
+        "faltantes": 705,
+        "porcentaje": 61.95,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
           "estacion": {
-            "MXM00076654": 0.6192
+            "MXM00076654": 0.6195
           },
           "mes": {
             "1": 0.6667,
@@ -403,7 +403,7 @@
             "9": 0.5111,
             "10": 0.4409,
             "11": 0.6,
-            "12": 0.3846
+            "12": 0.3905
           }
         },
         "decision_imputacion": "no_imputar: precipitación es episódica; ausencia no significa cero"
@@ -411,12 +411,12 @@
     },
     "calendario_climatico": {
       "inicio_calendario_esperado": "2023-11-01",
-      "fin_calendario_esperado": "2026-12-11",
+      "fin_calendario_esperado": "2026-12-12",
       "inicio_ultima_serie_observada": "2023-11-01",
       "fin_ultima_serie_observada": "2026-12-05",
-      "dias_calendario_esperados": 1137,
+      "dias_calendario_esperados": 1138,
       "dias_con_algun_dato": 934,
-      "dias_sin_registro_util": 203,
+      "dias_sin_registro_util": 204,
       "nota": "Rango derivado de fechas válidas. No incluye posibles faltantes anteriores o posteriores al rango observado."
     }
   },
