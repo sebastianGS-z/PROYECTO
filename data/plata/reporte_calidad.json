@@ -1,19 +1,19 @@
 {
   "esquema": "tdl-e1-quality/1",
-  "generado_utc": "2026-12-13T07:54:28.849973+00:00",
+  "generado_utc": "2026-12-14T02:41:07.924625+00:00",
   "bronce": "data/bronce",
-  "registros_bronce_parseados": 78301,
-  "registros_plata_validos": 75123,
+  "registros_bronce_parseados": 78323,
+  "registros_plata_validos": 75125,
   "registros_cuarentena": 38,
   "registros_rechazados_por_reglas": 0,
-  "registros_duplicados_descartados": 3178,
+  "registros_duplicados_descartados": 3198,
   "conflictos_duplicados": 820,
   "filas_oro": 3811,
   "integridad": "Pandera estricto; SHA-256 Bronce verificado antes de parsear",
   "linaje_oro": {
     "filas_oro_verificadas": 3811,
     "referencias_bronce_precio": 74161,
-    "referencias_bronce_clima": 38796,
+    "referencias_bronce_clima": 38904,
     "campos": [
       "linaje_precios_bronce",
       "linaje_clima_bronce"
@@ -306,12 +306,12 @@
       },
       "tavg_c": {
         "n_aplicable": 1138,
-        "faltantes": 264,
-        "porcentaje": 23.2,
+        "faltantes": 263,
+        "porcentaje": 23.11,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
           "estacion": {
-            "MXM00076654": 0.232
+            "MXM00076654": 0.2311
           },
           "mes": {
             "1": 0.3763,
@@ -325,19 +325,19 @@
             "9": 0.1667,
             "10": 0.1613,
             "11": 0.2333,
-            "12": 0.4
+            "12": 0.3905
           }
         },
         "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
       },
       "tmax_c": {
         "n_aplicable": 1138,
-        "faltantes": 462,
-        "porcentaje": 40.6,
+        "faltantes": 461,
+        "porcentaje": 40.51,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
           "estacion": {
-            "MXM00076654": 0.406
+            "MXM00076654": 0.4051
           },
           "mes": {
             "1": 0.4946,
@@ -351,19 +351,19 @@
             "9": 0.4333,
             "10": 0.3226,
             "11": 0.4583,
-            "12": 0.5619
+            "12": 0.5524
           }
         },
         "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
       },
       "tmin_c": {
         "n_aplicable": 1138,
-        "faltantes": 462,
-        "porcentaje": 40.6,
+        "faltantes": 461,
+        "porcentaje": 40.51,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
           "estacion": {
-            "MXM00076654": 0.406
+            "MXM00076654": 0.4051
           },
           "mes": {
             "1": 0.4946,
@@ -377,19 +377,19 @@
             "9": 0.4333,
             "10": 0.3226,
             "11": 0.4583,
-            "12": 0.5619
+            "12": 0.5524
           }
         },
         "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
       },
       "prcp_mm": {
         "n_aplicable": 1138,
-        "faltantes": 705,
-        "porcentaje": 61.95,
+        "faltantes": 703,
+        "porcentaje": 61.78,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
           "estacion": {
-            "MXM00076654": 0.6195
+            "MXM00076654": 0.6178
           },
           "mes": {
             "1": 0.6667,
@@ -403,7 +403,7 @@
             "9": 0.5111,
             "10": 0.4409,
             "11": 0.6,
-            "12": 0.3905
+            "12": 0.3714
           }
         },
         "decision_imputacion": "no_imputar: precipitación es episódica; ausencia no significa cero"
@@ -413,10 +413,10 @@
       "inicio_calendario_esperado": "2023-11-01",
       "fin_calendario_esperado": "2026-12-12",
       "inicio_ultima_serie_observada": "2023-11-01",
-      "fin_ultima_serie_observada": "2026-12-05",
+      "fin_ultima_serie_observada": "2026-12-07",
       "dias_calendario_esperados": 1138,
-      "dias_con_algun_dato": 934,
-      "dias_sin_registro_util": 204,
+      "dias_con_algun_dato": 936,
+      "dias_sin_registro_util": 202,
       "nota": "Rango derivado de fechas válidas. No incluye posibles faltantes anteriores o posteriores al rango observado."
     }
   },
@@ -560,22 +560,22 @@
         "metodo": "Min-Max y Z-Score poblacional sobre *_analisis (original o winsorizado); parámetros completos en el reporte",
         "minimo": 20.700000000000003,
         "maximo": 34.2,
-        "media": 27.357894736842105,
-        "desviacion": 2.285095105481078
+        "media": 27.354285714285716,
+        "desviacion": 2.2862799300101786
       },
       "tmax_c": {
         "metodo": "Min-Max y Z-Score poblacional sobre *_analisis (original o winsorizado); parámetros completos en el reporte",
         "minimo": 25.45,
         "maximo": 37.85000000000001,
-        "media": 31.705473372781068,
-        "desviacion": 2.3612376870979057
+        "media": 31.70369276218612,
+        "desviacion": 2.359947289329028
       },
       "tmin_c": {
         "metodo": "Min-Max y Z-Score poblacional sobre *_analisis (original o winsorizado); parámetros completos en el reporte",
         "minimo": 13.3,
         "maximo": 29.2,
-        "media": 22.82130177514793,
-        "desviacion": 3.706533743030232
+        "media": 22.816838995568684,
+        "desviacion": 3.7056123420186977
       },
       "prcp_mm": {
         "metodo": "Min-Max y Z-Score poblacional sobre *_analisis (original o winsorizado); parámetros completos en el reporte",
