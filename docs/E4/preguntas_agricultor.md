@@ -7,7 +7,7 @@
 
 ### 1. ¿A cuánto se va a pagar el limón el próximo mes?
 
-En Guadalajara · Mercado de Abasto (Limón c/semilla # 5 - Primera) se espera alrededor de **22.66 MXN/kg** para 2026-12. 4 de cada 5 veces el precio cae entre 14.97 y 30.36 MXN/kg; 19 de cada 20, entre 13.00 y 32.32. En lo que va de 2026-12 (13 cotizaciones) el precio observado es **24.10 MXN/kg** (+6 % frente al pronóstico). Va en línea con el pronóstico.
+En Guadalajara · Mercado de Abasto (Limón c/semilla # 5 - Primera) se espera alrededor de **22.66 MXN/kg** para 2026-12. 4 de cada 5 veces el precio cae entre 14.97 y 30.36 MXN/kg; 19 de cada 20, entre 13.00 y 32.32. En lo que va de 2026-12 (14 cotizaciones) el precio observado es **24.05 MXN/kg** (+6 % frente al pronóstico). Va en línea con el pronóstico.
 
 - **Confianza:** media — error típico 15 % en 6 meses no vistos; el rango de 80 % acertó en 92 % de esos meses; 77 meses de historia
 - **Qué hacer:** Planee con el rango, no con el número exacto; si su costo de producción está cerca del mínimo del rango, asegure parte del volumen con un acuerdo de precio.
@@ -55,11 +55,11 @@ Ninguna de las 8 centrales comparadas pagó significativamente más que Guadalaj
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-17 (producto de origen Colima; MXN/kg, mediana por central): más altas en Zacatecas 26.00; Tabasco 25.00; Aguascalientes 23.68; Veracruz 23.50; la más baja, Chihuahua 15.00. Cotizó en 15 centrales.
+Cotizaciones del 2026-12-18 (producto de origen Colima; MXN/kg, mediana por central): más altas en Colima 32.00; Zacatecas 26.00; Tabasco 25.00; Aguascalientes 23.68; la más baja, Chihuahua 15.00. Cotizó en 15 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-17
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-18
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -135,11 +135,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 93 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-18
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-19
 
 ## Papaya
 
@@ -193,11 +193,11 @@ Pagaron **más** que Guadalajara · Mercado de Abasto, con diferencia comprobada
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-17 (producto de origen Colima; MXN/kg, mediana por central): más altas en Zacatecas 23.00; San Luis Potosí 21.00; Querétaro 20.00; Colima 18.00; la más baja, Jalisco 15.50. Cotizó en 6 centrales.
+Cotizaciones del 2026-12-18 (producto de origen Colima; MXN/kg, mediana por central): más altas en Zacatecas 23.00; San Luis Potosí 21.00; Querétaro 19.00; Colima 18.00; la más baja, Jalisco 15.50. Cotizó en 6 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-17
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-18
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -257,7 +257,7 @@ Cierre agrícola 2025: Tecomán: 81,902 t a 7.70 MXN/kg; Ixtlahuacán: 32,256 t 
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 153.9 millones a 12 países (código HS 080720). Principales compradores: USA (USD 135.4 millones, 12.43 MXN/kg, +47 % desde 2019); Canada (USD 17.4 millones, 27.10 MXN/kg, +61 % desde 2019); Germany (USD 1.0 millones, 49.36 MXN/kg, +93 % desde 2019); Netherlands (USD 0.0 millones, 52.14 MXN/kg, -61 % desde 2019). El valor promedio de exportación fue **13.32 MXN/kg** frente a 20.46 MXN/kg en las centrales nacionales (origen Colima, últimos 12 meses): **-35 %**. Mercados grandes donde México vende poco: Portugal (importa USD 34 millones; México tiene 0.0 %); Germany (importa USD 26 millones; México tiene 4.0 %); Spain (importa USD 22 millones; México tiene 0.0 %).
+En 2024 México exportó USD 153.9 millones a 12 países (código HS 080720). Principales compradores: USA (USD 135.4 millones, 12.43 MXN/kg, +47 % desde 2019); Canada (USD 17.4 millones, 27.10 MXN/kg, +61 % desde 2019); Germany (USD 1.0 millones, 49.36 MXN/kg, +93 % desde 2019); Netherlands (USD 0.0 millones, 52.14 MXN/kg, -61 % desde 2019). El valor promedio de exportación fue **13.32 MXN/kg** frente a 20.45 MXN/kg en las centrales nacionales (origen Colima, últimos 12 meses): **-35 %**. Mercados grandes donde México vende poco: Portugal (importa USD 34 millones; México tiene 0.0 %); Germany (importa USD 26 millones; México tiene 4.0 %); Spain (importa USD 22 millones; México tiene 0.0 %).
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor)
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -273,11 +273,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 93 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-18
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-19
 
 ## Plátano
 
@@ -331,11 +331,11 @@ Pagaron **más** que Querétaro · Mercado de Abasto, con diferencia comprobada:
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-17 (producto de origen Colima; MXN/kg, mediana por central): más altas en Baja California  44.00; Baja California Sur 22.22; Querétaro 21.88; Colima 19.00; la más baja, San Luis Potosí 10.50. Cotizó en 6 centrales.
+Cotizaciones del 2026-12-18 (producto de origen Colima; MXN/kg, mediana por central): más altas en Baja California  44.00; Baja California Sur 22.22; Colima 20.00; Querétaro 20.00; la más baja, San Luis Potosí 10.50. Cotizó en 6 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-17
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-18
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -395,7 +395,7 @@ Cierre agrícola 2025: Tecomán: 296,573 t a 4.89 MXN/kg; Manzanillo: 64,581 t a
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 299.0 millones a 21 países (código HS 080390). Principales compradores: USA (USD 197.9 millones, 12.27 MXN/kg, -19 % desde 2019); Japan (USD 62.3 millones, 17.95 MXN/kg, +30 % desde 2019); Canada (USD 24.4 millones, 17.56 MXN/kg, +24 % desde 2019); China (USD 13.3 millones, 16.86 MXN/kg). El valor promedio de exportación fue **13.68 MXN/kg** frente a 21.85 MXN/kg en las centrales nacionales (origen Colima, últimos 12 meses): **-37 %**. Mercados grandes donde México vende poco: USA (importa USD 2,829 millones; México tiene 7.0 %); Germany (importa USD 1,090 millones; México tiene 0.0 %); Japan (importa USD 973 millones; México tiene 6.4 %). Nota: HS 080390 son plátanos frescos o secos, excepto plátano macho.
+En 2024 México exportó USD 299.0 millones a 21 países (código HS 080390). Principales compradores: USA (USD 197.9 millones, 12.27 MXN/kg, -19 % desde 2019); Japan (USD 62.3 millones, 17.95 MXN/kg, +30 % desde 2019); Canada (USD 24.4 millones, 17.56 MXN/kg, +24 % desde 2019); China (USD 13.3 millones, 16.86 MXN/kg). El valor promedio de exportación fue **13.68 MXN/kg** frente a 21.86 MXN/kg en las centrales nacionales (origen Colima, últimos 12 meses): **-37 %**. Mercados grandes donde México vende poco: USA (importa USD 2,829 millones; México tiene 7.0 %); Germany (importa USD 1,090 millones; México tiene 0.0 %); Japan (importa USD 973 millones; México tiene 6.4 %). Nota: HS 080390 son plátanos frescos o secos, excepto plátano macho.
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor); el código HS agrupa varias frutas
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -411,11 +411,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 93 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-18
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-19
 
 ## Mango
 
@@ -469,11 +469,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-17 (todos los orígenes; MXN/kg, mediana por central): más altas en Jalisco 82.50; Quintana Roo 65.00; Coahuila 49.00; Oaxaca 47.67; la más baja, Sonora 21.67. Cotizó en 14 centrales.
+Cotizaciones del 2026-12-18 (todos los orígenes; MXN/kg, mediana por central): más altas en Jalisco 82.50; Quintana Roo 65.00; Coahuila 49.00; Oaxaca 47.33; la más baja, Sonora 21.67. Cotizó en 14 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-17
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-18
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -533,7 +533,7 @@ Cierre agrícola 2025: Manzanillo: 30,022 t a 5.38 MXN/kg; Tecomán: 20,666 t a 
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 725.1 millones a 54 países (código HS 080450). Principales compradores: USA (USD 571.3 millones, 27.37 MXN/kg, +53 % desde 2019); Canada (USD 101.1 millones, 38.75 MXN/kg, +47 % desde 2019); Spain (USD 13.8 millones, 101.09 MXN/kg, +85 % desde 2019); Germany (USD 10.6 millones, 72.55 MXN/kg, +572 % desde 2019). El valor promedio de exportación fue **30.08 MXN/kg** frente a 30.42 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **-1 %**. Mercados grandes donde México vende poco: China (importa USD 676 millones; México tiene 0.0 %); Netherlands (importa USD 309 millones; México tiene 0.6 %); United Kingdom (importa USD 285 millones; México tiene 1.7 %). Nota: HS 080450 agrupa guayaba, mango y mangostán.
+En 2024 México exportó USD 725.1 millones a 54 países (código HS 080450). Principales compradores: USA (USD 571.3 millones, 27.37 MXN/kg, +53 % desde 2019); Canada (USD 101.1 millones, 38.75 MXN/kg, +47 % desde 2019); Spain (USD 13.8 millones, 101.09 MXN/kg, +85 % desde 2019); Germany (USD 10.6 millones, 72.55 MXN/kg, +572 % desde 2019). El valor promedio de exportación fue **30.08 MXN/kg** frente a 30.49 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **-1 %**. Mercados grandes donde México vende poco: China (importa USD 676 millones; México tiene 0.0 %); Netherlands (importa USD 309 millones; México tiene 0.6 %); United Kingdom (importa USD 285 millones; México tiene 1.7 %). Nota: HS 080450 agrupa guayaba, mango y mangostán.
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor); el código HS agrupa varias frutas
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -549,11 +549,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 93 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-18
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-19
 
 ## Coco
 
@@ -687,11 +687,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 93 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-18
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-19
 
 ## Tamarindo
 
@@ -745,11 +745,11 @@ Ninguna de las 1 centrales comparadas pagó significativamente más que Guadalaj
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-17 (producto de origen Colima; MXN/kg, mediana por central): más altas en Jalisco 105.00; Coahuila 65.00; Zacatecas 65.00; Nuevo León 60.00; la más baja, Colima 52.00. Cotizó en 6 centrales.
+Cotizaciones del 2026-12-18 (producto de origen Colima; MXN/kg, mediana por central): más altas en Jalisco 105.00; Coahuila 65.00; Zacatecas 65.00; Nuevo León 60.00; la más baja, Colima 52.00. Cotizó en 6 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-17
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-18
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -809,7 +809,7 @@ Cierre agrícola 2025: Coquimatlán: 4,941 t a 11.28 MXN/kg; Colima: 2,426 t a 8
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 5.1 millones a 22 países (código HS 081340). Principales compradores: USA (USD 4.4 millones, 58.83 MXN/kg, -30 % desde 2019); Canada (USD 0.5 millones, 273.91 MXN/kg, -43 % desde 2019); Saudi Arabia (USD 0.1 millones, 123.20 MXN/kg); United Kingdom (USD 0.1 millones, 107.53 MXN/kg). El valor promedio de exportación fue **65.34 MXN/kg** frente a 45.27 MXN/kg en las centrales nacionales (origen Colima, últimos 12 meses): **+44 %**. Mercados grandes donde México vende poco: USA (importa USD 208 millones; México tiene 2.1 %); China (importa USD 196 millones; México tiene 0.0 %); Germany (importa USD 127 millones; México tiene 0.0 %). Nota: HS 081340 agrupa tamarindo y otras frutas secas.
+En 2024 México exportó USD 5.1 millones a 22 países (código HS 081340). Principales compradores: USA (USD 4.4 millones, 58.83 MXN/kg, -30 % desde 2019); Canada (USD 0.5 millones, 273.91 MXN/kg, -43 % desde 2019); Saudi Arabia (USD 0.1 millones, 123.20 MXN/kg); United Kingdom (USD 0.1 millones, 107.53 MXN/kg). El valor promedio de exportación fue **65.34 MXN/kg** frente a 45.34 MXN/kg en las centrales nacionales (origen Colima, últimos 12 meses): **+44 %**. Mercados grandes donde México vende poco: USA (importa USD 208 millones; México tiene 2.1 %); China (importa USD 196 millones; México tiene 0.0 %); Germany (importa USD 127 millones; México tiene 0.0 %). Nota: HS 081340 agrupa tamarindo y otras frutas secas.
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor); el código HS agrupa varias frutas
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -825,11 +825,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 93 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-18
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-19
 
 ## Guayaba
 
@@ -883,11 +883,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-17 (todos los orígenes; MXN/kg, mediana por central): más altas en Guerrero 50.00; Chihuahua 45.00; Quintana Roo 45.00; Veracruz 38.89; la más baja, San Luis Potosí 10.38. Cotizó en 30 centrales.
+Cotizaciones del 2026-12-18 (todos los orígenes; MXN/kg, mediana por central): más altas en Guerrero 50.00; Chihuahua 45.00; Quintana Roo 45.00; Veracruz 38.89; la más baja, San Luis Potosí 10.38. Cotizó en 30 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-17
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-18
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -947,7 +947,7 @@ Cierre agrícola 2025: Comala: 301 t a 5.47 MXN/kg; Ixtlahuacán: 75 t a 5.64 MX
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 725.1 millones a 54 países (código HS 080450). Principales compradores: USA (USD 571.3 millones, 27.37 MXN/kg, +53 % desde 2019); Canada (USD 101.1 millones, 38.75 MXN/kg, +47 % desde 2019); Spain (USD 13.8 millones, 101.09 MXN/kg, +85 % desde 2019); Germany (USD 10.6 millones, 72.55 MXN/kg, +572 % desde 2019). El valor promedio de exportación fue **30.08 MXN/kg** frente a 26.61 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+13 %**. Mercados grandes donde México vende poco: China (importa USD 676 millones; México tiene 0.0 %); Netherlands (importa USD 309 millones; México tiene 0.6 %); United Kingdom (importa USD 285 millones; México tiene 1.7 %). Nota: HS 080450 agrupa guayaba, mango y mangostán.
+En 2024 México exportó USD 725.1 millones a 54 países (código HS 080450). Principales compradores: USA (USD 571.3 millones, 27.37 MXN/kg, +53 % desde 2019); Canada (USD 101.1 millones, 38.75 MXN/kg, +47 % desde 2019); Spain (USD 13.8 millones, 101.09 MXN/kg, +85 % desde 2019); Germany (USD 10.6 millones, 72.55 MXN/kg, +572 % desde 2019). El valor promedio de exportación fue **30.08 MXN/kg** frente a 26.62 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+13 %**. Mercados grandes donde México vende poco: China (importa USD 676 millones; México tiene 0.0 %); Netherlands (importa USD 309 millones; México tiene 0.6 %); United Kingdom (importa USD 285 millones; México tiene 1.7 %). Nota: HS 080450 agrupa guayaba, mango y mangostán.
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor); el código HS agrupa varias frutas
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -963,17 +963,17 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 93 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-18
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-19
 
 ## Aguacate
 
 ### 1. ¿A cuánto se va a pagar el aguacate el próximo mes?
 
-En Guadalajara · Mercado de Abasto (Aguacate Hass - Primera, origen todos los orígenes) se espera alrededor de **27.25 MXN/kg** para 2026-12. 4 de cada 5 veces el precio cae entre 14.36 y 40.14 MXN/kg; 19 de cada 20, entre 12.00 y 42.51. No hay 36 meses continuos de aguacate de origen Colima en una central, así que es una **referencia del mercado** con fruta de todos los orígenes. En lo que va de 2026-12 (26 cotizaciones) el precio observado es **26.86 MXN/kg** (-1 % frente al pronóstico). Va en línea con el pronóstico.
+En Guadalajara · Mercado de Abasto (Aguacate Hass - Primera, origen todos los orígenes) se espera alrededor de **27.25 MXN/kg** para 2026-12. 4 de cada 5 veces el precio cae entre 14.36 y 40.14 MXN/kg; 19 de cada 20, entre 12.00 y 42.51. No hay 36 meses continuos de aguacate de origen Colima en una central, así que es una **referencia del mercado** con fruta de todos los orígenes. En lo que va de 2026-12 (28 cotizaciones) el precio observado es **26.90 MXN/kg** (-1 % frente al pronóstico). Va en línea con el pronóstico.
 
 - **Confianza:** media — error típico 12 % en 6 meses no vistos; el rango de 80 % acertó en 75 % de esos meses; 77 meses de historia
 - **Qué hacer:** Planee con el rango, no con el número exacto; si su costo de producción está cerca del mínimo del rango, asegure parte del volumen con un acuerdo de precio.
@@ -1021,11 +1021,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-17 (todos los orígenes; MXN/kg, mediana por central): más altas en Sinaloa 99.00; Sinaloa 98.00; Tamaulipas 90.00; Guerrero 75.00; la más baja, Campeche 18.46. Cotizó en 40 centrales.
+Cotizaciones del 2026-12-18 (todos los orígenes; MXN/kg, mediana por central): más altas en Sinaloa 99.00; Sinaloa 98.00; Tamaulipas 90.00; Guerrero 75.00; la más baja, Campeche 18.46. Cotizó en 40 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-17
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-18
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -1085,7 +1085,7 @@ Cierre agrícola 2025: Comala: 3,405 t a 17.47 MXN/kg; Cuauhtémoc: 2,294 t a 17
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 4,024.2 millones a 56 países (código HS 080440). Principales compradores: USA (USD 3,494.3 millones, 60.03 MXN/kg, +38 % desde 2019); Canada (USD 284.7 millones, 50.20 MXN/kg, +27 % desde 2019); Japan (USD 107.8 millones, 55.56 MXN/kg, -50 % desde 2019); Honduras (USD 27.8 millones, 36.77 MXN/kg, +94 % desde 2019). El valor promedio de exportación fue **58.13 MXN/kg** frente a 39.85 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+46 %**. Mercados grandes donde México vende poco: Netherlands (importa USD 1,299 millones; México tiene 0.4 %); France (importa USD 696 millones; México tiene 0.7 %); Spain (importa USD 665 millones; México tiene 1.2 %).
+En 2024 México exportó USD 4,024.2 millones a 56 países (código HS 080440). Principales compradores: USA (USD 3,494.3 millones, 60.03 MXN/kg, +38 % desde 2019); Canada (USD 284.7 millones, 50.20 MXN/kg, +27 % desde 2019); Japan (USD 107.8 millones, 55.56 MXN/kg, -50 % desde 2019); Honduras (USD 27.8 millones, 36.77 MXN/kg, +94 % desde 2019). El valor promedio de exportación fue **58.13 MXN/kg** frente a 39.82 MXN/kg en las centrales nacionales (todos los orígenes, últimos 12 meses): **+46 %**. Mercados grandes donde México vende poco: Netherlands (importa USD 1,299 millones; México tiene 0.4 %); France (importa USD 696 millones; México tiene 0.7 %); Spain (importa USD 665 millones; México tiene 1.2 %).
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor)
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -1101,11 +1101,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 93 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-18
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-19
 
 ## Sandía
 
@@ -1159,11 +1159,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-15 (producto de origen Colima; MXN/kg, mediana por central): más altas en Colima 25.00; la más baja, Colima 25.00. Cotizó en 1 centrales.
+Cotizaciones del 2026-12-18 (producto de origen Colima; MXN/kg, mediana por central): más altas en Colima 25.00; la más baja, Colima 25.00. Cotizó en 1 centrales.
 
 - **Confianza:** media — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-15
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-18
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -1223,7 +1223,7 @@ Cierre agrícola 2025: Armería: 7,557 t a 6.56 MXN/kg; Manzanillo: 7,066 t a 6.
 
 ### 15. ¿Podría exportar? ¿A qué países y cuánto pagan?
 
-En 2024 México exportó USD 413.1 millones a 10 países (código HS 080711). Principales compradores: USA (USD 371.0 millones, 10.35 MXN/kg, +9 % desde 2019); Canada (USD 41.6 millones, 13.06 MXN/kg, +18 % desde 2019); Japan (USD 0.4 millones, 26.60 MXN/kg, +594 % desde 2019); Antigua and Barbuda (USD 0.0 millones, 93.39 MXN/kg, +1461 % desde 2019). El valor promedio de exportación fue **10.58 MXN/kg** frente a 19.82 MXN/kg en las centrales nacionales (origen Colima, últimos 12 meses): **-47 %**. Mercados grandes donde México vende poco: Germany (importa USD 389 millones; México tiene 0.0 %); France (importa USD 170 millones; México tiene 0.0 %); United Kingdom (importa USD 168 millones; México tiene 0.0 %).
+En 2024 México exportó USD 413.1 millones a 10 países (código HS 080711). Principales compradores: USA (USD 371.0 millones, 10.35 MXN/kg, +9 % desde 2019); Canada (USD 41.6 millones, 13.06 MXN/kg, +18 % desde 2019); Japan (USD 0.4 millones, 26.60 MXN/kg, +594 % desde 2019); Antigua and Barbuda (USD 0.0 millones, 93.39 MXN/kg, +1461 % desde 2019). El valor promedio de exportación fue **10.58 MXN/kg** frente a 20.17 MXN/kg en las centrales nacionales (origen Colima, últimos 12 meses): **-48 %**. Mercados grandes donde México vende poco: Germany (importa USD 389 millones; México tiene 0.0 %); France (importa USD 170 millones; México tiene 0.0 %); United Kingdom (importa USD 168 millones; México tiene 0.0 %).
 
 - **Confianza:** media — dato oficial de aduanas; valor unitario aduanal (no precio al productor)
 - **Qué hacer:** Exportar exige certificación fitosanitaria, empaque, logística en frío y un comprador confirmado; empiece con un empacador exportador de la zona. Vea el detalle por país en la página de mercados extranjeros.
@@ -1239,11 +1239,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 93 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-18
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-19
 
 ## Guanábana
 
@@ -1297,11 +1297,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-17 (todos los orígenes; MXN/kg, mediana por central): más altas en Michoacán 50.00; Nayarit 37.00; Nayarit 37.00; la más baja, Nayarit 37.00. Cotizó en 3 centrales.
+Cotizaciones del 2026-12-18 (todos los orígenes; MXN/kg, mediana por central): más altas en Michoacán 50.00; Nayarit 37.00; Nayarit 37.00; la más baja, Nayarit 37.00. Cotizó en 3 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-17
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-18
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -1377,11 +1377,11 @@ Para el limón en Guadalajara, la mayor correlación entre los cambios de temper
 
 ### 17. ¿Por qué debería creerle a estos números?
 
-Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 93 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
+Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agricultura), se descargan solos cada día y cada cifra se puede rastrear al archivo original con su huella SHA-256. La captura funcionó el 100 % de los últimos 14 días y el 100 % de los datos obligatorios está completo. Cada respuesta de esta página declara su nivel de confianza.
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-18
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-19
 
 ## Lo que todavía no responde
 
