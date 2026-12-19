@@ -1,0 +1,2442 @@
+{
+  "run_id": "20261219T195927Z-c1c750",
+  "fuente": "sniim",
+  "modo": "diaria",
+  "disparador": "schedule",
+  "inicio": "2026-12-19T19:59:27Z",
+  "fin": "2026-12-19T20:04:24Z",
+  "duracion_s": 296.79,
+  "estado": "exitosa",
+  "solicitudes": 134,
+  "registros": 55,
+  "consultas": [
+    {
+      "paso": "catalogo_formulario",
+      "estado": "ok",
+      "registros": 0,
+      "archivo": "sniim__catalogo-formulario__2026-12-19_2026-12-19__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Chiapas - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__platano-chiapas-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Chiapas - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__platano-chiapas-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Chiapas - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-chiapas-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Chiapas - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-chiapas-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Chiapas calidad exportación - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-chiapas-calidad-exportacion-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Chiapas calidad exportación - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__platano-chiapas-calidad-exportacion-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Chiapas calidad exportación - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-chiapas-calidad-exportacion-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Chiapas calidad exportación - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-chiapas-calidad-exportacion-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Dominico - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__platano-dominico-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Dominico - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__platano-dominico-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Dominico - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-dominico-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Dominico - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__platano-dominico-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Enano-Gigante - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-enano-gigante-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Enano-Gigante - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-enano-gigante-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Enano-Gigante - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-enano-gigante-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Enano-Gigante - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-enano-gigante-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Macho - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__platano-macho-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Macho - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__platano-macho-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Macho - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__platano-macho-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Macho - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__platano-macho-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Manzano - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-manzano-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Manzano - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-manzano-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Manzano - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__platano-manzano-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Manzano - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-manzano-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Morado - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-morado-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Morado - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-morado-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Morado - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-morado-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Morado - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-morado-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Pera - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-pera-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Pera - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-pera-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Pera - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__platano-pera-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Pera - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-pera-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Tabasco - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__platano-tabasco-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Tabasco - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__platano-tabasco-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Tabasco - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-tabasco-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Tabasco - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__platano-tabasco-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Veracruz - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-veracruz-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Veracruz - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-veracruz-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Veracruz - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-veracruz-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "platano",
+      "producto": "Plátano Veracruz - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__platano-veracruz-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla # 2 - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__limon-c-semilla-2-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla # 2 - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__limon-c-semilla-2-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla # 2 - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__limon-c-semilla-2-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla # 2 - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__limon-c-semilla-2-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla # 3 - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__limon-c-semilla-3-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla # 3 - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__limon-c-semilla-3-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla # 3 - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__limon-c-semilla-3-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla # 3 - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__limon-c-semilla-3-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla # 4 - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__limon-c-semilla-4-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla # 4 - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__limon-c-semilla-4-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla # 4 - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__limon-c-semilla-4-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla # 4 - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__limon-c-semilla-4-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla # 5 - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__limon-c-semilla-5-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla # 5 - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__limon-c-semilla-5-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla # 5 - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__limon-c-semilla-5-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla # 5 - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__limon-c-semilla-5-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla sin clasificación - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__limon-c-semilla-sin-clasificacion-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla sin clasificación - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__limon-c-semilla-sin-clasificacion-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla sin clasificación - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__limon-c-semilla-sin-clasificacion-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón c/semilla sin clasificación - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__limon-c-semilla-sin-clasificacion-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón s/semilla - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__limon-s-semilla-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón s/semilla - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__limon-s-semilla-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón s/semilla - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__limon-s-semilla-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "limon",
+      "producto": "Limón s/semilla - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__limon-s-semilla-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "papaya",
+      "producto": "Papaya Amarilla - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__papaya-amarilla-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "papaya",
+      "producto": "Papaya Amarilla - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__papaya-amarilla-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "papaya",
+      "producto": "Papaya Amarilla - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__papaya-amarilla-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "papaya",
+      "producto": "Papaya Amarilla - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__papaya-amarilla-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "papaya",
+      "producto": "Papaya Maradol - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 3,
+      "archivo": "sniim__papaya-maradol-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "papaya",
+      "producto": "Papaya Maradol - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__papaya-maradol-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "papaya",
+      "producto": "Papaya Maradol - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__papaya-maradol-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "papaya",
+      "producto": "Papaya Maradol - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__papaya-maradol-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "papaya",
+      "producto": "Papaya Roja - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__papaya-roja-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "papaya",
+      "producto": "Papaya Roja - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__papaya-roja-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "papaya",
+      "producto": "Papaya Roja - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__papaya-roja-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "papaya",
+      "producto": "Papaya Roja - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__papaya-roja-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "mango_ataulfo",
+      "producto": "Mango Ataulfo - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__mango-ataulfo-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "mango_ataulfo",
+      "producto": "Mango Ataulfo - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__mango-ataulfo-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "mango_ataulfo",
+      "producto": "Mango Ataulfo - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__mango-ataulfo-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "mango_ataulfo",
+      "producto": "Mango Ataulfo - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__mango-ataulfo-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "mango_manila",
+      "producto": "Mango Manila - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__mango-manila-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "mango_manila",
+      "producto": "Mango Manila - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__mango-manila-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "mango_manila",
+      "producto": "Mango Manila - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__mango-manila-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "mango_manila",
+      "producto": "Mango Manila - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__mango-manila-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "aguacate_hass",
+      "producto": "Aguacate Hass - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 2,
+      "archivo": "sniim__aguacate-hass-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "aguacate_hass",
+      "producto": "Aguacate Hass - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__aguacate-hass-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "aguacate_hass",
+      "producto": "Aguacate Hass - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__aguacate-hass-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "aguacate_hass",
+      "producto": "Aguacate Hass - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__aguacate-hass-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "coco",
+      "producto": "Coco - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__coco-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "coco",
+      "producto": "Coco - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__coco-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "coco",
+      "producto": "Coco - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__coco-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "coco",
+      "producto": "Coco - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__coco-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "tamarindo",
+      "producto": "Tamarindo - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__tamarindo-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "tamarindo",
+      "producto": "Tamarindo - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__tamarindo-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "tamarindo",
+      "producto": "Tamarindo - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__tamarindo-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "tamarindo",
+      "producto": "Tamarindo - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__tamarindo-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "guayaba",
+      "producto": "Guayaba - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__guayaba-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "guayaba",
+      "producto": "Guayaba - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__guayaba-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "guayaba",
+      "producto": "Guayaba - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__guayaba-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "guayaba",
+      "producto": "Guayaba - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__guayaba-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "guanabana",
+      "producto": "Guanabana - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__guanabana-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "guanabana",
+      "producto": "Guanabana - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__guanabana-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "guanabana",
+      "producto": "Guanabana - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__guanabana-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "guanabana",
+      "producto": "Guanabana - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__guanabana-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia",
+      "producto": "Sandía Charleston - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-charleston-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia",
+      "producto": "Sandía Charleston - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-charleston-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia",
+      "producto": "Sandía Charleston - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-charleston-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia",
+      "producto": "Sandía Charleston - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-charleston-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_blanca",
+      "producto": "Sandía Blanca - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-blanca-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_blanca",
+      "producto": "Sandía Blanca - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-blanca-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_blanca",
+      "producto": "Sandía Blanca - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-blanca-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_blanca",
+      "producto": "Sandía Blanca - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-blanca-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_jubilee",
+      "producto": "Sandía Jubilee - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-jubilee-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_jubilee",
+      "producto": "Sandía Jubilee - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-jubilee-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_jubilee",
+      "producto": "Sandía Jubilee - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__sandia-jubilee-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_jubilee",
+      "producto": "Sandía Jubilee - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-jubilee-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_peacock",
+      "producto": "Sandía Peacock - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-peacock-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_peacock",
+      "producto": "Sandía Peacock - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-peacock-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_peacock",
+      "producto": "Sandía Peacock - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__sandia-peacock-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_peacock",
+      "producto": "Sandía Peacock - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-peacock-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_negra",
+      "producto": "Sandía Negra - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-negra-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_negra",
+      "producto": "Sandía Negra - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-negra-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_negra",
+      "producto": "Sandía Negra - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-negra-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_negra",
+      "producto": "Sandía Negra - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-negra-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_rayada",
+      "producto": "Sandía Rayada - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-rayada-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_rayada",
+      "producto": "Sandía Rayada - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-rayada-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_rayada",
+      "producto": "Sandía Rayada - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-rayada-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_rayada",
+      "producto": "Sandía Rayada - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__sandia-rayada-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_sangria",
+      "producto": "Sandía Sangría - Primera",
+      "mercado_clave": "guadalajara",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__sandia-sangria-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_sangria",
+      "producto": "Sandía Sangría - Primera",
+      "mercado_clave": "cdmx",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__sandia-sangria-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_sangria",
+      "producto": "Sandía Sangría - Primera",
+      "mercado_clave": "colima",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "sin_resultados",
+      "registros": 0,
+      "archivo": "sniim__sandia-sangria-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    },
+    {
+      "producto_clave": "sandia_sangria",
+      "producto": "Sandía Sangría - Primera",
+      "mercado_clave": "morelia",
+      "inicio": "2026-12-18",
+      "fin": "2026-12-18",
+      "estado": "ok",
+      "registros": 1,
+      "archivo": "sniim__sandia-sangria-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "error": null,
+      "advertencias": []
+    }
+  ],
+  "archivos": [
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__catalogo-formulario__2026-12-19_2026-12-19__20261219T195927Z-c1c750.html",
+      "sha256": "1edb1f283149971ae07cea8b5c8833496757da497d07be38cdd10f1aa2ecd0a0",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/Consultas/MercadosNacionales/PreciosDeMercado/Agricolas/ConsultaFrutasYHortalizas.aspx",
+      "bytes": 67149
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-chiapas-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "48486e62e6696435393c842bd97c065c0ff3b3b62246366eb39e8bb0504b39b7",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=663&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14710
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-chiapas-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "1f1e4dcf05135e24ff97b635f3da7bf5f01d748e616557e09b97e26bb909dd22",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=663&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14700
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-chiapas-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "8c18af10c33eb3e91a7d22dd9adea9ef70a92913531fdea196743bcd4672050c",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=663&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-chiapas-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "b6da5751ced061c2f149da91803c765d8981b1cffc3e9f0064f70de6dc807b05",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=663&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-chiapas-calidad-exportacion-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "5d15bccd9fe3359cd41d5a4ba2274e85ff203d7e2c05f295d46bcf0a13fa6e7e",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=665&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-chiapas-calidad-exportacion-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "d17e5990cfa37e20b177e37ad9b4eae13046c14e0324764eac549615da713358",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=665&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14749
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-chiapas-calidad-exportacion-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "a79b188e826c989bfaf2497f11e3a4e76337e2ada3d72e1b709f554588bb967c",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=665&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-chiapas-calidad-exportacion-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "d708ed71d96f48de0033435c1da82b5b7a2e38d252bdd71e2613b12e9e0651f3",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=665&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-dominico-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "d6ac159896f475cb486f249a0e885f1e53ce36e18f1f906b762b33eb3d0411e9",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=666&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14696
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-dominico-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "08e841d9fde7ba8a459b584f4bea07dc8c9e13e15d8d134596be739d24097f51",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=666&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14705
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-dominico-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "fb91ee02d7c09ffdf4390f5680b54db03bc2bb7b4b07eaac65f08a2c7eb1b1fa",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=666&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-dominico-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "b5a8d4e9a69d901a5b56cf52b9c95a4baa76f39c27b43e9c2c6ee4e4a3cfc5f3",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=666&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14697
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-enano-gigante-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "b0fe709d62310515c67ab1ec6612b6fb1985b43715dd61bc2e1759967f6cf746",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=670&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-enano-gigante-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "378454895aed70a35119259c4c6103ce60e958545f6e6f571f3f51c10e873667",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=670&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-enano-gigante-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "54623f11f268e79001e929c7efb3b16146d88501dd89a90d33a0986bd495fbc2",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=670&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-enano-gigante-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "39bd461ed71c917720ca576aa8d731b9ad60d2960c50903132750f2293ed17a5",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=670&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-macho-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "e0e8fc2492b180662c07dfbf3dc453cfc8ac1a3cb69fa4525b07fc4a5b9c5d57",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=723&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14689
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-macho-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "5b79e8caea787377e57728deff50afa60b993e4f697b3067c3c5fbae3d3f10d2",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=723&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14678
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-macho-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "0f71a3757d06af3928affeacfa73e5d4137db4edc3839e6540f1e39bf60664f7",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=723&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14692
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-macho-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "1383744a0d1f83b1b93b0cac81d9b9ee94ef084b09065d1b55ebc9035c92b820",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=723&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14690
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-manzano-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "548300be159cf4383520e748b423359c839d2631b319d7ef37e1f0d17aa099c8",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=728&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-manzano-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "db93012d83390b6cdd7ebe8170b397b5f4308795240e14f39d782398aba1d4c3",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=728&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-manzano-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "21867a3c93194822e86db467f1c4cd0f340b07daee24adac737ff6ef4d599896",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=728&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14698
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-manzano-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "4edb0d45426127df19693aa9e3225286f6aa2c59c6683c1fc0590e5ec5855170",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=728&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-morado-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "439ec9b8e37968e77f7093c8a37be2874dc3b2116b371f9bea565932ad5ffde3",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=727&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-morado-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "ddc734586e9575f1dabb09abd14e37b3f33b1d2e555810146b4329d190cbb214",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=727&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-morado-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "c4390d6cfc1932af286465b22f506c2c361a53ac9f3e4d762a7fe069bc6ffb82",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=727&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-morado-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "bfbd4a62d0986540129a9b6937e9eba4005c6c777de270b594aa2c5066554992",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=727&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-pera-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "3b369f5ec2596a49dff04cb163d84c6de649f2c59cd35f7dd1e325f6bd188d21",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=731&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-pera-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "774b4491982dd16f102fae4346aaf2de1474047c6e1c2011fcee627bd9a138d4",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=731&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-pera-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "a0fed23b0e76a233554238319f7f76ded837ba0ce0cb58693baec41ff2452ee6",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=731&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14691
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-pera-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "0e6e62eca156fb45eed6d16069b41ccdd62ab60b425f950ed15c48a123261a16",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=731&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-tabasco-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "c9abe4be14d22aec7ae0312b53731d4a89da05f35f10171fb2deec5aac97eadc",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=732&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14701
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-tabasco-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "9d16e5688983494804816cec1bb6b6b0c6cec24cceb2a4e4926c440e728c5d87",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=732&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14700
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-tabasco-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "a815cf1360feee96c54deb9f295d21449af6c777e9f652862878b3f4a4079528",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=732&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-tabasco-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "1fcfdaaf0973f344fbd6f3724bbc5547cf744284f7fcf19657f60c2577d6bd35",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=732&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14692
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-veracruz-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "8ebe86d7ebc54d22e1d127df6a9619e8339fe914ce5b8a60b68a9f5f0b6b4623",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=736&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-veracruz-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "f6fb4d97c59a3a6d92535cba3922de6f086e25fd3e6542a103af248714c4171c",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=736&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-veracruz-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "ab98b769c683d1d828d29c8c34afe3c9140ddc056635228d18890ed76856db00",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=736&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__platano-veracruz-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "95e20eda8a5f94d0bcfa47903a544c395a3484d3405466483267d1c4bc915402",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=736&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-2-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "e66e23ce07264b07168af2c06393889b642329ad69ff4eeca0a9efbf00f9c130",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=417&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-2-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "49f815b0ef1cb2835935b113efd4c4030b1a17b0e3c6436302e7594c946f5690",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=417&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-2-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "7268e8c479afcb2ff1291eec8b099fa8a68d8805d2148f4dfa700fc3d4a95da2",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=417&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-2-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "ea4d9f4007505844223aacbd154fe85ba299f265678584e8be41340880e66c77",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=417&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-3-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "ac982b04f8eaef01fa46e5f21b6a24280dc7a00ed42a4324eca10d3b6f699a46",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=418&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-3-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "65dbbe1f66850cb053791ad8cac822b36c0ef628bed9c52e0e9306ea53cb146a",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=418&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14726
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-3-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "a987798d40eca8d09e2847d5fc690c80661c4c142b3878a601d8b1648803551e",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=418&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-3-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "40ea98b6b5aa7f7e89ffc8a9f6d1c74fdf0fa1ab5852640ebe3eb2309abf755b",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=418&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-4-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "675802810a2c3a41e2e233d537a721d994c39ca5341fce4d1a0821fa1763f48d",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=419&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-4-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "712916a42759688dfdae351904f6121f0bcecede505bbf9d6ac9cf87066aa275",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=419&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14726
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-4-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "0d2fd4b0d044a73bf9f2c9094fae4203b49dfe2f683b04f1efc581f86397a6a1",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=419&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-4-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "20df488ab1f8cc8de1d903c1c0b935d72780c5b20559e5fe85a23eed44e27ae4",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=419&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-5-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "8327182ff9ecf8a64dac8562e5fd961f728fac62340865fe879d603bb63dc510",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=421&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14724
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-5-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "8682d49b08e3dcde8f02ace04d9007bbbed8e77baaca74bd202b41d7bc9ddee7",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=421&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14719
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-5-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "ef54b9b7479fc18036072dce0aa68e7f63f23b5bb04cb13402466e3935479f34",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=421&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14706
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-5-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "862ddbefb74a289e13798483371669e649b4cb5c741fb94b43c3e1cd11adfbe2",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=421&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14734
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-sin-clasificacion-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "6033cd555182eda752cbeb470d3c90699da6c4e4b90522722c56b773e1770a37",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=423&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-sin-clasificacion-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "36981b2ca38535a39c3684c635475141d1b72f29d9e43f213649363b1259f6cb",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=423&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-sin-clasificacion-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "3af69d31e2b8f0bfa5380485c1afd66106cb1b6a5706b7aadc0a224dc9357b37",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=423&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-c-semilla-sin-clasificacion-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "61ad731b386aaa34411b2a6f6fc75dbe256ce1f72de8eb5b36b33d156ecc1717",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=423&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-s-semilla-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "9e606db9ac60a0fe8b1a5d711749e5410a8ee39d4e66d8ebce79edc664fa01c5",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=426&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14717
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-s-semilla-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "ce61c3efec9f32ba7aa9b51d180e5c06c1b0b8befda252b11421df2132934c87",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=426&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14685
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-s-semilla-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "4b68ee1c33db89e557d749ef08ca912639f671e4aaef325aac1cc6bde3af5f21",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=426&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__limon-s-semilla-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "40d15b8ac0d6862e0e1a642d2f6267ee5847945aa40d2acda4c479f2d7041431",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=426&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14726
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__papaya-amarilla-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "6862735a984b6245ace1c359cef813e354a971c2bff48eaa9806b4e4b5bacdec",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=620&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__papaya-amarilla-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "36fc02505c268df89e426d3e04e9554f2a333491af2e1c650de05f8ab643d9e1",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=620&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__papaya-amarilla-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "7f1cc0832d4de5066f73adb80aff13af84f0838103b0eaabc42886b756bf73ce",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=620&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__papaya-amarilla-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "c184be60cd375521ee0f355a587db6e8397f3487782f74e45cfce2844ee98943",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=620&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__papaya-maradol-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "ac657e51efdf3f9d36817cf15d0432d0bafe7f1c5afbd6d1b128b0db1fd85361",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=609&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 15577
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__papaya-maradol-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "f7baf85142531ae0bb35c395989235ffad73f29e0297a6c331e3f2eb0e130778",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=609&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14677
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__papaya-maradol-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "92c0a17983082977a8253e794118d8f4e3d3d2d128ec6bf915007bd6e22cb3ed",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=609&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14692
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__papaya-maradol-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "5437e7da66211012b8c909b55ab5bbd5efc5fda30d13fac46fd8f9301c203e98",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=609&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14697
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__papaya-roja-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "1c24499f734210f1cfb5fbb688728bff4b37e7aff0b96b69dd22f96f763ac568",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=623&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__papaya-roja-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "f2b0aa6e6560b9c9311092a3fc28a5f1679e69737357574446c65698c09885ac",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=623&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__papaya-roja-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "d8527bebd924c1434d50382d21c868a18af21871f6a20e571f33356489f81c38",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=623&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__papaya-roja-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "fed0148414ec861a2fd447e9c787a3aeb2fea9e03ff3a36be6aa4cc00a743481",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=623&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__mango-ataulfo-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "a88ecf300719b9048ae600aaaf65ffbef14b0e0789980a075d6cb32685234bbd",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=465&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__mango-ataulfo-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "284b568e011f6fe199a5edad19fc1db7038139d912e3985443e50912674830e6",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=465&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__mango-ataulfo-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "232749fe4d4ecc46a6df50f985999b22141896918f816fd7f88d866275a5ec7a",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=465&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__mango-ataulfo-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "ec68cf0188e65b31b01708848ed447ea309169385bb78dd7b386eb21a01780c7",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=465&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14755
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__mango-manila-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "fac3fc088ebf5bd4668c8df53ca101445a22fd34b073a1fbb4db4353cc650e16",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=480&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__mango-manila-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "5227702b9e98ef79b98605ccdc9d11fa0cbc5c9f4d782b757d683fd5c9f4a64a",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=480&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14726
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__mango-manila-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "8ca3b608439c90e391e0a0f5f51293109c16c2bdfd4b7697b1d7864aee24d2bd",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=480&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__mango-manila-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "5415931dfb606918ce2ddda8a56dee3e08903e2a3d91446561781970da07eaf9",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=480&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14718
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__aguacate-hass-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "3cd3a97a00bdc74c7a7e1bc97a4cc30e25536b9133463310c709d8f55d20a27f",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=133&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 15171
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__aguacate-hass-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "59e04aaa13a1ee1eb22242779b355346c7312c457407805c48b8c740b62f62ea",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=133&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14699
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__aguacate-hass-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "11f4a5a749ae9a5d812d3b3771b11a4b60b4b15df33c03bcca75c0705b786f18",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=133&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14692
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__aguacate-hass-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "60cc50abeb1ba16cac24e23b7da70206e8923f24eabfb3294e90bb300320c828",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=133&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14712
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__coco-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "175ebe8fa0641ae294b07ae749bd7b7a7d13b4782dd63cb6d491a7ee58afa3b2",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=250&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14682
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__coco-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "23bd68875e342ce9e30fec56d416515b4cdcb2b11eb87d4e455c374dfe7ecb0d",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=250&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__coco-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "55b92d427d6d0b270770ff339f77e7b90f4e72a831610fc2f7ba70b140a48bf9",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=250&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14691
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__coco-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "4cb03388bc4f3143aa9b2de6eb59296f0dff2df689438e01a75e1f3f549a7ab3",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=250&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14692
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__tamarindo-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "517e0a840f8a5ab7dab37de923bb8d1684c79a83201a1be8e62b832d7b686acb",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=800&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14708
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__tamarindo-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "4cf7111e42d9b023681aafd854be9f49fa25188dd7305014bb7dbe1cfed8c9cf",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=800&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__tamarindo-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "17a5b4a8075a263f674ba44651ee46cb2866be568acb607ac30c9245e8a63ab4",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=800&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14712
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__tamarindo-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "f9ee8161fc4a174e97792437bbc4c1aa1f4bc3d4b2049b67c85533fcfc0c23c5",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=800&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14713
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__guayaba-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "05abe4cf3d15cfa1d8958826fd094049ad6d71640cf34095076c2c8f9ff58756",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=378&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14724
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__guayaba-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "f1c2b855b4362051beae6d04b5d9545852005dff0cc94faf08b02b7f2c2e0f36",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=378&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14714
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__guayaba-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "8f368a1c3c821208d50d29d2a4841b6666a6160cb7fbb90b2b952da4cde65f8d",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=378&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14707
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__guayaba-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "842e2f03e9d8c0c3abf30ec0b1dabc9d4d20380c84843d1e50e82986ed68cd7a",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=378&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14727
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__guanabana-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "4fab241672e3ba9cd6db34e6a15ffeebcdf4f7198aebc76bb981f052c112a7e3",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=374&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__guanabana-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "1b797cec15c7a319875f1fb02ff36ae6a71ee396acdae067c89eb0f9f982e45d",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=374&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__guanabana-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "cee07eca0883fe0bc44639490aa4db2948ca2ce433868ce4d749675442593715",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=374&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__guanabana-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "a9b7910084a97b2856d397dffed8a3cfe3e447bb5aad0fe49f3d93f3dbb003b9",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=374&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14713
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-charleston-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "6603d9716ee0e5cbb180c9c531b5019d529ac5a4134cc9991d65cad102443db3",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=785&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-charleston-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "6b856fc93761413cd8afdad961afdbd06778853bbf5c21d6b599b024b49a3a82",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=785&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-charleston-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "851afaae5a1f1cdff2cc4833972319316a942bdb4b9683e4274831a4ef7831f0",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=785&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-charleston-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "0b3b6332f5ca53f8588e64e2b04c612a2617a43d58dbb47b817b38e571d6d6c3",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=785&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-blanca-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "74e35cb692faafc85a281a732180b89ddd0e50a10dfd23ffd7e1a243e73ca93f",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=783&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-blanca-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "1be584f5e3d58ec832d9f5aceb5e97b55d877d94e4a9e2216d9eb505836463ec",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=783&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-blanca-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "d98a6f5c3349f799547c18376d651f06e4c085a7b8cc26afb5d8fd642a07f5dc",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=783&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-blanca-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "63ea00994c41ae9fa4a71ab19efc19b92a7258543213de5cbbb296d8d08bed45",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=783&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-jubilee-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "27f73ffb0690a394e26c0509c53107c68b812f83100e65a825c048101337cbde",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=791&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-jubilee-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "4d8a96ebcfd2915498e30ef891f8c48782cb25bd4583c28b6bf83679c9faccca",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=791&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-jubilee-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "82229a3193a0ee454691331691777535e5d5fbdbae4d6babc022b4de57313f9a",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=791&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14705
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-jubilee-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "1bdf804cd454edc97b6c96f3ee8d66591a5ea2772fd35aee791690b9546aeb81",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=791&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-peacock-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "67c9d40d75be00d6347ce3063fe42c3540e9920ca500c01d896d029e3690b736",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=796&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-peacock-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "9b7048ccee1a42d526064cbaaf989db4917af97097f0b7cad8b00b41b231401a",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=796&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-peacock-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "b3defaf341bbd2a71813b89483c9fa7f8a17ee2551d1db5c0460147d279d6a96",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=796&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14705
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-peacock-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "90caa20726717ff5de89291c86301c8774da43e9d4b4f5959a59ee9bf02fbb5c",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=796&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-negra-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "d1aa96edb4a2aa00ee53e8f5f8f33e6d1954ee09118cc66c89a71af3686e5cb1",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=795&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-negra-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "e188982c3cb40f508710af11d9de4e74a1fd9845b631aaa689057608148f0940",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=795&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-negra-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "812fc7d3270c066ba6ed6e67591bb95382c548ce5021505006b07909cab91001",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=795&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-negra-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "0bbb9b887aba0c52032f98fdcc4c243af4730bd809ccb5c13c5a8ef15b2c7929",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=795&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9428
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-rayada-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "452c540b7f62cab3b56a7fb3a75d3c3809cd576e4c7ffbec0ad42880570d8c03",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=799&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9425
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-rayada-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "14d4ac80066756bf57ff489ff042263a38adb361188068cd380f618881deb41b",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=799&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9422
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-rayada-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "2c26b2324aa2ce85e4c80e574e6eaddf8c97786b874c59b5ccd70f53f0b209af",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=799&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-rayada-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "84d4dbe94f1e181752381605875d59d914574dc2471de4f45c0dd1a5e37e7536",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=799&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14698
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-sangria-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "9c25bbc7078293d7f9709d425c0d3cd6ebf451fc34839427ce7c86d8f4522bac",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=787&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14701
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-sangria-primera-df-central-de-abasto-de-iztapalapa-df__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "1703293622fbce50b7feeb5af003e0d0bf9f161f3bffbc6acae060de57b414fa",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=787&OrigenId=-1&Origen=Todos&DestinoId=100&Destino=DF%3A+Central+de+Abasto+de+Iztapalapa+DF&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14692
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-sangria-primera-colima-centros-de-distribucion-de-colima__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "c148446ce7ac2dc916ce48c9f1dadb6afcbce91e716bbce04e65de5df6b31d17",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=787&OrigenId=-1&Origen=Todos&DestinoId=80&Destino=Colima%3A+Centros+de+distribuci%C3%B3n+de+Colima&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 9429
+    },
+    {
+      "ruta": "data/bronce/sniim/2026/12/sniim__sandia-sangria-primera-michoacan-mercado-de-abasto-de-morelia__2026-12-18_2026-12-18__20261219T195927Z-c1c750.html",
+      "sha256": "0f28a55781f4532e877d055817c1f34ff7fe26a07c27a979ccf384bc470c74a0",
+      "url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=18%2F12%2F2026&fechaFinal=18%2F12%2F2026&ProductoId=787&OrigenId=-1&Origen=Todos&DestinoId=160&Destino=Michoac%C3%A1n%3A+Mercado+de+Abasto+de+Morelia&PreciosPorId=1&RegistrosPorPagina=500",
+      "bytes": 14699
+    }
+  ],
+  "errores": [],
+  "parametros": {
+    "productos": [
+      "platano",
+      "limon",
+      "papaya",
+      "mango_ataulfo",
+      "mango_manila",
+      "aguacate_hass",
+      "coco",
+      "tamarindo",
+      "guayaba",
+      "guanabana",
+      "sandia",
+      "sandia_blanca",
+      "sandia_jubilee",
+      "sandia_peacock",
+      "sandia_negra",
+      "sandia_rayada",
+      "sandia_sangria"
+    ],
+    "mercados": [
+      "guadalajara",
+      "cdmx",
+      "colima",
+      "morelia"
+    ],
+    "periodos": [
+      [
+        "2026-12-18",
+        "2026-12-18"
+      ]
+    ]
+  },
+  "esquema": "tdl-manifest/1",
+  "archivos_generados": 133
+}
