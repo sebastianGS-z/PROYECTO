@@ -1,0 +1,45 @@
+{
+  "esquema": "tdl-bronce-meta/1",
+  "contenido_original": {
+    "archivo": "noaa_ncei__manzanillo-diario__2026-11-22_2026-12-21__20261222T233622Z-1af80c.json",
+    "descripcion": "Bytes tal como los entregó la fuente; no se modifican."
+  },
+  "metadatos_captura": {
+    "fuente": "noaa_ncei",
+    "fuente_url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=MXM00076654&startDate=2026-11-22&endDate=2026-12-21&dataTypes=TAVG%2CTMAX%2CTMIN%2CPRCP&units=metric&format=json",
+    "fecha_captura": "2026-12-22T23:40:32Z",
+    "identificador_ejecucion": "20261222T233622Z-1af80c",
+    "formato_original": "json",
+    "sha256": "8d24051f3a41f61980fcdb6c52a8e26b9eea37c7d04db581f8abd8e7d82f1583",
+    "bytes": 1349,
+    "http_status": 200,
+    "registros_detectados": 16,
+    "estado_captura": "ok",
+    "advertencias": [
+      "TAVG: presente en 7 de 16 días (los ausentes no se rellenan)",
+      "TMAX: presente en 7 de 16 días (los ausentes no se rellenan)",
+      "TMIN: presente en 7 de 16 días (los ausentes no se rellenan)",
+      "Se esperaban 30 días y la fuente devolvió 18"
+    ],
+    "colision_nombre": false,
+    "etiqueta": "manzanillo-diario",
+    "localidad": "Manzanillo",
+    "localidad_id": "manzanillo",
+    "estacion": "MXM00076654",
+    "latitud": 19.05,
+    "longitud": -104.317,
+    "fecha_ref_inicio": "2026-11-22",
+    "fecha_ref_fin": "2026-12-21",
+    "modo": "diario",
+    "parametros": {
+      "dataset": "daily-summaries",
+      "stations": "MXM00076654",
+      "startDate": "2026-11-22",
+      "endDate": "2026-12-21",
+      "dataTypes": "TAVG,TMAX,TMIN,PRCP",
+      "units": "metric",
+      "format": "json"
+    },
+    "unidades": "TAVG/TMAX/TMIN en °C, PRCP en mm (units=metric)"
+  }
+}
