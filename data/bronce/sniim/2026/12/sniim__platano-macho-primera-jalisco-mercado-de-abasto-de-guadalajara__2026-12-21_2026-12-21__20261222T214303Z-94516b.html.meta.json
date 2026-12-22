@@ -1,0 +1,39 @@
+{
+  "esquema": "tdl-bronce-meta/1",
+  "contenido_original": {
+    "archivo": "sniim__platano-macho-primera-jalisco-mercado-de-abasto-de-guadalajara__2026-12-21_2026-12-21__20261222T214303Z-94516b.html",
+    "descripcion": "Bytes tal como los entregó la fuente; no se modifican."
+  },
+  "metadatos_captura": {
+    "fuente": "sniim",
+    "fuente_url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=21%2F12%2F2026&fechaFinal=21%2F12%2F2026&ProductoId=723&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+    "fecha_captura": "2026-12-22T21:43:37Z",
+    "identificador_ejecucion": "20261222T214303Z-94516b",
+    "formato_original": "html",
+    "sha256": "e70d92dbb9dc0f2f585feb6a06908efef34b758072989e897a4be5e90fa65f3f",
+    "bytes": 14689,
+    "http_status": 200,
+    "registros_detectados": 1,
+    "estado_captura": "ok",
+    "advertencias": [],
+    "colision_nombre": false,
+    "etiqueta": "Plátano Macho - Primera__Jalisco: Mercado de Abasto de Guadalajara",
+    "producto": "Plátano Macho - Primera",
+    "producto_id": "723",
+    "mercado": "Jalisco: Mercado de Abasto de Guadalajara",
+    "mercado_id": "140",
+    "fecha_ref_inicio": "2026-12-21",
+    "fecha_ref_fin": "2026-12-21",
+    "parametros": {
+      "fechaInicio": "21/12/2026",
+      "fechaFinal": "21/12/2026",
+      "ProductoId": "723",
+      "OrigenId": "-1",
+      "Origen": "Todos",
+      "DestinoId": "140",
+      "Destino": "Jalisco: Mercado de Abasto de Guadalajara",
+      "PreciosPorId": "1",
+      "RegistrosPorPagina": "500"
+    }
+  }
+}
