@@ -279,12 +279,12 @@
     },
     "tavg_c": {
       "n_aplicable": 1149,
-      "faltantes": 272,
-      "porcentaje": 23.67,
+      "faltantes": 267,
+      "porcentaje": 23.24,
       "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
       "tasas_por_grupo": {
         "estacion": {
-          "MXM00076654": 0.2367
+          "MXM00076654": 0.2324
         },
         "mes": {
           "1": 0.3763,
@@ -298,19 +298,19 @@
           "9": 0.1667,
           "10": 0.1613,
           "11": 0.2333,
-          "12": 0.431
+          "12": 0.3879
         }
       },
       "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
     },
     "tmax_c": {
       "n_aplicable": 1149,
-      "faltantes": 470,
-      "porcentaje": 40.91,
+      "faltantes": 465,
+      "porcentaje": 40.47,
       "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
       "tasas_por_grupo": {
         "estacion": {
-          "MXM00076654": 0.4091
+          "MXM00076654": 0.4047
         },
         "mes": {
           "1": 0.4946,
@@ -324,19 +324,19 @@
           "9": 0.4333,
           "10": 0.3226,
           "11": 0.4583,
-          "12": 0.5776
+          "12": 0.5345
         }
       },
       "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
     },
     "tmin_c": {
       "n_aplicable": 1149,
-      "faltantes": 470,
-      "porcentaje": 40.91,
+      "faltantes": 465,
+      "porcentaje": 40.47,
       "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
       "tasas_por_grupo": {
         "estacion": {
-          "MXM00076654": 0.4091
+          "MXM00076654": 0.4047
         },
         "mes": {
           "1": 0.4946,
@@ -350,19 +350,19 @@
           "9": 0.4333,
           "10": 0.3226,
           "11": 0.4583,
-          "12": 0.5776
+          "12": 0.5345
         }
       },
       "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
     },
     "prcp_mm": {
       "n_aplicable": 1149,
-      "faltantes": 712,
-      "porcentaje": 61.97,
+      "faltantes": 705,
+      "porcentaje": 61.36,
       "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
       "tasas_por_grupo": {
         "estacion": {
-          "MXM00076654": 0.6197
+          "MXM00076654": 0.6136
         },
         "mes": {
           "1": 0.6667,
@@ -376,7 +376,7 @@
           "9": 0.5111,
           "10": 0.4409,
           "11": 0.6,
-          "12": 0.4138
+          "12": 0.3534
         }
       },
       "decision_imputacion": "no_imputar: precipitación es episódica; ausencia no significa cero"
@@ -386,10 +386,10 @@
     "inicio_calendario_esperado": "2023-11-01",
     "fin_calendario_esperado": "2026-12-23",
     "inicio_ultima_serie_observada": "2023-11-01",
-    "fin_ultima_serie_observada": "2026-12-09",
+    "fin_ultima_serie_observada": "2026-12-16",
     "dias_calendario_esperados": 1149,
-    "dias_con_algun_dato": 938,
-    "dias_sin_registro_util": 211,
+    "dias_con_algun_dato": 945,
+    "dias_sin_registro_util": 204,
     "nota": "Rango derivado de fechas válidas. No incluye posibles faltantes anteriores o posteriores al rango observado."
   }
 }
