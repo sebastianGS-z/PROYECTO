@@ -1,0 +1,39 @@
+{
+  "esquema": "tdl-bronce-meta/1",
+  "contenido_original": {
+    "archivo": "sniim__todos-mexico-central-de-abasto-de-toluca__2026-12-23_2026-12-23__20261224T175259Z-368db8.html",
+    "descripcion": "Bytes tal como los entregó la fuente; no se modifican."
+  },
+  "metadatos_captura": {
+    "fuente": "sniim",
+    "fuente_url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=23%2F12%2F2026&fechaFinal=23%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=150&Destino=M%C3%A9xico%3A+Central+de+Abasto+de+Toluca&PreciosPorId=1&RegistrosPorPagina=500",
+    "fecha_captura": "2026-12-24T17:53:52Z",
+    "identificador_ejecucion": "20261224T175259Z-368db8",
+    "formato_original": "html",
+    "sha256": "d0b75d7b1a823bdc27ba6bd89bf95c441017d19eb813ed5f7dcaea28f6d4a7a0",
+    "bytes": 48228,
+    "http_status": 200,
+    "registros_detectados": 55,
+    "estado_captura": "ok",
+    "advertencias": [],
+    "colision_nombre": false,
+    "etiqueta": "Todos__México: Central de Abasto de Toluca",
+    "producto": "Todos",
+    "producto_id": "-1",
+    "mercado": "México: Central de Abasto de Toluca",
+    "mercado_id": "150",
+    "fecha_ref_inicio": "2026-12-23",
+    "fecha_ref_fin": "2026-12-23",
+    "parametros": {
+      "fechaInicio": "23/12/2026",
+      "fechaFinal": "23/12/2026",
+      "ProductoId": "-1",
+      "OrigenId": "-1",
+      "Origen": "Todos",
+      "DestinoId": "150",
+      "Destino": "México: Central de Abasto de Toluca",
+      "PreciosPorId": "1",
+      "RegistrosPorPagina": "500"
+    }
+  }
+}
