@@ -1,0 +1,26 @@
+{
+  "esquema": "tdl-bronce-meta/1",
+  "contenido_original": {
+    "archivo": "tipo_cambio__usd-mxn-2026__2026-01-01_2026-12-31__20261229T005844Z-39586c.json",
+    "descripcion": "Bytes tal como los entregó la fuente; no se modifican."
+  },
+  "metadatos_captura": {
+    "fuente": "tipo_cambio",
+    "fuente_url": "https://api.frankfurter.dev/v1/2026-01-01..2026-12-31?base=USD&symbols=MXN",
+    "fecha_captura": "2026-12-29T00:58:45Z",
+    "identificador_ejecucion": "20261229T005844Z-39586c",
+    "formato_original": "json",
+    "sha256": "7ef05e6307a5b5aff3fe1d9192db6161c503228c1a95191a298add7ed16cc40e",
+    "bytes": 7418,
+    "http_status": 200,
+    "registros_detectados": 254,
+    "estado_captura": "ok",
+    "advertencias": [],
+    "colision_nombre": false,
+    "etiqueta": "usd-mxn-2026",
+    "fecha_ref_inicio": "2026-01-01",
+    "fecha_ref_fin": "2026-12-31",
+    "periodo": 2026,
+    "nota": "Tipos de referencia diarios del Banco Central Europeo publicados por Frankfurter."
+  }
+}
