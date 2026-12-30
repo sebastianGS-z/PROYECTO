@@ -55,11 +55,11 @@ Ninguna de las 8 centrales comparadas pagó significativamente más que Guadalaj
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-28 (producto de origen Colima; MXN/kg, mediana por central): más altas en Colima 32.00; Zacatecas 26.00; Aguascalientes 23.68; Veracruz 23.50; la más baja, Chihuahua 15.00. Cotizó en 15 centrales.
+Cotizaciones del 2026-12-29 (producto de origen Colima; MXN/kg, mediana por central): más altas en Colima 32.00; Zacatecas 26.00; Aguascalientes 23.68; Veracruz 23.50; la más baja, Chihuahua 15.00. Cotizó en 15 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-28
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-29
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -139,7 +139,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-29
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-30
 
 ## Papaya
 
@@ -193,11 +193,11 @@ Pagaron **más** que Guadalajara · Mercado de Abasto, con diferencia comprobada
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-28 (producto de origen Colima; MXN/kg, mediana por central): más altas en Zacatecas 23.00; Querétaro 20.00; Colima 18.00; Jalisco 17.50; la más baja, San Luis Potosí 15.00. Cotizó en 6 centrales.
+Cotizaciones del 2026-12-29 (producto de origen Colima; MXN/kg, mediana por central): más altas en Zacatecas 23.00; Querétaro 22.00; Colima 18.00; Jalisco 17.50; la más baja, San Luis Potosí 15.00. Cotizó en 6 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-28
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-29
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -277,7 +277,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-29
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-30
 
 ## Plátano
 
@@ -331,11 +331,11 @@ Pagaron **más** que Querétaro · Mercado de Abasto, con diferencia comprobada:
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-28 (producto de origen Colima; MXN/kg, mediana por central): más altas en Baja California  44.00; Baja California Sur 22.22; Querétaro 21.88; Colima 19.50; la más baja, San Luis Potosí 11.00. Cotizó en 6 centrales.
+Cotizaciones del 2026-12-29 (producto de origen Colima; MXN/kg, mediana por central): más altas en Baja California  44.00; Baja California Sur 22.22; Querétaro 21.88; Colima 19.50; la más baja, San Luis Potosí 11.00. Cotizó en 6 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-28
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-29
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -415,7 +415,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-29
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-30
 
 ## Mango
 
@@ -469,11 +469,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-28 (todos los orígenes; MXN/kg, mediana por central): más altas en Jalisco 82.50; Quintana Roo 65.00; Oaxaca 48.00; Michoacán 46.00; la más baja, Sonora 21.67. Cotizó en 14 centrales.
+Cotizaciones del 2026-12-29 (todos los orígenes; MXN/kg, mediana por central): más altas en Jalisco 82.50; Quintana Roo 65.00; Yucatán 53.57; Oaxaca 46.67; la más baja, Sonora 21.67. Cotizó en 15 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-28
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-29
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -553,7 +553,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-29
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-30
 
 ## Coco
 
@@ -691,7 +691,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-29
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-30
 
 ## Tamarindo
 
@@ -745,11 +745,11 @@ Ninguna de las 1 centrales comparadas pagó significativamente más que Guadalaj
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-28 (producto de origen Colima; MXN/kg, mediana por central): más altas en Jalisco 92.50; Zacatecas 65.00; Coahuila 63.00; Nuevo León 60.00; la más baja, Colima 52.00. Cotizó en 6 centrales.
+Cotizaciones del 2026-12-29 (producto de origen Colima; MXN/kg, mediana por central): más altas en Jalisco 92.50; Coahuila 65.00; Zacatecas 65.00; Nuevo León 60.00; la más baja, Colima 52.00. Cotizó en 6 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-28
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-29
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -829,7 +829,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-29
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-30
 
 ## Guayaba
 
@@ -883,11 +883,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-28 (todos los orígenes; MXN/kg, mediana por central): más altas en Guerrero 50.00; Chihuahua 45.00; Quintana Roo 45.00; Baja California  43.00; la más baja, San Luis Potosí 11.00. Cotizó en 31 centrales.
+Cotizaciones del 2026-12-29 (todos los orígenes; MXN/kg, mediana por central): más altas en Guerrero 55.00; Chihuahua 45.00; Quintana Roo 45.00; Baja California  43.00; la más baja, San Luis Potosí 11.00. Cotizó en 31 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-28
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-29
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -967,7 +967,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-29
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-30
 
 ## Aguacate
 
@@ -1021,11 +1021,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-28 (todos los orígenes; MXN/kg, mediana por central): más altas en Sinaloa 101.00; Sinaloa 100.00; Guerrero 75.00; Tamaulipas 65.00; la más baja, Campeche 18.46. Cotizó en 40 centrales.
+Cotizaciones del 2026-12-29 (todos los orígenes; MXN/kg, mediana por central): más altas en Sinaloa 101.00; Sinaloa 100.00; Guerrero 80.00; Tamaulipas 65.00; la más baja, Campeche 18.46. Cotizó en 40 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-28
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-29
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -1105,7 +1105,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-29
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-30
 
 ## Sandía
 
@@ -1159,11 +1159,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-24 (producto de origen Colima; MXN/kg, mediana por central): más altas en Colima 25.00; la más baja, Colima 25.00. Cotizó en 1 centrales.
+Cotizaciones del 2026-12-29 (producto de origen Colima; MXN/kg, mediana por central): más altas en Colima 25.00; la más baja, Colima 25.00. Cotizó en 1 centrales.
 
 - **Confianza:** media — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-24
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-29
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -1243,7 +1243,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-29
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-30
 
 ## Guanábana
 
@@ -1297,11 +1297,11 @@ Todavía no hay al menos 3 meses en que dos centrales coticen el mismo producto 
 
 ### 7. ¿Cuánto se está pagando hoy en otras centrales del país?
 
-Cotizaciones del 2026-12-28 (todos los orígenes; MXN/kg, mediana por central): más altas en Michoacán 50.00; Nayarit 37.00; Nayarit 37.00; la más baja, Nayarit 37.00. Cotizó en 3 centrales.
+Cotizaciones del 2026-12-29 (todos los orígenes; MXN/kg, mediana por central): más altas en Michoacán 50.00; Nayarit 37.00; Nayarit 37.00; la más baja, Nayarit 37.00. Cotizó en 3 centrales.
 
 - **Confianza:** alta — dato oficial observado, pero de un solo día
 - **Qué hacer:** Sirve para saber dónde está el precio hoy; para decidir destino use la comparación de varios meses (pregunta 5).
-- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-28
+- **Fuente:** SNIIM · catálogo nacional · **Datos a:** 2026-12-29
 
 ### 8. De lo que paga la central, ¿cuánto le llega al productor?
 
@@ -1381,7 +1381,7 @@ Vienen de fuentes oficiales (SNIIM de la Secretaría de Economía y SIAP de Agri
 
 - **Confianza:** alta — índice = 50 % disponibilidad de la captura + 50 % completitud ISO/IEC 25012
 - **Qué hacer:** Si una respuesta dice confianza baja, úsela como pista y no como base de una decisión grande.
-- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-29
+- **Fuente:** Métricas de calidad OAIC · **Datos a:** 2026-12-30
 
 ## Lo que todavía no responde
 
