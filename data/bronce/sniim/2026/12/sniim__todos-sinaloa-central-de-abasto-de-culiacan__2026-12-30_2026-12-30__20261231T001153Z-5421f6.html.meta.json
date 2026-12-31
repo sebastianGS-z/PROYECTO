@@ -1,0 +1,39 @@
+{
+  "esquema": "tdl-bronce-meta/1",
+  "contenido_original": {
+    "archivo": "sniim__todos-sinaloa-central-de-abasto-de-culiacan__2026-12-30_2026-12-30__20261231T001153Z-5421f6.html",
+    "descripcion": "Bytes tal como los entregó la fuente; no se modifican."
+  },
+  "metadatos_captura": {
+    "fuente": "sniim",
+    "fuente_url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=30%2F12%2F2026&fechaFinal=30%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=250&Destino=Sinaloa%3A+Central+de+Abasto+de+Culiac%C3%A1n&PreciosPorId=1&RegistrosPorPagina=500",
+    "fecha_captura": "2026-12-31T00:12:55Z",
+    "identificador_ejecucion": "20261231T001153Z-5421f6",
+    "formato_original": "html",
+    "sha256": "4516eddf6a3d20466cfb3abbccdde9a6f0eba3d28768e49b50ae84b2fade0080",
+    "bytes": 42782,
+    "http_status": 200,
+    "registros_detectados": 48,
+    "estado_captura": "ok",
+    "advertencias": [],
+    "colision_nombre": false,
+    "etiqueta": "Todos__Sinaloa: Central de Abasto de Culiacán",
+    "producto": "Todos",
+    "producto_id": "-1",
+    "mercado": "Sinaloa: Central de Abasto de Culiacán",
+    "mercado_id": "250",
+    "fecha_ref_inicio": "2026-12-30",
+    "fecha_ref_fin": "2026-12-30",
+    "parametros": {
+      "fechaInicio": "30/12/2026",
+      "fechaFinal": "30/12/2026",
+      "ProductoId": "-1",
+      "OrigenId": "-1",
+      "Origen": "Todos",
+      "DestinoId": "250",
+      "Destino": "Sinaloa: Central de Abasto de Culiacán",
+      "PreciosPorId": "1",
+      "RegistrosPorPagina": "500"
+    }
+  }
+}
