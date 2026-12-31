@@ -1,0 +1,39 @@
+{
+  "esquema": "tdl-bronce-meta/1",
+  "contenido_original": {
+    "archivo": "sniim__todos-jalisco-mercado-de-abasto-de-guadalajara__2026-12-30_2026-12-30__20261231T203832Z-98c0f7.html",
+    "descripcion": "Bytes tal como los entregó la fuente; no se modifican."
+  },
+  "metadatos_captura": {
+    "fuente": "sniim",
+    "fuente_url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=30%2F12%2F2026&fechaFinal=30%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=140&Destino=Jalisco%3A+Mercado+de+Abasto+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+    "fecha_captura": "2026-12-31T20:39:06Z",
+    "identificador_ejecucion": "20261231T203832Z-98c0f7",
+    "formato_original": "html",
+    "sha256": "a3540e6a30c8df71bddcee76160e4b46d946a0aff713bf1ebe72155cbc4d34d6",
+    "bytes": 71105,
+    "http_status": 200,
+    "registros_detectados": 91,
+    "estado_captura": "ok",
+    "advertencias": [],
+    "colision_nombre": false,
+    "etiqueta": "Todos__Jalisco: Mercado de Abasto de Guadalajara",
+    "producto": "Todos",
+    "producto_id": "-1",
+    "mercado": "Jalisco: Mercado de Abasto de Guadalajara",
+    "mercado_id": "140",
+    "fecha_ref_inicio": "2026-12-30",
+    "fecha_ref_fin": "2026-12-30",
+    "parametros": {
+      "fechaInicio": "30/12/2026",
+      "fechaFinal": "30/12/2026",
+      "ProductoId": "-1",
+      "OrigenId": "-1",
+      "Origen": "Todos",
+      "DestinoId": "140",
+      "Destino": "Jalisco: Mercado de Abasto de Guadalajara",
+      "PreciosPorId": "1",
+      "RegistrosPorPagina": "500"
+    }
+  }
+}
