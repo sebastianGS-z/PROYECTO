@@ -23,7 +23,7 @@ En Guadalajara · Mercado de Abasto (Limón c/semilla # 5 - Primera) se espera a
 
 ### 3. ¿Qué tanto ha acertado antes el pronóstico?
 
-En 24 meses evaluados (2025-01 a 2026-12), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **88 %** de los meses, el modelo acertó si subía o bajaba en **87 %** y el error promedio fue de 14.5 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
+En 24 meses evaluados (2025-01 a 2026-12), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **83 %** de los meses, el modelo acertó si subía o bajaba en **87 %** y el error promedio fue de 14.5 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
 
 - **Confianza:** alta — 24 meses de validación fuera de muestra
 - **Qué hacer:** Si el acierto del rango está por arriba de 80 %, el rango es confiable para planear; la dirección le dice si conviene esperar.
@@ -161,7 +161,7 @@ En Guadalajara · Mercado de Abasto (Papaya Maradol - Primera) se espera alreded
 
 ### 3. ¿Qué tanto ha acertado antes el pronóstico?
 
-En 24 meses evaluados (2025-01 a 2026-12), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **83 %** de los meses, el modelo acertó si subía o bajaba en **74 %** y el error promedio fue de 10.8 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
+En 24 meses evaluados (2025-01 a 2026-12), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **88 %** de los meses, el modelo acertó si subía o bajaba en **74 %** y el error promedio fue de 10.8 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
 
 - **Confianza:** alta — 24 meses de validación fuera de muestra
 - **Qué hacer:** Si el acierto del rango está por arriba de 80 %, el rango es confiable para planear; la dirección le dice si conviene esperar.
@@ -989,7 +989,7 @@ En Guadalajara · Mercado de Abasto (Aguacate Hass - Primera, origen todos los o
 
 ### 3. ¿Qué tanto ha acertado antes el pronóstico?
 
-En 24 meses evaluados (2025-01 a 2026-12), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **88 %** de los meses, el modelo acertó si subía o bajaba en **82 %** y el error promedio fue de 11.3 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
+En 24 meses evaluados (2025-01 a 2026-12), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **83 %** de los meses, el modelo acertó si subía o bajaba en **82 %** y el error promedio fue de 11.3 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
 
 - **Confianza:** alta — 24 meses de validación fuera de muestra
 - **Qué hacer:** Si el acierto del rango está por arriba de 80 %, el rango es confiable para planear; la dirección le dice si conviene esperar.
@@ -1127,7 +1127,7 @@ En Guadalajara · Mercado de Abasto (Sandía Sangría - Primera, origen todos lo
 
 ### 3. ¿Qué tanto ha acertado antes el pronóstico?
 
-En 24 meses evaluados (2025-01 a 2026-12), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **83 %** de los meses, el modelo acertó si subía o bajaba en **55 %** (casi como lanzar una moneda: no use el pronóstico para decidir si esperar) y el error promedio fue de 6.8 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
+En 24 meses evaluados (2025-01 a 2026-12), pronosticando un mes adelante sin conocer el dato: el precio real cayó dentro del rango en **88 %** de los meses, el modelo acertó si subía o bajaba en **55 %** (casi como lanzar una moneda: no use el pronóstico para decidir si esperar) y el error promedio fue de 6.8 %. El rango se calibró con esos mismos meses, así que su acierto real puede ser algo menor: desde el 27 de noviembre de 2026 cada pronóstico emitido queda registrado para medirlo mes a mes.
 
 - **Confianza:** alta — 24 meses de validación fuera de muestra
 - **Qué hacer:** Si el acierto del rango está por arriba de 80 %, el rango es confiable para planear; la dirección le dice si conviene esperar.
