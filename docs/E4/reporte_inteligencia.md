@@ -1,6 +1,6 @@
 # Reporte de inteligencia · precios de frutas de Colima
 
-> Generado por `python main.py reporte` (último mes cerrado 2026-11). Versión visual e imprimible: [`tablero/inteligencia.html`](../../tablero/inteligencia.html).
+> Generado por `python main.py reporte` (último mes cerrado 2026-12). Versión visual e imprimible: [`tablero/inteligencia.html`](../../tablero/inteligencia.html).
 
 ## Hallazgos principales
 
@@ -24,7 +24,7 @@
 18. Mango en Guadalajara: el mes que más pagó en promedio fue diciembre (+98 % frente a la tendencia) y el que menos junio (-22 % frente a la tendencia), con 1 a 9 años por mes; patrón con confianza alta (p = 0.000).
 19. Papaya en Guadalajara: el mes que más pagó en promedio fue noviembre (+11 % frente a la tendencia) y el que menos julio (-11 % frente a la tendencia), con 9 a 11 años por mes; patrón con confianza alta (p = 0.001).
 20. Plátano en Guadalajara: el mes que más pagó en promedio fue febrero (+23 % frente a la tendencia) y el que menos octubre (-20 % frente a la tendencia), con 4 a 6 años por mes; patrón con confianza alta (p = 0.001).
-21. Sandía en Guadalajara: el mes que más pagó en promedio fue diciembre (+11 % frente a la tendencia) y el que menos julio (-7 % frente a la tendencia), con 9 a 11 años por mes; patrón con confianza alta (p = 0.011).
+21. Sandía en Guadalajara: el mes que más pagó en promedio fue diciembre (+11 % frente a la tendencia) y el que menos julio (-7 % frente a la tendencia), con 9 a 11 años por mes; patrón con confianza alta (p = 0.009).
 22. Tamarindo en Guadalajara: el mes que más pagó en promedio fue enero (+9 % frente a la tendencia) y el que menos septiembre (-5 % frente a la tendencia), con 8 a 10 años por mes; patrón con confianza media (p = 0.153).
 
 ## Incertidumbre y límites

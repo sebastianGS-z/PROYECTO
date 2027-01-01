@@ -1,0 +1,39 @@
+{
+  "esquema": "tdl-bronce-meta/1",
+  "contenido_original": {
+    "archivo": "sniim__todos-jalisco-mercado-felipe-angeles-de-guadalajara__2026-12-31_2026-12-31__20270101T000110Z-66cd83.html",
+    "descripcion": "Bytes tal como los entregó la fuente; no se modifican."
+  },
+  "metadatos_captura": {
+    "fuente": "sniim",
+    "fuente_url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=31%2F12%2F2026&fechaFinal=31%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=141&Destino=Jalisco%3A+Mercado+Felipe+%C3%81ngeles+de+Guadalajara&PreciosPorId=1&RegistrosPorPagina=500",
+    "fecha_captura": "2027-01-01T00:02:07Z",
+    "identificador_ejecucion": "20270101T000110Z-66cd83",
+    "formato_original": "html",
+    "sha256": "e2902bcc27503d91154dd4664c6da4237386525d22e7b84179d11d49b4f79e09",
+    "bytes": 68555,
+    "http_status": 200,
+    "registros_detectados": 87,
+    "estado_captura": "ok",
+    "advertencias": [],
+    "colision_nombre": false,
+    "etiqueta": "Todos__Jalisco: Mercado Felipe Ángeles de Guadalajara",
+    "producto": "Todos",
+    "producto_id": "-1",
+    "mercado": "Jalisco: Mercado Felipe Ángeles de Guadalajara",
+    "mercado_id": "141",
+    "fecha_ref_inicio": "2026-12-31",
+    "fecha_ref_fin": "2026-12-31",
+    "parametros": {
+      "fechaInicio": "31/12/2026",
+      "fechaFinal": "31/12/2026",
+      "ProductoId": "-1",
+      "OrigenId": "-1",
+      "Origen": "Todos",
+      "DestinoId": "141",
+      "Destino": "Jalisco: Mercado Felipe Ángeles de Guadalajara",
+      "PreciosPorId": "1",
+      "RegistrosPorPagina": "500"
+    }
+  }
+}
