@@ -1,0 +1,39 @@
+{
+  "esquema": "tdl-bronce-meta/1",
+  "contenido_original": {
+    "archivo": "sniim__todos-chihuahua-central-de-abasto-de-chihuahua__2026-12-31_2026-12-31__20270101T185921Z-a9f094.html",
+    "descripcion": "Bytes tal como los entregó la fuente; no se modifican."
+  },
+  "metadatos_captura": {
+    "fuente": "sniim",
+    "fuente_url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=31%2F12%2F2026&fechaFinal=31%2F12%2F2026&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=61&Destino=Chihuahua%3A+Central+de+Abasto+de+Chihuahua&PreciosPorId=1&RegistrosPorPagina=500",
+    "fecha_captura": "2027-01-01T18:59:38Z",
+    "identificador_ejecucion": "20270101T185921Z-a9f094",
+    "formato_original": "html",
+    "sha256": "59ff2b180dc376720b8794eef76a70d7f77d4ac1fbd17bc90b7d4677c6f49ec7",
+    "bytes": 31293,
+    "http_status": 200,
+    "registros_detectados": 28,
+    "estado_captura": "ok",
+    "advertencias": [],
+    "colision_nombre": false,
+    "etiqueta": "Todos__Chihuahua: Central de Abasto de Chihuahua",
+    "producto": "Todos",
+    "producto_id": "-1",
+    "mercado": "Chihuahua: Central de Abasto de Chihuahua",
+    "mercado_id": "61",
+    "fecha_ref_inicio": "2026-12-31",
+    "fecha_ref_fin": "2026-12-31",
+    "parametros": {
+      "fechaInicio": "31/12/2026",
+      "fechaFinal": "31/12/2026",
+      "ProductoId": "-1",
+      "OrigenId": "-1",
+      "Origen": "Todos",
+      "DestinoId": "61",
+      "Destino": "Chihuahua: Central de Abasto de Chihuahua",
+      "PreciosPorId": "1",
+      "RegistrosPorPagina": "500"
+    }
+  }
+}

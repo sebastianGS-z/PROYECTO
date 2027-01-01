@@ -1,6 +1,5 @@
 serie,variante,plaza,modelo,mes,segmento,pronostico_mxn_kg,real_mxn_kg,error_pct,dentro_rango_80,direccion_correcta
-421|140|origen_colima,Limón c/semilla # 5 - Primera,Guadalajara · Mercado de Abasto,combinacion,2024-12,seleccion,14.83,14.51,2.2,True,
-421|140|origen_colima,Limón c/semilla # 5 - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-01,seleccion,19.66,18.03,9.0,True,True
+421|140|origen_colima,Limón c/semilla # 5 - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-01,seleccion,19.66,18.03,9.0,True,
 421|140|origen_colima,Limón c/semilla # 5 - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-02,seleccion,20.32,22.6,-10.1,True,True
 421|140|origen_colima,Limón c/semilla # 5 - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-03,seleccion,25.07,32.67,-23.3,True,True
 421|140|origen_colima,Limón c/semilla # 5 - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-04,seleccion,34.0,26.3,29.3,True,False
@@ -11,7 +10,7 @@ serie,variante,plaza,modelo,mes,segmento,pronostico_mxn_kg,real_mxn_kg,error_pct
 421|140|origen_colima,Limón c/semilla # 5 - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-09,seleccion,31.73,27.49,15.4,True,False
 421|140|origen_colima,Limón c/semilla # 5 - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-10,seleccion,26.82,24.87,7.8,True,True
 421|140|origen_colima,Limón c/semilla # 5 - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-11,seleccion,21.67,17.61,23.1,True,True
-421|140|origen_colima,Limón c/semilla # 5 - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-12,holdout,17.88,22.56,-20.7,True,True
+421|140|origen_colima,Limón c/semilla # 5 - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-12,seleccion,17.88,22.56,-20.7,True,True
 421|140|origen_colima,Limón c/semilla # 5 - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-01,holdout,27.27,28.6,-4.7,True,True
 421|140|origen_colima,Limón c/semilla # 5 - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-02,holdout,28.8,37.3,-22.8,False,True
 421|140|origen_colima,Limón c/semilla # 5 - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-03,holdout,38.37,40.54,-5.4,True,True
@@ -23,30 +22,31 @@ serie,variante,plaza,modelo,mes,segmento,pronostico_mxn_kg,real_mxn_kg,error_pct
 421|140|origen_colima,Limón c/semilla # 5 - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-09,holdout,30.56,34.38,-11.1,True,True
 421|140|origen_colima,Limón c/semilla # 5 - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-10,holdout,33.31,23.65,40.8,False,True
 421|140|origen_colima,Limón c/semilla # 5 - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-11,holdout,18.94,20.72,-8.6,True,True
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2024-12,seleccion,29.6,20.1,47.3,False,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-01,seleccion,20.1,16.05,25.2,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-02,seleccion,16.05,18.74,-14.4,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-03,seleccion,18.74,15.95,17.5,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-04,seleccion,15.95,18.0,-11.4,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-05,seleccion,18.0,23.7,-24.1,False,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-06,seleccion,23.7,16.62,42.6,False,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-07,seleccion,16.62,15.26,8.9,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-08,seleccion,15.26,20.71,-26.3,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-09,seleccion,20.71,19.19,7.9,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-10,seleccion,19.19,17.74,8.2,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-11,seleccion,17.74,19.63,-9.6,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-12,holdout,19.63,17.7,10.9,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-01,holdout,17.7,20.74,-14.6,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-02,holdout,20.74,20.33,2.0,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-03,holdout,20.33,17.1,18.9,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-04,holdout,17.1,16.23,5.4,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-05,holdout,16.23,17.17,-5.5,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-06,holdout,17.17,16.77,2.4,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-07,holdout,16.77,16.59,1.1,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-08,holdout,16.59,17.12,-3.1,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-09,holdout,17.12,18.17,-5.8,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-10,holdout,18.17,18.27,-0.6,True,
-609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-11,holdout,18.27,21.17,-13.7,True,
+421|140|origen_colima,Limón c/semilla # 5 - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-12,holdout,22.66,23.79,-4.7,True,True
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-01,seleccion,20.06,16.05,25.0,False,
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-02,seleccion,17.72,18.74,-5.5,True,True
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-03,seleccion,18.33,15.95,14.9,True,True
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-04,seleccion,16.64,18.0,-7.6,True,True
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-05,seleccion,17.48,23.7,-26.2,False,False
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-06,seleccion,21.9,16.62,31.8,False,True
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-07,seleccion,17.05,15.26,11.7,True,False
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-08,seleccion,17.45,20.71,-15.7,False,True
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-09,seleccion,20.24,19.19,5.4,True,True
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-10,seleccion,20.23,17.74,14.0,True,False
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-11,seleccion,20.05,19.63,2.1,True,True
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-12,seleccion,19.39,17.7,9.5,True,True
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-01,holdout,18.57,20.74,-10.5,True,True
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-02,holdout,20.66,20.33,1.6,True,True
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-03,holdout,19.4,17.1,13.5,True,True
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-04,holdout,18.81,16.23,15.9,True,False
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-05,holdout,18.74,17.17,9.1,True,True
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-06,holdout,18.16,16.77,8.3,True,False
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-07,holdout,17.58,16.59,6.0,True,False
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-08,holdout,18.25,17.12,6.6,True,True
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-09,holdout,17.87,18.17,-1.7,True,True
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-10,holdout,18.68,18.27,2.2,True,True
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-11,holdout,19.03,21.17,-10.1,True,True
+609|140|origen_colima,Papaya Maradol - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-12,holdout,19.39,18.55,4.5,True,True
 800|140|origen_colima,Tamarindo - Primera,Guadalajara · Mercado de Abasto,combinacion,2024-02,seleccion,34.88,33.6,3.8,True,
 800|140|origen_colima,Tamarindo - Primera,Guadalajara · Mercado de Abasto,combinacion,2024-03,seleccion,33.07,33.11,-0.1,True,True
 800|140|origen_colima,Tamarindo - Primera,Guadalajara · Mercado de Abasto,combinacion,2024-04,seleccion,32.94,32.64,0.9,True,True
@@ -71,31 +71,18 @@ serie,variante,plaza,modelo,mes,segmento,pronostico_mxn_kg,real_mxn_kg,error_pct
 800|140|origen_colima,Tamarindo - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-11,holdout,68.86,66.89,2.9,True,False
 800|140|origen_colima,Tamarindo - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-12,holdout,68.02,73.64,-7.6,True,True
 800|140|origen_colima,Tamarindo - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-01,holdout,74.89,80.36,-6.8,True,True
-800|80|origen_colima,Tamarindo - Primera,Colima · Centros de distribución,ingenuo,2025-11,seleccion,42.22,41.62,1.4,True,
-800|80|origen_colima,Tamarindo - Primera,Colima · Centros de distribución,ingenuo,2025-12,seleccion,41.62,41.67,-0.1,True,
-800|80|origen_colima,Tamarindo - Primera,Colima · Centros de distribución,ingenuo,2026-01,seleccion,41.67,42.89,-2.8,True,
-800|80|origen_colima,Tamarindo - Primera,Colima · Centros de distribución,ingenuo,2026-02,seleccion,42.89,42.38,1.2,True,
-800|80|origen_colima,Tamarindo - Primera,Colima · Centros de distribución,ingenuo,2026-03,seleccion,42.38,42.0,0.9,True,
-800|80|origen_colima,Tamarindo - Primera,Colima · Centros de distribución,ingenuo,2026-04,seleccion,42.0,42.0,0.0,True,
-800|80|origen_colima,Tamarindo - Primera,Colima · Centros de distribución,ingenuo,2026-05,holdout,42.0,42.0,0.0,True,
-800|80|origen_colima,Tamarindo - Primera,Colima · Centros de distribución,ingenuo,2026-06,holdout,42.0,41.89,0.3,True,
-800|80|origen_colima,Tamarindo - Primera,Colima · Centros de distribución,ingenuo,2026-07,holdout,41.89,41.89,0.0,True,
-800|80|origen_colima,Tamarindo - Primera,Colima · Centros de distribución,ingenuo,2026-08,holdout,41.89,41.62,0.6,True,
-800|80|origen_colima,Tamarindo - Primera,Colima · Centros de distribución,ingenuo,2026-09,holdout,41.62,41.44,0.4,True,
-800|80|origen_colima,Tamarindo - Primera,Colima · Centros de distribución,ingenuo,2026-10,holdout,41.44,42.22,-1.8,True,
-723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2024-12,seleccion,25.2,24.76,1.8,True,
 723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-01,seleccion,24.76,22.5,10.1,False,
 723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-02,seleccion,22.5,20.89,7.7,True,
 723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-03,seleccion,20.89,20.8,0.5,True,
 723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-04,seleccion,20.8,19.6,6.1,True,
 723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-05,seleccion,19.6,19.85,-1.3,True,
 723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-06,seleccion,19.85,19.36,2.5,True,
-723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-07,seleccion,19.36,17.39,11.3,False,
+723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-07,seleccion,19.36,17.39,11.3,True,
 723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-08,seleccion,17.39,18.6,-6.5,True,
 723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-09,seleccion,18.6,19.05,-2.4,True,
 723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-10,seleccion,19.05,19.2,-0.8,True,
 723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-11,seleccion,19.2,20.16,-4.8,True,
-723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-12,holdout,20.16,19.36,4.1,True,
+723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-12,seleccion,20.16,19.36,4.1,True,
 723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-01,holdout,19.36,19.05,1.7,True,
 723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-02,holdout,19.05,19.78,-3.7,True,
 723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-03,holdout,19.78,19.52,1.3,True,
@@ -107,19 +94,19 @@ serie,variante,plaza,modelo,mes,segmento,pronostico_mxn_kg,real_mxn_kg,error_pct
 723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-09,holdout,17.5,22.14,-21.0,False,
 723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-10,holdout,22.14,22.36,-1.0,True,
 723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-11,holdout,22.36,21.5,4.0,True,
-133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2024-12,seleccion,45.79,43.15,6.1,True,
-133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-01,seleccion,44.04,54.04,-18.5,True,True
+723|140|referencia_mercado,Plátano Macho - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-12,holdout,21.5,19.05,12.9,False,
+133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-01,seleccion,44.04,54.04,-18.5,True,
 133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-02,seleccion,55.1,51.93,6.1,True,False
 133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-03,seleccion,52.52,60.64,-13.4,True,True
 133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-04,seleccion,64.1,65.78,-2.6,True,True
 133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-05,seleccion,66.48,75.64,-12.1,True,True
 133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-06,seleccion,78.65,72.08,9.1,True,False
-133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-07,seleccion,71.45,58.56,22.0,False,True
+133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-07,seleccion,71.45,58.56,22.0,True,True
 133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-08,seleccion,54.38,53.28,2.1,True,True
 133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-09,seleccion,51.77,43.76,18.3,True,True
 133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-10,seleccion,39.74,41.15,-3.4,True,True
 133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-11,seleccion,38.89,35.7,8.9,True,True
-133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-12,holdout,34.92,33.11,5.5,True,True
+133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2025-12,seleccion,34.92,33.11,5.5,True,True
 133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-01,holdout,35.96,34.26,5.0,True,True
 133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-02,holdout,34.71,32.02,8.4,True,False
 133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-03,holdout,34.72,33.72,3.0,True,True
@@ -131,7 +118,7 @@ serie,variante,plaza,modelo,mes,segmento,pronostico_mxn_kg,real_mxn_kg,error_pct
 133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-09,holdout,47.05,31.97,47.2,False,True
 133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-10,holdout,29.0,30.15,-3.8,True,True
 133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-11,holdout,27.96,27.22,2.7,True,True
-378|140|referencia_mercado,Guayaba - Primera,Guadalajara · Mercado de Abasto,ingenuo,2024-12,seleccion,18.75,21.79,-13.9,True,
+133|140|referencia_mercado,Aguacate Hass - Primera,Guadalajara · Mercado de Abasto,combinacion,2026-12,holdout,27.25,28.8,-5.4,True,True
 378|140|referencia_mercado,Guayaba - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-01,seleccion,21.79,19.2,13.4,True,
 378|140|referencia_mercado,Guayaba - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-02,seleccion,19.2,18.49,3.9,True,
 378|140|referencia_mercado,Guayaba - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-03,seleccion,18.49,22.88,-19.2,True,
@@ -143,7 +130,7 @@ serie,variante,plaza,modelo,mes,segmento,pronostico_mxn_kg,real_mxn_kg,error_pct
 378|140|referencia_mercado,Guayaba - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-09,seleccion,21.43,19.0,12.8,True,
 378|140|referencia_mercado,Guayaba - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-10,seleccion,19.0,18.96,0.2,True,
 378|140|referencia_mercado,Guayaba - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-11,seleccion,18.96,20.79,-8.8,True,
-378|140|referencia_mercado,Guayaba - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-12,holdout,20.79,16.66,24.8,True,
+378|140|referencia_mercado,Guayaba - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-12,seleccion,20.79,16.66,24.8,True,
 378|140|referencia_mercado,Guayaba - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-01,holdout,16.66,16.64,0.1,True,
 378|140|referencia_mercado,Guayaba - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-02,holdout,16.64,14.79,12.5,True,
 378|140|referencia_mercado,Guayaba - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-03,holdout,14.79,18.38,-19.5,True,
@@ -155,27 +142,28 @@ serie,variante,plaza,modelo,mes,segmento,pronostico_mxn_kg,real_mxn_kg,error_pct
 378|140|referencia_mercado,Guayaba - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-09,holdout,19.49,19.42,0.4,True,
 378|140|referencia_mercado,Guayaba - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-10,holdout,19.42,21.59,-10.0,True,
 378|140|referencia_mercado,Guayaba - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-11,holdout,21.59,22.86,-5.5,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2024-12,seleccion,15.85,19.43,-18.4,False,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-01,seleccion,19.43,18.0,7.9,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-02,seleccion,18.0,16.26,10.7,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-03,seleccion,16.26,12.2,33.3,False,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-04,seleccion,12.2,13.0,-6.2,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-05,seleccion,13.0,14.53,-10.5,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-06,seleccion,14.53,14.36,1.2,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-07,seleccion,14.36,14.63,-1.9,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-08,seleccion,14.63,18.21,-19.7,False,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-09,seleccion,18.21,18.43,-1.2,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-10,seleccion,18.43,16.22,13.6,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-11,seleccion,16.22,15.41,5.2,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2025-12,holdout,15.41,14.14,9.0,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-01,holdout,14.14,13.17,7.4,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-02,holdout,13.17,13.21,-0.3,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-03,holdout,13.21,14.04,-5.9,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-04,holdout,14.04,14.57,-3.7,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-05,holdout,14.57,14.24,2.4,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-06,holdout,14.24,14.3,-0.4,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-07,holdout,14.3,14.28,0.1,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-08,holdout,14.28,15.96,-10.5,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-09,holdout,15.96,14.95,6.8,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-10,holdout,14.95,16.32,-8.4,True,
-787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-11,holdout,16.32,16.0,2.0,True,
+378|140|referencia_mercado,Guayaba - Primera,Guadalajara · Mercado de Abasto,ingenuo,2026-12,holdout,22.86,17.66,29.4,True,
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2025-01,seleccion,18.41,18.0,2.3,True,
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2025-02,seleccion,18.9,16.26,16.2,False,False
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2025-03,seleccion,16.64,12.2,36.4,False,False
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2025-04,seleccion,12.74,13.0,-2.0,True,True
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2025-05,seleccion,13.3,14.53,-8.4,True,True
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2025-06,seleccion,14.47,14.36,0.8,True,True
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2025-07,seleccion,14.29,14.63,-2.4,True,False
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2025-08,seleccion,14.51,18.21,-20.3,False,False
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2025-09,seleccion,17.31,18.43,-6.1,True,False
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2025-10,seleccion,17.72,16.22,9.2,True,True
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2025-11,seleccion,16.1,15.41,4.5,True,True
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2025-12,seleccion,15.5,14.14,9.7,True,False
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2026-01,holdout,14.46,13.17,9.8,True,False
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2026-02,holdout,13.62,13.21,3.1,True,
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2026-03,holdout,13.61,14.04,-3.0,True,True
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2026-04,holdout,14.16,14.57,-2.9,True,True
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2026-05,holdout,14.54,14.24,2.1,True,True
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2026-06,holdout,14.31,14.3,0.1,True,
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2026-07,holdout,14.33,14.28,0.3,True,
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2026-08,holdout,14.24,15.96,-10.8,False,False
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2026-09,holdout,15.64,14.95,4.6,True,True
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2026-10,holdout,14.9,16.32,-8.7,True,False
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2026-11,holdout,15.98,16.0,-0.1,True,True
+787|140|referencia_mercado,Sandía Sangría - Primera,Guadalajara · Mercado de Abasto,sarima_log,2026-12,holdout,15.8,15.84,-0.3,True,True
