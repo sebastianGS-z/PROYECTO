@@ -1,12 +1,12 @@
 {
   "esquema": "tdl-e1-quality/1",
-  "generado_utc": "2027-01-02T00:23:04.391032+00:00",
+  "generado_utc": "2027-01-02T17:39:12.175588+00:00",
   "bronce": "data/bronce",
-  "registros_bronce_parseados": 82694,
+  "registros_bronce_parseados": 82715,
   "registros_plata_validos": 75766,
   "registros_cuarentena": 94,
   "registros_rechazados_por_reglas": 0,
-  "registros_duplicados_descartados": 6928,
+  "registros_duplicados_descartados": 6949,
   "conflictos_duplicados": 821,
   "filas_oro": 3811,
   "integridad": "Pandera estricto; SHA-256 Bronce verificado antes de parsear",
@@ -305,16 +305,16 @@
         "decision_imputacion": "no_imputar: una cotización ausente no se deduce de las restantes"
       },
       "tavg_c": {
-        "n_aplicable": 1157,
-        "faltantes": 272,
-        "porcentaje": 23.51,
+        "n_aplicable": 1158,
+        "faltantes": 273,
+        "porcentaje": 23.58,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
           "estacion": {
-            "MXM00076654": 0.2351
+            "MXM00076654": 0.2358
           },
           "mes": {
-            "1": 0.3763,
+            "1": 0.383,
             "2": 0.4118,
             "3": 0.4409,
             "4": 0.1222,
@@ -331,16 +331,16 @@
         "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
       },
       "tmax_c": {
-        "n_aplicable": 1157,
-        "faltantes": 470,
-        "porcentaje": 40.62,
+        "n_aplicable": 1158,
+        "faltantes": 471,
+        "porcentaje": 40.67,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
           "estacion": {
-            "MXM00076654": 0.4062
+            "MXM00076654": 0.4067
           },
           "mes": {
-            "1": 0.4946,
+            "1": 0.5,
             "2": 0.5412,
             "3": 0.5054,
             "4": 0.2222,
@@ -357,16 +357,16 @@
         "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
       },
       "tmin_c": {
-        "n_aplicable": 1157,
-        "faltantes": 470,
-        "porcentaje": 40.62,
+        "n_aplicable": 1158,
+        "faltantes": 471,
+        "porcentaje": 40.67,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
           "estacion": {
-            "MXM00076654": 0.4062
+            "MXM00076654": 0.4067
           },
           "mes": {
-            "1": 0.4946,
+            "1": 0.5,
             "2": 0.5412,
             "3": 0.5054,
             "4": 0.2222,
@@ -383,16 +383,16 @@
         "decision_imputacion": "solo feature de modelado: interpolación lineal interior de hasta 2 días, con indicador; nunca sobrescribe el valor original"
       },
       "prcp_mm": {
-        "n_aplicable": 1157,
-        "faltantes": 706,
-        "porcentaje": 61.02,
+        "n_aplicable": 1158,
+        "faltantes": 707,
+        "porcentaje": 61.05,
         "mecanismo": "MAR_compatible_asociacion_con_variables_observadas",
         "tasas_por_grupo": {
           "estacion": {
-            "MXM00076654": 0.6102
+            "MXM00076654": 0.6105
           },
           "mes": {
-            "1": 0.6667,
+            "1": 0.6702,
             "2": 0.6588,
             "3": 0.7097,
             "4": 0.7222,
@@ -411,12 +411,12 @@
     },
     "calendario_climatico": {
       "inicio_calendario_esperado": "2023-11-01",
-      "fin_calendario_esperado": "2026-12-31",
+      "fin_calendario_esperado": "2027-01-01",
       "inicio_ultima_serie_observada": "2023-11-01",
       "fin_ultima_serie_observada": "2026-12-23",
-      "dias_calendario_esperados": 1157,
+      "dias_calendario_esperados": 1158,
       "dias_con_algun_dato": 952,
-      "dias_sin_registro_util": 205,
+      "dias_sin_registro_util": 206,
       "nota": "Rango derivado de fechas válidas. No incluye posibles faltantes anteriores o posteriores al rango observado."
     }
   },

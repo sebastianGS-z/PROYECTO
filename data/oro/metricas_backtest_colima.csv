@@ -1,126 +1,126 @@
 segmento,modelo,mae_mxn_kg,rmse_mxn_kg,mape_pct,n_validaciones,errores_ajuste,cultivo,variante_id,variante,origen,mercado,nombre_mercado,tipo_serie,modelo_elegido
 seleccion,suavizamiento_simple,4.663644135345287,5.22368596814406,18.821256658377994,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
 holdout,suavizamiento_simple,5.524230434768736,6.053649768639628,19.635107210707588,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,holt,4.716985527596062,5.280783163079625,19.07224059918587,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-holdout,holt,5.571562184190814,6.096510369580197,19.817529522926048,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,holt_winters_aditivo,5.801501908492642,6.612231087999584,22.61162428576913,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-holdout,holt_winters_aditivo,4.395375235523964,5.2444678488732634,16.81775605594857,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,arima_aic,4.113628595434296,5.0294105533714495,16.36389662233747,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-holdout,arima_aic,3.7281555219457005,4.611214877177581,12.904914402088957,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,sarima_aic,4.3569798458564675,6.011036272881295,16.978932679743654,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-holdout,sarima_aic,3.759617514509857,4.952733637271247,14.265791397397201,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,sarima_log,4.183951081492959,5.03021609783615,16.643658040170553,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-holdout,sarima_log,3.6183773266527752,4.756481892947138,12.112572686038751,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,combinacion,4.072736700874347,4.857274870219366,15.662047351691452,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,True
-holdout,combinacion,3.684268255877727,4.69259816251539,13.279088414883791,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,True
+seleccion,holt,4.716984639632629,5.280782240440992,19.07223690160678,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+holdout,holt,5.571561891709098,6.096509978244577,19.81752848831215,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+seleccion,holt_winters_aditivo,5.801602355499085,6.612218787197659,22.61190342624328,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+holdout,holt_winters_aditivo,4.395447294614843,5.244525038893343,16.818060207213044,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+seleccion,arima_aic,4.113628592338998,5.029410553498886,16.363896608966446,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+holdout,arima_aic,3.7281555197593206,4.611214872662215,12.904914393614696,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+seleccion,sarima_aic,4.356849816789186,6.011001437641681,16.97868044835484,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+holdout,sarima_aic,3.7595473202336422,4.952503774854894,14.265370096100186,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+seleccion,sarima_log,4.183951080973105,5.030216096791039,16.64365803696859,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+holdout,sarima_log,3.6183773264591372,4.7564818927655805,12.112572685156103,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+seleccion,combinacion,4.072677401941345,4.85724695729372,15.661835569376233,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,True
+holdout,combinacion,3.6842177443313866,4.692566627281663,13.278893935806533,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,True
 seleccion,ingenuo,4.66364415100113,5.223685982685564,18.821256709317243,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
 holdout,ingenuo,5.5242303992304,6.053649745044079,19.635107090757167,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
 seleccion,estacional_ingenuo,7.731765004848529,8.879118970114773,28.568082074532246,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
 holdout,estacional_ingenuo,5.877203003299496,7.215677877642974,18.579961840512922,12,,limon,421,Limón c/semilla # 5 - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,suavizamiento_simple,3.1458093590528122,3.800909441369393,17.442654782794012,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-holdout,suavizamiento_simple,1.4739932211308837,1.710421053239888,8.01699197641616,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,holt,3.5034641981721086,4.1013704832731905,19.687943900125724,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-holdout,holt,1.8829574312275899,2.3982571222866764,10.820569049443563,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,holt_winters_aditivo,2.98983877838821,3.2670602451190884,16.629806605578384,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-holdout,holt_winters_aditivo,1.5646605238314806,1.9216038026139501,8.951599232953251,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,arima_aic,2.4677671926974565,3.0568369686539145,13.293495232008814,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-holdout,arima_aic,1.3134094334195223,1.6676510571988838,7.026136162588497,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,sarima_aic,2.510612444048174,3.187493135183202,13.21720294514275,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-holdout,sarima_aic,1.3802922029470108,1.6029597235892623,7.6565320081009265,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,sarima_log,2.6887857746572528,3.243916220973059,14.455669507352512,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-holdout,sarima_log,1.2177899856941712,1.5637476925883356,6.534348289691021,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,combinacion,2.5801502341741798,3.1003743561486776,14.129502169829875,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,True
-holdout,combinacion,1.3456478573708779,1.553392915889119,7.496762067975395,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,True
+seleccion,suavizamiento_simple,3.145809280163418,3.8009093316004465,17.442654283451507,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+holdout,suavizamiento_simple,1.4739932197812768,1.710421055365015,8.016991958758164,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+seleccion,holt,3.503464102118318,4.101370316804791,19.687943321555466,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+holdout,holt,1.8829572613253307,2.398257004587149,10.820567976706725,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+seleccion,holt_winters_aditivo,2.9897992509445515,3.266991293600024,16.629456502340588,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+holdout,holt_winters_aditivo,1.5646833990517726,1.9216084393522734,8.951718650722821,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+seleccion,arima_aic,2.4677671934800163,3.056836969738228,13.293495234794634,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+holdout,arima_aic,1.3134094268832266,1.6676510541577334,7.026136127463417,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+seleccion,sarima_aic,2.5107148315082273,3.187597008854402,13.217745970739179,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+holdout,sarima_aic,1.3803168119127651,1.6030608282631438,7.6566006165649725,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+seleccion,sarima_log,2.6887765342378267,3.243901811769431,14.455627908979817,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+holdout,sarima_log,1.217784353004826,1.5637390520122638,6.534319252230085,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+seleccion,combinacion,2.580137643333681,3.1003541273183135,14.12941648325264,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,True
+holdout,combinacion,1.3456658349505453,1.5533943472242207,7.496848823458023,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,True
 seleccion,ingenuo,3.1637664236348457,3.669137092942406,17.24964804714966,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
 holdout,ingenuo,1.3564763357669545,1.7873288893498622,7.265789386635464,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
 seleccion,estacional_ingenuo,3.9426035031584235,5.0146894932156,20.722980287053026,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
 holdout,estacional_ingenuo,2.0622271051475853,2.7502030969126317,11.366391456342747,12,,papaya,609,Papaya Maradol - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
 seleccion,suavizamiento_simple,2.4645021691292612,3.539460543315772,6.711213238555418,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
 holdout,suavizamiento_simple,3.7988272105710403,4.679661984398698,6.378514725001737,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,holt,2.5254485780407183,3.476548477654443,6.920691435478385,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-holdout,holt,3.635784404174586,4.338163317628371,6.179764999333756,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,holt_winters_aditivo,2.0842443326602407,3.162000113613288,5.634806358054237,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-holdout,holt_winters_aditivo,3.827068785694649,4.727420751976142,6.4643941128706235,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+seleccion,holt,2.525448530864206,3.4765484125619537,6.920691316830461,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+holdout,holt,3.6357843701188197,4.338163299242141,6.17976491346443,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+seleccion,holt_winters_aditivo,2.084253238399065,3.1620018352238004,5.63482730435624,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+holdout,holt_winters_aditivo,3.8271253930786373,4.727467827284864,6.464476403588741,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
 seleccion,arima_aic,2.5495976056192275,3.564449006276912,6.891569660857582,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-holdout,arima_aic,3.9120077497916683,4.509539923942208,6.514566940019563,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,sarima_aic,2.0880472816651476,3.1718671552365065,5.687625468301335,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-holdout,sarima_aic,3.7696716590617867,4.5061296991730275,6.440744887809616,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,sarima_log,2.503358175957574,3.4312600004243126,6.950207185369411,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-holdout,sarima_log,3.858575055911391,4.429379831659569,6.474623824490129,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,combinacion,2.2820457685628175,3.323620100099547,6.210516993837654,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,True
-holdout,combinacion,3.7581663012577735,4.413231973427266,6.331091646987518,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,True
+holdout,arima_aic,3.912099269034511,4.509555411131718,6.514731281770627,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+seleccion,sarima_aic,2.088107780058524,3.1718949155987644,5.687824876913844,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+holdout,sarima_aic,3.769726535869022,4.506079647287125,6.440779900839261,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+seleccion,sarima_log,2.503356755790969,3.431265706163687,6.950218746948808,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+holdout,sarima_log,3.8586690657008726,4.429452942026393,6.474776725008136,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
+seleccion,combinacion,2.2820489099056354,3.3236269261350784,6.210531028703822,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,True
+holdout,combinacion,3.758220296031398,4.413232005862424,6.331174324390777,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,True
 seleccion,ingenuo,2.4645021645021674,3.5394605224595885,6.711213234597917,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
 holdout,ingenuo,3.7988271898454964,4.679661957898937,6.378514687387707,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
 seleccion,estacional_ingenuo,7.012015504835872,8.891931189342,18.380655247330836,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
 holdout,estacional_ingenuo,24.446882639459872,26.017900579477086,39.6446590924615,12,,tamarindo,800,Tamarindo - Primera,Colima,140,Guadalajara · Mercado de Abasto,origen_colima,False
-seleccion,suavizamiento_simple,0.9821887488263101,1.2102577720742582,4.963234646172133,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,suavizamiento_simple,1.0518381274679278,1.6344525583535006,5.216736245420877,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,holt,1.03249343366202,1.2954402600128672,5.203155666854617,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,holt,1.0815916739149323,1.6485741570802739,5.380722802174271,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,holt_winters_aditivo,1.4305288705608337,1.6907420411964134,7.208860337872975,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,holt_winters_aditivo,1.1355333791319773,1.659721289111653,5.6545995146471375,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,suavizamiento_simple,0.9821887499415807,1.2102577811248563,4.963234654115765,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,suavizamiento_simple,1.05183812315333,1.634452553795488,5.216736229661921,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,holt,1.0324934503910723,1.2954402212022669,5.203155761155525,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,holt,1.0815917617400104,1.6485741993076466,5.380723190809348,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,holt_winters_aditivo,1.4305997728292421,1.6908364208376625,7.20921611450643,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,holt_winters_aditivo,1.135524352900678,1.659709167116851,5.654553462697467,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
 seleccion,arima_aic,0.9526207646917028,1.1741934518811374,4.826543168348226,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
 holdout,arima_aic,1.0080567580567583,1.6062436135884428,5.011038345237165,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,sarima_aic,1.2887428890426549,1.4629634353536163,6.54269597938661,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,sarima_aic,1.132439991284449,1.659900636441398,5.63972161786561,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,sarima_log,0.8641883785892382,1.1495586951373256,4.344464481954766,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,sarima_log,1.0764055295731716,1.6344061779397618,5.322855246354095,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,combinacion,0.956334359121227,1.1960545905228364,4.812054064562579,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,combinacion,1.0365605604377084,1.6070659774401883,5.1297646527714384,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,sarima_aic,1.2886454578124829,1.4628592411315104,6.542193989258467,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,sarima_aic,1.132470035524875,1.659923319090688,5.639836605090348,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,sarima_log,0.864189151688817,1.1495605939980365,4.344469470358975,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,sarima_log,1.0764059763188056,1.6344074894479266,5.322857594910781,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,combinacion,0.9563299592738161,1.1960415140295406,4.812030450874024,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,combinacion,1.036568234570882,1.6070680517709668,5.129797894466639,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
 seleccion,ingenuo,0.9526207646917028,1.1741934518811374,4.826543168348226,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,True
 holdout,ingenuo,1.0080567580567583,1.6062436135884428,5.011038345237165,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,True
 seleccion,estacional_ingenuo,2.2782563017116804,2.9440220140040045,11.461176716674974,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
 holdout,estacional_ingenuo,1.629157042529468,1.9525056283755549,8.250178333926252,12,,platano,723,Plátano Macho - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
 seleccion,suavizamiento_simple,6.603264401275422,7.525888777946255,12.379874554781583,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
 holdout,suavizamiento_simple,5.704534259329752,8.339855723048371,14.071248923116483,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,holt,6.677734877046913,7.588966298110661,12.531997828438163,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,holt,5.741613212367761,8.393998008498617,14.166704143617077,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,holt_winters_aditivo,5.509016658723406,7.307860752301943,9.890275656714191,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,holt_winters_aditivo,6.119643096311567,7.418802557268002,15.887441472712343,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,arima_aic,6.060866703014166,7.021657164809297,11.234759165770942,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,arima_aic,5.755188121258342,8.617190332075845,14.499695162407072,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,sarima_aic,5.988445443667902,7.262816119030491,10.663601092322985,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,sarima_aic,5.879927864232148,7.535742329012819,15.10356799038964,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,sarima_log,5.674902558496929,6.817259263197728,10.33445914891085,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,sarima_log,5.455629220405549,7.949100348565209,13.226696865879337,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,combinacion,5.593998949067134,6.788534572475883,10.169737930573609,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,True
-holdout,combinacion,5.110543666600376,7.689132201168201,12.34989442015541,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,True
+seleccion,holt,6.677735013016867,7.588966453373318,12.531997957387112,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,holt,5.741613408789078,8.393998100325502,14.166705038704505,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,holt_winters_aditivo,5.509020377768567,7.307928757052616,9.890245180806339,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,holt_winters_aditivo,6.119737465987581,7.4188551067953385,15.887760610006435,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,arima_aic,6.060866696676388,7.021657153910094,11.23475915672188,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,arima_aic,5.755188114296708,8.617190336911548,14.499695146880734,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,sarima_aic,5.988452455013605,7.262671256294201,10.663653225925318,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,sarima_aic,5.880111196369619,7.535730590175187,15.104246755743207,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,sarima_log,5.674902644495084,6.8172593723195964,10.334459291135113,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,sarima_log,5.455629241754192,7.949100369995923,13.226696919534744,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,combinacion,5.594018544706039,6.788564407062575,10.16977921848721,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,True
+holdout,combinacion,5.1105751057507485,7.68913349042649,12.350006276026386,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,True
 seleccion,ingenuo,6.6032643688345445,7.525888746653234,12.37987447600269,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
 holdout,ingenuo,5.704534271865188,8.339855732612083,14.071248933640772,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
 seleccion,estacional_ingenuo,14.152798949198006,14.694173600765915,27.961188746332606,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
 holdout,estacional_ingenuo,15.821776686048551,18.290785604090786,43.626902543580556,12,,aguacate_hass,133,Aguacate Hass - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
 seleccion,suavizamiento_simple,3.1920530923989605,3.8841212802780407,14.308951735900674,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
 holdout,suavizamiento_simple,1.8859586952705618,2.4539340876730784,9.973213195000476,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,holt,3.256203746248037,3.9292413615764095,14.645958743641396,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,holt,1.8953436537706916,2.46986180851843,10.054025299622777,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,holt_winters_aditivo,2.433239288435872,2.99269928482528,10.905390551398979,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,holt_winters_aditivo,3.776354831713133,4.571057021701067,20.644620030313334,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,arima_aic,3.2906226655039226,4.195445281432294,14.64846368697513,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,arima_aic,2.3497069995071023,2.6962677515369093,12.699907215616701,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,sarima_aic,3.116982271045295,4.325776661054434,13.353921119681758,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,sarima_aic,2.5532160125947825,3.035129717012725,13.612411236583336,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,sarima_log,3.190825030934807,3.8339201696010523,14.23123726357422,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,sarima_log,1.4173582657418216,1.6950373138093788,7.663507253667519,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,combinacion,2.7504188199573747,3.3905467560018057,12.250317011790326,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,combinacion,1.827960506606124,2.273800879813457,9.998073870291526,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,holt,3.256203713268351,3.929241355744542,14.645958539530804,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,holt,1.8953436550165366,2.4698618323143533,10.054025324984167,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,holt_winters_aditivo,2.4332667457790937,2.992716343164357,10.905515855714754,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,holt_winters_aditivo,3.7757844769002133,4.57044246746131,20.641438520079227,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,arima_aic,3.2906235290094883,4.195446476999369,14.648466588109951,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,arima_aic,2.349575633700296,2.6961674559844395,12.699250159267415,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,sarima_aic,3.1167795806142204,4.32589648081166,13.352426072760323,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,sarima_aic,2.5533656053706992,3.0352681906519776,13.613179687046825,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,sarima_log,3.1908323228583177,3.833891182035107,14.231268681717847,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,sarima_log,1.4173709941861479,1.69503689928467,7.663605840847211,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,combinacion,2.7504156733122116,3.390558962369388,12.250228335626534,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,combinacion,1.8278298659126764,2.273583089816696,9.99735192567191,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
 seleccion,ingenuo,3.1920530841286197,3.884121285159441,14.308951704057119,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,True
 holdout,ingenuo,1.885958681602682,2.4539340860925023,9.973213127515983,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,True
 seleccion,estacional_ingenuo,4.350971717846872,4.727197094667436,20.235889663025368,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
 holdout,estacional_ingenuo,3.9972862112117706,4.82470572589965,20.71186459988752,12,,guayaba,378,Guayaba - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,suavizamiento_simple,1.5114250295147145,1.9816200947261746,10.05951381873644,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,suavizamiento_simple,0.5954404928153565,0.8003501219401259,3.980344785135793,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,holt,1.5675026453176208,2.064802211143727,10.450641186966699,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,holt,0.6318382346637123,0.7925694761161741,4.244801871828166,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,holt_winters_aditivo,1.9986533460596467,2.479913947530384,13.335726266378392,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,holt_winters_aditivo,0.9133195750134266,1.1440772288488308,6.1024556453524585,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,arima_aic,1.5091070867496121,1.8951388537649247,9.992279118545518,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,arima_aic,0.5712419967694714,0.7880905034469181,3.8603450249533857,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,sarima_aic,2.1963009705472434,2.744846829468591,14.426406027542669,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,sarima_aic,1.2279111222407018,1.3622579457471535,8.420906473040628,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-seleccion,sarima_log,1.4840619405635314,2.001744330679131,9.85485900456697,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,True
-holdout,sarima_log,0.5672042967495327,0.8038878599754401,3.8231372611727923,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,True
-seleccion,combinacion,1.6324874903383562,2.1273601889788,10.92219955345196,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
-holdout,combinacion,0.6544714749344771,0.8206345536574201,4.387076578047108,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,suavizamiento_simple,1.5114249906224615,1.981620073890358,10.059513568710644,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,suavizamiento_simple,0.5954404944984714,0.8003501227011394,3.9803448031530366,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,holt,1.5675026933797669,2.0648022192727487,10.45064152291659,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,holt,0.6318382087169655,0.7925694641362464,4.244801702688305,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,holt_winters_aditivo,1.9986405047839577,2.479901428067877,13.335635999613515,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,holt_winters_aditivo,0.9133068625369748,1.1440613192075513,6.102367739929023,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,arima_aic,1.509106989288319,1.8951388221219638,9.992278507959007,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,arima_aic,0.5712419165751527,0.788090467461814,3.860344432588568,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,sarima_aic,2.1963942698483443,2.745018387598941,14.427000229957422,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,sarima_aic,1.228018538085183,1.3623298510320436,8.42153688868974,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+seleccion,sarima_log,1.4840671224100312,2.001760862907197,9.854867119300026,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,True
+holdout,sarima_log,0.5672053287078502,0.8038736553543339,3.8231554997000337,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,True
+seleccion,combinacion,1.632499694937149,2.127378361516979,10.922272895807994,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
+holdout,combinacion,0.6544656498644711,0.8206472185838357,4.387030944393362,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
 seleccion,ingenuo,1.507088744588744,1.9297867639680313,10.027786026681783,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
 holdout,ingenuo,0.6103584884477326,0.8103156934124615,4.067882063375812,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False
 seleccion,estacional_ingenuo,3.365389518207023,4.187176239495869,22.064341462604663,12,,sandia_sangria,787,Sandía Sangría - Primera,todos los orígenes,140,Guadalajara · Mercado de Abasto,referencia_mercado,False

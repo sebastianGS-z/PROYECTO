@@ -1,0 +1,39 @@
+{
+  "esquema": "tdl-bronce-meta/1",
+  "contenido_original": {
+    "archivo": "sniim__todos-sinaloa-zona-de-abasto-de-mazatlan__2027-01-01_2027-01-01__20270102T173230Z-8e955b.html",
+    "descripcion": "Bytes tal como los entregó la fuente; no se modifican."
+  },
+  "metadatos_captura": {
+    "fuente": "sniim",
+    "fuente_url": "https://www.economia-sniim.gob.mx/nuevo/consultas/mercadosnacionales/preciosdemercado/agricolas/ResultadosConsultaFechaFrutasYHortalizas.aspx?fechaInicio=01%2F01%2F2027&fechaFinal=01%2F01%2F2027&ProductoId=-1&OrigenId=-1&Origen=Todos&DestinoId=252&Destino=Sinaloa%3A+Zona+de+Abasto+de+Mazatl%C3%A1n&PreciosPorId=1&RegistrosPorPagina=500",
+    "fecha_captura": "2027-01-02T17:33:46Z",
+    "identificador_ejecucion": "20270102T173230Z-8e955b",
+    "formato_original": "html",
+    "sha256": "2d6496edb123d8801b260413f985db3b026956e3e63528ae0e4b51767ec35689",
+    "bytes": 9423,
+    "http_status": 200,
+    "registros_detectados": 0,
+    "estado_captura": "sin_resultados",
+    "advertencias": [],
+    "colision_nombre": false,
+    "etiqueta": "Todos__Sinaloa: Zona de Abasto de Mazatlán",
+    "producto": "Todos",
+    "producto_id": "-1",
+    "mercado": "Sinaloa: Zona de Abasto de Mazatlán",
+    "mercado_id": "252",
+    "fecha_ref_inicio": "2027-01-01",
+    "fecha_ref_fin": "2027-01-01",
+    "parametros": {
+      "fechaInicio": "01/01/2027",
+      "fechaFinal": "01/01/2027",
+      "ProductoId": "-1",
+      "OrigenId": "-1",
+      "Origen": "Todos",
+      "DestinoId": "252",
+      "Destino": "Sinaloa: Zona de Abasto de Mazatlán",
+      "PreciosPorId": "1",
+      "RegistrosPorPagina": "500"
+    }
+  }
+}
