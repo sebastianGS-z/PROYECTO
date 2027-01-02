@@ -1,0 +1,48 @@
+{
+  "run_id": "20270102T185819Z-55e51a",
+  "fuente": "noaa_ncei",
+  "modo": "diaria",
+  "disparador": "schedule",
+  "inicio": "2027-01-02T19:02:38Z",
+  "fin": "2027-01-02T19:02:40Z",
+  "duracion_s": 2.34,
+  "estado": "exitosa",
+  "solicitudes": 2,
+  "registros": 21,
+  "consultas": [
+    {
+      "localidad": "manzanillo",
+      "inicio": "2026-12-03",
+      "fin": "2027-01-01",
+      "modo": "diario",
+      "estado": "ok",
+      "registros": 21,
+      "archivo": "noaa_ncei__manzanillo-diario__2026-12-03_2027-01-01__20270102T185819Z-55e51a.json",
+      "error": null,
+      "advertencias": [
+        "TAVG: presente en 12 de 21 días (los ausentes no se rellenan)",
+        "TMAX: presente en 12 de 21 días (los ausentes no se rellenan)",
+        "TMIN: presente en 12 de 21 días (los ausentes no se rellenan)",
+        "Se esperaban 30 días y la fuente devolvió 21"
+      ]
+    }
+  ],
+  "archivos": [
+    {
+      "ruta": "data/bronce/noaa_ncei/2026/12/noaa_ncei__manzanillo-diario__2026-12-03_2027-01-01__20270102T185819Z-55e51a.json",
+      "sha256": "97bd4532ba400c213389fc8b9e202be2e946969e571edd4608e540ed224fc408",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=MXM00076654&startDate=2026-12-03&endDate=2027-01-01&dataTypes=TAVG%2CTMAX%2CTMIN%2CPRCP&units=metric&format=json",
+      "bytes": 1764
+    }
+  ],
+  "errores": [],
+  "parametros": {
+    "localidades": [
+      "manzanillo"
+    ],
+    "inicio": "2026-12-03",
+    "fin": "2027-01-01"
+  },
+  "esquema": "tdl-manifest/1",
+  "archivos_generados": 1
+}
